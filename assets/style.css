@@ -356,13 +356,13 @@ footer .foot-line{font-family:var(--mono);font-size:.72rem;letter-spacing:.05em}
 footer .foot-line .dot-red{color:var(--red)}
 footer .foot-line .dot-blue{color:var(--blue)}
 
-@media (max-width:880px){
+@media (max-width:880px), (max-device-width:500px){
   .layout{grid-template-columns:1fr}
   .sidebar{order:2}
   .card-head time{margin-left:0;width:100%}
   .watch-wrap{margin-left:0;width:100%}
 }
-@media (max-width:720px){
+@media (max-width:720px), (max-device-width:500px){
   .hero{grid-template-columns:1fr;gap:0}
   .hero-art{
     position:absolute;top:.6rem;right:1.1rem;width:92px;
@@ -372,7 +372,7 @@ footer .foot-line .dot-blue{color:var(--blue)}
 }
 
 /* ---------- dedicated phone layout ---------- */
-@media (max-width:640px){
+@media (max-width:640px), (max-device-width:500px){
   body{font-size:14px}
 
   /* compact top bar: no clock, tighter switcher */
@@ -440,6 +440,12 @@ footer .foot-line .dot-blue{color:var(--blue)}
   .empty{padding:1.6rem .8rem 1.8rem}
   .empty svg{width:104px}
   footer{padding:1.1rem .95rem 1.8rem;font-size:.74rem}
+}
+
+/* phone screens forced into desktop-site mode (~980px viewport):
+   scale the whole layout so it reads at phone size */
+@media (max-device-width:500px) and (min-width:660px){
+  body{zoom:2.5}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
