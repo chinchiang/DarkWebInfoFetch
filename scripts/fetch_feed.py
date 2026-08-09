@@ -39,6 +39,7 @@ ACCOUNTS = [
     {"handle": "GossiTheDog", "category": "strong"},
     {"handle": "GroupIB_TI", "category": "strong"},
     {"handle": "CTI_Alerts", "category": "strong"},
+    {"handle": "Bank_Security", "category": "strong"},
     {"handle": "briankrebs", "category": "extra"},
     {"handle": "vxunderground", "category": "extra"},
     {"handle": "Gi7w0rm", "category": "extra"},
