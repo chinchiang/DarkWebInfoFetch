@@ -20,13 +20,14 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html import unescape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data" / "feed.json"
+METRICS_FILE = ROOT / "data" / "metrics.jsonl"
 
 # Dark-web-focused roster only. category: core = 高度推薦(暗網專門),
 # strong = 強力推薦(暗網/地下威脅情報), extra = 補充推薦, zhtw = 中文情資
@@ -76,13 +77,52 @@ TAG_RULES = [
 # on the site), >=3 = high-priority intel (badged and sorted first).
 SIGNAL_RULES = [
     (3, re.compile(r"\bcve-\d{4}-\d+|\biocs?\b|ransom|data (leak|breach)|victim|\.onion\b|zero.?day|\b0.?day\b", re.I)),
-    (2, re.compile(r"exploit|malware|stealer|botnet|breach|leak(ed|s|age)?\b|dark ?web|darknet|threat actor|credential|infostealer", re.I)),
-    (1, re.compile(r"vulnerab|phishing|hack(ed|er|ing)|securit|infosec|\bapt\b|threat intel|patch(es|ed)?\b|backdoor|\btor\b|osint|\bddos\b|c2\b", re.I)),
+    (2, re.compile(r"exploit|malware|stealer|botnet|breach|leak(ed|s|age)?\b|dark ?web|darknet|threat actor|"
+                   r"credential|infostealer|compromis|defac|drain(ed|ing)?\b|"
+                   r"crypto.{0,15}(theft|stolen|heist)|for sale|selling access|intrusion|data (sold|dump)", re.I)),
+    (1, re.compile(r"vulnerab|phishing|hack(ed|er|ing)|securit|infosec|\bapt\b|threat intel|patch(es|ed)?\b|"
+                   r"backdoor|\btor\b|osint|\bddos\b|c2\b|attack|breached|forum post|underground", re.I)),
+]
+
+# Posts that read as a victim disclosure or a data sale are the highest
+# value intel; they earn a bonus so CRITICAL stays selective.
+CRITICAL_RULES = [
+    re.compile(r"claims?\s+\d+\s+victims?|added\s+to\s+(the\s+)?(leak|victim)|listed\s+on\s+.{0,25}leak site", re.I),
+    re.compile(r"(database|records?|accounts?|credentials?)\s+(allegedly\s+)?(for sale|on sale|being sold|leaked|exposed)", re.I),
+    re.compile(r"\b\d{2,3}(\.\d+)?\s*(m|million|gb|tb)\b.{0,40}(records?|users?|customers?|rows|data)", re.I),
 ]
 
 
 def score_post(text):
-    return sum(w for w, rx in SIGNAL_RULES if rx.search(text))
+    score = sum(w for w, rx in SIGNAL_RULES if rx.search(text))
+    if score and any(rx.search(text) for rx in CRITICAL_RULES):
+        score += 2
+    return score
+
+
+# Fetch-time junk filters: thread replies to other accounts, empty media
+# stubs, and pinned posts that Nitter surfaces years after the fact.
+REPLY_RX = re.compile(r"^R to @(\w+):", re.I)
+PINNED_RX = re.compile(r"^Pinned:", re.I)
+STUB_RX = re.compile(r"^(image|video|gif|photo|/[\w/-]*)$", re.I)
+
+
+def is_junk(post):
+    text = (post.get("text") or "").strip()
+    if not text:
+        return True
+    if STUB_RX.match(text) and "http" not in text:
+        return True
+    if len(text) < 15 and "http" not in text:
+        return True
+    match = REPLY_RX.match(text)
+    if match and match.group(1).lower() != post["handle"].lower():
+        return True  # reply into someone else's thread
+    if PINNED_RX.match(text):
+        created = post.get("created_at", "")
+        if created and created < iso(datetime.now(timezone.utc) - timedelta(days=60)):
+            return True  # long-pinned post resurfacing as "new"
+    return False
 
 # Keep history for the archive page without letting feed.json grow
 # unbounded now that 22 accounts are tracked.
@@ -368,6 +408,10 @@ def main():
     posts = merge(existing.get("posts", []), new_posts)
     known = {a["handle"] for a in ACCOUNTS}
     posts = [p for p in posts if p["handle"] in known or p.get("sample")]
+    before_junk = len(posts)
+    posts = [p for p in posts if p.get("sample") or not is_junk(p)]
+    if before_junk != len(posts):
+        log(f"[clean] dropped {before_junk - len(posts)} junk posts")
     for post in posts:  # tags/score are derived from text: recompute so
         if post.get("sample"):  # stored posts pick up rule improvements
             continue
@@ -402,6 +446,31 @@ def main():
     DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
     DATA_FILE.write_text(json.dumps(feed, ensure_ascii=False, indent=1), encoding="utf-8")
     ok = sum(1 for s in status.values() if s.startswith("ok"))
+
+    # Append run metrics so rule changes can be judged on a trend line
+    # rather than by eyeballing the feed.
+    scored = [p.get("score", 0) for p in posts if not p.get("sample")]
+    tag_counts = {}
+    for post in posts:
+        for tag in post.get("tags", []):
+            tag_counts[tag] = tag_counts.get(tag, 0) + 1
+    metrics = {
+        "at": feed["generated_at"],
+        "accounts_ok": ok,
+        "accounts_total": len(ACCOUNTS),
+        "fetched": len(new_posts),
+        "new": fresh_count,
+        "total": len(posts),
+        "critical": sum(1 for s in scored if s >= 5),
+        "priority": sum(1 for s in scored if 3 <= s < 5),
+        "noise": sum(1 for s in scored if s == 0),
+        "translated": sum(1 for p in posts if p.get("text_zh")),
+        "other_tag": tag_counts.get("other", 0),
+    }
+    with METRICS_FILE.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(metrics, ensure_ascii=False) + "\n")
+    log(f"[metrics] critical={metrics['critical']} priority={metrics['priority']} "
+        f"noise={metrics['noise']} other_tag={metrics['other_tag']}")
     log(f"[fetch] done: {len(new_posts)} fetched, {fresh_count} new, {len(posts)} total, "
         f"{ok}/{len(ACCOUNTS)} accounts ok")
 
