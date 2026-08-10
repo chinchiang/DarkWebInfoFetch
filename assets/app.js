@@ -134,26 +134,37 @@ const TAGS = {
 /* security-signal scoring, mirrors scripts/fetch_feed.py; the fetcher
    stores `score` in feed.json — this is the client-side fallback */
 const SIGNAL_RULES = [
-  [3, /\bcve-\d{4}-\d+|\biocs?\b|ransom|data (leak|breach)|victim|\.onion\b|zero.?day|\b0.?day\b/i],
-  [2, /exploit|malware|stealer|botnet|breach|leak(ed|s|age)?\b|dark ?web|darknet|threat actor|credential|infostealer|compromis|defac|drain(ed|ing)?\b|crypto.{0,15}(theft|stolen|heist)|for sale|selling access|intrusion|data (sold|dump)/i],
-  [1, /vulnerab|phishing|hack(ed|er|ing)|securit|infosec|\bapt\b|threat intel|patch(es|ed)?\b|backdoor|\btor\b|osint|\bddos\b|c2\b|attack|breached|forum post|underground/i]
+  [3, /\bcve-\d{4}-\d+|\biocs?\b|ransom|data (leak|breach)|victim|\.onion\b|zero.?day|\b0.?day\b|勒索|外洩|洩漏|竊取|受害者|暗網|零時差|資料庫.{0,6}(販售|出售|外流)/i],
+  [2, /exploit|malware|stealer|botnet|breach|leak(ed|s|age)?\b|dark ?web|darknet|threat actor|credential|infostealer|compromis|defac|drain(ed|ing)?\b|crypto.{0,15}(theft|stolen|heist)|for sale|selling access|intrusion|data (sold|dump)|漏洞|惡意程式|惡意軟體|駭侵|入侵|攻擊|木馬|挖礦|殭屍網路|後門|竊密/i],
+  [1, /vulnerab|phishing|hack(ed|er|ing)|securit|infosec|\bapt\b|threat intel|patch(es|ed)?\b|backdoor|\btor\b|osint|\bddos\b|c2\b|attack|breached|forum post|underground|資安|修補|更新程式|釣魚|威脅|風險|通報|警訊|防護/i]
 ];
 const CRITICAL_RULES = [
   /claims?\s+\d+\s+victims?|added\s+to\s+(the\s+)?(leak|victim)|listed\s+on\s+.{0,25}leak site/i,
   /(database|records?|accounts?|credentials?)\s+(allegedly\s+)?(for sale|on sale|being sold|leaked|exposed)/i,
-  /\b\d{2,3}(\.\d+)?\s*(m|million|gb|tb)\b.{0,40}(records?|users?|customers?|rows|data)/i
+  /\b\d{2,3}(\.\d+)?\s*(m|million|gb|tb)\b.{0,40}(records?|users?|customers?|rows|data)/i,
+  /(資料庫|個資|筆資料|帳號).{0,12}(外洩|洩漏|販售|出售|外流)/i
 ];
+/* vendor marketing mimics intel vocabulary but never reports an
+   incident, so it must not reach the CRITICAL tier */
+const MARKETING_RX = /#threatvision|our (platform|solution|report)|learn more|register now|webinar|summit|book a demo|contact us|actionable intelligence|visibility, context|stay (informed|secured)|訂閱|報名|研討會|白皮書/i;
 function postScore(p) {
   if (typeof p.score === "number") return p.score;
   if (p._score == null) {
-    let s = SIGNAL_RULES.reduce((acc, r) => acc + (r[1].test(p.text || "") ? r[0] : 0), 0);
-    if (s && CRITICAL_RULES.some(r => r.test(p.text || ""))) s += 2;
+    const t = p.text || "";
+    let s = SIGNAL_RULES.reduce((acc, r) => acc + (r[1].test(t) ? r[0] : 0), 0);
+    // marketing prose is dense in security words but reports nothing
+    if (MARKETING_RX.test(t) && !CRITICAL_RULES.some(r => r.test(t))) s = Math.min(s, 2);
     p._score = s;
   }
   return p._score;
 }
-/* three tiers: CRITICAL pins to the top, HIGH is badged, rest is normal */
-const isCritical = p => postScore(p) >= 5;
+/* three tiers: CRITICAL pins to the top, HIGH is badged, rest is normal.
+   CRITICAL needs a concrete incident phrase, not just dense vocabulary. */
+const isCritical = p => {
+  if (typeof p.critical === "boolean") return p.critical;
+  const t = p.text || "";
+  return !MARKETING_RX.test(t) && CRITICAL_RULES.some(r => r.test(t));
+};
 const isPriority = p => postScore(p) >= 3;
 const isNoise = p => postScore(p) === 0;
 
