@@ -11,6 +11,8 @@ fetch never loses history. Designed to run from GitHub Actions on a schedule
 Only uses the Python standard library.
 """
 
+import argparse
+import ipaddress
 import json
 import os
 import re
@@ -22,12 +24,16 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
+from email.utils import format_datetime
 from html import unescape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data" / "feed.json"
 METRICS_FILE = ROOT / "data" / "metrics.jsonl"
+RSS_FILE = ROOT / "feed.xml"
+RULES_VERSION = "2026-08-10.5"
+SCHEMA_VERSION = 2
 
 # Dark-web-focused roster only. category: core = 高度推薦(暗網專門),
 # strong = 強力推薦(暗網/地下威脅情報), extra = 補充推薦, zhtw = 中文情資
@@ -71,6 +77,16 @@ TAG_RULES = [
     ("malware", re.compile(r"malware|stealer|botnet|trojan|\brat\b|loader|backdoor|infostealer|spyware|惡意程式|惡意軟體|木馬|殭屍網路|後門|間諜軟體", re.I)),
     ("vuln", re.compile(r"\bcve-\d|vulnerab|exploit|0.?day|zero.?day|\bpoc\b|patch(es|ed)?\b|漏洞|零時差|修補", re.I)),
     ("darkweb", re.compile(r"\.onion\b|onion (service|site|link|domain)s?|tor (hidden|network|browser)|hidden service|dark ?web|darknet|暗網|深網", re.I)),
+    ("phishing", re.compile(r"phish|smishing|vishing|credential harvest|fake login|釣魚|網路釣魚|簡訊釣魚|語音釣魚|偽造登入", re.I)),
+    ("apt", re.compile(r"\bapt(?:-?\d+)?\b|advanced persistent|nation[- ]state|state[- ]sponsored|進階持續性威脅|國家級|國家支持|駭客組織", re.I)),
+    ("ddos", re.compile(r"\bddos\b|distributed denial|denial.of.service|booter|stresser|分散式阻斷服務|阻斷服務", re.I)),
+    ("credential", re.compile(r"credential|password|login data|combo list|account(s)?.{0,20}(sale|sold|leak)|帳密|帳號密碼|密碼|登入資料", re.I)),
+    ("access", re.compile(r"initial access|selling access|access broker|rce\b|remote code execution|intrusion|初始存取|遠端(程式碼|代碼)執行|入侵", re.I)),
+    ("crypto", re.compile(r"wallet|cryptocurrency|crypto.{0,20}(theft|stolen|heist)|drain(ed|ing)?\b|加密貨幣|虛擬貨幣|錢包", re.I)),
+    ("incident", re.compile(r"cyber ?attack|security incident|compromis|hacked|data wiper|disrupt(ed|ion)|unauthorized access|資安事件|遭駭|未授權存取|入侵|攻擊", re.I)),
+    ("supplychain", re.compile(r"supply chain|dependency confusion|malicious package|\bnpm\b|\bpypi\b|software package|供應鏈|惡意套件", re.I)),
+    ("ai", re.compile(r"AI security|artificial intelligence|\bLLM\b|language model|AI model|AI agent|model.{0,20}sandbox|人工智慧|大型語言模型|語言模型", re.I)),
+    ("fraud", re.compile(r"scam|carding|fraud|money mule|romance scheme|investment scheme|詐騙|洗錢|人頭帳戶|投資騙局", re.I)),
 ]
 
 # Security-signal scoring: 0 = no security relevance (hidden by default
@@ -88,12 +104,14 @@ SIGNAL_RULES = [
 ]
 
 # Posts that read as a victim disclosure or a data sale are the highest
-# value intel; they earn a bonus so CRITICAL stays selective.
+# value intel; only these concrete phrases can enter CRITICAL.
 CRITICAL_RULES = [
     re.compile(r"claims?\s+\d+\s+victims?|added\s+to\s+(the\s+)?(leak|victim)|listed\s+on\s+.{0,25}leak site", re.I),
     re.compile(r"(database|records?|accounts?|credentials?)\s+(allegedly\s+)?(for sale|on sale|being sold|leaked|exposed)", re.I),
     re.compile(r"\b\d{2,3}(\.\d+)?\s*(m|million|gb|tb)\b.{0,40}(records?|users?|customers?|rows|data)", re.I),
     re.compile(r"(資料庫|個資|筆資料|帳號).{0,12}(外洩|洩漏|販售|出售|外流)", re.I),
+    re.compile(r"(?:聲稱|宣稱).{0,30}(?:受害者|外洩|洩漏|販售|出售)", re.I),
+    re.compile(r"\d+(?:\.\d+)?\s*(?:萬|億|百萬|千萬)\s*(?:筆|名|個)?.{0,20}(?:資料|紀錄|記錄|帳號|用戶|客戶).{0,20}(?:外洩|洩漏|販售|出售|外流)", re.I),
 ]
 
 # Vendor marketing reads like intel to keyword rules; these phrasings
@@ -101,7 +119,13 @@ CRITICAL_RULES = [
 MARKETING_RX = re.compile(
     r"#threatvision|our (platform|solution|report)|learn more|register now|"
     r"webinar|summit|book a demo|contact us|actionable intelligence|"
-    r"visibility, context|stay (informed|secured)|訂閱|報名|研討會|白皮書", re.I)
+    r"visibility, context|stay (informed|secured)|訂閱|報名|研討會|白皮書|"
+    r"立即報名|歡迎參加|高峰會|講座|工作坊|感謝(蒞臨|參觀)|活動現場|"
+    r"攤位|展位|會議報名|報名連結|早鳥優惠|\bcfp\b|call for papers|"
+    r"submit now|register start|registration (?:for .{0,40})?(?:is )?(?:open|opens|now)|"
+    r"event registration|participation fee|countdown|don't miss|"
+    r"join .{0,30}session|meet teamt5|exhibiting|visit (us|our booth)|we're curious|"
+    r"our latest (podcast|blog)|thank you|see you at|hear from the front lines", re.I)
 
 
 def is_critical(text):
@@ -116,9 +140,105 @@ def score_post(text):
     """Signal strength 0-6. Marketing prose is capped so it stays
     visible but never outranks real reporting."""
     score = sum(w for w, rx in SIGNAL_RULES if rx.search(text))
-    if MARKETING_RX.search(text) and not any(rx.search(text) for rx in CRITICAL_RULES):
+    if MARKETING_RX.search(text):
         score = min(score, 2)
     return score
+
+
+def tier_for_score(score, critical=False):
+    if critical:
+        return "critical"
+    if score >= 3:
+        return "high"
+    if score == 0:
+        return "noise"
+    return "normal"
+
+
+URL_RX = re.compile(r"https?://[^\s<>\"']+", re.I)
+CVE_RX = re.compile(r"\bCVE-\d{4}-\d{4,7}\b", re.I)
+ONION_RX = re.compile(r"\b(?:[a-z2-7]{16}|[a-z2-7]{56})\.onion\b", re.I)
+DOMAIN_RX = re.compile(r"(?<![@\w-])(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\b", re.I)
+IPV4_RX = re.compile(r"(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?![\w.])")
+HASH_RX = re.compile(r"\b(?:[a-f0-9]{64}|[a-f0-9]{40}|[a-f0-9]{32})\b", re.I)
+SOURCE_DOMAINS = {
+    "x.com", "twitter.com", "t.co", "nitter.net", "nitter.poast.org",
+    "nitter.privacyredirect.com", "nitter.space", "lightbrd.com",
+    "mastodon.social", "cyberplace.social",
+}
+NON_DOMAIN_SUFFIXES = {"csv", "html", "js", "json", "jsonl", "log", "md", "py", "txt", "xml", "yaml", "yml"}
+
+
+def _unique(values, limit=12):
+    seen, result = set(), []
+    for value in values:
+        key = value.lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        result.append(value)
+        if len(result) >= limit:
+            break
+    return result
+
+
+def extract_iocs(text):
+    """Extract copy-ready observables without treating them as verified IOCs."""
+    text = text or ""
+    urls = _unique(m.group(0).rstrip(".,);]") for m in URL_RX.finditer(text))
+    onions = _unique(m.group(0).lower() for m in ONION_RX.finditer(text))
+    cves = _unique(m.group(0).upper() for m in CVE_RX.finditer(text))
+    domains = []
+    for match in DOMAIN_RX.finditer(text):
+        domain = match.group(0).lower().rstrip(".")
+        if (domain.endswith(".onion") or domain in SOURCE_DOMAINS or
+                domain.rsplit(".", 1)[-1] in NON_DOMAIN_SUFFIXES):
+            continue
+        domains.append(domain)
+    ips = []
+    for match in IPV4_RX.finditer(text):
+        try:
+            ips.append(str(ipaddress.ip_address(match.group(0))))
+        except ValueError:
+            continue
+    hashes = _unique((m.group(0).lower() for m in HASH_RX.finditer(text)), limit=8)
+    return {
+        "cves": cves,
+        "onions": onions,
+        "domains": _unique(domains),
+        "ips": _unique(ips),
+        "hashes": hashes,
+        "urls": urls,
+    }
+
+
+STRIP_URL_RX = re.compile(r"https?://\S+", re.I)
+COUNTRY_RULES = {
+    "taiwan": [re.compile(p, re.I) for p in [
+        "🇹🇼", r"taiwan(?:ese)?", "台灣|臺灣|台湾", r"\btsmc\b", "中華民國", "formosa",
+        "taipei|kaohsiung|taichung|tainan|hsinchu", "台北|臺北|高雄|台中|臺中|台南|臺南|新竹",
+        r"foxconn|mediatek|\basus\b|\bacer\b", "鴻海|聯發科|台積電|華碩|宏碁",
+    ]],
+    "japan": [re.compile(p, re.I) for p in ["🇯🇵", "japan(?:ese)?", "日本", "tokyo"]],
+    "korea": [re.compile(p, re.I) for p in ["🇰🇷", "korean?", "韓國|南韓|한국", "seoul"]],
+    "china": [re.compile(p, re.I) for p in ["🇨🇳", r"\bchina\b|chinese", "中國|中国", "beijing|shanghai", r"\bPRC\b"]],
+    "hongkong": [re.compile(p, re.I) for p in ["🇭🇰", r"hong\s?kong", "香港", r"\bHK\b"]],
+    "singapore": [re.compile(p, re.I) for p in ["🇸🇬", "singapore(?:an)?", "新加坡"]],
+    "usa": [re.compile(p, re.I) for p in ["🇺🇸", r"united states|u\.s\.a?|american?\b", r"\bUSA?\b", "美國"]],
+    "uk": [re.compile(p, re.I) for p in ["🇬🇧", "united kingdom|britain|british", r"\bUK\b", "英國"]],
+    "germany": [re.compile(p, re.I) for p in ["🇩🇪", "germany?|german", "德國"]],
+    "australia": [re.compile(p, re.I) for p in ["🇦🇺", "australian?", "澳洲|澳大利亞"]],
+}
+ACCOUNT_CATEGORY = {a["handle"]: a["category"] for a in ACCOUNTS}
+
+
+def classify_countries(text, score, handle=""):
+    """Match country only when the post also carries a threat signal."""
+    threshold = 2 if ACCOUNT_CATEGORY.get(handle) == "zhtw" else 1
+    if score < threshold:
+        return []
+    body = STRIP_URL_RX.sub(" ", text or "")
+    return [name for name, rules in COUNTRY_RULES.items() if any(rx.search(body) for rx in rules)]
 
 
 # Fetch-time junk filters: thread replies to other accounts, empty media
@@ -126,28 +246,43 @@ def score_post(text):
 REPLY_RX = re.compile(r"^R to @(\w+):", re.I)
 PINNED_RX = re.compile(r"^Pinned:", re.I)
 STUB_RX = re.compile(r"^(image|video|gif|photo|/[\w/-]*)$", re.I)
+MAX_POST_AGE_DAYS = 120
 
 
-def is_junk(post):
+def junk_reason(post, now=None):
     text = (post.get("text") or "").strip()
     if not text:
-        return True
+        return "empty"
     if STUB_RX.match(text) and "http" not in text:
-        return True
+        return "media_stub"
     if len(text) < 15 and "http" not in text:
-        return True
+        return "short_stub"
     match = REPLY_RX.match(text)
     if match and match.group(1).lower() != post["handle"].lower():
-        return True  # reply into someone else's thread
+        return "external_reply"
+    now = now or datetime.now(timezone.utc)
+    created = post.get("created_at", "")
     if PINNED_RX.match(text):
-        created = post.get("created_at", "")
-        if created and created < iso(datetime.now(timezone.utc) - timedelta(days=60)):
-            return True  # long-pinned post resurfacing as "new"
-    return False
+        if created and created < iso(now - timedelta(days=60)):
+            return "stale_pinned"
+    if created and created < iso(now - timedelta(days=MAX_POST_AGE_DAYS)):
+        return "stale_history"
+    return None
+
+
+def is_junk(post, now=None):
+    return junk_reason(post, now) is not None
+
+
+def is_self_reply(post):
+    match = REPLY_RX.match((post.get("text") or "").strip())
+    return bool(match and match.group(1).lower() == post.get("handle", "").lower())
 
 # Keep history for the archive page without letting feed.json grow
-# unbounded now that 22 accounts are tracked.
+# unbounded now that 15 accounts are tracked. Thread replies are retained,
+# but capped separately so they cannot consume an account's entire quota.
 MAX_PER_ACCOUNT = 40
+MAX_SELF_REPLIES_PER_ACCOUNT = 8
 MAX_TOTAL_POSTS = 800
 
 # Keyless Google Translate endpoint used to cache a zh-TW rendition of
@@ -231,6 +366,7 @@ def fetch_via_x_api(token):
                 "url": f"https://x.com/{handle}/status/{tweet['id']}",
                 "created_at": tweet.get("created_at", ""),
                 "tags": classify(text),
+                "ingest_source": "x_api",
             })
         status[handle] = "ok"
         time.sleep(1.5)  # stay friendly with per-endpoint rate limits
@@ -266,6 +402,7 @@ def parse_rss(xml_bytes, handle):
             "url": f"https://x.com/{handle}/status/{tweet_id}",
             "created_at": created,
             "tags": classify(title),
+            "ingest_source": "nitter",
         })
     return posts
 
@@ -296,6 +433,7 @@ def parse_mastodon_rss(xml_bytes, handle):
             "url": link,
             "created_at": created,
             "tags": classify(text),
+            "ingest_source": "mastodon",
         })
     return posts
 
@@ -386,29 +524,184 @@ def add_translations(posts):
         log(f"[translate] translated {done} posts to zh-TW")
 
 
+def post_key(post):
+    return f"{post.get('handle', '').lower()}:{post.get('id', '')}"
+
+
 def merge(existing_posts, new_posts):
-    by_id = {p["id"]: p for p in existing_posts}
+    """Merge by account + post ID and preserve cached translations."""
+    by_id = {post_key(p): p for p in existing_posts}
     for post in new_posts:
-        old = by_id.get(post["id"])
-        # a re-fetched post replaces the stored one; keep its cached translation
+        key = post_key(post)
+        old = by_id.get(key)
         if old and old.get("text_zh") and not post.get("text_zh"):
             post["text_zh"] = old["text_zh"]
-        by_id[post["id"]] = post
+        by_id[key] = post
     merged = list(by_id.values())
-    # Once real posts exist, drop the bundled sample placeholders.
     if any(not p.get("sample") for p in merged):
         merged = [p for p in merged if not p.get("sample")]
-    merged.sort(key=lambda p: p.get("created_at", ""), reverse=True)
-    capped, per_account = [], {}
-    for post in merged:
-        count = per_account.get(post["handle"], 0)
-        if count < MAX_PER_ACCOUNT:
-            capped.append(post)
-            per_account[post["handle"]] = count + 1
-    return capped[:MAX_TOTAL_POSTS]
+    return sorted(merged, key=lambda p: p.get("created_at", ""), reverse=True)
 
 
-def main():
+def clean_and_cap(posts, now=None):
+    """Remove quality defects before account caps are applied."""
+    now = now or datetime.now(timezone.utc)
+    dropped = {}
+    cleaned = []
+    for post in posts:
+        if post.get("sample"):
+            cleaned.append(post)
+            continue
+        reason = junk_reason(post, now)
+        if reason:
+            dropped[reason] = dropped.get(reason, 0) + 1
+            continue
+        cleaned.append(post)
+
+    capped, per_account, per_account_threads = [], {}, {}
+    for post in cleaned:
+        handle = post.get("handle", "")
+        if per_account.get(handle, 0) >= MAX_PER_ACCOUNT:
+            dropped["account_cap"] = dropped.get("account_cap", 0) + 1
+            continue
+        if is_self_reply(post) and per_account_threads.get(handle, 0) >= MAX_SELF_REPLIES_PER_ACCOUNT:
+            dropped["thread_cap"] = dropped.get("thread_cap", 0) + 1
+            continue
+        capped.append(post)
+        per_account[handle] = per_account.get(handle, 0) + 1
+        if is_self_reply(post):
+            per_account_threads[handle] = per_account_threads.get(handle, 0) + 1
+        if len(capped) >= MAX_TOTAL_POSTS:
+            dropped["total_cap"] = len(cleaned) - len(capped)
+            break
+    return capped, dropped
+
+
+def derive_post(post, include_countries=False):
+    if post.get("sample"):
+        post.setdefault("score", score_post(post.get("text", "")))
+    text = post.get("text", "")
+    score = score_post(text)
+    critical = is_critical(text)
+    post["tags"] = classify(text)
+    post["score"] = score
+    post["critical"] = critical
+    post["tier"] = tier_for_score(score, critical)
+    post["iocs"] = extract_iocs(text)
+    post["self_reply"] = is_self_reply(post)
+    if include_countries:
+        bilingual = text + " " + (post.get("text_zh") or "")
+        post["countries"] = classify_countries(bilingual, score, post.get("handle", ""))
+    return post
+
+
+def prepare_posts(existing_posts, new_posts, translate=True, now=None):
+    posts = merge(existing_posts, new_posts)
+    known = {a["handle"] for a in ACCOUNTS}
+    posts = [p for p in posts if p.get("handle") in known or p.get("sample")]
+    posts, dropped = clean_and_cap(posts, now)
+    for post in posts:
+        derive_post(post)
+    if translate:
+        add_translations(posts)
+    for post in posts:
+        derive_post(post, include_countries=True)
+    return posts, dropped
+
+
+def rate(part, total):
+    return round(part / total, 4) if total else 0
+
+
+def build_metrics(feed, fetched=0, kind="fetch", dropped=None):
+    posts = [p for p in feed.get("posts", []) if not p.get("sample")]
+    total = len(posts)
+    tiers = {name: sum(1 for p in posts if p.get("tier") == name)
+             for name in ("critical", "high", "normal", "noise")}
+    alerts = {country: sum(1 for p in posts if country in p.get("countries", []))
+              for country in COUNTRY_RULES}
+    accounts_total = len(ACCOUNTS)
+    accounts_ok = sum(1 for s in feed.get("account_status", {}).values()
+                      if str(s).startswith("ok"))
+    other = sum(1 for p in posts if p.get("tags") == ["other"])
+    translated = sum(1 for p in posts if p.get("text_zh"))
+    with_iocs = sum(1 for p in posts if any(p.get("iocs", {}).values()))
+    return {
+        "at": feed.get("rebuilt_at") or feed["generated_at"],
+        "kind": kind,
+        "rules_version": RULES_VERSION,
+        "accounts_ok": accounts_ok,
+        "accounts_total": accounts_total,
+        "success_rate": rate(accounts_ok, accounts_total),
+        "fetched": fetched,
+        "new": feed.get("new_count", 0),
+        "total": total,
+        **tiers,
+        "critical_rate": rate(tiers["critical"], total),
+        "high_rate": rate(tiers["high"], total),
+        "noise_rate": rate(tiers["noise"], total),
+        "translated": translated,
+        "translation_rate": rate(translated, total),
+        "other_tag": other,
+        "other_tag_rate": rate(other, total),
+        "ioc_posts": with_iocs,
+        "ioc_rate": rate(with_iocs, total),
+        "taiwan_alerts": alerts["taiwan"],
+        "country_alerts": alerts,
+        "thread_replies": sum(1 for p in posts if p.get("self_reply")),
+        "dropped": dropped or {},
+    }
+
+
+def append_metrics(metrics):
+    METRICS_FILE.parent.mkdir(parents=True, exist_ok=True)
+    with METRICS_FILE.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(metrics, ensure_ascii=False) + "\n")
+
+
+def parse_iso(value):
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except (AttributeError, ValueError):
+        return None
+
+
+def write_rss(feed):
+    rss = ET.Element("rss", {"version": "2.0"})
+    channel = ET.SubElement(rss, "channel")
+    ET.SubElement(channel, "title").text = "DARK//WATCH — High-priority threat intelligence"
+    ET.SubElement(channel, "link").text = "https://chinchiang.github.io/DarkWebInfoFetch/"
+    ET.SubElement(channel, "description").text = (
+        "CRITICAL and HIGH public threat-intelligence posts curated by DARK//WATCH. "
+        "Verify against the original source before operational use."
+    )
+    ET.SubElement(channel, "language").text = "zh-TW"
+    built = parse_iso(feed.get("rebuilt_at") or feed.get("generated_at"))
+    if built:
+        ET.SubElement(channel, "lastBuildDate").text = format_datetime(built, usegmt=True)
+    priority = [p for p in feed.get("posts", []) if p.get("tier") in {"critical", "high"}]
+    priority.sort(key=lambda p: (p.get("tier") == "critical", p.get("created_at", "")), reverse=True)
+    for post in priority[:100]:
+        item = ET.SubElement(channel, "item")
+        tier = post.get("tier", "high").upper()
+        ET.SubElement(item, "title").text = f"[{tier}] @{post.get('handle')} — {(post.get('text') or '')[:120]}"
+        ET.SubElement(item, "link").text = post.get("url") or "https://chinchiang.github.io/DarkWebInfoFetch/"
+        ET.SubElement(item, "guid", {"isPermaLink": "false"}).text = post_key(post)
+        ET.SubElement(item, "description").text = post.get("text") or ""
+        created = parse_iso(post.get("created_at"))
+        if created:
+            ET.SubElement(item, "pubDate").text = format_datetime(created, usegmt=True)
+    ET.indent(rss, space="  ")
+    RSS_FILE.write_bytes(ET.tostring(rss, encoding="utf-8", xml_declaration=True))
+
+
+def write_feed(feed):
+    DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
+    DATA_FILE.write_text(json.dumps(feed, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    write_rss(feed)
+
+
+def run_fetch():
     token = os.environ.get("X_BEARER_TOKEN", "").strip()
     if token:
         log("[fetch] using X API v2")
@@ -424,27 +717,15 @@ def main():
         source = "nitter"
 
     existing = load_existing()
-    existing_ids = {p["id"] for p in existing.get("posts", []) if not p.get("sample")}
-    fresh_count = len({p["id"] for p in new_posts} - existing_ids)
-    posts = merge(existing.get("posts", []), new_posts)
-    known = {a["handle"] for a in ACCOUNTS}
-    posts = [p for p in posts if p["handle"] in known or p.get("sample")]
-    before_junk = len(posts)
-    posts = [p for p in posts if p.get("sample") or not is_junk(p)]
-    if before_junk != len(posts):
-        log(f"[clean] dropped {before_junk - len(posts)} junk posts")
-    for post in posts:  # tags/score are derived from text: recompute so
-        if post.get("sample"):  # stored posts pick up rule improvements
-            continue
-        text = post.get("text", "")
-        post["tags"] = classify(text)
-        post["score"] = score_post(text)
-        post["critical"] = is_critical(text)
-    add_translations(posts)
+    existing_ids = {post_key(p) for p in existing.get("posts", []) if not p.get("sample")}
+    fresh_count = len({post_key(p) for p in new_posts} - existing_ids)
+    posts, dropped = prepare_posts(existing.get("posts", []), new_posts)
+    if dropped:
+        log(f"[clean] dropped {sum(dropped.values())} posts: {dropped}")
 
     if not new_posts:
         log("[fetch] no new posts fetched this run; keeping existing data")
-        source = existing.get("source", source)
+        source = existing.get("source", source).removesuffix("_stale")
 
     # Track consecutive failed runs per account (reset on success) so
     # chronically dead accounts are easy to spot and retire.
@@ -458,6 +739,8 @@ def main():
             log(f"[health] {handle} has failed {failures[handle]} consecutive runs — consider removing")
 
     feed = {
+        "schema_version": SCHEMA_VERSION,
+        "rules_version": RULES_VERSION,
         "generated_at": iso(datetime.now(timezone.utc)),
         "source": source if new_posts else f"{source}_stale",
         "new_count": fresh_count,
@@ -466,36 +749,46 @@ def main():
         "categories": {a["handle"]: a["category"] for a in ACCOUNTS},
         "posts": posts,
     }
-    DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
-    DATA_FILE.write_text(json.dumps(feed, ensure_ascii=False, indent=1), encoding="utf-8")
+    write_feed(feed)
     ok = sum(1 for s in status.values() if s.startswith("ok"))
-
-    # Append run metrics so rule changes can be judged on a trend line
-    # rather than by eyeballing the feed.
-    scored = [p.get("score", 0) for p in posts if not p.get("sample")]
-    tag_counts = {}
-    for post in posts:
-        for tag in post.get("tags", []):
-            tag_counts[tag] = tag_counts.get(tag, 0) + 1
-    metrics = {
-        "at": feed["generated_at"],
-        "accounts_ok": ok,
-        "accounts_total": len(ACCOUNTS),
-        "fetched": len(new_posts),
-        "new": fresh_count,
-        "total": len(posts),
-        "critical": sum(1 for p in posts if p.get("critical")),
-        "priority": sum(1 for p in posts if not p.get("critical") and p.get("score", 0) >= 3),
-        "noise": sum(1 for s in scored if s == 0),
-        "translated": sum(1 for p in posts if p.get("text_zh")),
-        "other_tag": tag_counts.get("other", 0),
-    }
-    with METRICS_FILE.open("a", encoding="utf-8") as fh:
-        fh.write(json.dumps(metrics, ensure_ascii=False) + "\n")
-    log(f"[metrics] critical={metrics['critical']} priority={metrics['priority']} "
-        f"noise={metrics['noise']} other_tag={metrics['other_tag']}")
+    metrics = build_metrics(feed, fetched=len(new_posts), dropped=dropped)
+    append_metrics(metrics)
+    log(f"[metrics] critical={metrics['critical']} high={metrics['high']} "
+        f"noise={metrics['noise']} other_tag={metrics['other_tag']} taiwan={metrics['taiwan_alerts']}")
     log(f"[fetch] done: {len(new_posts)} fetched, {fresh_count} new, {len(posts)} total, "
         f"{ok}/{len(ACCOUNTS)} accounts ok")
+
+
+def run_rebuild():
+    """Recompute derived fields without network access or fake freshness."""
+    existing = load_existing()
+    if not existing.get("posts"):
+        raise SystemExit("data/feed.json has no posts to rebuild")
+    posts, dropped = prepare_posts(existing.get("posts", []), [], translate=False)
+    feed = dict(existing)
+    feed.update({
+        "schema_version": SCHEMA_VERSION,
+        "rules_version": RULES_VERSION,
+        "rebuilt_at": iso(datetime.now(timezone.utc)),
+        "new_count": 0,
+        "categories": {a["handle"]: a["category"] for a in ACCOUNTS},
+        "posts": posts,
+    })
+    write_feed(feed)
+    metrics = build_metrics(feed, kind="rule_rebuild", dropped=dropped)
+    append_metrics(metrics)
+    log(f"[rebuild] {len(posts)} posts retained; dropped={dropped}")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--rebuild-only", action="store_true",
+                        help="recompute stored data, RSS and metrics without fetching")
+    args = parser.parse_args(argv)
+    if args.rebuild_only:
+        run_rebuild()
+    else:
+        run_fetch()
 
 
 if __name__ == "__main__":

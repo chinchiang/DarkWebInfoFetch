@@ -1,0 +1,165 @@
+import unittest
+from datetime import datetime, timezone
+
+from scripts import fetch_feed as feed
+
+
+class ScoringTests(unittest.TestCase):
+    def test_crypto_drain_is_visible(self):
+        self.assertGreater(feed.score_post("Coinsbuy wallet drained in crypto theft"), 0)
+        self.assertIn("crypto", feed.classify("Coinsbuy wallet drained in crypto theft"))
+
+    def test_victim_data_sale_is_critical(self):
+        text = "Database with 30 million customer records for sale"
+        self.assertTrue(feed.is_critical(text))
+        self.assertEqual(feed.tier_for_score(feed.score_post(text), True), "critical")
+
+    def test_critical_phrase_is_sufficient_without_other_signal(self):
+        text = "Customer database exposed"
+        self.assertTrue(feed.is_critical(text))
+        self.assertEqual(feed.tier_for_score(feed.score_post(text), True), "critical")
+
+    def test_dense_vocabulary_alone_is_not_critical(self):
+        text = "CVE-2026-12345 ransomware malware exploit patch security alert"
+        self.assertGreaterEqual(feed.score_post(text), 3)
+        self.assertFalse(feed.is_critical(text))
+        self.assertEqual(feed.tier_for_score(feed.score_post(text), False), "high")
+
+    def test_marketing_is_capped_and_never_critical(self):
+        cases = [
+            "立即報名研討會：our platform analyzes customer database exposed incidents and ransomware",
+            "Reminder: CFP submissions are open for APT malware and cyber threats. Submit now.",
+            "Threat Hunting Forum 2026: Register Start. Participation Fee: Free. CyberAttack session.",
+        ]
+        for text in cases:
+            with self.subTest(text=text):
+                self.assertLessEqual(feed.score_post(text), 2)
+                self.assertFalse(feed.is_critical(text))
+
+    def test_real_vendor_research_remains_visible(self):
+        text = "Our investigation into CVE-2026-34197 shows a critical RCE vulnerability weaponized by threat actors"
+        self.assertGreaterEqual(feed.score_post(text), 3)
+        self.assertFalse(feed.is_critical(text))
+
+    def test_registration_data_field_is_not_marketing(self):
+        text = "Database with 30 million customer records for sale, including registration information"
+        self.assertTrue(feed.is_critical(text))
+        self.assertEqual(feed.tier_for_score(feed.score_post(text), True), "critical")
+
+    def test_patch_tuesday_is_not_critical(self):
+        text = "Microsoft Patch Tuesday 例行更新修補 34 個資安漏洞，內含 1 個 0-day 漏洞"
+        self.assertGreater(feed.score_post(text), 0)
+        self.assertFalse(feed.is_critical(text))
+
+    def test_chinese_advisories_are_visible(self):
+        cases = [
+            "【資安趨勢】Lazarus、Kimsuki、Andariel 等駭侵團體竊取加密貨幣超過 30 億美元",
+            "【國際政府組織資安資訊】CISA 要求科技製造廠停止提供預設密碼",
+            "【社群媒體資安近況】WordPress 外掛程式含有嚴重 RCE 漏洞，下載次數超過 9 萬次",
+            "【軟硬體漏洞資訊】Microsoft Patch Tuesday 例行更新修補 34 個資安漏洞，內含 1 個 0-day 漏洞",
+            "【軟硬體漏洞資訊】Apple 緊急為較舊產品修復 2 個 0-day 漏洞",
+            "【資安趨勢】現今仍有 38% Log4J 應用程式使用有漏洞舊版程式庫",
+            "【行動裝置資安訊息】AutoSpill 攻擊可自 Android 密碼管理工具中竊取密碼",
+            "【軟硬體漏洞資訊】全新 SLAM 攻擊，可自 AMD、Intel 處理器竊取機敏資訊",
+            "【國際政府組織資安資訊】駭侵者利用 Adobe ColdFusion 漏洞攻擊美國政府包商",
+            "【新興應用資安】Web3 泛用開源程式庫漏洞，可能造成多個 NFT 收藏集遭攻擊",
+            "【軟體系統資安議題】基因測試公司 23andMe 共 690 萬使用者資料遭竊",
+            "【社群媒體資安近況】假冒 WordPress 資安更新，內含惡意後門外掛程式",
+            "【行動裝置資安訊息】Android 更新修復 85 個漏洞，內含一個嚴重 RCE 漏洞",
+            "【資安趨勢】超過 20,000 台含漏洞舊版 MS Exchange Server 暴露於攻擊風險之下",
+            "【行動裝置資安訊息】Apple 緊急修復 2 個 iOS 0-day 漏洞",
+            "【軟硬體漏洞資訊】BLUFFS 攻擊可挾持藍牙連線並竊聽通訊內容",
+            "【國際政府組織資安資訊】多國檢警合作破獲大型勒贖集團，受害者遍及全球 71 國",
+            "【軟硬體漏洞資訊】Google Chrome 緊急推出 0-day 漏洞更新",
+            "【軟體系統資安議題】斯洛維尼亞最大電力公司 HSE 遭勒贖攻擊",
+            "【軟體系統資安議題】勒贖攻擊導致獨立遊戲 17,000 位玩家資料全遭刪除",
+        ]
+        for text in cases:
+            with self.subTest(text=text):
+                self.assertGreater(feed.score_post(text), 0)
+
+    def test_chinese_topics_are_classified(self):
+        cases = {
+            "網路釣魚竊取帳號密碼": {"phishing", "credential"},
+            "國家支持 APT 駭客組織發動攻擊": {"apt", "incident"},
+            "供應鏈惡意套件事件": {"supplychain"},
+        }
+        for text, expected in cases.items():
+            with self.subTest(text=text):
+                self.assertTrue(expected <= set(feed.classify(text)))
+
+    def test_extended_tags_reduce_other_bucket(self):
+        cases = {
+            "APT29 state-sponsored campaign": "apt",
+            "DDoS attack disrupted the service": "ddos",
+            "credential harvesting phishing page": "phishing",
+            "initial access broker selling access": "access",
+        }
+        for text, expected in cases.items():
+            with self.subTest(text=text):
+                self.assertIn(expected, feed.classify(text))
+
+    def test_incident_terms_are_not_hidden(self):
+        for text in ("website defaced", "network compromised", "confirmed intrusion"):
+            with self.subTest(text=text):
+                self.assertGreater(feed.score_post(text), 0)
+
+
+class CountryTests(unittest.TestCase):
+    def test_flag_is_high_value_country_signal(self):
+        self.assertIn("taiwan", feed.classify_countries("🇹🇼 victim data leak", 3, "DarkWebInformer"))
+
+    def test_urls_do_not_trigger_taiwan(self):
+        self.assertNotIn("taiwan", feed.classify_countries(
+            "Routine update https://www.twcert.org.tw/news", 2, "DailyDarkWeb"))
+
+    def test_chinese_sources_use_stricter_threshold(self):
+        self.assertNotIn("taiwan", feed.classify_countries("台灣 security event", 1, "twcertcc"))
+        self.assertIn("taiwan", feed.classify_countries("台灣 breach event", 2, "twcertcc"))
+
+    def test_all_supported_country_flags_match(self):
+        flags = {
+            "taiwan": "🇹🇼", "japan": "🇯🇵", "korea": "🇰🇷", "china": "🇨🇳",
+            "hongkong": "🇭🇰", "singapore": "🇸🇬", "usa": "🇺🇸", "uk": "🇬🇧",
+            "germany": "🇩🇪", "australia": "🇦🇺",
+        }
+        for country, flag in flags.items():
+            with self.subTest(country=country):
+                self.assertIn(country, feed.classify_countries(f"{flag} victim breach", 3))
+
+
+class QualityTests(unittest.TestCase):
+    NOW = datetime(2026, 8, 10, tzinfo=timezone.utc)
+
+    def test_junk_filters(self):
+        self.assertEqual(feed.junk_reason({"handle": "a", "text": "Image", "created_at": "2026-08-10T00:00:00Z"}, self.NOW), "media_stub")
+        self.assertEqual(feed.junk_reason({"handle": "a", "text": "R to @other: unrelated thread", "created_at": "2026-08-10T00:00:00Z"}, self.NOW), "external_reply")
+        self.assertEqual(feed.junk_reason({"handle": "a", "text": "Old historical security post", "created_at": "2022-08-10T00:00:00Z"}, self.NOW), "stale_history")
+
+    def test_self_threads_are_retained_but_capped(self):
+        posts = []
+        for i in range(12):
+            posts.append({"id": str(i), "handle": "GroupIB_TI", "text": "R to @GroupIB_TI: thread detail long enough", "created_at": f"2026-08-10T00:{59-i:02d}:00Z"})
+        for i in range(12, 45):
+            posts.append({"id": str(i), "handle": "GroupIB_TI", "text": "Standalone security threat report long enough", "created_at": f"2026-08-09T{i%24:02d}:00:00Z"})
+        capped, dropped = feed.clean_and_cap(posts, self.NOW)
+        self.assertLessEqual(sum(feed.is_self_reply(p) for p in capped), feed.MAX_SELF_REPLIES_PER_ACCOUNT)
+        self.assertLessEqual(len(capped), feed.MAX_PER_ACCOUNT)
+        self.assertGreater(dropped.get("thread_cap", 0), 0)
+
+
+class IocTests(unittest.TestCase):
+    def test_extracts_copy_ready_observables(self):
+        text = "CVE-2026-12345 at evil.example and 203.0.113.9 hash " + "a" * 64
+        iocs = feed.extract_iocs(text)
+        self.assertEqual(iocs["cves"], ["CVE-2026-12345"])
+        self.assertIn("evil.example", iocs["domains"])
+        self.assertIn("203.0.113.9", iocs["ips"])
+        self.assertEqual(len(iocs["hashes"]), 1)
+
+    def test_filename_is_not_a_domain(self):
+        self.assertNotIn("clients.jsonl", feed.extract_iocs("See clients.jsonl")['domains'])
+
+
+if __name__ == "__main__":
+    unittest.main()
