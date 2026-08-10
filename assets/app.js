@@ -465,6 +465,9 @@ function fmtLocal(isoStr) {
 
 /* ================= filtering ================= */
 function isRecent(p) {
+  // bundled sample data has fixed dates; keep it visible so a failed
+  // feed fetch shows the placeholder feed instead of a blank page
+  if (p.sample) return MODE !== "archive";
   const ts = Date.parse(p.created_at);
   return isNaN(ts) ? true : (Date.now() - ts) <= WEEK_MS;
 }
@@ -871,7 +874,12 @@ document.addEventListener("click", ev => {
     renderAccounts(); renderFeed();
   }
 });
-$("search").addEventListener("input", ev => { state.q = ev.target.value; resetLimit(); renderFeed(); });
+let searchTimer = 0;
+$("search").addEventListener("input", ev => {
+  state.q = ev.target.value;
+  clearTimeout(searchTimer);              // one re-render per pause, not per keystroke
+  searchTimer = setTimeout(() => { resetLimit(); renderFeed(); }, 120);
+});
 $("lang-zh").addEventListener("click", () => setLang("zh"));
 $("lang-en").addEventListener("click", () => setLang("en"));
 function toggleWatchOnly() {
