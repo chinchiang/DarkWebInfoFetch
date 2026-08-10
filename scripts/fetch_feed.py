@@ -65,23 +65,26 @@ MASTODON_FEEDS = {
 }
 
 TAG_RULES = [
-    ("ransomware", re.compile(r"ransom", re.I)),
-    ("breach", re.compile(r"breach|leak|stolen|exfiltrat|\bdump\b|database.{0,20}(sale|sold|expos)", re.I)),
-    ("market", re.compile(r"darknet market|dark ?web market|underground (market|forum)|for sale|selling access|marketplace", re.I)),
-    ("malware", re.compile(r"malware|stealer|botnet|trojan|\brat\b|loader|backdoor|infostealer|spyware", re.I)),
-    ("vuln", re.compile(r"\bcve-\d|vulnerab|exploit|0.?day|zero.?day|\bpoc\b|patch(es|ed)?\b", re.I)),
-    ("darkweb", re.compile(r"\.onion\b|onion (service|site|link|domain)s?|tor (hidden|network|browser)|hidden service|dark ?web|darknet", re.I)),
+    ("ransomware", re.compile(r"ransom|勒索", re.I)),
+    ("breach", re.compile(r"breach|leak|stolen|exfiltrat|\bdump\b|database.{0,20}(sale|sold|expos)|外洩|洩漏|個資|竊取", re.I)),
+    ("market", re.compile(r"darknet market|dark ?web market|underground (market|forum)|for sale|selling access|marketplace|地下論壇|販售|出售", re.I)),
+    ("malware", re.compile(r"malware|stealer|botnet|trojan|\brat\b|loader|backdoor|infostealer|spyware|惡意程式|惡意軟體|木馬|殭屍網路|後門|間諜軟體", re.I)),
+    ("vuln", re.compile(r"\bcve-\d|vulnerab|exploit|0.?day|zero.?day|\bpoc\b|patch(es|ed)?\b|漏洞|零時差|修補", re.I)),
+    ("darkweb", re.compile(r"\.onion\b|onion (service|site|link|domain)s?|tor (hidden|network|browser)|hidden service|dark ?web|darknet|暗網|深網", re.I)),
 ]
 
 # Security-signal scoring: 0 = no security relevance (hidden by default
 # on the site), >=3 = high-priority intel (badged and sorted first).
 SIGNAL_RULES = [
-    (3, re.compile(r"\bcve-\d{4}-\d+|\biocs?\b|ransom|data (leak|breach)|victim|\.onion\b|zero.?day|\b0.?day\b", re.I)),
+    (3, re.compile(r"\bcve-\d{4}-\d+|\biocs?\b|ransom|data (leak|breach)|victim|\.onion\b|zero.?day|\b0.?day\b|"
+                   r"勒索|外洩|洩漏|竊取|受害者|暗網|零時差|資料庫.{0,6}(販售|出售|外流)", re.I)),
     (2, re.compile(r"exploit|malware|stealer|botnet|breach|leak(ed|s|age)?\b|dark ?web|darknet|threat actor|"
                    r"credential|infostealer|compromis|defac|drain(ed|ing)?\b|"
-                   r"crypto.{0,15}(theft|stolen|heist)|for sale|selling access|intrusion|data (sold|dump)", re.I)),
+                   r"crypto.{0,15}(theft|stolen|heist)|for sale|selling access|intrusion|data (sold|dump)|"
+                   r"漏洞|惡意程式|惡意軟體|駭侵|入侵|攻擊|木馬|挖礦|殭屍網路|後門|竊密", re.I)),
     (1, re.compile(r"vulnerab|phishing|hack(ed|er|ing)|securit|infosec|\bapt\b|threat intel|patch(es|ed)?\b|"
-                   r"backdoor|\btor\b|osint|\bddos\b|c2\b|attack|breached|forum post|underground", re.I)),
+                   r"backdoor|\btor\b|osint|\bddos\b|c2\b|attack|breached|forum post|underground|"
+                   r"資安|修補|更新程式|釣魚|威脅|風險|通報|警訊|防護", re.I)),
 ]
 
 # Posts that read as a victim disclosure or a data sale are the highest
@@ -90,13 +93,31 @@ CRITICAL_RULES = [
     re.compile(r"claims?\s+\d+\s+victims?|added\s+to\s+(the\s+)?(leak|victim)|listed\s+on\s+.{0,25}leak site", re.I),
     re.compile(r"(database|records?|accounts?|credentials?)\s+(allegedly\s+)?(for sale|on sale|being sold|leaked|exposed)", re.I),
     re.compile(r"\b\d{2,3}(\.\d+)?\s*(m|million|gb|tb)\b.{0,40}(records?|users?|customers?|rows|data)", re.I),
+    re.compile(r"(資料庫|個資|筆資料|帳號).{0,12}(外洩|洩漏|販售|出售|外流)", re.I),
 ]
+
+# Vendor marketing reads like intel to keyword rules; these phrasings
+# never describe a concrete incident, so they cannot reach CRITICAL.
+MARKETING_RX = re.compile(
+    r"#threatvision|our (platform|solution|report)|learn more|register now|"
+    r"webinar|summit|book a demo|contact us|actionable intelligence|"
+    r"visibility, context|stay (informed|secured)|訂閱|報名|研討會|白皮書", re.I)
+
+
+def is_critical(text):
+    """CRITICAL requires a concrete incident phrase, not just dense
+    security vocabulary -- vendor marketing is dense too."""
+    if MARKETING_RX.search(text):
+        return False
+    return any(rx.search(text) for rx in CRITICAL_RULES)
 
 
 def score_post(text):
+    """Signal strength 0-6. Marketing prose is capped so it stays
+    visible but never outranks real reporting."""
     score = sum(w for w, rx in SIGNAL_RULES if rx.search(text))
-    if score and any(rx.search(text) for rx in CRITICAL_RULES):
-        score += 2
+    if MARKETING_RX.search(text) and not any(rx.search(text) for rx in CRITICAL_RULES):
+        score = min(score, 2)
     return score
 
 
@@ -415,8 +436,10 @@ def main():
     for post in posts:  # tags/score are derived from text: recompute so
         if post.get("sample"):  # stored posts pick up rule improvements
             continue
-        post["tags"] = classify(post.get("text", ""))
-        post["score"] = score_post(post.get("text", ""))
+        text = post.get("text", "")
+        post["tags"] = classify(text)
+        post["score"] = score_post(text)
+        post["critical"] = is_critical(text)
     add_translations(posts)
 
     if not new_posts:
@@ -461,8 +484,8 @@ def main():
         "fetched": len(new_posts),
         "new": fresh_count,
         "total": len(posts),
-        "critical": sum(1 for s in scored if s >= 5),
-        "priority": sum(1 for s in scored if 3 <= s < 5),
+        "critical": sum(1 for p in posts if p.get("critical")),
+        "priority": sum(1 for p in posts if not p.get("critical") and p.get("score", 0) >= 3),
         "noise": sum(1 for s in scored if s == 0),
         "translated": sum(1 for p in posts if p.get("text_zh")),
         "other_tag": tag_counts.get("other", 0),
