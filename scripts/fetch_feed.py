@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data" / "feed.json"
 METRICS_FILE = ROOT / "data" / "metrics.jsonl"
 RSS_FILE = ROOT / "feed.xml"
-RULES_VERSION = "2026-08-10.4"
+RULES_VERSION = "2026-08-10.5"
 SCHEMA_VERSION = 2
 
 # Dark-web-focused roster only. category: core = 高度推薦(暗網專門),
@@ -71,53 +71,82 @@ MASTODON_FEEDS = {
 }
 
 TAG_RULES = [
-    ("ransomware", re.compile(r"ransom", re.I)),
-    ("breach", re.compile(r"breach|leak|stolen|exfiltrat|\bdump\b|database.{0,20}(sale|sold|expos)", re.I)),
-    ("market", re.compile(r"darknet market|dark ?web market|underground (market|forum)|for sale|selling access|marketplace", re.I)),
-    ("malware", re.compile(r"malware|stealer|botnet|trojan|\brat\b|loader|backdoor|infostealer|spyware", re.I)),
-    ("vuln", re.compile(r"\bcve-\d|vulnerab|exploit|0.?day|zero.?day|\bpoc\b|patch(es|ed)?\b", re.I)),
-    ("darkweb", re.compile(r"\.onion\b|onion (service|site|link|domain)s?|tor (hidden|network|browser)|hidden service|dark ?web|darknet", re.I)),
-    ("phishing", re.compile(r"phish|smishing|vishing|credential harvest|fake login", re.I)),
-    ("apt", re.compile(r"\bapt(?:-?\d+)?\b|advanced persistent|nation[- ]state|state[- ]sponsored", re.I)),
-    ("ddos", re.compile(r"\bddos\b|distributed denial|denial.of.service|booter|stresser", re.I)),
-    ("credential", re.compile(r"credential|password|login data|combo list|account(s)?.{0,20}(sale|sold|leak)", re.I)),
-    ("access", re.compile(r"initial access|selling access|access broker|rce\b|remote code execution|intrusion", re.I)),
-    ("crypto", re.compile(r"wallet|cryptocurrency|crypto.{0,20}(theft|stolen|heist)|drain(ed|ing)?\b", re.I)),
-    ("incident", re.compile(r"cyber ?attack|security incident|compromis|hacked|data wiper|disrupt(ed|ion)|unauthorized access", re.I)),
-    ("supplychain", re.compile(r"supply chain|dependency confusion|malicious package|\bnpm\b|\bpypi\b|software package", re.I)),
-    ("ai", re.compile(r"AI security|artificial intelligence|\bLLM\b|language model|AI model|AI agent|model.{0,20}sandbox", re.I)),
-    ("fraud", re.compile(r"scam|carding|fraud|money mule|romance scheme|investment scheme", re.I)),
+    ("ransomware", re.compile(r"ransom|勒索", re.I)),
+    ("breach", re.compile(r"breach|leak|stolen|exfiltrat|\bdump\b|database.{0,20}(sale|sold|expos)|外洩|洩漏|個資|竊取", re.I)),
+    ("market", re.compile(r"darknet market|dark ?web market|underground (market|forum)|for sale|selling access|marketplace|地下論壇|販售|出售", re.I)),
+    ("malware", re.compile(r"malware|stealer|botnet|trojan|\brat\b|loader|backdoor|infostealer|spyware|惡意程式|惡意軟體|木馬|殭屍網路|後門|間諜軟體", re.I)),
+    ("vuln", re.compile(r"\bcve-\d|vulnerab|exploit|0.?day|zero.?day|\bpoc\b|patch(es|ed)?\b|漏洞|零時差|修補", re.I)),
+    ("darkweb", re.compile(r"\.onion\b|onion (service|site|link|domain)s?|tor (hidden|network|browser)|hidden service|dark ?web|darknet|暗網|深網", re.I)),
+    ("phishing", re.compile(r"phish|smishing|vishing|credential harvest|fake login|釣魚|網路釣魚|簡訊釣魚|語音釣魚|偽造登入", re.I)),
+    ("apt", re.compile(r"\bapt(?:-?\d+)?\b|advanced persistent|nation[- ]state|state[- ]sponsored|進階持續性威脅|國家級|國家支持|駭客組織", re.I)),
+    ("ddos", re.compile(r"\bddos\b|distributed denial|denial.of.service|booter|stresser|分散式阻斷服務|阻斷服務", re.I)),
+    ("credential", re.compile(r"credential|password|login data|combo list|account(s)?.{0,20}(sale|sold|leak)|帳密|帳號密碼|密碼|登入資料", re.I)),
+    ("access", re.compile(r"initial access|selling access|access broker|rce\b|remote code execution|intrusion|初始存取|遠端(程式碼|代碼)執行|入侵", re.I)),
+    ("crypto", re.compile(r"wallet|cryptocurrency|crypto.{0,20}(theft|stolen|heist)|drain(ed|ing)?\b|加密貨幣|虛擬貨幣|錢包", re.I)),
+    ("incident", re.compile(r"cyber ?attack|security incident|compromis|hacked|data wiper|disrupt(ed|ion)|unauthorized access|資安事件|遭駭|未授權存取|入侵|攻擊", re.I)),
+    ("supplychain", re.compile(r"supply chain|dependency confusion|malicious package|\bnpm\b|\bpypi\b|software package|供應鏈|惡意套件", re.I)),
+    ("ai", re.compile(r"AI security|artificial intelligence|\bLLM\b|language model|AI model|AI agent|model.{0,20}sandbox|人工智慧|大型語言模型|語言模型", re.I)),
+    ("fraud", re.compile(r"scam|carding|fraud|money mule|romance scheme|investment scheme|詐騙|洗錢|人頭帳戶|投資騙局", re.I)),
 ]
 
 # Security-signal scoring: 0 = no security relevance (hidden by default
 # on the site), >=3 = high-priority intel (badged and sorted first).
 SIGNAL_RULES = [
-    (3, re.compile(r"\bcve-\d{4}-\d+|\biocs?\b|ransom|data (leak|breach)|victim|\.onion\b|zero.?day|\b0.?day\b", re.I)),
+    (3, re.compile(r"\bcve-\d{4}-\d+|\biocs?\b|ransom|data (leak|breach)|victim|\.onion\b|zero.?day|\b0.?day\b|"
+                   r"勒索|外洩|洩漏|竊取|受害者|暗網|零時差|資料庫.{0,6}(販售|出售|外流)", re.I)),
     (2, re.compile(r"exploit|malware|stealer|botnet|breach|leak(ed|s|age)?\b|dark ?web|darknet|threat actor|"
                    r"credential|infostealer|compromis|defac|drain(ed|ing)?\b|"
-                   r"crypto.{0,15}(theft|stolen|heist)|for sale|selling access|intrusion|data (sold|dump)", re.I)),
+                   r"crypto.{0,15}(theft|stolen|heist)|for sale|selling access|intrusion|data (sold|dump)|"
+                   r"漏洞|惡意程式|惡意軟體|駭侵|入侵|攻擊|木馬|挖礦|殭屍網路|後門|竊密", re.I)),
     (1, re.compile(r"vulnerab|phishing|hack(ed|er|ing)|securit|infosec|\bapt\b|threat intel|patch(es|ed)?\b|"
-                   r"backdoor|\btor\b|osint|\bddos\b|c2\b|attack|breached|forum post|underground", re.I)),
+                   r"backdoor|\btor\b|osint|\bddos\b|c2\b|attack|breached|forum post|underground|"
+                   r"資安|修補|更新程式|釣魚|威脅|風險|通報|警訊|防護", re.I)),
 ]
 
 # Posts that read as a victim disclosure or a data sale are the highest
-# value intel; they earn a bonus so CRITICAL stays selective.
+# value intel; only these concrete phrases can enter CRITICAL.
 CRITICAL_RULES = [
     re.compile(r"claims?\s+\d+\s+victims?|added\s+to\s+(the\s+)?(leak|victim)|listed\s+on\s+.{0,25}leak site", re.I),
     re.compile(r"(database|records?|accounts?|credentials?)\s+(allegedly\s+)?(for sale|on sale|being sold|leaked|exposed)", re.I),
     re.compile(r"\b\d{2,3}(\.\d+)?\s*(m|million|gb|tb)\b.{0,40}(records?|users?|customers?|rows|data)", re.I),
+    re.compile(r"(資料庫|個資|筆資料|帳號).{0,12}(外洩|洩漏|販售|出售|外流)", re.I),
+    re.compile(r"(?:聲稱|宣稱).{0,30}(?:受害者|外洩|洩漏|販售|出售)", re.I),
+    re.compile(r"\d+(?:\.\d+)?\s*(?:萬|億|百萬|千萬)\s*(?:筆|名|個)?.{0,20}(?:資料|紀錄|記錄|帳號|用戶|客戶).{0,20}(?:外洩|洩漏|販售|出售|外流)", re.I),
 ]
+
+# Vendor marketing reads like intel to keyword rules; these phrasings
+# never describe a concrete incident, so they cannot reach CRITICAL.
+MARKETING_RX = re.compile(
+    r"#threatvision|our (platform|solution|report)|learn more|register now|"
+    r"webinar|summit|book a demo|contact us|actionable intelligence|"
+    r"visibility, context|stay (informed|secured)|訂閱|報名|研討會|白皮書|"
+    r"立即報名|歡迎參加|高峰會|講座|工作坊|感謝(蒞臨|參觀)|活動現場|"
+    r"攤位|展位|會議報名|報名連結|早鳥優惠|\bcfp\b|call for papers|"
+    r"submit now|register start|registration (?:for .{0,40})?(?:is )?(?:open|opens|now)|"
+    r"event registration|participation fee|countdown|don't miss|"
+    r"join .{0,30}session|meet teamt5|exhibiting|visit (us|our booth)|we're curious|"
+    r"our latest (podcast|blog)|thank you|see you at|hear from the front lines", re.I)
+
+
+def is_critical(text):
+    """CRITICAL requires a concrete incident phrase, not just dense
+    security vocabulary -- vendor marketing is dense too."""
+    if MARKETING_RX.search(text):
+        return False
+    return any(rx.search(text) for rx in CRITICAL_RULES)
 
 
 def score_post(text):
+    """Signal strength 0-6. Marketing prose is capped so it stays
+    visible but never outranks real reporting."""
     score = sum(w for w, rx in SIGNAL_RULES if rx.search(text))
-    if any(rx.search(text) for rx in CRITICAL_RULES):
-        score = max(5, score + 2)
+    if MARKETING_RX.search(text):
+        score = min(score, 2)
     return score
 
 
-def tier_for_score(score):
-    if score >= 5:
+def tier_for_score(score, critical=False):
+    if critical:
         return "critical"
     if score >= 3:
         return "high"
@@ -553,9 +582,11 @@ def derive_post(post, include_countries=False):
         post.setdefault("score", score_post(post.get("text", "")))
     text = post.get("text", "")
     score = score_post(text)
+    critical = is_critical(text)
     post["tags"] = classify(text)
     post["score"] = score
-    post["tier"] = tier_for_score(score)
+    post["critical"] = critical
+    post["tier"] = tier_for_score(score, critical)
     post["iocs"] = extract_iocs(text)
     post["self_reply"] = is_self_reply(post)
     if include_countries:

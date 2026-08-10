@@ -49,6 +49,10 @@ assets/style.css, app.js      兩頁共用的樣式與程式
   並快取於 `feed.json`(`text_zh`,增量翻譯、每次最多 80 則)。介面選
   「中文」顯示譯文(標示「機器翻譯」,每則可切回原文),選「EN」顯示
   英文原文。
+- **評分與置頂 / Scoring and pinning**:中、英文威脅詞彙使用同一套三級訊號
+  權重;行銷、活動與報名文案的分數最高為 2。CRITICAL 不由高分直接觸發,
+  必須命中受害者聲明、資料販售或大量記錄外洩等具體事件句式,且行銷文
+  一律排除。例行 Patch Tuesday 可維持可見,但不會被置頂。
 - **分析師功能 / Analyst workflow**:CRITICAL/HIGH/一般/噪音四種資料層級;
   主頁 Top 5、CVE/.onion/domain/IP/hash 自動擷取與一鍵複製、收藏、
   目前篩選結果 CSV 匯出、每 60 則分批渲染、亮/暗色模式與 RSS 訂閱。

@@ -9,7 +9,8 @@ from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 
-from fetch_feed import COUNTRY_RULES, RULES_VERSION, TAG_RULES, junk_reason, post_key, tier_for_score
+from fetch_feed import (COUNTRY_RULES, RULES_VERSION, TAG_RULES, is_critical,
+                        junk_reason, post_key, tier_for_score)
 
 ROOT = Path(__file__).resolve().parent.parent
 errors = []
@@ -54,7 +55,10 @@ for index, post in enumerate(posts):
     score = post.get("score")
     if not isinstance(score, int) or score < 0:
         fail(f"{label}: invalid score")
-    elif post.get("tier") != tier_for_score(score):
+    critical = is_critical(post.get("text", ""))
+    if post.get("critical") is not critical:
+        fail(f"{label}: critical flag differs from phrase-gated rule")
+    if isinstance(score, int) and post.get("tier") != tier_for_score(score, critical):
         fail(f"{label}: tier does not match score")
     tags = post.get("tags")
     if not isinstance(tags, list) or not tags or not set(tags) <= allowed_tags:
