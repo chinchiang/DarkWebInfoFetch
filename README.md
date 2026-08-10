@@ -22,8 +22,12 @@ presents them on an interactive bilingual (繁中/EN) website.
                               預留 GitHub 排程延遲,約 05:00 / 13:00 完成更新)
 scripts/fetch_feed.py         抓取貼文 → data/feed.json(X API v2 或 Nitter RSS)
 data/feed.json                情資資料(自動 commit 更新)
+data/metrics.jsonl            每次執行的成功率/分級/噪音/警示/覆蓋率趨勢
+data/evaluation-sample.json   每月 30 則人工 ground-truth 樣本
+feed.xml                      CRITICAL/HIGH RSS 2.0 輸出
 index.html                    主頁:最近 7 天的新貼文 + 國別警示列
 archive.html                  歷史頁:7 天以前的貼文
+metrics.html                  評鑑趨勢、來源健康與人工抽樣進度
 assets/style.css, app.js      兩頁共用的樣式與程式
 ```
 
@@ -31,18 +35,53 @@ assets/style.css, app.js      兩頁共用的樣式與程式
   X API v2(需 Basic 方案以上);否則退回公開 Nitter RSS 鏡像。
   @GossiTheDog 與 @campuscodi 在 Nitter 全數失敗時,改抓其 Mastodon
   公開 RSS(兩位作者會同步發文)。全部失敗時保留既有資料。
-- **資料合併 / Merge**:新舊貼文依 ID 去重,每帳號保留最近 60 則;
-  首次成功抓取後會自動移除示範資料。
+- **資料合併 / Merge**:新舊貼文依「帳號 + ID」去重,每帳號保留最近 40 則;
+  自家討論串最多 8 則,避免吃滿帳號額度;超過 120 天、外部討論串回覆、
+  空殼短文及 60 天以上置頂貼文會在套用額度前移除。
 - **網站 / Site**:中/英切換、分類/主題/帳號過濾、每 10 分鐘自動重新載入。
   主頁(`index.html`)顯示最近 7 天的新貼文,較舊貼文移至歷史頁
   (`archive.html`);**關鍵字搜尋永遠涵蓋全部貼文**(不受 7 天限制)。
 - **國別警示 / Country alert**:警示列會掃描所有貼文,發現與警示國別
   (預設台灣,可下拉選擇並記住偏好)相關的內容時高亮示警,可一鍵
-  查看相關貼文。
+  查看相關貼文。十國均支援國旗 emoji;一般來源須 score > 0,
+  中文情資來源須 score ≥ 2,且比對前排除網址,避免來源網站網域灌水。
 - **雙語內容 / Bilingual content**:抓取時自動將貼文機器翻譯為繁體中文
   並快取於 `feed.json`(`text_zh`,增量翻譯、每次最多 80 則)。介面選
   「中文」顯示譯文(標示「機器翻譯」,每則可切回原文),選「EN」顯示
   英文原文。
+- **分析師功能 / Analyst workflow**:CRITICAL/HIGH/一般/噪音四種資料層級;
+  主頁 Top 5、CVE/.onion/domain/IP/hash 自動擷取與一鍵複製、收藏、
+  目前篩選結果 CSV 匯出、每 60 則分批渲染、亮/暗色模式與 RSS 訂閱。
+- **安全呈現 / Safe rendering**:所有外部貼文先做 HTML escaping,外部連結僅允許
+  HTTP(S),並以 Content Security Policy、`noopener` 與嚴格 referrer policy 限縮瀏覽器風險。
+
+## 評鑑閉環 / Evaluation loop
+
+1. **自動指標**:每次抓取將來源成功率、新增數、CRITICAL/HIGH/噪音率、
+   「其他」標籤率、翻譯率、IOC 覆蓋、十國警示量與清理原因寫入
+   `data/metrics.jsonl`;`metrics.html` 顯示趨勢與帳號連續失敗數。
+2. **人工 ground truth**:每月 1 日 workflow 以固定 seed 隨機抽 30 則到
+   `data/evaluation-sample.json`。人工填入 `should_show`、`should_pin`、
+   `should_taiwan_alert` 後執行:
+
+   ```bash
+   python scripts/evaluate_sample.py --score
+   ```
+
+   系統會將三項 precision/recall 寫到 `data/evaluation-results.json` 並顯示於趨勢頁。
+3. **使用者回饋**:每張卡片的「回報誤判」會開啟 GitHub Issue,預填公開貼文鍵、
+   現行分級與來源 URL;請勿提交憑證、個資或非公開暗網存取資訊。
+
+## 驗證 / Validation
+
+```bash
+python -m unittest discover -s tests -v
+python scripts/validate_data.py
+node --check assets/app.js
+node --check assets/metrics.js
+```
+
+Push 與 Pull Request 會由 `Validate DARKWATCH` workflow 自動執行同一組檢查。
 
 ## 設定 / Setup
 

@@ -1,0 +1,38 @@
+name: DARK//WATCH misclassification
+description: Report a visibility, priority, tag, IOC, or country-alert error.
+title: "Misclassification: "
+labels: ["evaluation", "misclassification"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Do not paste credentials, private dark-web access details, or personal data.
+        The card's **Report misclassification** link pre-fills the public post ID and source URL.
+  - type: input
+    id: post
+    attributes:
+      label: Post key
+      description: Account and post ID, for example `handle:123456`.
+    validations:
+      required: true
+  - type: dropdown
+    id: decision
+    attributes:
+      label: Expected correction
+      options:
+        - Hide as noise
+        - Show in analyst feed
+        - Promote to CRITICAL
+        - Demote from CRITICAL
+        - Add country alert
+        - Remove country alert
+        - Fix tag or IOC extraction
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Reason and evidence
+      description: Explain the expected decision and link to a public corroborating source when available.
+    validations:
+      required: true

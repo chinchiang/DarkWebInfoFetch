@@ -128,6 +128,16 @@ const TAGS = {
   malware:    { color: "var(--magenta)", chip: "chip-magenta" },
   vuln:       { color: "var(--blue)",    chip: "chip-blue" },
   darkweb:    { color: "var(--mint)",    chip: "chip-mint" },
+  phishing:   { color: "var(--magenta)", chip: "chip-magenta" },
+  apt:        { color: "var(--purple)",  chip: "chip-purple" },
+  ddos:       { color: "var(--red)",     chip: "chip-red" },
+  credential: { color: "var(--orange)",  chip: "chip-orange" },
+  access:     { color: "var(--blue)",    chip: "chip-blue" },
+  crypto:     { color: "var(--mint)",    chip: "chip-mint" },
+  incident:   { color: "var(--red)",     chip: "chip-red" },
+  supplychain:{ color: "var(--orange)",  chip: "chip-orange" },
+  ai:         { color: "var(--purple)",  chip: "chip-purple" },
+  fraud:      { color: "var(--magenta)", chip: "chip-magenta" },
   other:      { color: "var(--muted)",   chip: "chip-plain" }
 };
 
@@ -147,15 +157,15 @@ function postScore(p) {
   if (typeof p.score === "number") return p.score;
   if (p._score == null) {
     let s = SIGNAL_RULES.reduce((acc, r) => acc + (r[1].test(p.text || "") ? r[0] : 0), 0);
-    if (s && CRITICAL_RULES.some(r => r.test(p.text || ""))) s += 2;
+    if (CRITICAL_RULES.some(r => r.test(p.text || ""))) s = Math.max(5, s + 2);
     p._score = s;
   }
   return p._score;
 }
 /* three tiers: CRITICAL pins to the top, HIGH is badged, rest is normal */
-const isCritical = p => postScore(p) >= 5;
-const isPriority = p => postScore(p) >= 3;
-const isNoise = p => postScore(p) === 0;
+const isCritical = p => p.tier ? p.tier === "critical" : postScore(p) >= 5;
+const isPriority = p => p.tier ? ["critical", "high"].includes(p.tier) : postScore(p) >= 3;
+const isNoise = p => p.tier ? p.tier === "noise" : postScore(p) === 0;
 
 /* ================= mascots (inline SVG) ================= */
 /* sleeping ghost — empty state */
@@ -232,9 +242,13 @@ const I18N = {
     searchPlaceholder: "搜尋全部貼文:關鍵字、帳號、CVE…",
     catLabel: "分類", tagLabel: "主題",
     catAll: "全部", catCore: "高度推薦", catStrong: "強力推薦", catExtra: "補充推薦", catZh: "中文情資",
-    tagNames: { ransomware: "勒索軟體", breach: "資料外洩", market: "暗網市場", malware: "惡意軟體", vuln: "漏洞/利用", darkweb: "Onion/Tor", other: "其他" },
-    sortLabel: "排序", sortPriority: "⚡ 優先", sortLatest: "最新",
+    tagNames: { ransomware: "勒索軟體", breach: "資料外洩", market: "暗網市場", malware: "惡意軟體", vuln: "漏洞/利用", darkweb: "Onion/Tor", phishing: "網路釣魚", apt: "APT", ddos: "DDoS", credential: "帳密", access: "初始存取", crypto: "加密資產", incident: "資安事件", supplychain: "供應鏈", ai: "AI 安全", fraud: "詐騙", other: "其他" },
+    sortLabel: "排序", sortPriority: "🔴 CRITICAL 置頂", sortLatest: "最新",
     priorityBadge: "⚡ 高優先", criticalBadge: "🔴 極重要",
+    top5Title: "今日優先情資 Top 5", top5Note: "依 CRITICAL／HIGH、分數與時間排序;所有內容仍須回到原始來源查證。",
+    favorite: "收藏", unfavorite: "取消收藏", favoritesOnly: "只看收藏", exportCsv: "匯出目前結果 CSV",
+    reportError: "回報誤判", copyIoc: "複製 IOC", copied: "已複製", loadMore: "載入更多", showing: "目前顯示",
+    themeDark: "深色模式", themeLight: "亮色模式", metricsNav: "評鑑趨勢", rssNav: "RSS 訂閱",
     noiseChip: "一般貼文(非資安)",
     accounts: "追蹤帳號",
     feedTitle: "即時情資流・近 7 天", feedTitleArchive: "歷史情資流・7 天以前",
@@ -272,9 +286,13 @@ const I18N = {
     searchPlaceholder: "Search all posts: keywords, accounts, CVEs…",
     catLabel: "Category", tagLabel: "Topic",
     catAll: "All", catCore: "Top picks", catStrong: "Strong", catExtra: "Extra", catZh: "Chinese",
-    tagNames: { ransomware: "Ransomware", breach: "Data breach", market: "Dark market", malware: "Malware", vuln: "Vuln/Exploit", darkweb: "Onion/Tor", other: "Other" },
-    sortLabel: "Sort", sortPriority: "⚡ Priority", sortLatest: "Latest",
+    tagNames: { ransomware: "Ransomware", breach: "Data breach", market: "Dark market", malware: "Malware", vuln: "Vuln/Exploit", darkweb: "Onion/Tor", phishing: "Phishing", apt: "APT", ddos: "DDoS", credential: "Credentials", access: "Initial access", crypto: "Crypto theft", incident: "Incident", supplychain: "Supply chain", ai: "AI security", fraud: "Fraud", other: "Other" },
+    sortLabel: "Sort", sortPriority: "🔴 CRITICAL first", sortLatest: "Latest",
     priorityBadge: "⚡ PRIORITY", criticalBadge: "🔴 CRITICAL",
+    top5Title: "Today's Top 5 priority intel", top5Note: "Ranked by CRITICAL/HIGH, score and time. Verify every claim against its original source.",
+    favorite: "Save", unfavorite: "Unsave", favoritesOnly: "Saved only", exportCsv: "Export current results CSV",
+    reportError: "Report misclassification", copyIoc: "Copy IOC", copied: "Copied", loadMore: "Load more", showing: "Showing",
+    themeDark: "Dark mode", themeLight: "Light mode", metricsNav: "Evaluation trends", rssNav: "RSS feed",
     noiseChip: "Non-security posts",
     accounts: "Tracked accounts",
     feedTitle: "Live intel feed · last 7 days", feedTitleArchive: "Archive feed · older than 7 days",
@@ -354,6 +372,12 @@ function readKeywords() {
     return Array.isArray(arr) ? arr.filter(k => typeof k === "string" && k.trim()).slice(0, 20) : [];
   } catch (e) { return []; }
 }
+function readSet(key) {
+  try {
+    const arr = JSON.parse(readPref(key) || "[]");
+    return new Set(Array.isArray(arr) ? arr.filter(v => typeof v === "string") : []);
+  } catch (e) { return new Set(); }
+}
 const state = {
   lang: readPref("dw-lang") || browserLang,
   watch: COUNTRIES[readPref("dw-watch")] ? readPref("dw-watch") : "taiwan",
@@ -362,6 +386,10 @@ const state = {
   sort: readPref("dw-sort") === "latest" ? "latest" : "priority",
   showNoise: false,     /* score-0 posts (coffee, music…) hidden by default */
   showOrig: new Set(),  /* post ids temporarily showing the original text */
+  favorites: readSet("dw-favorites"),
+  favoritesOnly: false,
+  limit: 60,
+  theme: readPref("dw-theme") === "dark" ? "dark" : "light",
   q: "",
   cat: "all",
   tags: new Set(),
@@ -372,10 +400,28 @@ const $ = id => document.getElementById(id);
 const t = () => I18N[state.lang];
 
 function escapeHtml(s) {
-  return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
-function linkify(escaped) {
-  return escaped.replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
+function safeUrl(value, fallback = "#") {
+  if (!value) return fallback;
+  try {
+    const url = new URL(String(value || ""), location.href);
+    return ["http:", "https:"].includes(url.protocol) ? url.href : fallback;
+  } catch (e) { return fallback; }
+}
+function linkify(text) {
+  const raw = String(text ?? "");
+  const rx = /https?:\/\/[^\s<>"']+/g;
+  let html = "", last = 0, match;
+  while ((match = rx.exec(raw))) {
+    html += escapeHtml(raw.slice(last, match.index));
+    const url = safeUrl(match[0], "");
+    html += url
+      ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(match[0])}</a>`
+      : escapeHtml(match[0]);
+    last = match.index + match[0].length;
+  }
+  return html + escapeHtml(raw.slice(last));
 }
 function timeAgo(isoStr) {
   const then = Date.parse(isoStr);
@@ -412,13 +458,15 @@ function isRecent(p) {
    post, which would otherwise make every one of them "Taiwan-related". */
 const stripUrls = t => (t || "").replace(/https?:\/\/\S+/g, " ");
 function matchCountry(p) {
+  if (Array.isArray(p.countries)) return p.countries.includes(state.watch);
   const c = COUNTRIES[state.watch];
   if (!c) return false;
   const body = stripUrls(p.text) + " " + stripUrls(p.text_zh);
   if (!c.rx.some(r => r.test(body))) return false;
-  // a country mention only alerts when the post carries real threat
-  // signal, so conference/PR posts from local accounts don't flood it
-  return postScore(p) >= 2;
+  // Chinese-source accounts require the stricter threshold requested by
+  // the audit; other accounts only need a non-zero threat signal.
+  const meta = ACCOUNT_META[p.handle];
+  return postScore(p) >= (meta && meta.category === "zhtw" ? 2 : 1);
 }
 function matchedKeywords(p) {
   if (!state.keywords.length) return [];
@@ -436,8 +484,11 @@ function visiblePosts() {
     if (state.cat !== "all" && (!meta || meta.category !== state.cat)) return false;
     if (state.account && p.handle !== state.account) return false;
     if (state.tags.size && !(p.tags || []).some(tag => state.tags.has(tag))) return false;
-    if (q && !(p.text + " " + p.handle + " " + (p.name || "")).toLowerCase().includes(q)) return false;
+    const iocText = Object.values(p.iocs || {}).flat().join(" ");
+    const hay = `${p.text || ""} ${p.text_zh || ""} ${p.handle || ""} ${p.name || ""} ${iocText}`.toLowerCase();
+    if (q && !hay.includes(q)) return false;
     if (state.watchOnly && !matchWatch(p)) return false;
+    if (state.favoritesOnly && !state.favorites.has(favoriteKey(p))) return false;
     // hide non-security chatter unless toggled on; search still covers it
     if (!state.showNoise && !q && isNoise(p)) return false;
     // The 7-day window only applies when browsing: searching and the
@@ -449,10 +500,13 @@ function visiblePosts() {
   });
 }
 
+function resetLimit() { state.limit = 60; }
+
 /* ================= rendering ================= */
 function renderStatic() {
   const L = t();
   document.documentElement.lang = state.lang === "zh" ? "zh-Hant" : "en";
+  document.documentElement.dataset.theme = state.theme;
   document.title = MODE === "archive" ? L.docTitleArchive : L.docTitle;
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const val = L[el.dataset.i18n];
@@ -462,6 +516,12 @@ function renderStatic() {
   $("search").placeholder = L.searchPlaceholder;
   $("lang-zh").setAttribute("aria-pressed", String(state.lang === "zh"));
   $("lang-en").setAttribute("aria-pressed", String(state.lang === "en"));
+  if ($("theme-toggle")) {
+    $("theme-toggle").textContent = state.theme === "dark" ? `☀ ${L.themeLight}` : `◐ ${L.themeDark}`;
+    $("theme-toggle").setAttribute("aria-pressed", String(state.theme === "dark"));
+  }
+  if ($("tab-metrics")) $("tab-metrics").textContent = L.metricsNav;
+  if ($("tab-rss")) $("tab-rss").textContent = L.rssNav;
 }
 
 function renderAlert() {
@@ -506,6 +566,40 @@ function renderNav() {
   $("tab-archive").classList.toggle("active", MODE === "archive");
   if (MODE === "archive") $("tab-archive").setAttribute("aria-current", "page");
   else $("tab-recent").setAttribute("aria-current", "page");
+}
+
+function favoriteKey(p) { return `${p.handle || ""}:${p.id || ""}`; }
+
+function renderTop5() {
+  const section = $("top5-section");
+  const list = $("top5-list");
+  if (!section || !list || MODE === "archive") return;
+  const L = t();
+  const items = (state.data.posts || []).filter(p => isRecent(p) && isPriority(p));
+  items.sort((a, b) => (isCritical(b) - isCritical(a)) ||
+    (postScore(b) - postScore(a)) ||
+    ((Date.parse(b.created_at) || 0) - (Date.parse(a.created_at) || 0)));
+  const top = items.slice(0, 5);
+  section.hidden = !top.length;
+  $("top5-title").textContent = L.top5Title;
+  $("top5-note").textContent = L.top5Note;
+  list.innerHTML = top.map((p, index) => {
+    const url = safeUrl(p.url);
+    const tier = isCritical(p) ? L.criticalBadge : L.priorityBadge;
+    return `<a class="top5-item" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">` +
+      `<b>${index + 1}</b><span class="top5-tier">${escapeHtml(tier)}</span>` +
+      `<span><strong>@${escapeHtml(p.handle)}</strong> · ${escapeHtml((p.text_zh || p.text || "").slice(0, 150))}</span></a>`;
+  }).join("");
+}
+
+function renderTools() {
+  const L = t();
+  const fav = $("favorites-only");
+  if (fav) {
+    fav.textContent = `★ ${L.favoritesOnly} · ${state.favorites.size}`;
+    fav.setAttribute("aria-pressed", String(state.favoritesOnly));
+  }
+  if ($("export-csv")) $("export-csv").textContent = `⇩ ${L.exportCsv}`;
 }
 
 function chipHtml(id, cls, label, count, pressed) {
@@ -558,12 +652,16 @@ function renderAccounts() {
   let html = "";
   for (const [handle, meta] of Object.entries(ACCOUNT_META)) {
     const color = CATEGORIES[meta.category].color;
+    const status = (state.data.account_status || {})[handle] || "unknown";
+    const failures = (state.data.account_failures || {})[handle] || 0;
+    const healthy = status.startsWith("ok");
     html += `<button class="account" data-account="${handle}" style="--acc:${color}"` +
       ` aria-pressed="${state.account === handle}">` +
       `<span class="acc-head">` +
         `<span class="ava" aria-hidden="true">${escapeHtml(handle[0].toUpperCase())}</span>` +
         `<span class="handle">@${handle}</span>` +
         `<span class="cat">${escapeHtml(catNames[meta.category])}</span>` +
+        `<span class="health ${healthy ? "ok" : "fail"}" title="${escapeHtml(status)} · ${failures}">●</span>` +
       `</span>` +
       `<div class="desc">${escapeHtml(meta.desc[state.lang])}</div>` +
       `<div class="count">${escapeHtml(L.postsCount(counts[handle] || 0))}</div>` +
@@ -572,19 +670,57 @@ function renderAccounts() {
   $("account-list").innerHTML = html;
 }
 
+function reportUrl(p) {
+  const key = favoriteKey(p);
+  const title = `Misclassification report: ${key}`;
+  const body = [
+    "## DARK//WATCH misclassification report",
+    "",
+    `- Post: ${key}`,
+    `- Predicted tier: ${p.tier || tierForScore(postScore(p))}`,
+    `- Score: ${postScore(p)}`,
+    `- Country matches: ${(p.countries || []).join(", ") || "none"}`,
+    `- Source: ${safeUrl(p.url, "")}`,
+    "",
+    "### Expected decision",
+    "<!-- Should this be hidden, promoted, demoted, or have a country alert changed? -->",
+    "",
+    "### Reason",
+  ].join("\n");
+  return `https://github.com/chinchiang/DarkWebInfoFetch/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+}
+
+function tierForScore(score) {
+  return score >= 5 ? "critical" : score >= 3 ? "high" : score === 0 ? "noise" : "normal";
+}
+
+function iocButtons(p, L) {
+  const labels = { cves: "CVE", onions: "ONION", domains: "DOMAIN", ips: "IP", hashes: "HASH" };
+  const values = [];
+  for (const type of Object.keys(labels)) {
+    for (const value of (p.iocs && p.iocs[type]) || []) values.push({ type, value });
+  }
+  if (!values.length) return "";
+  return `<div class="ioc-row" aria-label="IOC">${values.slice(0, 10).map(item =>
+    `<button class="ioc-chip" data-copy-ioc="${escapeHtml(item.value)}" title="${escapeHtml(L.copyIoc)}">` +
+    `<small>${labels[item.type]}</small>${escapeHtml(item.value)}</button>`).join("")}</div>`;
+}
+
 function renderFeed() {
   const L = t();
-  const posts = visiblePosts();
+  const allPosts = visiblePosts();
   if (state.sort === "priority") {
-    posts.sort((a, b) => (isCritical(b) - isCritical(a)) ||
-      (isPriority(b) - isPriority(a)) ||
+    allPosts.sort((a, b) => (isCritical(b) - isCritical(a)) ||
       (Date.parse(b.created_at || 0) || 0) - (Date.parse(a.created_at || 0) || 0));
+  } else {
+    allPosts.sort((a, b) => (Date.parse(b.created_at || 0) || 0) - (Date.parse(a.created_at || 0) || 0));
   }
+  const posts = allPosts.slice(0, state.limit);
   const title = MODE === "archive" ? L.feedTitleArchive : L.feedTitle;
-  $("feed-title").textContent = `${title} — ${L.postsCount(posts.length)}`;
-  if (!posts.length) {
+  $("feed-title").textContent = `${title} — ${L.showing} ${posts.length}/${allPosts.length}`;
+  if (!allPosts.length) {
     const noFilters = !state.q.trim() && !state.watchOnly && state.cat === "all" &&
-      !state.tags.size && !state.account;
+      !state.tags.size && !state.account && !state.favoritesOnly;
     const msg = MODE === "archive" && noFilters ? L.emptyArchive : L.empty;
     $("feed").innerHTML = `<div class="empty">${GHOST_SVG}<p>${escapeHtml(msg)}</p></div>`;
     return;
@@ -606,32 +742,41 @@ function renderFeed() {
     if (matchCountry(p)) {
       tags = `<span class="tag tag-watch">⚑ ${escapeHtml(L.watchTag(COUNTRIES[state.watch][state.lang]))}</span>` + tags;
     }
-    const openLabel = (p.url || "").includes("x.com/") ? L.openOnX : L.openSource;
+    const postUrl = safeUrl(p.url);
+    const openLabel = postUrl.includes("x.com/") ? L.openOnX : L.openSource;
     /* zh mode shows the cached translation when available, with a
        per-card toggle back to the original text */
     const hasZh = state.lang === "zh" && p.text_zh;
-    const showingOrig = state.showOrig.has(p.id);
+    const favKey = favoriteKey(p);
+    const showingOrig = state.showOrig.has(favKey);
     const bodyText = hasZh && !showingOrig ? p.text_zh : (p.text || "");
     let transUi = "";
     if (hasZh) {
-      transUi = `<button class="mt-toggle" data-orig="${escapeHtml(p.id)}" aria-pressed="${showingOrig}">` +
+      transUi = `<button class="mt-toggle" data-orig="${escapeHtml(favKey)}" aria-pressed="${showingOrig}">` +
         `${escapeHtml(showingOrig ? L.showTrans : L.showOrig)}</button>` +
         (showingOrig ? "" : `<span class="mt-note">${escapeHtml(L.mtNote)}</span>`);
     }
     const prio = isCritical(p)
       ? `<span class="prio prio-critical">${escapeHtml(L.criticalBadge)}</span>`
       : (isPriority(p) ? `<span class="prio">${escapeHtml(L.priorityBadge)}</span>` : "");
-    return `<article class="card${watched ? " card-watch" : ""}" style="--tagc:${tagColor};--acc:${accColor}">` +
+    const saved = state.favorites.has(favKey);
+    const actions = `<button class="card-action favorite" data-favorite="${escapeHtml(favKey)}" aria-pressed="${saved}" title="${escapeHtml(saved ? L.unfavorite : L.favorite)}">${saved ? "★" : "☆"}</button>` +
+      `<a class="card-action report" href="${escapeHtml(reportUrl(p))}" target="_blank" rel="noopener noreferrer">${escapeHtml(L.reportError)}</a>`;
+    return `<article class="card${watched ? " card-watch" : ""}" data-post-key="${escapeHtml(favKey)}" style="--tagc:${tagColor};--acc:${accColor}">` +
       `<div class="card-head">` +
-        `<a class="handle" href="https://x.com/${p.handle}" target="_blank" rel="noopener noreferrer">@${p.handle}</a>` +
+        `<a class="handle" href="https://x.com/${encodeURIComponent(p.handle || "")}" target="_blank" rel="noopener noreferrer">@${escapeHtml(p.handle)}</a>` +
         `<span class="name">${escapeHtml(p.name || (meta ? meta.name : ""))}</span>` + prio +
         `<time datetime="${escapeHtml(p.created_at || "")}" title="${escapeHtml(fmtUtc(p.created_at))}">${escapeHtml(timeAgo(p.created_at))}</time>` +
       `</div>` +
-      `<p class="card-text">${linkify(escapeHtml(bodyText))}</p>` +
+      `<p class="card-text">${linkify(bodyText)}</p>` +
+      iocButtons(p, L) +
       `<div class="card-foot">${tags}${transUi}` +
-        `<a class="open-link" href="${escapeHtml(p.url || "#")}" target="_blank" rel="noopener noreferrer">${escapeHtml(openLabel)}</a>` +
+        actions +
+        `<a class="open-link" href="${escapeHtml(postUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(openLabel)}</a>` +
       `</div></article>`;
-  }).join("");
+  }).join("") + (posts.length < allPosts.length
+    ? `<button class="load-more" id="load-more" data-load-more>${escapeHtml(L.loadMore)} · ${allPosts.length - posts.length}</button>`
+    : "");
 }
 
 function renderMeta() {
@@ -652,6 +797,8 @@ function renderAll() {
   renderMeta();
   renderAlert();
   renderNav();
+  renderTop5();
+  renderTools();
   renderChips();
   renderAccounts();
   renderFeed();
@@ -659,6 +806,32 @@ function renderAll() {
 
 /* ================= events ================= */
 document.addEventListener("click", ev => {
+  const fav = ev.target.closest("[data-favorite]");
+  if (fav) {
+    const key = fav.dataset.favorite;
+    state.favorites.has(key) ? state.favorites.delete(key) : state.favorites.add(key);
+    savePref("dw-favorites", JSON.stringify([...state.favorites]));
+    renderTools(); renderFeed();
+    return;
+  }
+  const copy = ev.target.closest("[data-copy-ioc]");
+  if (copy) {
+    const value = copy.dataset.copyIoc;
+    const done = () => {
+      const previous = copy.textContent;
+      copy.textContent = t().copied;
+      setTimeout(() => { copy.textContent = previous; }, 1200);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(value).then(done).catch(() => {});
+    }
+    return;
+  }
+  if (ev.target.closest("[data-load-more]")) {
+    state.limit += 60;
+    renderFeed();
+    return;
+  }
   const orig = ev.target.closest("[data-orig]");
   if (orig) {
     const id = orig.dataset.orig;
@@ -673,22 +846,25 @@ document.addEventListener("click", ev => {
     else if (kind === "tag") state.tags.has(value) ? state.tags.delete(value) : state.tags.add(value);
     else if (kind === "noise") state.showNoise = !state.showNoise;
     else if (kind === "sort") { state.sort = value; savePref("dw-sort", value); }
+    resetLimit();
     renderChips(); renderFeed();
     return;
   }
   const acc = ev.target.closest("[data-account]");
   if (acc) {
     state.account = state.account === acc.dataset.account ? null : acc.dataset.account;
+    resetLimit();
     renderAccounts(); renderFeed();
   }
 });
-$("search").addEventListener("input", ev => { state.q = ev.target.value; renderFeed(); });
+$("search").addEventListener("input", ev => { state.q = ev.target.value; resetLimit(); renderFeed(); });
 $("lang-zh").addEventListener("click", () => setLang("zh"));
 $("lang-en").addEventListener("click", () => setLang("en"));
 function toggleWatchOnly() {
   const hasMatches = (state.data.posts || []).some(matchWatch);
   if (!hasMatches && !state.watchOnly) return;
   state.watchOnly = !state.watchOnly;
+  resetLimit();
   renderAlert(); renderFeed();
   if (state.watchOnly) $("feed-title").scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -707,6 +883,7 @@ $("alert-bar").addEventListener("keydown", ev => {
 /* user watch keywords: Enter adds, chip click removes */
 function saveKeywords() {
   savePref("dw-keywords", JSON.stringify(state.keywords));
+  resetLimit();
   renderAlert(); renderFeed();
 }
 $("kw-input").addEventListener("keydown", ev => {
@@ -732,8 +909,37 @@ document.addEventListener("click", ev => {
 $("watch-country").addEventListener("change", ev => {
   state.watch = ev.target.value;
   savePref("dw-watch", state.watch);
+  resetLimit();
   renderAlert(); renderFeed();
 });
+if ($("theme-toggle")) $("theme-toggle").addEventListener("click", () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  savePref("dw-theme", state.theme);
+  renderStatic();
+});
+if ($("favorites-only")) $("favorites-only").addEventListener("click", () => {
+  state.favoritesOnly = !state.favoritesOnly;
+  resetLimit(); renderTools(); renderFeed();
+});
+function csvCell(value) {
+  let text = String(value ?? "");
+  if (/^[=+\-@]/.test(text)) text = "'" + text;
+  return `"${text.replace(/"/g, '""')}"`;
+}
+function exportCsv() {
+  const headers = ["id", "handle", "created_at", "tier", "score", "tags", "countries", "iocs", "text", "text_zh", "url"];
+  const rows = visiblePosts().map(p => [
+    favoriteKey(p), p.handle, p.created_at, p.tier || tierForScore(postScore(p)), postScore(p),
+    (p.tags || []).join("|"), (p.countries || []).join("|"), Object.values(p.iocs || {}).flat().join("|"),
+    p.text, p.text_zh, safeUrl(p.url, ""),
+  ]);
+  const csv = "\uFEFF" + [headers, ...rows].map(row => row.map(csvCell).join(",")).join("\r\n");
+  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url; link.download = `darkwatch-${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(url);
+}
+if ($("export-csv")) $("export-csv").addEventListener("click", exportCsv);
 function setLang(lang) {
   state.lang = lang;
   savePref("dw-lang", lang);
