@@ -135,16 +135,25 @@ const TAGS = {
    stores `score` in feed.json — this is the client-side fallback */
 const SIGNAL_RULES = [
   [3, /\bcve-\d{4}-\d+|\biocs?\b|ransom|data (leak|breach)|victim|\.onion\b|zero.?day|\b0.?day\b/i],
-  [2, /exploit|malware|stealer|botnet|breach|leak(ed|s|age)?\b|dark ?web|darknet|threat actor|credential|infostealer/i],
-  [1, /vulnerab|phishing|hack(ed|er|ing)|securit|infosec|\bapt\b|threat intel|patch(es|ed)?\b|backdoor|\btor\b|osint|\bddos\b|c2\b/i]
+  [2, /exploit|malware|stealer|botnet|breach|leak(ed|s|age)?\b|dark ?web|darknet|threat actor|credential|infostealer|compromis|defac|drain(ed|ing)?\b|crypto.{0,15}(theft|stolen|heist)|for sale|selling access|intrusion|data (sold|dump)/i],
+  [1, /vulnerab|phishing|hack(ed|er|ing)|securit|infosec|\bapt\b|threat intel|patch(es|ed)?\b|backdoor|\btor\b|osint|\bddos\b|c2\b|attack|breached|forum post|underground/i]
+];
+const CRITICAL_RULES = [
+  /claims?\s+\d+\s+victims?|added\s+to\s+(the\s+)?(leak|victim)|listed\s+on\s+.{0,25}leak site/i,
+  /(database|records?|accounts?|credentials?)\s+(allegedly\s+)?(for sale|on sale|being sold|leaked|exposed)/i,
+  /\b\d{2,3}(\.\d+)?\s*(m|million|gb|tb)\b.{0,40}(records?|users?|customers?|rows|data)/i
 ];
 function postScore(p) {
   if (typeof p.score === "number") return p.score;
   if (p._score == null) {
-    p._score = SIGNAL_RULES.reduce((s, r) => s + (r[1].test(p.text || "") ? r[0] : 0), 0);
+    let s = SIGNAL_RULES.reduce((acc, r) => acc + (r[1].test(p.text || "") ? r[0] : 0), 0);
+    if (s && CRITICAL_RULES.some(r => r.test(p.text || ""))) s += 2;
+    p._score = s;
   }
   return p._score;
 }
+/* three tiers: CRITICAL pins to the top, HIGH is badged, rest is normal */
+const isCritical = p => postScore(p) >= 5;
 const isPriority = p => postScore(p) >= 3;
 const isNoise = p => postScore(p) === 0;
 
@@ -183,30 +192,30 @@ const FACE_CALM = `
 /* ================= watch countries (alert bar) ================= */
 const COUNTRIES = {
   taiwan:    { zh: "台灣",   en: "Taiwan",
-               rx: [/taiwan(ese)?/i, /台灣|臺灣|台湾/, /\btsmc\b/i, /中華民國/, /formosa/i,
+               rx: [/\u{1F1F9}\u{1F1FC}/u, /taiwan(ese)?/i, /台灣|臺灣|台湾/, /\btsmc\b/i, /中華民國/, /formosa/i,
                     /\.tw\b/i,                                        /* .tw domains */
                     /taipei|kaohsiung|taichung|tainan|hsinchu/i,      /* major cities */
                     /台北|臺北|高雄|台中|臺中|台南|臺南|新竹/,
                     /foxconn|mediatek|\basus\b|\bacer\b/i,            /* flagship companies */
                     /鴻海|聯發科|台積電|華碩|宏碁/] },
   japan:     { zh: "日本",   en: "Japan",
-               rx: [/japan(ese)?/i, /日本/, /tokyo/i] },
+               rx: [/\u{1F1EF}\u{1F1F5}/u, /japan(ese)?/i, /日本/, /tokyo/i] },
   korea:     { zh: "韓國",   en: "Korea",
-               rx: [/korean?/i, /韓國|南韓|한국/, /seoul/i] },
+               rx: [/\u{1F1F0}\u{1F1F7}/u, /korean?/i, /韓國|南韓|한국/, /seoul/i] },
   china:     { zh: "中國",   en: "China",
-               rx: [/\bchina\b|chinese/i, /中國|中国/, /beijing|shanghai/i, /\bPRC\b/] },
+               rx: [/\u{1F1E8}\u{1F1F3}/u, /\bchina\b|chinese/i, /中國|中国/, /beijing|shanghai/i, /\bPRC\b/] },
   hongkong:  { zh: "香港",   en: "Hong Kong",
-               rx: [/hong\s?kong/i, /香港/, /\bHK\b/] },
+               rx: [/\u{1F1ED}\u{1F1F0}/u, /hong\s?kong/i, /香港/, /\bHK\b/] },
   singapore: { zh: "新加坡", en: "Singapore",
-               rx: [/singapore(an)?/i, /新加坡/] },
+               rx: [/\u{1F1F8}\u{1F1EC}/u, /singapore(an)?/i, /新加坡/] },
   usa:       { zh: "美國",   en: "USA",
-               rx: [/united states|u\.s\.a?|american?\b/i, /\bUSA?\b/, /美國/] },
+               rx: [/\u{1F1FA}\u{1F1F8}/u, /united states|u\.s\.a?|american?\b/i, /\bUSA?\b/, /美國/] },
   uk:        { zh: "英國",   en: "UK",
-               rx: [/united kingdom|britain|british/i, /\bUK\b/, /英國/] },
+               rx: [/\u{1F1EC}\u{1F1E7}/u, /united kingdom|britain|british/i, /\bUK\b/, /英國/] },
   germany:   { zh: "德國",   en: "Germany",
-               rx: [/germany?|german\b/i, /德國/] },
+               rx: [/\u{1F1E9}\u{1F1EA}/u, /germany?|german\b/i, /德國/] },
   australia: { zh: "澳洲",   en: "Australia",
-               rx: [/australian?/i, /澳洲|澳大利亞/] }
+               rx: [/\u{1F1E6}\u{1F1FA}/u, /australian?/i, /澳洲|澳大利亞/] }
 };
 
 /* ================= i18n ================= */
@@ -225,7 +234,7 @@ const I18N = {
     catAll: "全部", catCore: "高度推薦", catStrong: "強力推薦", catExtra: "補充推薦", catZh: "中文情資",
     tagNames: { ransomware: "勒索軟體", breach: "資料外洩", market: "暗網市場", malware: "惡意軟體", vuln: "漏洞/利用", darkweb: "Onion/Tor", other: "其他" },
     sortLabel: "排序", sortPriority: "⚡ 優先", sortLatest: "最新",
-    priorityBadge: "⚡ 高優先",
+    priorityBadge: "⚡ 高優先", criticalBadge: "🔴 極重要",
     noiseChip: "一般貼文(非資安)",
     accounts: "追蹤帳號",
     feedTitle: "即時情資流・近 7 天", feedTitleArchive: "歷史情資流・7 天以前",
@@ -265,7 +274,7 @@ const I18N = {
     catAll: "All", catCore: "Top picks", catStrong: "Strong", catExtra: "Extra", catZh: "Chinese",
     tagNames: { ransomware: "Ransomware", breach: "Data breach", market: "Dark market", malware: "Malware", vuln: "Vuln/Exploit", darkweb: "Onion/Tor", other: "Other" },
     sortLabel: "Sort", sortPriority: "⚡ Priority", sortLatest: "Latest",
-    priorityBadge: "⚡ PRIORITY",
+    priorityBadge: "⚡ PRIORITY", criticalBadge: "🔴 CRITICAL",
     noiseChip: "Non-security posts",
     accounts: "Tracked accounts",
     feedTitle: "Live intel feed · last 7 days", feedTitleArchive: "Archive feed · older than 7 days",
@@ -399,9 +408,17 @@ function isRecent(p) {
   const ts = Date.parse(p.created_at);
   return isNaN(ts) ? true : (Date.now() - ts) <= WEEK_MS;
 }
+/* Country matching ignores URLs: TWCERT links twcert.org.tw in every
+   post, which would otherwise make every one of them "Taiwan-related". */
+const stripUrls = t => (t || "").replace(/https?:\/\/\S+/g, " ");
 function matchCountry(p) {
   const c = COUNTRIES[state.watch];
-  return c ? c.rx.some(r => r.test(p.text || "")) : false;
+  if (!c) return false;
+  const body = stripUrls(p.text) + " " + stripUrls(p.text_zh);
+  if (!c.rx.some(r => r.test(body))) return false;
+  // a country mention only alerts when the post carries real threat
+  // signal, so conference/PR posts from local accounts don't flood it
+  return postScore(p) >= 2;
 }
 function matchedKeywords(p) {
   if (!state.keywords.length) return [];
@@ -559,7 +576,8 @@ function renderFeed() {
   const L = t();
   const posts = visiblePosts();
   if (state.sort === "priority") {
-    posts.sort((a, b) => (isPriority(b) - isPriority(a)) ||
+    posts.sort((a, b) => (isCritical(b) - isCritical(a)) ||
+      (isPriority(b) - isPriority(a)) ||
       (Date.parse(b.created_at || 0) || 0) - (Date.parse(a.created_at || 0) || 0));
   }
   const title = MODE === "archive" ? L.feedTitleArchive : L.feedTitle;
@@ -600,7 +618,9 @@ function renderFeed() {
         `${escapeHtml(showingOrig ? L.showTrans : L.showOrig)}</button>` +
         (showingOrig ? "" : `<span class="mt-note">${escapeHtml(L.mtNote)}</span>`);
     }
-    const prio = isPriority(p) ? `<span class="prio">${escapeHtml(L.priorityBadge)}</span>` : "";
+    const prio = isCritical(p)
+      ? `<span class="prio prio-critical">${escapeHtml(L.criticalBadge)}</span>`
+      : (isPriority(p) ? `<span class="prio">${escapeHtml(L.priorityBadge)}</span>` : "");
     return `<article class="card${watched ? " card-watch" : ""}" style="--tagc:${tagColor};--acc:${accColor}">` +
       `<div class="card-head">` +
         `<a class="handle" href="https://x.com/${p.handle}" target="_blank" rel="noopener noreferrer">@${p.handle}</a>` +
