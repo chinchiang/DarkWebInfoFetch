@@ -385,6 +385,11 @@ const t = () => I18N[state.lang];
 function escapeHtml(s) {
   return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
+/* only http(s) links are ever rendered: a hostile mirror could put a
+   javascript: URI in a post link */
+function safeUrl(u) {
+  return /^https?:\/\//i.test(u || "") ? u : "#";
+}
 function linkify(escaped) {
   return escaped.replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
 }
@@ -416,6 +421,9 @@ function fmtLocal(isoStr) {
 
 /* ================= filtering ================= */
 function isRecent(p) {
+  // bundled sample data has fixed dates; keep it visible so a failed
+  // feed fetch shows the placeholder feed instead of a blank page
+  if (p.sample) return MODE !== "archive";
   const ts = Date.parse(p.created_at);
   return isNaN(ts) ? true : (Date.now() - ts) <= WEEK_MS;
 }
@@ -640,7 +648,7 @@ function renderFeed() {
       `</div>` +
       `<p class="card-text">${linkify(escapeHtml(bodyText))}</p>` +
       `<div class="card-foot">${tags}${transUi}` +
-        `<a class="open-link" href="${escapeHtml(p.url || "#")}" target="_blank" rel="noopener noreferrer">${escapeHtml(openLabel)}</a>` +
+        `<a class="open-link" href="${escapeHtml(safeUrl(p.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(openLabel)}</a>` +
       `</div></article>`;
   }).join("");
 }
@@ -693,7 +701,12 @@ document.addEventListener("click", ev => {
     renderAccounts(); renderFeed();
   }
 });
-$("search").addEventListener("input", ev => { state.q = ev.target.value; renderFeed(); });
+let searchTimer = 0;
+$("search").addEventListener("input", ev => {
+  state.q = ev.target.value;
+  clearTimeout(searchTimer);              // one re-render per pause, not per keystroke
+  searchTimer = setTimeout(renderFeed, 120);
+});
 $("lang-zh").addEventListener("click", () => setLang("zh"));
 $("lang-en").addEventListener("click", () => setLang("en"));
 function toggleWatchOnly() {
