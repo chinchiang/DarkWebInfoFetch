@@ -1,0 +1,38 @@
+name: Prepare monthly human evaluation
+
+on:
+  schedule:
+    - cron: "15 0 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: darkwatch-data-writes
+  cancel-in-progress: false
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: Create the month's deterministic 30-post sample
+        run: python scripts/evaluate_sample.py --generate --score
+      - name: Validate evaluation artifacts
+        run: python scripts/validate_data.py
+      - name: Commit new monthly sample
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/evaluation-sample.json data/evaluation-results.json
+          if git diff --cached --quiet; then
+            echo "Evaluation sample already exists for this month."
+          else
+            git commit -m "chore: prepare monthly evaluation sample"
+            git push
+          fi

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="DARKWATCH automated quality metrics, source health and monthly human-evaluation dashboard.">
+<title>DARK//WATCH — 評鑑趨勢 / Evaluation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="DARK//WATCH High-priority Intel" href="feed.xml">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">DARK<span class="slash">//</span>WATCH<span class="cursor">_</span></a>
+  <div class="topbar-right">
+    <a class="tab" href="index.html" id="back-link"></a>
+    <button class="theme-toggle" id="metric-theme" type="button"></button>
+    <div class="lang-switch" role="group" aria-label="Language / 語言">
+      <button id="metric-zh" aria-pressed="true">中文</button>
+      <button id="metric-en" aria-pressed="false">English</button>
+    </div>
+  </div>
+</header>
+
+<main class="metric-page">
+  <header class="metric-hero">
+    <p class="eyebrow">MEASUREMENT · GROUND TRUTH · FEEDBACK</p>
+    <h1 id="metric-title"></h1>
+    <p id="metric-subtitle"></p>
+    <p class="metric-meta" id="metric-meta"></p>
+  </header>
+
+  <section class="metric-grid" id="metric-cards" aria-live="polite"></section>
+
+  <section class="metric-panel">
+    <div class="section-heading"><h2 id="trend-title"></h2><p id="trend-note"></p></div>
+    <div class="trend-legend" id="trend-legend"></div>
+    <div class="trend-chart" id="trend-chart"></div>
+  </section>
+
+  <section class="metric-split">
+    <article class="metric-panel">
+      <div class="section-heading"><h2 id="health-title"></h2></div>
+      <div id="health-list"></div>
+    </article>
+    <article class="metric-panel">
+      <div class="section-heading"><h2 id="human-title"></h2></div>
+      <div id="human-eval"></div>
+    </article>
+  </section>
+
+  <section class="metric-panel">
+    <div class="section-heading"><h2 id="history-title"></h2></div>
+    <div class="metric-table-wrap"><table class="metric-table" id="metric-table"></table></div>
+  </section>
+</main>
+
+<footer>
+  <p>DARK//WATCH · <a href="index.html">Threat feed</a> · <a href="feed.xml">RSS</a></p>
+</footer>
+<script src="assets/metrics.js"></script>
+</body>
+</html>
