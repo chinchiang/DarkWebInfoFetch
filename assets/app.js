@@ -27,13 +27,6 @@ const ACCOUNT_META = {
       en: "Automated ransomware leak-site monitor: posts the moment victim lists update. Pure intel feed."
     }
   },
-  jms_dot_py: {
-    name: "Justin Seitz", category: "strong",
-    desc: {
-      zh: "Hunchly 工具作者,定期分享 Tor 隱藏服務報告與新發現的 Onion 服務。",
-      en: "Author of Hunchly; shares Tor hidden-service reports and newly discovered onion services."
-    }
-  },
   campuscodi: {
     name: "Catalin Cimpanu", category: "strong",
     desc: {
@@ -67,13 +60,6 @@ const ACCOUNT_META = {
     desc: {
       zh: "金融業威脅情資:銀行木馬、暗網金融犯罪與帳號販售情報。",
       en: "Financial-sector threat intel: banking trojans, dark-web financial crime and account-sale intelligence."
-    }
-  },
-  briankrebs: {
-    name: "Brian Krebs", category: "extra",
-    desc: {
-      zh: "知名資安調查記者,深度報導暗網犯罪與資安事件。",
-      en: "Renowned investigative journalist; deep reporting on dark web crime and security incidents."
     }
   },
   vxunderground: {
@@ -249,7 +235,7 @@ const I18N = {
     docTitleArchive: "DARKWATCH — 歷史情資",
     eyebrow: "DARK WEB · THREAT INTELLIGENCE · 每日 05:00 / 13:00 更新",
     titleHtml: '暗網<span class="hl-a">威脅情資</span>即時<span class="hl-b">監控台</span>',
-    tagline: "彙整 15 個以暗網為主的精選 X(Twitter)情資帳號:暗網資料外洩、勒索軟體洩密網站、地下市場與惡意軟體動態,每日約 05:00 與 13:00(UTC+8)自動抓取更新。",
+    tagline: "彙整 13 個以暗網為主的精選 X(Twitter)情資帳號:暗網資料外洩、勒索軟體洩密網站、地下市場與惡意軟體動態,每日約 05:00 與 13:00(UTC+8)自動抓取更新。",
     updated: "最後更新", source: "資料來源", cadence: "每日 05:00 / 13:00 自動抓取",
     postsUnit: "則情資", newPosts: "本次新增",
     sampleNotice: "目前顯示為示範資料 — 首次排程抓取完成後,將自動替換為各帳號的即時貼文。",
@@ -293,7 +279,7 @@ const I18N = {
     docTitleArchive: "DARKWATCH — Threat Intel Archive",
     eyebrow: "DARK WEB · THREAT INTELLIGENCE · REFRESHED DAILY AT 05:00 & 13:00",
     titleHtml: 'Dark Web <span class="hl-a">Threat Intel</span>, <span class="hl-b">Live Console</span>',
-    tagline: "Aggregates 15 curated, dark-web-focused X (Twitter) accounts: dark web data leaks, ransomware leak sites, underground markets and malware activity — automatically fetched twice daily around 05:00 & 13:00 (UTC+8).",
+    tagline: "Aggregates 13 curated, dark-web-focused X (Twitter) accounts: dark web data leaks, ransomware leak sites, underground markets and malware activity — automatically fetched twice daily around 05:00 & 13:00 (UTC+8).",
     updated: "Updated", source: "Source", cadence: "Auto-fetch 05:00 & 13:00",
     postsUnit: "posts", newPosts: "new this update",
     sampleNotice: "Showing sample data — it will be replaced with live posts after the first scheduled fetch completes.",
@@ -345,18 +331,12 @@ const SEED = {
     { id: "s2", handle: "DarkWebInformer", name: "Dark Web Informer", sample: true,
       text: "[Sample 示範] Data breach / leak alert placeholder — IOC and dark web market updates from @DarkWebInformer will appear here.",
       url: "https://x.com/DarkWebInformer", created_at: "2026-07-10T21:05:00Z", tags: ["breach", "market"] },
-    { id: "s3", handle: "jms_dot_py", name: "Justin Seitz", sample: true,
-      text: "[Sample 示範] Tor hidden service report placeholder — new onion service discoveries from @jms_dot_py will appear here.",
-      url: "https://x.com/jms_dot_py", created_at: "2026-07-10T19:40:00Z", tags: ["other"] },
     { id: "s4", handle: "campuscodi", name: "Catalin Cimpanu", sample: true,
       text: "[Sample 示範] Security journalism placeholder — dark web leak and ransomware reporting from @campuscodi will appear here.",
       url: "https://x.com/campuscodi", created_at: "2026-07-10T18:20:00Z", tags: ["breach"] },
     { id: "s5", handle: "GossiTheDog", name: "Kevin Beaumont", sample: true,
       text: "[Sample 示範] Early warning placeholder — vulnerability and exploitation alerts from @GossiTheDog will appear here. CVE-0000-00000",
       url: "https://x.com/GossiTheDog", created_at: "2026-07-10T16:55:00Z", tags: ["vuln"] },
-    { id: "s6", handle: "briankrebs", name: "Brian Krebs", sample: true,
-      text: "[Sample 示範] Investigative reporting placeholder — dark web crime coverage from @briankrebs will appear here.",
-      url: "https://x.com/briankrebs", created_at: "2026-07-10T15:30:00Z", tags: ["market"] },
     { id: "s7", handle: "vxunderground", name: "vx-underground", sample: true,
       text: "[Sample 示範] Malware research placeholder — sample analysis and underground forum notes from @vxunderground will appear here.",
       url: "https://x.com/vxunderground", created_at: "2026-07-10T14:00:00Z", tags: ["malware"] },
