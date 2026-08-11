@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="DARKWATCH monthly human-evaluation labelling workbench.">
+<title>DARK//WATCH — 人工標註 / Labelling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap"></noscript>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">DARK<span class="slash">//</span>WATCH<span class="cursor">_</span></a>
+  <div class="topbar-right">
+    <a class="tab" href="metrics.html" id="back-link"></a>
+    <button class="theme-toggle" id="label-theme" type="button"></button>
+    <div class="lang-switch" role="group" aria-label="Language / 語言">
+      <button id="label-zh" aria-pressed="true">中文</button>
+      <button id="label-en" aria-pressed="false">English</button>
+    </div>
+  </div>
+</header>
+
+<main class="label-page">
+  <div class="section-heading">
+    <h1 id="label-title"></h1>
+    <p id="label-intro"></p>
+  </div>
+
+  <div class="label-status" id="label-status">
+    <div class="label-progress"><div class="label-progress-fill" id="progress-fill"></div></div>
+    <p class="label-progress-text" id="progress-text"></p>
+    <div class="tool-row">
+      <button class="tool-button" id="download-json" type="button"></button>
+      <button class="tool-button" id="copy-json" type="button"></button>
+      <button class="tool-button" id="reset-labels" type="button"></button>
+    </div>
+    <p class="label-hint" id="submit-hint"></p>
+  </div>
+
+  <div id="label-list"></div>
+  <p class="label-empty" id="label-empty" hidden></p>
+</main>
+
+<footer>
+  <p class="foot-line"><span class="dot-red">●</span> DARK//WATCH — <span id="foot-note"></span></p>
+</footer>
+
+<script src="assets/label.js"></script>
+</body>
+</html>
