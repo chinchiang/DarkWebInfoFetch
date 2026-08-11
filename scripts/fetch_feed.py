@@ -268,6 +268,15 @@ def junk_reason(post, now=None):
     return None
 
 
+# XML 1.0 forbids most control characters; one in a post would make the
+# generated feed.xml unparseable for every subscriber.
+CONTROL_RX = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
+
+
+def clean_text(text):
+    return CONTROL_RX.sub(" ", text or "")
+
+
 def is_junk(post, now=None):
     return junk_reason(post, now) is not None
 
@@ -297,10 +306,30 @@ def log(msg):
     print(msg, file=sys.stderr)
 
 
+# Upstream mirrors are untrusted: cap how much we will read so a hostile
+# or broken instance cannot exhaust the runner's memory.
+MAX_RESPONSE_BYTES = 8 * 1024 * 1024
+
+
 def http_get(url, headers=None, timeout=25):
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, **(headers or {})})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.status, resp.read()
+        status = resp.status
+        body = resp.read(MAX_RESPONSE_BYTES + 1)
+    if len(body) > MAX_RESPONSE_BYTES:
+        raise ValueError(f"response exceeds {MAX_RESPONSE_BYTES} bytes: {url}")
+    return status, body
+
+
+# xml.etree expands internal entities, so a mirror could serve a "billion
+# laughs" document. No legitimate RSS feed needs a DOCTYPE declaration.
+DOCTYPE_RX = re.compile(rb"<!DOCTYPE", re.I)
+
+
+def parse_xml(xml_bytes):
+    if DOCTYPE_RX.search(xml_bytes[:4096]):
+        raise ValueError("refusing XML with a DOCTYPE declaration")
+    return ET.fromstring(xml_bytes)
 
 
 def classify(text):
@@ -360,7 +389,7 @@ def fetch_via_x_api(token):
                 "id": tweet["id"],
                 "handle": handle,
                 "name": user.get("name", handle),
-                "text": text,
+                "text": clean_text(text),
                 "url": f"https://x.com/{handle}/status/{tweet['id']}",
                 "created_at": tweet.get("created_at", ""),
                 "tags": classify(text),
@@ -376,7 +405,7 @@ def fetch_via_x_api(token):
 
 def parse_rss(xml_bytes, handle):
     posts = []
-    root = ET.fromstring(xml_bytes)
+    root = parse_xml(xml_bytes)
     for item in root.iter("item"):
         link = (item.findtext("link") or "").strip()
         title = unescape((item.findtext("title") or "").strip())
@@ -396,7 +425,7 @@ def parse_rss(xml_bytes, handle):
             "id": tweet_id,
             "handle": handle,
             "name": handle,
-            "text": title,
+            "text": clean_text(title),
             "url": f"https://x.com/{handle}/status/{tweet_id}",
             "created_at": created,
             "tags": classify(title),
@@ -410,7 +439,7 @@ HTML_TAG = re.compile(r"<[^>]+>")
 
 def parse_mastodon_rss(xml_bytes, handle):
     posts = []
-    root = ET.fromstring(xml_bytes)
+    root = parse_xml(xml_bytes)
     for item in root.iter("item"):
         link = (item.findtext("link") or "").strip()
         desc = unescape(item.findtext("description") or "")
@@ -427,7 +456,7 @@ def parse_mastodon_rss(xml_bytes, handle):
             "id": f"md-{match.group(1)}" if match else link,
             "handle": handle,
             "name": handle,
-            "text": text,
+            "text": clean_text(text),
             "url": link,
             "created_at": created,
             "tags": classify(text),
@@ -682,10 +711,13 @@ def write_rss(feed):
     for post in priority[:100]:
         item = ET.SubElement(channel, "item")
         tier = post.get("tier", "high").upper()
-        ET.SubElement(item, "title").text = f"[{tier}] @{post.get('handle')} — {(post.get('text') or '')[:120]}"
-        ET.SubElement(item, "link").text = post.get("url") or "https://chinchiang.github.io/DarkWebInfoFetch/"
+        ET.SubElement(item, "title").text = clean_text(f"[{tier}] @{post.get('handle')} — {(post.get('text') or '')[:120]}")
+        link = post.get("url") or ""
+        ET.SubElement(item, "link").text = (
+            link if link.startswith(("http://", "https://"))
+            else "https://chinchiang.github.io/DarkWebInfoFetch/")
         ET.SubElement(item, "guid", {"isPermaLink": "false"}).text = post_key(post)
-        ET.SubElement(item, "description").text = post.get("text") or ""
+        ET.SubElement(item, "description").text = clean_text(post.get("text"))
         created = parse_iso(post.get("created_at"))
         if created:
             ET.SubElement(item, "pubDate").text = format_datetime(created, usegmt=True)
