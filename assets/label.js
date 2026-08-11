@@ -1,0 +1,266 @@
+"use strict";
+
+/* Labelling workbench for the monthly human evaluation.
+   Loads data/evaluation-sample.json, keeps answers in localStorage so a
+   session can be interrupted, and exports the sample file with the
+   `human` blocks filled in for committing back to the repository. */
+
+document.querySelectorAll('link[rel="preload"][as="style"]').forEach(link => {
+  link.rel = "stylesheet";
+});
+
+const $ = id => document.getElementById(id);
+const STORE_PREFIX = "dw-labels:";
+
+const I18N = {
+  zh: {
+    title: "人工標註工作台",
+    intro: "每月從情資流分層抽出的樣本。逐則回答三個問題,系統會即時算出規則的準確率。答案存在本機瀏覽器,可隨時關閉再回來繼續。",
+    back: "← 評鑑趨勢",
+    progress: (done, total) => `已標註 ${done} / ${total} 則`,
+    download: "⬇ 下載標註結果",
+    copy: "複製 JSON",
+    copied: "已複製",
+    reset: "清除本機標註",
+    resetConfirm: "確定清除這個月的所有本機標註?",
+    hint: "完成後下載或複製 JSON,覆蓋 repo 的 data/evaluation-sample.json 並提交,月度評分就會自動重算。",
+    qShow: "這則該出現在情資流嗎?",
+    qPin: "這則值得列為「極重要」置頂嗎?",
+    qAlert: "這則是真正與該國相關的威脅事件嗎?",
+    yes: "是", no: "否", skip: "未答",
+    predicted: "系統判定",
+    stratum: "抽樣層",
+    agree: "一致", disagree: "不一致",
+    notes: "備註(選填)",
+    empty: "找不到評鑑樣本 — 每月 1 日排程會自動產生。",
+    foot: "人工標註是規則系統唯一可靠的 ground truth",
+    strata: { critical: "極重要", country_alert: "國別警示", high: "高優先", noise: "噪音", normal: "一般" },
+    tiers: { critical: "極重要", high: "高優先", normal: "一般", noise: "噪音" },
+  },
+  en: {
+    title: "Human labelling workbench",
+    intro: "A stratified monthly sample from the feed. Answer three questions per post and the rules' accuracy is computed from your answers. Answers are stored in this browser, so you can stop and come back.",
+    back: "← Evaluation",
+    progress: (done, total) => `${done} / ${total} labelled`,
+    download: "⬇ Download labels",
+    copy: "Copy JSON",
+    copied: "Copied",
+    reset: "Clear local labels",
+    resetConfirm: "Clear all local labels for this period?",
+    hint: "When you are done, download or copy the JSON, replace data/evaluation-sample.json in the repo and commit — the monthly score recomputes automatically.",
+    qShow: "Should this post appear in the feed?",
+    qPin: "Does this deserve CRITICAL pinning?",
+    qAlert: "Is this a genuine country-related threat event?",
+    yes: "Yes", no: "No", skip: "Unanswered",
+    predicted: "Rules said",
+    stratum: "Stratum",
+    agree: "agrees", disagree: "disagrees",
+    notes: "Notes (optional)",
+    empty: "No evaluation sample found — the monthly job creates one on the 1st.",
+    foot: "human labels are the only reliable ground truth for a rule system",
+    strata: { critical: "critical", country_alert: "country alert", high: "high", noise: "noise", normal: "normal" },
+    tiers: { critical: "CRITICAL", high: "HIGH", normal: "normal", noise: "noise" },
+  },
+};
+
+const state = {
+  lang: localStorage.getItem("dw-lang") === "en" ? "en" : "zh",
+  sample: null,
+  answers: {},
+};
+const t = () => I18N[state.lang];
+
+function escapeHtml(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+const storeKey = () => STORE_PREFIX + (state.sample?.period || "unknown");
+
+function loadAnswers() {
+  try {
+    state.answers = JSON.parse(localStorage.getItem(storeKey()) || "{}");
+  } catch (e) { state.answers = {}; }
+}
+function saveAnswers() {
+  try { localStorage.setItem(storeKey(), JSON.stringify(state.answers)); } catch (e) { /* quota */ }
+}
+
+const FIELDS = [
+  { key: "should_show", question: "qShow", predicted: "show" },
+  { key: "should_pin", question: "qPin", predicted: "pin" },
+  { key: "should_taiwan_alert", question: "qAlert", predicted: "taiwan_alert" },
+];
+
+function answered(key) {
+  const a = state.answers[key] || {};
+  return FIELDS.every(f => typeof a[f.key] === "boolean");
+}
+
+function renderStatic() {
+  const L = t();
+  document.documentElement.lang = state.lang === "zh" ? "zh-Hant" : "en";
+  document.title = `DARK//WATCH — ${L.title}`;
+  $("label-title").textContent = L.title;
+  $("label-intro").textContent = L.intro;
+  $("back-link").textContent = L.back;
+  $("download-json").textContent = L.download;
+  $("copy-json").textContent = L.copy;
+  $("reset-labels").textContent = L.reset;
+  $("submit-hint").textContent = L.hint;
+  $("foot-note").textContent = L.foot;
+  $("label-zh").setAttribute("aria-pressed", String(state.lang === "zh"));
+  $("label-en").setAttribute("aria-pressed", String(state.lang === "en"));
+}
+
+function renderProgress() {
+  const L = t();
+  const items = state.sample?.items || [];
+  const done = items.filter(i => answered(i.post_key)).length;
+  $("progress-text").textContent = L.progress(done, items.length);
+  $("progress-fill").style.width = items.length ? `${(done / items.length) * 100}%` : "0%";
+}
+
+function renderItems() {
+  const L = t();
+  const items = state.sample?.items || [];
+  $("label-list").innerHTML = items.map((item, index) => {
+    const answer = state.answers[item.post_key] || {};
+    const pred = item.prediction || {};
+    const questions = FIELDS.map(field => {
+      const value = answer[field.key];
+      const predicted = Boolean(pred[field.predicted]);
+      const mark = typeof value === "boolean"
+        ? `<span class="label-verdict ${value === predicted ? "ok" : "bad"}">${escapeHtml(value === predicted ? L.agree : L.disagree)}</span>`
+        : "";
+      return `<div class="label-q">
+        <span class="label-q-text">${escapeHtml(L[field.question])}</span>
+        <span class="label-choice">
+          <button type="button" class="label-btn${value === true ? " on-yes" : ""}" data-key="${escapeHtml(item.post_key)}" data-field="${field.key}" data-value="1">${escapeHtml(L.yes)}</button>
+          <button type="button" class="label-btn${value === false ? " on-no" : ""}" data-key="${escapeHtml(item.post_key)}" data-field="${field.key}" data-value="0">${escapeHtml(L.no)}</button>
+        </span>
+        <span class="label-pred">${escapeHtml(L.predicted)}: <b>${escapeHtml(predicted ? L.yes : L.no)}</b> ${mark}</span>
+      </div>`;
+    }).join("");
+    const tier = L.tiers[pred.tier] || pred.tier || "—";
+    const stratum = L.strata[item.stratum] || item.stratum || "—";
+    return `<article class="label-card${answered(item.post_key) ? " done" : ""}">
+      <div class="label-head">
+        <span class="label-index">#${index + 1}</span>
+        <span class="label-handle">@${escapeHtml(item.handle)}</span>
+        <span class="label-meta">${escapeHtml(L.stratum)}: ${escapeHtml(stratum)} · ${escapeHtml(tier)} · score ${escapeHtml(String(pred.score ?? "—"))}</span>
+      </div>
+      <p class="label-text">${escapeHtml(item.text || "")}</p>
+      ${questions}
+      <input class="label-notes" type="text" maxlength="200" placeholder="${escapeHtml(L.notes)}"
+             data-notes="${escapeHtml(item.post_key)}" value="${escapeHtml(answer.notes || "")}">
+    </article>`;
+  }).join("");
+}
+
+function renderAll() {
+  renderStatic();
+  renderProgress();
+  renderItems();
+}
+
+function exportSample() {
+  const out = JSON.parse(JSON.stringify(state.sample));
+  out.items.forEach(item => {
+    const answer = state.answers[item.post_key] || {};
+    item.human = {
+      should_show: typeof answer.should_show === "boolean" ? answer.should_show : null,
+      should_pin: typeof answer.should_pin === "boolean" ? answer.should_pin : null,
+      should_taiwan_alert: typeof answer.should_taiwan_alert === "boolean" ? answer.should_taiwan_alert : null,
+      notes: answer.notes || "",
+    };
+  });
+  return JSON.stringify(out, null, 2) + "\n";
+}
+
+document.addEventListener("click", ev => {
+  const btn = ev.target.closest(".label-btn");
+  if (btn) {
+    const { key, field, value } = btn.dataset;
+    const answer = state.answers[key] || (state.answers[key] = {});
+    const next = value === "1";
+    answer[field] = answer[field] === next ? undefined : next;
+    if (answer[field] === undefined) delete answer[field];
+    saveAnswers();
+    renderProgress();
+    renderItems();
+    return;
+  }
+  if (ev.target.id === "download-json") {
+    const blob = new Blob([exportSample()], { type: "application/json" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "evaluation-sample.json";
+    link.click();
+    URL.revokeObjectURL(link.href);
+    return;
+  }
+  if (ev.target.id === "copy-json") {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(exportSample()).then(() => {
+        const button = $("copy-json");
+        button.textContent = t().copied;
+        setTimeout(() => { button.textContent = t().copy; }, 1200);
+      }).catch(() => {});
+    }
+    return;
+  }
+  if (ev.target.id === "reset-labels") {
+    if (window.confirm(t().resetConfirm)) {
+      state.answers = {};
+      saveAnswers();
+      renderProgress();
+      renderItems();
+    }
+    return;
+  }
+  if (ev.target.id === "label-zh" || ev.target.id === "label-en") {
+    state.lang = ev.target.id === "label-en" ? "en" : "zh";
+    localStorage.setItem("dw-lang", state.lang);
+    renderAll();
+  }
+});
+
+document.addEventListener("input", ev => {
+  const key = ev.target.dataset?.notes;
+  if (!key) return;
+  const answer = state.answers[key] || (state.answers[key] = {});
+  answer.notes = ev.target.value;
+  saveAnswers();
+});
+
+$("label-theme").addEventListener("click", () => {
+  const dark = document.documentElement.dataset.theme === "dark";
+  document.documentElement.dataset.theme = dark ? "light" : "dark";
+  localStorage.setItem("dw-theme", dark ? "light" : "dark");
+});
+if (localStorage.getItem("dw-theme") === "dark") document.documentElement.dataset.theme = "dark";
+$("label-theme").textContent = "◐";
+
+fetch("data/evaluation-sample.json", { cache: "no-store" })
+  .then(r => (r.ok ? r.json() : Promise.reject(new Error("no sample"))))
+  .then(sample => {
+    state.sample = sample;
+    loadAnswers();
+    // seed from any labels already committed to the repository
+    (sample.items || []).forEach(item => {
+      const human = item.human || {};
+      const local = state.answers[item.post_key] || (state.answers[item.post_key] = {});
+      FIELDS.forEach(f => {
+        if (typeof local[f.key] !== "boolean" && typeof human[f.key] === "boolean") local[f.key] = human[f.key];
+      });
+      if (!local.notes && human.notes) local.notes = human.notes;
+    });
+    renderAll();
+  })
+  .catch(() => {
+    renderStatic();
+    $("label-status").hidden = true;
+    $("label-empty").hidden = false;
+    $("label-empty").textContent = t().empty;
+  });

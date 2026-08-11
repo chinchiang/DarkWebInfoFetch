@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: darkwatch-data-writes
@@ -29,10 +30,30 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/evaluation-sample.json data/evaluation-results.json
+          git add data/evaluation-sample.json data/evaluation-results.json data/evaluation-corpus.json
           if git diff --cached --quiet; then
             echo "Evaluation sample already exists for this month."
           else
             git commit -m "chore: prepare monthly evaluation sample"
             git push
+            echo "created=true" >> "$GITHUB_OUTPUT"
           fi
+        id: commit
+
+      # A sample nobody labels measures nothing, so ask for the labels.
+      - name: Open labelling reminder
+        if: steps.commit.outputs.created == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PERIOD: ${{ github.run_started_at }}
+        run: |
+          gh issue create \
+            --title "Label the $(date -u +%Y-%m) evaluation sample" \
+            --body "A fresh stratified 30-post sample is ready.
+
+          Open the labelling workbench: https://chinchiang.github.io/DarkWebInfoFetch/label.html
+
+          Answer three questions per post (roughly 20 minutes), then download the JSON, replace \\`data/evaluation-sample.json\\` and commit. Scores and the permanent corpus recompute automatically.
+
+          Without labels, precision and recall stay null and rule changes cannot be judged." \
+            --label evaluation || echo "issue creation skipped"
