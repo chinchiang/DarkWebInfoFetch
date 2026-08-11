@@ -1,4 +1,7 @@
+import pathlib
+import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
 from scripts import fetch_feed as feed
@@ -159,6 +162,41 @@ class IocTests(unittest.TestCase):
 
     def test_filename_is_not_a_domain(self):
         self.assertNotIn("clients.jsonl", feed.extract_iocs("See clients.jsonl")['domains'])
+
+
+class HostileUpstreamTests(unittest.TestCase):
+    """A tracked account or mirror is untrusted input, not a trusted peer."""
+
+    def test_doctype_is_refused(self):
+        bomb = (b'<?xml version="1.0"?><!DOCTYPE lolz [<!ENTITY lol "lol">]>'
+                b'<rss><channel><item><title>&lol;</title>'
+                b'<link>https://x.com/a/status/1</link></item></channel></rss>')
+        with self.assertRaises(ValueError):
+            feed.parse_rss(bomb, "acct")
+
+    def test_ordinary_rss_still_parses(self):
+        ok = (b'<rss><channel><item><title>ransomware victim database leaked</title>'
+              b'<link>https://x.com/a/status/9</link>'
+              b'<pubDate>Mon, 10 Aug 2026 00:00:00 GMT</pubDate></item></channel></rss>')
+        self.assertEqual(len(feed.parse_rss(ok, "acct")), 1)
+
+    def test_control_characters_are_stripped(self):
+        self.assertEqual(feed.clean_text("a\x0bb\x08c"), "a b c")
+
+    def test_rss_output_stays_well_formed_and_drops_bad_schemes(self):
+        payload = {"generated_at": "2026-08-10T00:00:00Z", "posts": [{
+            "id": "1", "handle": "acct", "text": "bad\x0bchar leaked database",
+            "url": "javascript:alert(1)", "created_at": "2026-08-10T00:00:00Z",
+            "tier": "critical"}]}
+        original = feed.RSS_FILE
+        with tempfile.TemporaryDirectory() as tmp:
+            feed.RSS_FILE = pathlib.Path(tmp) / "feed.xml"
+            try:
+                feed.write_rss(payload)
+                root = ET.fromstring(feed.RSS_FILE.read_bytes())
+            finally:
+                feed.RSS_FILE = original
+        self.assertFalse(root.find(".//item/link").text.startswith("javascript:"))
 
 
 if __name__ == "__main__":

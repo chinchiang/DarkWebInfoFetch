@@ -966,6 +966,12 @@ function tickClock() {
 
 /* hero artwork: the original illustration at assets/mascot.png; the
    panel stays hidden until the file exists so no placeholder shows */
+/* CSP forbids inline event handlers, so the preloaded font stylesheet is
+   promoted here instead of from an onload attribute in the markup */
+document.querySelectorAll('link[rel="preload"][as="style"]').forEach(link => {
+  link.rel = "stylesheet";
+});
+
 const heroArt = $("hero-art");
 if (heroArt) {
   heroArt.hidden = true;

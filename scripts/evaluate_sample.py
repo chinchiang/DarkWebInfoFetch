@@ -3,6 +3,7 @@
 
 import argparse
 import json
+import sys
 import random
 from datetime import datetime, timezone
 from pathlib import Path
@@ -11,6 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FEED_FILE = ROOT / "data" / "feed.json"
 SAMPLE_FILE = ROOT / "data" / "evaluation-sample.json"
 RESULT_FILE = ROOT / "data" / "evaluation-results.json"
+CORPUS_FILE = ROOT / "data" / "evaluation-corpus.json"
 
 
 def now_iso():
@@ -24,6 +26,43 @@ def load_json(path, default=None):
         return default if default is not None else {}
 
 
+
+# A simple random sample cannot measure rare classes: with country alerts
+# at ~0.3% of the feed, 90% of 30-post samples contain zero positives, so
+# alert precision/recall would never be computable. Sample each decision
+# stratum instead, and record the weights so estimates stay interpretable.
+STRATA = [
+    ("critical", lambda p: p.get("tier") == "critical"),
+    ("country_alert", lambda p: bool(p.get("countries"))),
+    ("high", lambda p: p.get("tier") == "high"),
+    ("noise", lambda p: p.get("tier") == "noise"),
+    ("normal", lambda p: p.get("tier") == "normal"),
+]
+
+
+def stratified_sample(posts, sample_size, rng):
+    """Take an even slice of each stratum, then top up at random."""
+    per_stratum = max(1, sample_size // len(STRATA))
+    picked, seen = [], set()
+    for _name, predicate in STRATA:
+        pool = [p for p in posts if predicate(p) and id(p) not in seen]
+        for post in rng.sample(pool, min(per_stratum, len(pool))):
+            picked.append(post)
+            seen.add(id(post))
+    remainder = [p for p in posts if id(p) not in seen]
+    if len(picked) < sample_size and remainder:
+        picked.extend(rng.sample(remainder, min(sample_size - len(picked), len(remainder))))
+    rng.shuffle(picked)
+    return picked[:sample_size]
+
+
+def stratum_of(post):
+    for name, predicate in STRATA:
+        if predicate(post):
+            return name
+    return "normal"
+
+
 def generate(period=None, force=False, sample_size=30):
     feed = load_json(FEED_FILE)
     posts = [p for p in feed.get("posts", []) if not p.get("sample")]
@@ -35,13 +74,13 @@ def generate(period=None, force=False, sample_size=30):
         print(f"Sample {period} already exists; keeping human labels.")
         return existing
     rng = random.Random(f"darkwatch:{period}:{feed.get('rules_version', 'legacy')}")
-    selected = rng.sample(posts, min(sample_size, len(posts)))
+    selected = stratified_sample(posts, sample_size, rng)
     sample = {
         "schema_version": 1,
         "period": period,
         "generated_at": now_iso(),
         "rules_version": feed.get("rules_version", "legacy"),
-        "sample_method": "deterministic simple random sample",
+        "sample_method": "deterministic stratified sample (critical/country_alert/high/noise/normal)",
         "population_size": len(posts),
         "sample_size": len(selected),
         "label_instructions": {
@@ -54,6 +93,7 @@ def generate(period=None, force=False, sample_size=30):
     for post in selected:
         sample["items"].append({
             "post_key": f"{post.get('handle', '').lower()}:{post.get('id', '')}",
+            "stratum": stratum_of(post),
             "handle": post.get("handle"),
             "created_at": post.get("created_at"),
             "text": post.get("text"),
@@ -100,9 +140,66 @@ def task_metrics(items, human_field, prediction_field):
     }
 
 
+def merge_corpus(sample):
+    """Labels are expensive, so they are never thrown away: each month's
+    labelled items are folded into a permanent corpus that every future
+    rule change is re-scored against."""
+    corpus = load_json(CORPUS_FILE, {"schema_version": 1, "items": []})
+    by_key = {item["post_key"]: item for item in corpus.get("items", [])}
+    for item in sample.get("items", []):
+        human = item.get("human", {})
+        if not any(isinstance(human.get(f), bool) for f in
+                   ("should_show", "should_pin", "should_taiwan_alert")):
+            continue  # unlabelled, nothing to keep yet
+        record = by_key.setdefault(item["post_key"], {
+            "post_key": item["post_key"], "handle": item.get("handle"),
+            "text": item.get("text"), "first_seen_period": sample.get("period"),
+        })
+        record["human"] = human
+        record["stratum"] = item.get("stratum")
+        record["labelled_period"] = sample.get("period")
+    corpus["items"] = sorted(by_key.values(), key=lambda r: r["post_key"])
+    corpus["updated_at"] = now_iso()
+    corpus["size"] = len(corpus["items"])
+    CORPUS_FILE.write_text(json.dumps(corpus, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return corpus
+
+
+def predict_now(text):
+    """Predictions are recomputed from the rules as they stand today, so a
+    rule change is graded immediately instead of a month later."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import fetch_feed as rules
+    score_value = rules.score_post(text)
+    critical = rules.is_critical(text)
+    tier = rules.tier_for_score(score_value, critical)
+    countries = rules.classify_countries(text, score_value)
+    return {
+        "show": tier != "noise",
+        "pin": tier == "critical",
+        "taiwan_alert": "taiwan" in countries,
+        "tier": tier, "score": score_value,
+    }
+
+
+def score_corpus():
+    corpus = load_json(CORPUS_FILE, {"items": []})
+    items = [{"human": r.get("human", {}), "prediction": predict_now(r.get("text") or "")}
+             for r in corpus.get("items", [])]
+    if not items:
+        return None
+    return {
+        "corpus_size": len(items),
+        "visibility": task_metrics(items, "should_show", "show"),
+        "priority": task_metrics(items, "should_pin", "pin"),
+        "taiwan_alert": task_metrics(items, "should_taiwan_alert", "taiwan_alert"),
+    }
+
+
 def score():
     sample = load_json(SAMPLE_FILE)
     items = sample.get("items", [])
+    corpus = merge_corpus(sample)
     full_labels = sum(1 for item in items if all(isinstance(item.get("human", {}).get(field), bool)
                       for field in ("should_show", "should_pin", "should_taiwan_alert")))
     results = {
@@ -118,6 +215,8 @@ def score():
             "priority": task_metrics(items, "should_pin", "pin"),
             "taiwan_alert": task_metrics(items, "should_taiwan_alert", "taiwan_alert"),
         },
+        "corpus": score_corpus(),
+        "corpus_size": corpus.get("size", 0),
     }
     RESULT_FILE.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Scored {full_labels}/{len(items)} fully labeled samples.")
