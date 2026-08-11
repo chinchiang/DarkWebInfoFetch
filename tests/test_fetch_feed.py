@@ -199,5 +199,31 @@ class HostileUpstreamTests(unittest.TestCase):
         self.assertFalse(root.find(".//item/link").text.startswith("javascript:"))
 
 
+class LabelledSampleRegressions(unittest.TestCase):
+    """Each case is a disagreement the August human labelling found."""
+
+    def test_mention_lists_are_not_intel(self):
+        # handles contain "malware"/"underground" without being about them
+        self.assertEqual(feed.score_post("R to @x: @vxremalware @vxunderground @0xToxin"), 0)
+
+    def test_thousand_and_spelled_out_units_reach_critical(self):
+        self.assertTrue(feed.is_critical("Paris DB leak exposes 320K resident records for sale"))
+        self.assertTrue(feed.is_critical("dumping over 250 terabytes from the contractor"))
+
+    def test_sold_access_and_active_exploitation_reach_critical(self):
+        self.assertTrue(feed.is_critical("A threat actor is offering persistent access to a government ecosystem"))
+        self.assertTrue(feed.is_critical("A critical vulnerability is being actively exploited, update now"))
+
+    def test_hunting_guidance_and_crypto_theft_are_visible(self):
+        self.assertGreater(feed.score_post(
+            "Check your N-central server for traffic to Cloudflare Tunnels, persistence after patching"), 0)
+        self.assertGreater(feed.score_post(
+            "customers were told their cryptocurrency may have been stolen"), 0)
+
+    def test_contentless_marketing_is_noise_but_advisories_survive(self):
+        self.assertEqual(feed.score_post("Join our upcoming live session. Grab your spot! #ThreatVision"), 0)
+        self.assertGreater(feed.score_post("【軟硬體漏洞資訊】Apple 緊急修復 2 個 0-day 漏洞 訂閱電子報"), 0)
+
+
 if __name__ == "__main__":
     unittest.main()

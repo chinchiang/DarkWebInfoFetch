@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data" / "feed.json"
 METRICS_FILE = ROOT / "data" / "metrics.jsonl"
 RSS_FILE = ROOT / "feed.xml"
-RULES_VERSION = "2026-08-10.5"
+RULES_VERSION = "2026-08-11.1"
 SCHEMA_VERSION = 2
 
 # Dark-web-focused roster only. category: core = 高度推薦(暗網專門),
@@ -94,7 +94,9 @@ SIGNAL_RULES = [
                    r"勒索|外洩|洩漏|竊取|受害者|暗網|零時差|資料庫.{0,6}(販售|出售|外流)", re.I)),
     (2, re.compile(r"exploit|malware|stealer|botnet|breach|leak(ed|s|age)?\b|dark ?web|darknet|threat actor|"
                    r"credential|infostealer|compromis|defac|drain(ed|ing)?\b|"
-                   r"crypto.{0,15}(theft|stolen|heist)|for sale|selling access|intrusion|data (sold|dump)|"
+                   r"crypto\w*.{0,30}(theft|stolen|heist)|for sale|selling access|intrusion|data (sold|dump)|"
+                   r"persistence|indicators? of compromise|actively exploited|"
+                   r"funds .{0,20}stolen|may have been stolen|"
                    r"漏洞|惡意程式|惡意軟體|駭侵|入侵|攻擊|木馬|挖礦|殭屍網路|後門|竊密", re.I)),
     (1, re.compile(r"vulnerab|phishing|hack(ed|er|ing)|securit|infosec|\bapt\b|threat intel|patch(es|ed)?\b|"
                    r"backdoor|\btor\b|osint|\bddos\b|c2\b|attack|breached|forum post|underground|"
@@ -107,6 +109,14 @@ CRITICAL_RULES = [
     re.compile(r"claims?\s+\d+\s+victims?|added\s+to\s+(the\s+)?(leak|victim)|listed\s+on\s+.{0,25}leak site", re.I),
     re.compile(r"(database|records?|accounts?|credentials?)\s+(allegedly\s+)?(for sale|on sale|being sold|leaked|exposed)", re.I),
     re.compile(r"\b\d{2,3}(\.\d+)?\s*(m|million|gb|tb)\b.{0,40}(records?|users?|customers?|rows|data)", re.I),
+    # 320K records / 250 terabytes dumped -- units the numeric rule missed
+    re.compile(r"\b\d{1,4}(\.\d+)?\s*(k|thousand|million|billion|gigabytes?|terabytes?)\b.{0,40}"
+               r"(records?|users?|customers?|rows|data|files?|databases?)", re.I),
+    re.compile(r"(dump(ed|ing)?|exfiltrat\w*)\s+(over\s+)?\d[\d,.]*\s*(gb|tb|gigabytes?|terabytes?)", re.I),
+    # persistent/admin access to a named target being sold is a live compromise
+    re.compile(r"(offering|selling|sells?|claims?)\s+(persistent\s+|admin\w*\s+|initial\s+)?access\s+to", re.I),
+    # an advisory about a flaw already under attack is act-today material
+    re.compile(r"(actively (being )?exploited|exploited in the wild|under active (attack|exploitation))", re.I),
     re.compile(r"(資料庫|個資|筆資料|帳號).{0,12}(外洩|洩漏|販售|出售|外流)", re.I),
     re.compile(r"(?:聲稱|宣稱).{0,30}(?:受害者|外洩|洩漏|販售|出售)", re.I),
     re.compile(r"\d+(?:\.\d+)?\s*(?:萬|億|百萬|千萬)\s*(?:筆|名|個)?.{0,20}(?:資料|紀錄|記錄|帳號|用戶|客戶).{0,20}(?:外洩|洩漏|販售|出售|外流)", re.I),
@@ -123,7 +133,9 @@ MARKETING_RX = re.compile(
     r"submit now|register start|registration (?:for .{0,40})?(?:is )?(?:open|opens|now)|"
     r"event registration|participation fee|countdown|don't miss|"
     r"join .{0,30}session|meet teamt5|exhibiting|visit (us|our booth)|we're curious|"
-    r"our latest (podcast|blog)|thank you|see you at|hear from the front lines", re.I)
+    r"our latest (podcast|blog)|thank you|see you at|hear from the front lines|"
+    r"grab your spot|live session|upcoming (live |web)?session|save your seat|"
+    r"our (latest|new) (podcast|episode|report)|listen (now|here)|read more at", re.I)
 
 
 def is_critical(text):
@@ -134,11 +146,26 @@ def is_critical(text):
     return any(rx.search(text) for rx in CRITICAL_RULES)
 
 
+MENTION_RX = re.compile(r"@\w+")
+URL_RX = re.compile(r"https?://\S+")
+
+
+def scoreable_text(text):
+    """Handles and URLs carry words like "malware" or "underground"
+    without being about them, so they are removed before scoring."""
+    return URL_RX.sub(" ", MENTION_RX.sub(" ", text or ""))
+
+
 def score_post(text):
     """Signal strength 0-6. Marketing prose is capped so it stays
     visible but never outranks real reporting."""
+    text = scoreable_text(text)
     score = sum(w for w, rx in SIGNAL_RULES if rx.search(text))
     if MARKETING_RX.search(text):
+        # promo copy with no incident behind it is worth nothing to an
+        # analyst; keep it only when a strong signal is also present
+        if not any(rx.search(text) for rx in CRITICAL_RULES) and not SIGNAL_RULES[0][1].search(text):
+            return 0
         score = min(score, 2)
     return score
 
