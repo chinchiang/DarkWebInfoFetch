@@ -1,9 +1,9 @@
 {
  "schema_version": 2,
  "rules_version": "2026-08-10.5",
- "generated_at": "2026-08-10T21:09:17Z",
+ "generated_at": "2026-08-11T05:34:24Z",
  "source": "nitter",
- "new_count": 97,
+ "new_count": 78,
  "account_status": {
   "DailyDarkWeb": "ok",
   "DarkWebInformer": "ok",
@@ -27,7 +27,7 @@
   "GossiTheDog": 0,
   "GroupIB_TI": 0,
   "CTI_Alerts": 0,
-  "Bank_Security": 7,
+  "Bank_Security": 8,
   "vxunderground": 0,
   "Gi7w0rm": 0,
   "MonThreat": 0,
@@ -51,19 +51,51 @@
  },
  "posts": [
   {
-   "id": "2086916396080873582",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "‼️🇺🇸 An actor claims to be selling over 400 fresh FortiGate VPN accesses in the United States, each including SuperAdmin credentials and VPN connectivity.",
-   "url": "https://x.com/DarkWebInformer/status/2086916396080873582",
-   "created_at": "2026-08-10T20:43:36Z",
+   "id": "2086980922390245885",
+   "handle": "TeamT5_Official",
+   "name": "TeamT5_Official",
+   "text": "Connected semiconductor equipment can become an entry point for malware, vulnerability exploitation, and unauthorized access. #SEMI #E187 provides a #cybersecurity baseline covering OS security, network security, endpoint protection, and monitoring—but compliance is not a one-time check. Learn how equipment suppliers can build a repeatable process for asset inventory, gap assessment, remediation, and continuous risk tracking. 👉https://teamt5.org/en/posts/understanding-semi-e187-a-cybersecurity-standard-every-semiconductor-equipment-supplier-should-know/ #SEMIE187 #SemiconductorSecurity #TeamT5",
+   "url": "https://x.com/TeamT5_Official/status/2086980922390245885",
+   "created_at": "2026-08-11T01:00:00Z",
    "tags": [
-    "credential"
+    "malware",
+    "vuln",
+    "incident"
    ],
    "ingest_source": "nitter",
-   "score": 2,
+   "score": 3,
    "critical": false,
-   "tier": "normal",
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "teamt5.org"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "https://teamt5.org/en/posts/understanding-semi-e187-a-cybersecurity-standard-every-semiconductor-equipment-supplier-should-know/"
+    ]
+   },
+   "self_reply": false,
+   "text_zh": "連接的半導體設備可能成為惡意軟體、漏洞利用和未經授權的存取的入口點。 #SEMI #E187 提供了#cybersecurity 基線，涵蓋作業系統安全、網路安全、端點保護和監控，但合規性並不是一次性檢查。了解設備供應商如何建立可重複的資產庫存、差距評估、補救和持續風險追蹤流程。 👉https://teamt5.org/en/posts/understanding-semi-e187-a-cybersecurity-standard-every-semiconductor-equipment-supplier-should-know/ #SEMIE187 #SemiconductorSecurity #TeamT5",
+   "countries": []
+  },
+  {
+   "id": "md-117073706004444414",
+   "handle": "campuscodi",
+   "name": "campuscodi",
+   "text": "True... you can check by yourself by trying to find out who won the World Cup or going to Spain's football team page Nothing on the tourney. Nada",
+   "url": "https://mastodon.social/@campuscodi/117073706004444414",
+   "created_at": "2026-08-10T23:03:04Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "mastodon",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
    "iocs": {
     "cves": [],
     "onions": [],
@@ -73,18 +105,164 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "️🇺🇸 一名演員聲稱在美國銷售 400 多個新的 FortiGate VPN 訪問，每個訪問都包含超級管理員憑證和 VPN 連接。",
-   "countries": [
-    "usa"
-   ]
+   "text_zh": "確實...您可以通過嘗試找出誰贏得了世界杯來自行檢查，或者訪問西班牙足球隊頁面 錦標賽上沒有任何內容。納達",
+   "countries": []
   },
   {
-   "id": "2086911931504287981",
+   "id": "md-117073680968245399",
+   "handle": "campuscodi",
+   "name": "campuscodi",
+   "text": "Grokipedia Stopped Reviewing Edits in April. It Didn’t Tell Anyone. But don't worry.... DuckDuckGo will still rank its pages right below Wikipedia anyway https://www. lawfaremedia.org/article/groki pedia-stopped-reviewing-edits-in-april.-it-didn-t-tell-anyone",
+   "url": "https://mastodon.social/@campuscodi/117073680968245399",
+   "created_at": "2026-08-10T22:56:42Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "mastodon",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "lawfaremedia.org"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "https://www"
+    ]
+   },
+   "self_reply": false,
+   "text_zh": "Grokipedia 四月停止審查編輯內容。它沒有告訴任何人。但別擔心…無論如何，DuckDuckGo 仍會將其頁面排名在維基百科下方 https://www. lawfaremedia.org/article/groki pedia-stopped-reviewing-edits-in-4 月.-it-didn-t-tell-anyone",
+   "countries": []
+  },
+  {
+   "id": "md-117073595409348865",
+   "handle": "campuscodi",
+   "name": "campuscodi",
+   "text": "Microsoft to end MV2 extension support in Edge by the end of the year \"To put some numbers around the progress the ecosystem has made, there are only 58 MV2-based extensions in the Edge Add-on Store with any meaningful usage.\" https:// blogs.windows.com/msedgedev/20 26/08/07/moving-the-microsoft-edge-extensions-ecosystem-forward-with-manifest-version-3/",
+   "url": "https://mastodon.social/@campuscodi/117073595409348865",
+   "created_at": "2026-08-10T22:34:57Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "mastodon",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "blogs.windows.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "微軟將在今年年底終止 Edge 中對 MV2 擴展的支援「從生態系統所取得的進展來看，Edge 附加商店中只有 58 個基於 MV2 的擴展具有任何有意義的用途。」https://blogs.windows.com/msedgedev/20 26/08/07/moving-the-micro-soft-did-idions-ext-308/071",
+   "countries": []
+  },
+  {
+   "id": "md-117073528886276328",
+   "handle": "campuscodi",
+   "name": "campuscodi",
+   "text": "In a new public service announcement, the FBI has warned against storing nude pictures on cloud services, email, and other online sites Duuuuh!!! https://www. ic3.gov/PSA/2026/PSA260810",
+   "url": "https://mastodon.social/@campuscodi/117073528886276328",
+   "created_at": "2026-08-10T22:18:02Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "mastodon",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "ic3.gov"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "https://www"
+    ]
+   },
+   "self_reply": false,
+   "text_zh": "在一份新的公共服務公告中，聯邦調查局警告不要在雲端服務、電子郵件和其他線上網站上儲存裸照！ https://www. ic3.gov/PSA/2026/PSA260810",
+   "countries": []
+  },
+  {
+   "id": "md-117073505399697509",
+   "handle": "campuscodi",
+   "name": "campuscodi",
+   "text": "Croatia detained a suspected Serbian state-sponsored hacker. He allegedly breached the Croatian Interior Ministry, the Croatian Tax Administration, and the country's automobile, pension, and health insurance databases https:// balkaninsight.com/2026/08/07/s ecrecy-surrounds-croatias-arrest-of-alleged-serbian-state-linked-hacker/",
+   "url": "https://mastodon.social/@campuscodi/117073505399697509",
+   "created_at": "2026-08-10T22:12:03Z",
+   "tags": [
+    "breach",
+    "apt"
+   ],
+   "ingest_source": "mastodon",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "balkaninsight.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "克羅埃西亞拘留了一名涉嫌受塞爾維亞國家支持的駭客。據稱，他入侵了克羅埃西亞內政部、克羅埃西亞稅務局以及該國的汽車、退休金和健康保險資料庫 https://balkaninsight.com/2026/08/07/s ecrecy-surrounds-croatias-arrest-of-alleged-serbian-state-linked-hacker/",
+   "countries": []
+  },
+  {
+   "id": "2086934555550790097",
    "handle": "DarkWebInformer",
    "name": "DarkWebInformer",
-   "text": "tier1[.]life forum video",
-   "url": "https://x.com/DarkWebInformer/status/2086911931504287981",
-   "created_at": "2026-08-10T20:25:52Z",
+   "text": "R to @DarkWebInformer: Source: https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content",
+   "url": "https://x.com/DarkWebInformer/status/2086934555550790097",
+   "created_at": "2026-08-10T21:55:46Z",
+   "tags": [
+    "darkweb",
+    "access"
+   ],
+   "ingest_source": "nitter",
+   "score": 2,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "support.claude.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content"
+    ]
+   },
+   "self_reply": true,
+   "text_zh": "R 至 @DarkWebInformer：來源：https://support.claude.com/en/articles/16266773-how-claude-marks-ai- generated-content",
+   "countries": []
+  },
+  {
+   "id": "2086934553143153081",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "Starting August 2nd, all Claude models launched in the EU \"will support machine-readable marking at launch. Generated text will carry embedded watermarks, and generated files will include digitally signed provenance metadata where supported.\"",
+   "url": "https://x.com/DarkWebInformer/status/2086934553143153081",
+   "created_at": "2026-08-10T21:55:45Z",
    "tags": [
     "other"
    ],
@@ -101,7 +279,94 @@
     "urls": []
    },
    "self_reply": false,
+   "text_zh": "從 8 月 2 日開始，在歐盟推出的所有 Claude 模型“將在發佈時支持機器可讀標記。生成的文本將帶有嵌入的水印，生成的文件將包括支持的數位簽名來源元數據。”",
+   "countries": []
+  },
+  {
+   "id": "2086930578801033549",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "🚨 DiorHost bulletproof hosting service advertised on cybercrime forum ⠀ A forum actor is advertising DiorHost, a hosting provider marketed specifically as resistant to abuse complaints and takedown requests. The service claims to ignore abuse reports, DMCA complaints and Spamhaus listings. ⠀ The advertised services include: ⠀ • VPS and VDS virtual servers • Dedicated physical servers with root access • Offshore domain registration • Hosting locations in the Netherlands, United States, Turkey, Germany, France, Latvia and Russia • Windows and Linux operating systems • Network speeds starting at 150 Mbps • 24/7 technical support • Claimed 100% monthly uptime • One-year guarantee on registered domains • Trial access offered in exchange for a review ⠀ The provider explicitly markets the infrastructure for customers whose servers may otherwise be suspended following abuse complaints and describes the service as suitable for \"any black-hat tasks.\" ⠀ 💥 No delays. No guessing. No redactions. Get the intel threat actors see, the moment they post it. http://darkwebinformer.com/pricing",
+   "url": "https://x.com/DarkWebInformer/status/2086930578801033549",
+   "created_at": "2026-08-10T21:39:57Z",
+   "tags": [
+    "darkweb"
+   ],
+   "ingest_source": "nitter",
+   "score": 2,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "darkwebinformer.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "http://darkwebinformer.com/pricing"
+    ]
+   },
+   "self_reply": false,
+   "text_zh": "🚨 DiorHost 防彈託管服務在網路犯罪論壇上做廣告 ⠀ 一位論壇參與者正在為 DiorHost 做廣告，這是一家專門以抵制濫用投訴和刪除請求為特色的託管提供商。該服務聲稱忽略濫用報告、DMCA 投訴和 Spamhaus 清單。 ⠀ 宣傳的服務包括： ⠀ • VPS 和 VDS 虛擬伺服器 • 具有根訪問權限的專用實體伺服器 • 離岸網域註冊 • 位於荷蘭、美國、土耳其、德國、法國、拉脫維亞和俄羅斯的託管位置 • Windows 和 Linux 作業系統 • 網路速度從 150 Mbps 起 • 24/7 技術保證提供試用存取以換取審核 ⠀ 提供者明確推銷基礎設施其伺服器可能因濫用投訴而被暫停的客戶，並將該服務描述為適合「任何黑帽任務」。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
+   "countries": [
+    "usa",
+    "germany"
+   ]
+  },
+  {
+   "id": "2086916396080873582",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "‼️🇺🇸 An actor claims to be selling over 400 fresh FortiGate VPN accesses in the United States, each including SuperAdmin credentials and VPN connectivity.",
+   "url": "https://x.com/DarkWebInformer/status/2086916396080873582",
+   "created_at": "2026-08-10T20:43:36Z",
+   "tags": [
+    "credential"
+   ],
+   "ingest_source": "nitter",
+   "text_zh": "️🇺🇸 一名演員聲稱在美國銷售 400 多個新的 FortiGate VPN 訪問，每個訪問都包含超級管理員憑證和 VPN 連接。",
+   "score": 2,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": [
+    "usa"
+   ]
+  },
+  {
+   "id": "2086911931504287981",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "tier1[.]life forum video",
+   "url": "https://x.com/DarkWebInformer/status/2086911931504287981",
+   "created_at": "2026-08-10T20:25:52Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "nitter",
    "text_zh": "tier1[.]生活論壇視頻",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
    "countries": []
   },
   {
@@ -115,6 +380,7 @@
     "darkweb"
    ],
    "ingest_source": "nitter",
+   "text_zh": "R 至 @DarkWebInformer：ASN：47674 ISP / 組織：NETSOLUTIONS - Net Solutions - Consultancy in Information Technologies, Sociedade Unipessoal LD​​A, MO 國家：NL 🇳🇱",
    "score": 2,
    "critical": false,
    "tier": "normal",
@@ -127,7 +393,6 @@
     "urls": []
    },
    "self_reply": true,
-   "text_zh": "R 至 @DarkWebInformer：ASN：47674 ISP / 組織：NETSOLUTIONS - Net Solutions - Consultancy in Information Technologies, Sociedade Unipessoal LD​​A, MO 國家：NL 🇳🇱",
    "countries": []
   },
   {
@@ -141,6 +406,7 @@
     "other"
    ],
    "ingest_source": "nitter",
+   "text_zh": "論壇：carders[.]biz IOC：5[.]206[.]227[.]203",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -153,7 +419,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "論壇：carders[.]biz IOC：5[.]206[.]227[.]203",
    "countries": []
   },
   {
@@ -167,6 +432,7 @@
     "malware"
    ],
    "ingest_source": "nitter",
+   "text_zh": "我坐下來，對我嘗試寫一本我可能命名為“Malware 4 Noobs”（還不知道）的書進行了一些精神分裂的咆哮。這是我的介紹部分，第零部分（尚未進行任何改革或更改）。如果您是菜鳥，請閱讀並提供回饋。 https://malwaresourcecode.com/home/my-projects/write-ups/part-i-malware-4-noobs-version-0",
    "score": 2,
    "critical": false,
    "tier": "normal",
@@ -183,7 +449,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "我坐下來，對我嘗試寫一本我可能命名為“Malware 4 Noobs”（還不知道）的書進行了一些精神分裂的咆哮。這是我的介紹部分，第零部分（尚未進行任何改革或更改）。如果您是菜鳥，請閱讀並提供回饋。 https://malwaresourcecode.com/home/my-projects/write-ups/part-i-malware-4-noobs-version-0",
    "countries": []
   },
   {
@@ -228,6 +493,7 @@
     "other"
    ],
    "ingest_source": "nitter",
+   "text_zh": "艾略特 (Elliot) 黑掉一名戀童癖者 |機器人先生來自機器人先生第 1 季第 1 集“eps1.0_hellofriend.mov”",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -240,7 +506,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "艾略特 (Elliot) 黑掉一名戀童癖者 |機器人先生來自機器人先生第 1 季第 1 集“eps1.0_hellofriend.mov”",
    "countries": []
   },
   {
@@ -254,6 +519,7 @@
     "darkweb"
    ],
    "ingest_source": "nitter",
+   "text_zh": "R 至 @DarkWebInformer：影片來源：http://youtube.com/@MrRobot",
    "score": 2,
    "critical": false,
    "tier": "normal",
@@ -270,7 +536,6 @@
     ]
    },
    "self_reply": true,
-   "text_zh": "R 至 @DarkWebInformer：影片來源：http://youtube.com/@MrRobot",
    "countries": []
   },
   {
@@ -285,6 +550,7 @@
     "darkweb"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🚨🇫🇷 Bemeye 用戶資料庫據稱洩露了 728,000 條記錄 ⠀ 一名論壇演員聲稱洩露了屬於 Bemeye 的資料庫，在列表中將其描述為獎勵應用程式。據宣傳，該資料集包含約 728,000 條記錄。據稱，暴露的資料包括： ⠀ • 電子郵件地址 • 名字和姓氏 • 國家和貨幣 • 出生日期和性別 • 居住地址、城市和郵遞區號 • 教育和職業資訊 • 帳戶狀態和註冊資訊 • IBAN 相關銀行資訊 • 設備型號和作業系統詳細資料 • 應用程式版本和區域設定資訊 • 用戶活動、活動、使用者活動、資料⠀ 此說法目前尚未被證實。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
    "score": 2,
    "critical": true,
    "tier": "critical",
@@ -301,7 +567,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "🚨🇫🇷 Bemeye 用戶資料庫據稱洩露了 728,000 條記錄 ⠀ 一名論壇演員聲稱洩露了屬於 Bemeye 的資料庫，在列表中將其描述為獎勵應用程式。據宣傳，該資料集包含約 728,000 條記錄。據稱，暴露的資料包括： ⠀ • 電子郵件地址 • 名字和姓氏 • 國家和貨幣 • 出生日期和性別 • 居住地址、城市和郵遞區號 • 教育和職業資訊 • 帳戶狀態和註冊資訊 • IBAN 相關銀行資訊 • 設備型號和作業系統詳細資料 • 應用程式版本和區域設定資訊 • 用戶活動、活動、使用者活動、資料⠀ 此說法目前尚未被證實。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
    "countries": []
   },
   {
@@ -315,6 +580,7 @@
     "darkweb"
    ],
    "ingest_source": "nitter",
+   "text_zh": "️🇨🇴 ArtNexus 資料庫據稱已公開，暴露了 3,314 名收藏家和畫廊的地址和支付令牌 https://darkwebinformer.com/artnexus-database-allegedly-left-public-exusing-3-314-collat​​​​e-and-galleries-ken-dresses-fall-falls-d.",
    "score": 2,
    "critical": false,
    "tier": "normal",
@@ -331,7 +597,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "️🇨🇴 ArtNexus 資料庫據稱已公開，暴露了 3,314 名收藏家和畫廊的地址和支付令牌 https://darkwebinformer.com/artnexus-database-allegedly-left-public-exusing-3-314-collat​​​​e-and-galleries-ken-dresses-fall-falls-d.",
    "countries": []
   },
   {
@@ -351,6 +616,7 @@
     "incident"
    ],
    "ingest_source": "nitter",
+   "text_zh": "固定：🚨 勒索軟體的發展已經遠遠超出了簡單地加密檔案的範圍。現代勒索軟體操作越來越依賴雙重和三重勒索來最大程度地給受害者帶來壓力： 🔐 加密 — 鎖定關鍵系統和資料 📤 資料竊盜 — 在加密前竊取敏感資訊 💰 勒索 — 要求解密和/或保密的付款 🌐 資料外洩 — 如果協商額外操作、行動常見攻擊路徑包括網路釣魚、利用漏洞、憑證被盜、橫向移動和資料外洩。關鍵要點：僅備份已經不夠了。組織需要強大的身分控制、網路分段、持續監控、經過測試的復原計畫、漏洞管理和有效的事件回應。勒索軟體防禦不再只是保護數據，而是保持業務彈性。 #DDW #勒索軟體 #Cyber​​Security #ThreatIntelligence",
    "score": 6,
    "critical": false,
    "tier": "high",
@@ -363,7 +629,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "固定：🚨 勒索軟體的發展已經遠遠超出了簡單地加密檔案的範圍。現代勒索軟體操作越來越依賴雙重和三重勒索來最大程度地給受害者帶來壓力： 🔐 加密 — 鎖定關鍵系統和資料 📤 資料竊盜 — 在加密前竊取敏感資訊 💰 勒索 — 要求解密和/或保密的付款 🌐 資料外洩 — 如果協商額外操作、行動常見攻擊路徑包括網路釣魚、利用漏洞、憑證被盜、橫向移動和資料外洩。關鍵要點：僅備份已經不夠了。組織需要強大的身分控制、網路分段、持續監控、經過測試的復原計畫、漏洞管理和有效的事件回應。勒索軟體防禦不再只是保護數據，而是保持業務彈性。 #DDW #勒索軟體 #Cyber​​Security #ThreatIntelligence",
    "countries": []
   },
   {
@@ -378,6 +643,7 @@
     "darkweb"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🚨🇳🇬 涉嫌出售包含 200,000 條尼日利亞用戶記錄的資料庫 ⠀ 一名論壇參與者聲稱正在出售包含大約 200,000 條獨特尼日利亞用戶記錄的數據集，賣家將其與 http://crp.com 關聯。清單中也發布了電子表格樣本。據稱，暴露的資料包括： ⠀ • 全名 • 電話號碼 • 出生日期和年齡 • 銀行驗證碼 (BVN) • 銀行帳號和帳戶類型 • 銀行和分行資訊 • 員工和薪資識別碼 • 就業狀況和部門資訊 • 職稱、等級和就業日期 • 薪資結構和基本薪資 • 每月薪資資格 •政府部門和機構資訊⠀ 樣本似乎包含詳細的員工和薪資記錄，包括銀行、薪資和就業資訊。 ⠀ 此說法目前尚未被證實。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
    "score": 2,
    "critical": false,
    "tier": "normal",
@@ -396,7 +662,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "🚨🇳🇬 涉嫌出售包含 200,000 條尼日利亞用戶記錄的資料庫 ⠀ 一名論壇參與者聲稱正在出售包含大約 200,000 條獨特尼日利亞用戶記錄的數據集，賣家將其與 http://crp.com 關聯。清單中也發布了電子表格樣本。據稱，暴露的資料包括： ⠀ • 全名 • 電話號碼 • 出生日期和年齡 • 銀行驗證碼 (BVN) • 銀行帳號和帳戶類型 • 銀行和分行資訊 • 員工和薪資識別碼 • 就業狀況和部門資訊 • 職稱、等級和就業日期 • 薪資結構和基本薪資 • 每月薪資資格 •政府部門和機構資訊⠀ 樣本似乎包含詳細的員工和薪資記錄，包括銀行、薪資和就業資訊。 ⠀ 此說法目前尚未被證實。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
    "countries": []
   },
   {
@@ -411,6 +676,7 @@
     "darkweb"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🚨 FPFX Tech 漏洞據稱暴露了 130 家自營交易公司的交易者數據 ⠀ 一位論壇參與者聲稱正在出售從 FPFX Tech 獲得的數據，FPFX Tech 是一家向在線自營交易公司提供基礎設施和技術的軟體提供商。 ⠀ 該攻擊者聲稱這次洩漏影響了約 130 家使用 FPFX Tech 的自營公司，並包含 392,000 條獨特的交易者記錄。 ⠀ 據稱，暴露的資料包括： ⠀ • 全名 • 電子郵件地址 • 交易者帳戶資訊 • 帳戶創建日期 • 其他個人識別資訊 • 與大約 130 家自營交易公司相關的記錄 ⠀ 賣方公佈了一份涉嫌受影響的公司名單以及 1,000 條記錄樣本，並正在接受完整數據集的報價。 ⠀ 此說法目前尚未被證實。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
    "score": 2,
    "critical": false,
    "tier": "normal",
@@ -427,7 +693,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "🚨 FPFX Tech 漏洞據稱暴露了 130 家自營交易公司的交易者數據 ⠀ 一位論壇參與者聲稱正在出售從 FPFX Tech 獲得的數據，FPFX Tech 是一家向在線自營交易公司提供基礎設施和技術的軟體提供商。 ⠀ 該攻擊者聲稱這次洩漏影響了約 130 家使用 FPFX Tech 的自營公司，並包含 392,000 條獨特的交易者記錄。 ⠀ 據稱，暴露的資料包括： ⠀ • 全名 • 電子郵件地址 • 交易者帳戶資訊 • 帳戶創建日期 • 其他個人識別資訊 • 與大約 130 家自營交易公司相關的記錄 ⠀ 賣方公佈了一份涉嫌受影響的公司名單以及 1,000 條記錄樣本，並正在接受完整數據集的報價。 ⠀ 此說法目前尚未被證實。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
    "countries": []
   },
   {
@@ -443,6 +708,7 @@
     "darkweb"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🚨🇧🇪 據稱正在出售影響 Wallonie-Bruxelles Enseignement 的 SQL 注入漏洞 ⠀ 一名論壇參與者聲稱正在出售影響 Wallonie-Bruxelles Enseignement (WBE) 的 SQL 注入漏洞，WBE 是為比利時法語區提供服務的公共教育機構。 ⠀ 賣家聲稱該易受攻擊的系統支援多種 SQL 注入技術，包括： ⠀ • 基於布林值的盲 SQL 注入 • 基於錯誤的 SQL 注入 • 內聯查詢注入 • 基於時間的盲 SQL 注入 ⠀ 攻擊者將 WBE 描述為管理著 500 多所學校和大約 210,000 名學生。 ⠀ 該漏洞的售價為 150 美元。 ⠀ 此說法目前尚未被證實。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -459,7 +725,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "🚨🇧🇪 據稱正在出售影響 Wallonie-Bruxelles Enseignement 的 SQL 注入漏洞 ⠀ 一名論壇參與者聲稱正在出售影響 Wallonie-Bruxelles Enseignement (WBE) 的 SQL 注入漏洞，WBE 是為比利時法語區提供服務的公共教育機構。 ⠀ 賣家聲稱該易受攻擊的系統支援多種 SQL 注入技術，包括： ⠀ • 基於布林值的盲 SQL 注入 • 基於錯誤的 SQL 注入 • 內聯查詢注入 • 基於時間的盲 SQL 注入 ⠀ 攻擊者將 WBE 描述為管理著 500 多所學校和大約 210,000 名學生。 ⠀ 該漏洞的售價為 150 美元。 ⠀ 此說法目前尚未被證實。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
    "countries": []
   },
   {
@@ -477,6 +742,7 @@
     "incident"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🚨 據稱擁有 140 萬用戶的身份不明的 PC 組裝商和零件比較平台遭到破壞 一名論壇參與者聲稱已經破壞了一項未透露姓名的 PC 組裝和組件比較服務，該服務仍然在線且活躍，獲得了跨生產基礎設施、數據庫、API 和雲環境的廣泛訪問權限。據稱，廣告中的訪問權限包括： • 生產 MongoDB，包含約 140 萬個用戶帳戶 • 約 300 萬個保存的 PC 構建和 130 萬個渲染作業 • 148 個 MongoDB 集合，包含數百萬條記錄 • Redis 訪問，包含約 160 萬個數據代碼 • BigQuery 密鑰分析Storage 備份，包括 MongoDB 轉儲 • DigitalOcean Spaces 中約 700GB 650,000 個檔案 • 使用者照片、元件映像、3D 模型和其他儲存資產 • 生產 REST 和 tRPC API 存取 • 多個 GCP 服務帳戶和管理 JWT 功能 •Ocean 到基礎設施和容器註冊表原始碼儲存庫和內部文件 • GitHub 組織寫入存取 • Discord 機器人對大約有 11,000 名成員的伺服器的存取 • Apple 簽名和 APNs 憑證 • SendGrid、 Gemini、Hugging Face 和其他第三方 API 憑證 • 附屬和廣告網路憑證 • Grafana、Loki 和 SSH 憑證個已完成的 PC 版本 • 592 個完整的使用者設定檔 • 6,399 個舊 bcrypt 密碼雜湊值 • 大約 10 個員工帳戶 賣方表示，受損的基礎設施和複製的資料已在外部備份，並聲稱該服務仍可運作。目前這一說法尚未得到證實。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -493,7 +759,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "🚨 據稱擁有 140 萬用戶的身份不明的 PC 組裝商和零件比較平台遭到破壞 一名論壇參與者聲稱已經破壞了一項未透露姓名的 PC 組裝和組件比較服務，該服務仍然在線且活躍，獲得了跨生產基礎設施、數據庫、API 和雲環境的廣泛訪問權限。據稱，廣告中的訪問權限包括： • 生產 MongoDB，包含約 140 萬個用戶帳戶 • 約 300 萬個保存的 PC 構建和 130 萬個渲染作業 • 148 個 MongoDB 集合，包含數百萬條記錄 • Redis 訪問，包含約 160 萬個數據代碼 • BigQuery 密鑰分析Storage 備份，包括 MongoDB 轉儲 • DigitalOcean Spaces 中約 700GB 650,000 個檔案 • 使用者照片、元件映像、3D 模型和其他儲存資產 • 生產 REST 和 tRPC API 存取 • 多個 GCP 服務帳戶和管理 JWT 功能 •Ocean 到基礎設施和容器註冊表原始碼儲存庫和內部文件 • GitHub 組織寫入存取 • Discord 機器人對大約有 11,000 名成員的伺服器的存取 • Apple 簽名和 APNs 憑證 • SendGrid、 Gemini、Hugging Face 和其他第三方 API 憑證 • 附屬和廣告網路憑證 • Grafana、Loki 和 SSH 憑證個已完成的 PC 版本 • 592 個完整的使用者設定檔 • 6,399 個舊 bcrypt 密碼雜湊值 • 大約 10 個員工帳戶 賣方表示，受損的基礎設施和複製的資料已在外部備份，並聲稱該服務仍可運作。目前這一說法尚未得到證實。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
    "countries": []
   },
   {
@@ -510,6 +775,7 @@
     "incident"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🇺🇸 Clop 聲稱對金融科技巨頭 FIS Global 進行網路攻擊 Clop 勒索軟體組織聲稱對全球最大金融科技供應商之一 FIS Global 的網路攻擊負責。 * Clop 聲稱已經洩露了大約 **874 GB 的資料**。 * 威脅參與者的清單引用了專案文件、CAD 檔案、Windchill 相關數據和軟體。 * 據報道，聲明發佈於 **2026 年 8 月 5 日**。 * FIS 為全球數千家金融機構提供支付、銀行和金融科技基礎設施。 * 在此階段，**874 GB 的數字和涉嫌盜竊的範圍仍然是威脅行為者的聲明**。沒有發現獨立核實的證據來證明該事件的全部範圍或影響。 FIS 在全球金融生態系統中的地位使這一說法顯得尤為重要，但勒索軟體洩漏網站清單本身不應被視為對違規行為的確認。關鍵問題是 FIS 是否確認未經授權的存取、客戶或金融機構資料是否受到影響，以及該事件是否對 FIS 客戶造成任何下游風險。來源：DeXpose - https://www.dexpose.io/clop-ransomware-targets-fis-global/",
    "score": 6,
    "critical": true,
    "tier": "critical",
@@ -526,7 +792,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "🇺🇸 Clop 聲稱對金融科技巨頭 FIS Global 進行網路攻擊 Clop 勒索軟體組織聲稱對全球最大金融科技供應商之一 FIS Global 的網路攻擊負責。 * Clop 聲稱已經洩露了大約 **874 GB 的資料**。 * 威脅參與者的清單引用了專案文件、CAD 檔案、Windchill 相關數據和軟體。 * 據報道，聲明發佈於 **2026 年 8 月 5 日**。 * FIS 為全球數千家金融機構提供支付、銀行和金融科技基礎設施。 * 在此階段，**874 GB 的數字和涉嫌盜竊的範圍仍然是威脅行為者的聲明**。沒有發現獨立核實的證據來證明該事件的全部範圍或影響。 FIS 在全球金融生態系統中的地位使這一說法顯得尤為重要，但勒索軟體洩漏網站清單本身不應被視為對違規行為的確認。關鍵問題是 FIS 是否確認未經授權的存取、客戶或金融機構資料是否受到影響，以及該事件是否對 FIS 客戶造成任何下游風險。來源：DeXpose - https://www.dexpose.io/clop-ransomware-targets-fis-global/",
    "countries": [
     "usa"
    ]
@@ -547,6 +812,7 @@
     "incident"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🇺🇸 網路攻擊擾亂 911 系統後，加州宣布進入緊急狀態 在惡意軟體破壞市政 IT 系統並擾亂關鍵公共安全運營（包括支援 911 調度的組件）後，加州 Suisun 市宣布進入**緊急狀態**。 * 這次攻擊是在周五凌晨 5:45 左右檢測到的，促使官員關閉了該市的整個 IT 網絡，以遏制攻擊並保存證據。 * 事件影響了 **911 路由以及警察和消防調度系統**，迫使緊急通訊轉移到索拉諾縣調度中心。 * 儘管技術中斷，警察、消防和其他緊急應變服務仍在運作。 * 多個城市的線上和內部服務暫時無法使用，系統被隔離和調查。 * **聯邦調查局、國土安全部和加州緊急服務辦公室**正在協助回應和調查。 * 官方尚未透露惡意軟體家族、攻擊者、潛在的贖金要求，或敏感資訊是否被存取或竊取。 911 路由中斷比常規的市政 IT 中斷造成的後果更為嚴重。即使緊急程序維持緊急應變，通訊基礎設施的受損也顯示網路攻擊如何快速從資訊安全事件轉變為公共安全問題。資料來源：舊金山紀事報 - https://www.sfchronicle.com/bayarea/article/cyberattack-suisun-city-22380837.php #DDW #Intelligence #Cyber​​Security #California",
    "score": 6,
    "critical": false,
    "tier": "high",
@@ -564,7 +830,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "🇺🇸 網路攻擊擾亂 911 系統後，加州宣布進入緊急狀態 在惡意軟體破壞市政 IT 系統並擾亂關鍵公共安全運營（包括支援 911 調度的組件）後，加州 Suisun 市宣布進入**緊急狀態**。 * 這次攻擊是在周五凌晨 5:45 左右檢測到的，促使官員關閉了該市的整個 IT 網絡，以遏制攻擊並保存證據。 * 事件影響了 **911 路由以及警察和消防調度系統**，迫使緊急通訊轉移到索拉諾縣調度中心。 * 儘管技術中斷，警察、消防和其他緊急應變服務仍在運作。 * 多個城市的線上和內部服務暫時無法使用，系統被隔離和調查。 * **聯邦調查局、國土安全部和加州緊急服務辦公室**正在協助回應和調查。 * 官方尚未透露惡意軟體家族、攻擊者、潛在的贖金要求，或敏感資訊是否被存取或竊取。 911 路由中斷比常規的市政 IT 中斷造成的後果更為嚴重。即使緊急程序維持緊急應變，通訊基礎設施的受損也顯示網路攻擊如何快速從資訊安全事件轉變為公共安全問題。資料來源：舊金山紀事報 - https://www.sfchronicle.com/bayarea/article/cyberattack-suisun-city-22380837.php #DDW #Intelligence #Cyber​​Security #California",
    "countries": [
     "usa"
    ]
@@ -584,6 +849,7 @@
     "incident"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🇮🇳 印度：威脅行為者聲稱從 Azure 租戶竊取了超過 800,000 條 TCS 記錄 威脅行為者正在宣傳屬於 Tata Consultancy Services (TCS) 的所謂內部員工資料集，聲稱該資料集是使用洩漏的憑證直接從該公司的 Azure 取得的。 * 賣家聲稱該資料集包含超過 800,000 筆記錄。 * 據稱暴露的欄位包括全名、員工 ID、電子郵件地址、職位、部門、電話號碼和地址。 * 攻擊者聲稱轉儲包括員工帳戶、服務帳戶和其他租戶帳戶記錄。 * 包含大約 6,000 筆記錄的樣本將作為證據提供，而更大的資料集正在做廣告出售。分析師註釋：該聲明可能意義重大，因為攻擊者明確聲稱 Azure 憑證遭到洩露，而不是簡單地擁有回收的員工資料集。然而，所聲稱的 Azure 外洩以及 80 萬多筆記錄的來源和真實性均未經獨立驗證。目前這應被視為未經證實的威脅行為者的聲明。 #DDW #Intelligence #DarkWeb #TCS",
    "score": 2,
    "critical": false,
    "tier": "normal",
@@ -596,7 +862,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🇮🇳 印度：威脅行為者聲稱從 Azure 租戶竊取了超過 800,000 條 TCS 記錄 威脅行為者正在宣傳屬於 Tata Consultancy Services (TCS) 的所謂內部員工資料集，聲稱該資料集是使用洩漏的憑證直接從該公司的 Azure 取得的。 * 賣家聲稱該資料集包含超過 800,000 筆記錄。 * 據稱暴露的欄位包括全名、員工 ID、電子郵件地址、職位、部門、電話號碼和地址。 * 攻擊者聲稱轉儲包括員工帳戶、服務帳戶和其他租戶帳戶記錄。 * 包含大約 6,000 筆記錄的樣本將作為證據提供，而更大的資料集正在做廣告出售。分析師註釋：該聲明可能意義重大，因為攻擊者明確聲稱 Azure 憑證遭到洩露，而不是簡單地擁有回收的員工資料集。然而，所聲稱的 Azure 外洩以及 80 萬多筆記錄的來源和真實性均未經獨立驗證。目前這應被視為未經證實的威脅行為者的聲明。 #DDW #Intelligence #DarkWeb #TCS",
    "countries": []
   },
   {
@@ -612,6 +877,7 @@
     "access"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🇭🇷克羅埃西亞：INF GRUPA 聲稱 86,000 條司法系統記錄被洩露威脅組織 INF GRUPA 聲稱已獲取並發布了與克羅埃西亞司法系統相關的資料庫。 * 該組織聲稱約有 86,000 人受到影響。 * 據稱暴露的欄位包括名字和姓氏、出生日期、OIB 個人識別號碼和 JMBG 識別碼。 * 據報道，該資料集是免費分發的。 * INF GRUPA 將此次釋放描述為對克羅埃西亞逮捕報告的報復，並否認最近被拘留的一名人員與該組織有關聯。 * 該攻擊者還聲稱該轉儲將先前獲得的數據與新獲得的 2026 年記錄結合。分析師註釋：如果是真實的，政府頒發的識別碼、姓名和出生日期的組合將帶來巨大的身份盜竊和社會工程風險。然而，歸屬、86,000 人的數字、記錄來源和當前訪問的聲稱仍然是威脅行為者的斷言，需要獨立驗證。 #DDW #Intelligence #DarkWeb #克羅埃西亞",
    "score": 2,
    "critical": false,
    "tier": "normal",
@@ -624,7 +890,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🇭🇷克羅埃西亞：INF GRUPA 聲稱 86,000 條司法系統記錄被洩露威脅組織 INF GRUPA 聲稱已獲取並發布了與克羅埃西亞司法系統相關的資料庫。 * 該組織聲稱約有 86,000 人受到影響。 * 據稱暴露的欄位包括名字和姓氏、出生日期、OIB 個人識別號碼和 JMBG 識別碼。 * 據報道，該資料集是免費分發的。 * INF GRUPA 將此次釋放描述為對克羅埃西亞逮捕報告的報復，並否認最近被拘留的一名人員與該組織有關聯。 * 該攻擊者還聲稱該轉儲將先前獲得的數據與新獲得的 2026 年記錄結合。分析師註釋：如果是真實的，政府頒發的識別碼、姓名和出生日期的組合將帶來巨大的身份盜竊和社會工程風險。然而，歸屬、86,000 人的數字、記錄來源和當前訪問的聲稱仍然是威脅行為者的斷言，需要獨立驗證。 #DDW #Intelligence #DarkWeb #克羅埃西亞",
    "countries": []
   },
   {
@@ -639,6 +904,7 @@
     "access"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🇷🇺⚠️ 據報道，俄羅斯男子因 Telegram Stars 反應而被拘留 據報道，俄羅斯下塔吉爾的一名男子因涉嫌在與指定恐怖組織有關的帖子上使用付費 Telegram Stars 反應而被審前拘留。 * 有報告說他花了超過 900 個 Telegram Stars。 * 據報道，他因俄羅斯《刑法》第 205.1 條第 1.1 部分有關資助恐怖主義的罪名受到指控。 * 據報道，法院下令審前拘留兩個月。 DDW 尚未獨立找到初級法院、FSB、檢察官或其他權威消息來源來確認具體案件細節。將該報告視為未經證實，有待進一步證實。 #DDW #Intelligence #DarkWeb #Russia",
    "score": 2,
    "critical": false,
    "tier": "normal",
@@ -651,7 +917,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🇷🇺⚠️ 據報道，俄羅斯男子因 Telegram Stars 反應而被拘留 據報道，俄羅斯下塔吉爾的一名男子因涉嫌在與指定恐怖組織有關的帖子上使用付費 Telegram Stars 反應而被審前拘留。 * 有報告說他花了超過 900 個 Telegram Stars。 * 據報道，他因俄羅斯《刑法》第 205.1 條第 1.1 部分有關資助恐怖主義的罪名受到指控。 * 據報道，法院下令審前拘留兩個月。 DDW 尚未獨立找到初級法院、FSB、檢察官或其他權威消息來源來確認具體案件細節。將該報告視為未經證實，有待進一步證實。 #DDW #Intelligence #DarkWeb #Russia",
    "countries": []
   },
   {
@@ -669,6 +934,7 @@
     "incident"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🇧🇪 比利時：據稱出售對公共教育網絡的 SQL 注入訪問權限 威脅行為者正在宣傳一個所謂的 SQL 注入漏洞，該漏洞影響比利時法語社區的公共教育網絡 Wallonie-Bruxelles Enseignement (WBE)。 * 攻擊者聲稱該漏洞影響 WBE 控制的網路資產。 * 公佈了多種 SQL 注入技術，包括基於布林的盲注、基於錯誤的盲注、UNION/內聯查詢和基於時間的盲注 SQLi。 * 地下論壇以 150 美元的價格提供所謂的訪問權限。 * 該貼文並未證明資料外洩或證明學生或教職員資訊已外洩。分析師註釋：與傳統的資料庫洩漏不同，此列表似乎宣傳了一個據稱可利用的漏洞。如果是真實的且仍未修補，則風險可能會超出初始資料庫存取範圍，具體取決於受影響的應用程式的權限。該說法尚未得到證實。 #DDW #Intelligence #DarkWeb #Belgium",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -681,7 +947,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🇧🇪 比利時：據稱出售對公共教育網絡的 SQL 注入訪問權限 威脅行為者正在宣傳一個所謂的 SQL 注入漏洞，該漏洞影響比利時法語社區的公共教育網絡 Wallonie-Bruxelles Enseignement (WBE)。 * 攻擊者聲稱該漏洞影響 WBE 控制的網路資產。 * 公佈了多種 SQL 注入技術，包括基於布林的盲注、基於錯誤的盲注、UNION/內聯查詢和基於時間的盲注 SQLi。 * 地下論壇以 150 美元的價格提供所謂的訪問權限。 * 該貼文並未證明資料外洩或證明學生或教職員資訊已外洩。分析師註釋：與傳統的資料庫洩漏不同，此列表似乎宣傳了一個據稱可利用的漏洞。如果是真實的且仍未修補，則風險可能會超出初始資料庫存取範圍，具體取決於受影響的應用程式的權限。該說法尚未得到證實。 #DDW #Intelligence #DarkWeb #Belgium",
    "countries": []
   },
   {
@@ -698,6 +963,7 @@
     "incident"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🌐 TRADEIFY：據稱在地下論壇上免費共享的資料庫記錄 威脅行為者發布了他們聲稱與自營貿易公司 Tradeify 相關的一小批資料庫記錄。 * 該演員聲稱該版本包含約 500-600 個 Tradeify 相關記錄。 * 該資料集是免費分發的，而不是廣告銷售的。 * 該貼文沒有提供有關記錄包含哪些欄位或據稱如何取得資料的可見詳細資訊。 * 該攻擊者還引用了其他資料庫轉儲，表明該帖子可能是更廣泛的所謂妥協集合的一部分。分析師註：螢幕截圖提供的證據不足以確認 Tradeify 本身遭到破壞。在樣本經過驗證或確鑿證據出現之前，這應嚴格視為未經驗證的地下論壇聲明。 #DDW #Intelligence #DarkWeb #Tradeify",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -710,7 +976,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🌐 TRADEIFY：據稱在地下論壇上免費共享的資料庫記錄 威脅行為者發布了他們聲稱與自營貿易公司 Tradeify 相關的一小批資料庫記錄。 * 該演員聲稱該版本包含約 500-600 個 Tradeify 相關記錄。 * 該資料集是免費分發的，而不是廣告銷售的。 * 該貼文沒有提供有關記錄包含哪些欄位或據稱如何取得資料的可見詳細資訊。 * 該攻擊者還引用了其他資料庫轉儲，表明該帖子可能是更廣泛的所謂妥協集合的一部分。分析師註：螢幕截圖提供的證據不足以確認 Tradeify 本身遭到破壞。在樣本經過驗證或確鑿證據出現之前，這應嚴格視為未經驗證的地下論壇聲明。 #DDW #Intelligence #DarkWeb #Tradeify",
    "countries": []
   },
   {
@@ -727,6 +992,7 @@
     "crypto"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🚨 ZachXBT 將蒂芙尼·米蘭諾維奇 (Tiffany Milanovich) 與涉嫌加密貨幣盜竊案聯繫起來，價值超過 500 萬美元區塊鏈調查員 ZachXBT 發布了一項針對美國威脅行為者蒂芙尼·米蘭諾維奇 (Tiffany Milanovich) 的新調查，指控她參與了至少 500 萬美元加密工程的社會貨幣工程。 * 涉嫌的計劃冒充硬體錢包和中心化交易支援。 * ZachXBT 發布了據稱顯示 Milanovich 在資金耗盡後嘲笑受害者的錄音。 * 調查也記錄了涉嫌展示被盜加密貨幣、奢侈品消費和賭博活動的情況。 * ZachXBT 將 Milanovich 與 John“Lick”Daghita 聯繫起來，後者於今年早些時候因涉嫌從美國政府控制的錢包中盜竊超過 4600 萬美元的加密貨幣而被捕。這些指控源自於 ZachXBT 的調查，除非透過法庭記錄或執法行動證實，否則不應被視為刑事調查結果。資料來源：https://www.cryptotimes.io/2026/08/10/zachxbt-links-u-s-resident-to-alleged-5m-in-crypto-support-impersonation-thefts/ John Daghita 4600 萬美元案件的背景： https://www.cbsnews.com/news/federal-contractor-who-allegedly-stole-46-million-in-crypto-arrested-in-caribbean-fbi-says/ #DDW #Intelligence #DarkWeb #Crypto",
    "score": 5,
    "critical": false,
    "tier": "high",
@@ -745,7 +1011,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "🚨 ZachXBT 將蒂芙尼·米蘭諾維奇 (Tiffany Milanovich) 與涉嫌加密貨幣盜竊案聯繫起來，價值超過 500 萬美元區塊鏈調查員 ZachXBT 發布了一項針對美國威脅行為者蒂芙尼·米蘭諾維奇 (Tiffany Milanovich) 的新調查，指控她參與了至少 500 萬美元加密工程的社會貨幣工程。 * 涉嫌的計劃冒充硬體錢包和中心化交易支援。 * ZachXBT 發布了據稱顯示 Milanovich 在資金耗盡後嘲笑受害者的錄音。 * 調查也記錄了涉嫌展示被盜加密貨幣、奢侈品消費和賭博活動的情況。 * ZachXBT 將 Milanovich 與 John“Lick”Daghita 聯繫起來，後者於今年早些時候因涉嫌從美國政府控制的錢包中盜竊超過 4600 萬美元的加密貨幣而被捕。這些指控源自於 ZachXBT 的調查，除非透過法庭記錄或執法行動證實，否則不應被視為刑事調查結果。資料來源：https://www.cryptotimes.io/2026/08/10/zachxbt-links-u-s-resident-to-alleged-5m-in-crypto-support-impersonation-thefts/ John Daghita 4600 萬美元案件的背景： https://www.cbsnews.com/news/federal-contractor-who-allegedly-stole-46-million-in-crypto-arrested-in-caribbean-fbi-says/ #DDW #Intelligence #DarkWeb #Crypto",
    "countries": [
     "usa"
    ]
@@ -764,6 +1029,7 @@
     "incident"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🌐 FPFX TECH：威脅行為者聲稱資料外洩影響了 130 家自營交易公司 一名威脅行為者正在宣傳涉嫌違反 FPFX Tech 的行為，聲稱該事件暴露了與使用該公司技術的 130 家自營交易公司相關的交易者資訊。 * 該行為者聲稱該資料集包含約 392,000 筆獨特的交易者記錄。 * 據稱暴露的資訊包括 PII，例如全名、電子郵件地址和帳戶建立日期。 * 賣家發布了一份據稱受影響公司名單的連結以及 1,000 筆記錄的樣本作為證據。 * 該數據目前正在地下論壇上進行出售廣告。分析師註：由於 FPFX Tech 為多家自營交易公司提供基礎設施，技術提供者層面的妥協可能會造成重大的下游供應鏈風險。然而，130 家公司和 392,000 筆記錄的數字是威脅行為者的說法，尚未得到獨立核實。 #DDW #Intelligence #DarkWeb #DataBreach",
    "score": 6,
    "critical": false,
    "tier": "high",
@@ -776,7 +1042,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🌐 FPFX TECH：威脅行為者聲稱資料外洩影響了 130 家自營交易公司 一名威脅行為者正在宣傳涉嫌違反 FPFX Tech 的行為，聲稱該事件暴露了與使用該公司技術的 130 家自營交易公司相關的交易者資訊。 * 該行為者聲稱該資料集包含約 392,000 筆獨特的交易者記錄。 * 據稱暴露的資訊包括 PII，例如全名、電子郵件地址和帳戶建立日期。 * 賣家發布了一份據稱受影響公司名單的連結以及 1,000 筆記錄的樣本作為證據。 * 該數據目前正在地下論壇上進行出售廣告。分析師註：由於 FPFX Tech 為多家自營交易公司提供基礎設施，技術提供者層面的妥協可能會造成重大的下游供應鏈風險。然而，130 家公司和 392,000 筆記錄的數字是威脅行為者的說法，尚未得到獨立核實。 #DDW #Intelligence #DarkWeb #DataBreach",
    "countries": []
   },
   {
@@ -794,6 +1059,7 @@
     "incident"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🌐 ECOLIFE ACADEMY：WordPress 資料庫據稱被洩露 威脅行為者發布了他們聲稱與 EcoLife Academy 相關的資料庫，其中包括可下載的 SQL 轉儲。 * 暴露的樣本似乎來自 WordPress“wp_comments”表。 * 顯示的欄位包括評論者姓名、電子郵件地址、IP 位址、網站 URL、時間戳記、瀏覽器/使用者代理資訊和 WordPress 使用者 ID。 * 此範例包含大量評論，這些評論似乎是自動垃圾郵件或聯盟行銷提交的評論。 * 貼文中沒有證據表明密碼、身份驗證憑證、付款資訊或更廣泛的 WordPress 資料庫遭到洩露。分析師註釋：根據可見證據，這應該被描述為涉嫌洩露 WordPress 評論數據，而不是完整的客戶或用戶資料庫洩露。 IP 和電子郵件地址的存在仍可能產生隱私和網路釣魚風險。 #DDW #Intelligence #DarkWeb #DataBreach",
    "score": 3,
    "critical": true,
    "tier": "critical",
@@ -806,7 +1072,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🌐 ECOLIFE ACADEMY：WordPress 資料庫據稱被洩露 威脅行為者發布了他們聲稱與 EcoLife Academy 相關的資料庫，其中包括可下載的 SQL 轉儲。 * 暴露的樣本似乎來自 WordPress“wp_comments”表。 * 顯示的欄位包括評論者姓名、電子郵件地址、IP 位址、網站 URL、時間戳記、瀏覽器/使用者代理資訊和 WordPress 使用者 ID。 * 此範例包含大量評論，這些評論似乎是自動垃圾郵件或聯盟行銷提交的評論。 * 貼文中沒有證據表明密碼、身份驗證憑證、付款資訊或更廣泛的 WordPress 資料庫遭到洩露。分析師註釋：根據可見證據，這應該被描述為涉嫌洩露 WordPress 評論數據，而不是完整的客戶或用戶資料庫洩露。 IP 和電子郵件地址的存在仍可能產生隱私和網路釣魚風險。 #DDW #Intelligence #DarkWeb #DataBreach",
    "countries": []
   },
   {
@@ -823,6 +1088,7 @@
     "incident"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🇷🇺 俄羅斯：彼爾姆國立研究理工大學資料庫據稱遭洩露 威脅行為者發布了據稱從俄羅斯彼爾姆國立研究理工大學 (PNRPU/PSTU) 內部系統獲得的資料庫。 * 攻擊者聲稱受影響的系統用於會計和監控學生的研究工作。 * 洩漏被公佈為包含 362,786 資料庫行。 * 論壇貼文將涉嫌洩漏的日期追溯到 2025 年底，現在免費分發資料庫。 * 僅憑螢幕截圖並不能確定資料的實際獲取時間或獨立驗證資料集的真實性和完整性。分析師註釋：這似乎是據稱先前遭到破壞的資料庫的發布，而不是 2026 年 8 月新的入侵的證據。在追蹤地下活動時，洩漏日期和洩漏/發布日期之間的差異非常重要。 #DDW #Intelligence #DarkWeb #Russia",
    "score": 3,
    "critical": true,
    "tier": "critical",
@@ -835,7 +1101,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🇷🇺 俄羅斯：彼爾姆國立研究理工大學資料庫據稱遭洩露 威脅行為者發布了據稱從俄羅斯彼爾姆國立研究理工大學 (PNRPU/PSTU) 內部系統獲得的資料庫。 * 攻擊者聲稱受影響的系統用於會計和監控學生的研究工作。 * 洩漏被公佈為包含 362,786 資料庫行。 * 論壇貼文將涉嫌洩漏的日期追溯到 2025 年底，現在免費分發資料庫。 * 僅憑螢幕截圖並不能確定資料的實際獲取時間或獨立驗證資料集的真實性和完整性。分析師註釋：這似乎是據稱先前遭到破壞的資料庫的發布，而不是 2026 年 8 月新的入侵的證據。在追蹤地下活動時，洩漏日期和洩漏/發布日期之間的差異非常重要。 #DDW #Intelligence #DarkWeb #Russia",
    "countries": []
   },
   {
@@ -850,6 +1115,7 @@
     "fraud"
    ],
    "ingest_source": "nitter",
+   "text_zh": "在暗網上花了 1,500 美元購買了《GTA 6》，4 天後它就通過亞馬遜 Prime 送達了……💀📦 這個盒子看起來很合法，直到我打開它，發現一張 DVD-R，上面用 Sharpie 寫著“GTA VI”。把它放進去，並被 Trololo 的歌曲所吸引。 ?? 10/10 客戶服務，0/10 圖形。大多數人都是暗網中的騙子。當心。 #GTA6 #DarkWeb #Scam #Trolled #DDW",
    "score": 2,
    "critical": false,
    "tier": "normal",
@@ -862,7 +1128,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "在暗網上花了 1,500 美元購買了《GTA 6》，4 天後它就通過亞馬遜 Prime 送達了……💀📦 這個盒子看起來很合法，直到我打開它，發現一張 DVD-R，上面用 Sharpie 寫著“GTA VI”。把它放進去，並被 Trololo 的歌曲所吸引。 ?? 10/10 客戶服務，0/10 圖形。大多數人都是暗網中的騙子。當心。 #GTA6 #DarkWeb #Scam #Trolled #DDW",
    "countries": []
   },
   {
@@ -878,6 +1143,7 @@
     "supplychain"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "CEVA Logistics（在供應鏈中至關重要）發生了非常大的網路安全事件。 （勒索軟體）https://www. Freightwaves.com/news/cyberatt ack-on-ceva- Logistics-warehouses-in-europe-impacts-retailers",
    "score": 4,
    "critical": false,
    "tier": "high",
@@ -894,7 +1160,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "CEVA Logistics（在供應鏈中至關重要）發生了非常大的網路安全事件。 （勒索軟體）https://www. Freightwaves.com/news/cyberatt ack-on-ceva- Logistics-warehouses-in-europe-impacts-retailers",
    "countries": []
   },
   {
@@ -929,7 +1194,7 @@
    "id": "md-117070157979359071",
    "handle": "campuscodi",
    "name": "campuscodi",
-   "text": "-The mysterious hack at the Zeus crypto-wallet -Meta on the hook for $567m -Bytedance is working on a cyber AI model -AI code contributions are growing -AI-generated code patches such, though -All 2027 RAM already sold -Amazon to build humongous data center -Meta caught paying Nazis -ENISA CVE program expands -Lesotho sets up CSIRT -Hegseth announces CYBERCOM 2.0 -Trump admin pulls election security funding after conspiracy theories are not confirmed -New US cyber ambassador approved",
+   "text": "-The mysterious hack at the Zeus crypto-wallet -Meta on the hook for $567m -Bytedance is working on a cyber AI model -AI code contributions are growing -AI-generated code patches suck, though -All 2027 RAM already sold -Amazon to build humongous data center -Meta caught paying Nazis -ENISA CVE program expands -Lesotho sets up CSIRT -Hegseth announces CYBERCOM 2.0 -Trump admin pulls election security funding after conspiracy theories are not confirmed -New US cyber ambassador approved",
    "url": "https://mastodon.social/@campuscodi/117070157979359071",
    "created_at": "2026-08-10T08:00:46Z",
    "tags": [
@@ -2946,31 +3211,6 @@
    ]
   },
   {
-   "id": "2086106058385133852",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "R to @DarkWebInformer: 2/2🚨",
-   "url": "https://x.com/DarkWebInformer/status/2086106058385133852",
-   "created_at": "2026-08-08T15:03:36Z",
-   "tags": [
-    "darkweb"
-   ],
-   "text_zh": "R 是@DarkWebInformer：2/2🚨",
-   "score": 2,
-   "critical": false,
-   "tier": "normal",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": true,
-   "countries": []
-  },
-  {
    "id": "2086036255117025311",
    "handle": "MonThreat",
    "name": "MonThreat",
@@ -3113,31 +3353,6 @@
    "countries": []
   },
   {
-   "id": "2085905458120859706",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "🚨 ShinyHunters claims an unnamed company as a victim. The listing claims over 11.5 million records across Salesforce, ServiceNow, and Entra containing some customer and employee PII, along with 3.1 TB+ of internal corporate data.",
-   "url": "https://x.com/DarkWebInformer/status/2085905458120859706",
-   "created_at": "2026-08-08T01:46:30Z",
-   "tags": [
-    "access"
-   ],
-   "text_zh": "🚨 ShinyHunters 聲稱一家未透露姓名的公司是受害者。這份名單聲稱 Salesforce、ServiceNow 和 Entra 中有超過 1,150 萬筆記錄，其中包含一些客戶和員工 PII，以及超過 3.1 TB 的內部公司資料。",
-   "score": 3,
-   "critical": true,
-   "tier": "critical",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
    "id": "md-117057212395352154",
    "handle": "GossiTheDog",
    "name": "GossiTheDog",
@@ -3161,32 +3376,6 @@
     "urls": []
    },
    "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "2085890867122823423",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "R to @DarkWebInformer: If you support this forum... go fuck yourself. Amarutu Technology Ltd, which operates the DDoS protection and hosting provider KoDDOS, has been identified in European parliamentary and academic monitoring reports as infrastructure associated with significant levels of online abuse. Research examining network abuse has also flagged its autonomous system as a notable hosting provider linked to the distribution of child sexual abuse material (CSAM).",
-   "url": "https://x.com/DarkWebInformer/status/2085890867122823423",
-   "created_at": "2026-08-08T00:48:31Z",
-   "tags": [
-    "darkweb",
-    "ddos"
-   ],
-   "score": 3,
-   "text_zh": "R 致@DarkWebInformer：如果你支持這個論壇…去你媽的吧。營運 DDoS 保護和託管提供者 KoDDOS 的 Amarutu Technology Ltd 已被歐洲議會和學術監測報告認定為與嚴重線上濫用相關的基礎設施。研究網路濫用情況也將其自治系統標記為與兒童性虐待材料（CSAM）分發相關的著名託管提供者。",
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": true,
    "countries": []
   },
   {
@@ -5254,33 +5443,6 @@
    "countries": []
   },
   {
-   "id": "md-117037661088329808",
-   "handle": "campuscodi",
-   "name": "campuscodi",
-   "text": "Started with 12 packages... then it was 100... now it's 435 https:// github.com/wiz-sec-public/wiz- research-iocs/blob/main/reports/keyv-packages.csv",
-   "url": "https://mastodon.social/@campuscodi/117037661088329808",
-   "created_at": "2026-08-04T14:16:22Z",
-   "tags": [
-    "other"
-   ],
-   "text_zh": "一開始有 12 個套件...後來是 100 個...現在是 435 個 https://github.com/wiz-sec-public/wiz-research-iocs/blob/main/reports/keyv-packages.csv",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "github.com"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
    "id": "md-117037266991084534",
    "handle": "GossiTheDog",
    "name": "GossiTheDog",
@@ -5301,38 +5463,6 @@
     "ips": [],
     "hashes": [],
     "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "md-117037256404045208",
-   "handle": "campuscodi",
-   "name": "campuscodi",
-   "text": "New npm worm ChainDrop appears to be having a great time in the ecosystem right now https://www. stepsecurity.io/blog/chaindrop -npm-worm https:// socket.dev/blog/popular-npm-pa ckages-in-the-keyv-and-cacheable-namespaces-compromised-in-active-supply-chain?utm_medium=feed https:// safedep.io/keyv-npm-supply-cha in-compromise/",
-   "url": "https://mastodon.social/@campuscodi/117037256404045208",
-   "created_at": "2026-08-04T12:33:27Z",
-   "tags": [
-    "incident",
-    "supplychain"
-   ],
-   "text_zh": "新的 npm 蠕蟲 ChainDrop 目前似乎在生態系統中度過了愉快的時光 https://www. stepsecurity.io/blog/chaindrop -npm-worm https://socket.dev/blog/popular-npm-pa ckages-in-the-keyv-and-cacheable-namespaces-compromishedinc​​an-activem-din​​dinwinwend​​in-compromish-medd https://safedep.io/keyv-npm-supply-cha in-compromise/",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "stepsecurity.io",
-     "socket.dev",
-     "safedep.io"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "https://www"
-    ]
    },
    "self_reply": false,
    "countries": []
@@ -5435,35 +5565,6 @@
     "ips": [],
     "hashes": [],
     "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "md-117033834781659402",
-   "handle": "campuscodi",
-   "name": "campuscodi",
-   "text": "Live streams from the BSides Las Vegas 2026 security conference, which is taking place this week, are available on YouTube https://www. youtube.com/@BsideslvOrg/strea ms",
-   "url": "https://mastodon.social/@campuscodi/117033834781659402",
-   "created_at": "2026-08-03T22:03:18Z",
-   "tags": [
-    "other"
-   ],
-   "text_zh": "本週舉行的 BSides 拉斯維加斯 2026 安全會議的直播可在 YouTube https://www. youtube.com/@BsideslvOrg/strea ms",
-   "score": 1,
-   "critical": false,
-   "tier": "normal",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "youtube.com"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "https://www"
-    ]
    },
    "self_reply": false,
    "countries": []
@@ -5635,66 +5736,6 @@
     "cves": [],
     "onions": [],
     "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "md-117030511970578998",
-   "handle": "campuscodi",
-   "name": "campuscodi",
-   "text": "-Fake IRS letters target crypto users -INC adopts SonicWall zero-day -DarkSword spreads to 8 groups -Far-right image board builds AI doxing tool -New NullReceiver C2 technique -New Fuyao ad fraud botnet -New OctLurk and SilkLurk malware -Storm-1516's Armenia campaign -KindaRails2Shell vulnerability -RufRoot vulnerability -Apple introduces bug reporting cool-offs -WaterISAC denounces leak",
-   "url": "https://mastodon.social/@campuscodi/117030511970578998",
-   "created_at": "2026-08-03T07:58:16Z",
-   "tags": [
-    "breach",
-    "malware",
-    "vuln",
-    "fraud"
-   ],
-   "text_zh": "-假IRS信件瞄準加密用戶 -INC採用SonicWall零日漏洞 -DarkSword傳播到8個群體 -極右圖像板構建AI人肉搜尋工具 -新的NullReceiver C2技術 -DarkSword傳播到8個群體 -極右圖像板構建AI人肉搜尋工具 -新的NullReceiver C2技術 -新的Fuyao廣告欺詐殭屍網絡 -新的OctLurk和SilkLurkinda軟體 -Storm-1516的亞洩尼亞漏洞報告",
-   "score": 6,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "md-117030505061653013",
-   "handle": "campuscodi",
-   "name": "campuscodi",
-   "text": "-Russia is behind the recent hotel WiFi hacks -Anthropic models also did the hacky-hacky -npm adds publish-time malware scanning -Coldcard hacked for $70m -CyberCom to open Silicon Valley office -Iran water hacks impacted seven states -Wemix hacked again -DNC falls for BEC scam -Google pauses Google Earth genAI feature over disinformation fears -Telco data breach reporting rules under assault again -SMS blaster arrested in Malaysia P: https:// risky.biz/RBNEWS595/ N: https:// news.risky.biz/risky-bulletin- russia-is-behind-the-recent-hotel-wifi-hacks/",
-   "url": "https://mastodon.social/@campuscodi/117030505061653013",
-   "created_at": "2026-08-03T07:56:30Z",
-   "tags": [
-    "breach",
-    "malware",
-    "incident",
-    "supplychain",
-    "fraud"
-   ],
-   "text_zh": "-俄羅斯是最近酒店 WiFi 黑客攻擊的幕後黑手 -人性化模型也進行了 hacky-hacky -npm 增加了發佈時惡意軟體掃描 -Coldcard 被黑客攻擊價值 7000 萬美元 -CyberCom 開設矽谷辦事處 -伊朗供水黑客攻擊-SMS 爆破者在馬來西亞被捕 P: https:// risky.biz/RBNEWS595/ N：https://news.risky.biz/risky-bulletin-Russia-is-behind-the-recent-hotel-wifi-hacks/",
-   "score": 6,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "risky.biz",
-     "news.risky.biz"
-    ],
     "ips": [],
     "hashes": [],
     "urls": []
