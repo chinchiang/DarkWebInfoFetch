@@ -1,0 +1,252 @@
+#!/usr/bin/env python3
+"""Notify maintainers when tracked accounts have consecutive fetch failures.
+
+Reads data/feed.json (written by fetch_feed.py) and opens or updates a
+single GitHub Issue that summarises source health. Designed to run from
+GitHub Actions after every fetch; uses only the Python standard library.
+
+Thresholds (consecutive failed runs, ~2 runs/day):
+  WARN  = 5   (~2.5 days)  → appear in the health report
+  ALERT = 10  (~5 days)    → treated as high-priority in the report
+
+Behaviour:
+  - No account at WARN or above  → exit silently (or update issue to "all clear")
+  - Any account at WARN+         → create or update the persistent health issue
+  - Uses a fixed issue title so the same issue is reused across runs
+  - Requires GITHUB_TOKEN with issues:write (provided by Actions)
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+FEED_FILE = ROOT / "data" / "feed.json"
+
+# Thresholds (consecutive failures)
+WARN_THRESHOLD = 5
+ALERT_THRESHOLD = 10
+
+# GitHub identity
+OWNER = "chinchiang"
+REPO = "DarkWebInfoFetch"
+ISSUE_TITLE = "DARK//WATCH — Source health status"
+API_BASE = f"https://api.github.com/repos/{OWNER}/{REPO}"
+
+USER_AGENT = "DarkWebInfoFetch-health/1.0 (github.com/chinchiang/DarkWebInfoFetch)"
+
+
+def log(msg: str) -> None:
+    print(msg, file=sys.stderr)
+
+
+def iso_now() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def load_feed() -> dict:
+    if not FEED_FILE.exists():
+        log(f"[health] {FEED_FILE} not found — nothing to check")
+        return {}
+    try:
+        return json.loads(FEED_FILE.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        log(f"[health] failed to read feed: {exc}")
+        return {}
+
+
+def github_request(method: str, path: str, token: str, body: dict | None = None) -> dict | list | None:
+    """Minimal GitHub REST helper. Returns parsed JSON or None on failure."""
+    url = f"{API_BASE}{path}"
+    data = None
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "Authorization": f"Bearer {token}",
+        "User-Agent": USER_AGENT,
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+    if body is not None:
+        data = json.dumps(body).encode("utf-8")
+        headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=data, headers=headers, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            raw = resp.read()
+            if not raw:
+                return {}
+            return json.loads(raw)
+    except urllib.error.HTTPError as exc:
+        err_body = exc.read().decode("utf-8", errors="replace")[:400]
+        log(f"[health] GitHub API {method} {path} → HTTP {exc.code}: {err_body}")
+        return None
+    except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
+        log(f"[health] GitHub API error: {exc}")
+        return None
+
+
+def find_open_health_issue(token: str) -> dict | None:
+    """Return the open issue with the fixed title, or None."""
+    # Search recent open issues (title match is exact enough for our use)
+    result = github_request(
+        "GET",
+        "/issues?state=open&per_page=30&sort=updated",
+        token,
+    )
+    if not isinstance(result, list):
+        return None
+    for issue in result:
+        if issue.get("title") == ISSUE_TITLE and "pull_request" not in issue:
+            return issue
+    return None
+
+
+def build_report(feed: dict) -> tuple[str, list[tuple[str, int, str]], bool]:
+    """
+    Build markdown body and return (body, unhealthy_list, has_alert).
+    unhealthy_list items are (handle, failures, status).
+    """
+    failures = feed.get("account_failures") or {}
+    status = feed.get("account_status") or {}
+    generated = feed.get("generated_at") or feed.get("rebuilt_at") or "unknown"
+    source = feed.get("source", "unknown")
+
+    unhealthy: list[tuple[str, int, str]] = []
+    for handle, count in sorted(failures.items(), key=lambda x: (-x[1], x[0])):
+        if count >= WARN_THRESHOLD:
+            unhealthy.append((handle, count, str(status.get(handle, "unknown"))))
+
+    has_alert = any(c >= ALERT_THRESHOLD for _, c, _ in unhealthy)
+
+    lines = [
+        f"## Source health report",
+        f"",
+        f"- **Generated**: `{generated}` (UTC)",
+        f"- **Fetch source**: `{source}`",
+        f"- **Rules version**: `{feed.get('rules_version', '—')}`",
+        f"",
+    ]
+
+    if not unhealthy:
+        lines += [
+            "### Status: all clear",
+            "",
+            f"All {len(failures) or 'tracked'} accounts are within the healthy threshold "
+            f"(consecutive failures < {WARN_THRESHOLD}).",
+            "",
+            "_This issue can be closed if no longer needed._",
+        ]
+        return "\n".join(lines), [], False
+
+    lines += [
+        f"### Unhealthy accounts (consecutive failures ≥ {WARN_THRESHOLD})",
+        "",
+        "| Account | Failures | Current status | Severity |",
+        "|---------|----------|----------------|----------|",
+    ]
+    for handle, count, st in unhealthy:
+        severity = "🔴 ALERT" if count >= ALERT_THRESHOLD else "🟡 WARN"
+        lines.append(f"| `@{handle}` | **{count}** | `{st}` | {severity} |")
+
+    lines += [
+        "",
+        "### Notes",
+        "",
+        "- Failures are counted across scheduled runs (normally 2×/day).",
+        f"- **WARN** (≥ {WARN_THRESHOLD}) ≈ 2–3 days of continuous failure.",
+        f"- **ALERT** (≥ {ALERT_THRESHOLD}) ≈ 5 days — consider temporary removal or investigation.",
+        "- Common causes: Nitter mirror outages, X rate limits, account suspension, or network issues on the runner.",
+        "- Historical posts are retained even when an account is failing.",
+        "",
+        "### Suggested actions",
+        "",
+        "1. Check the account on X / its Mastodon mirror (if any).",
+        "2. Verify current Nitter instances are reachable.",
+        "3. If the account is permanently gone, remove it from `ACCOUNTS` in `scripts/fetch_feed.py`.",
+        "4. After fixing, the next successful fetch will reset the failure counter to 0.",
+        "",
+        "---",
+        f"_Automatically updated by `scripts/notify_health.py` at {iso_now()}_",
+    ]
+    return "\n".join(lines), unhealthy, has_alert
+
+
+def create_or_update_issue(token: str, body: str, has_alert: bool) -> bool:
+    existing = find_open_health_issue(token)
+    if existing:
+        number = existing["number"]
+        log(f"[health] updating existing issue #{number}")
+        result = github_request(
+            "PATCH",
+            f"/issues/{number}",
+            token,
+            {"body": body, "state": "open"},
+        )
+        return result is not None
+
+    # Create new
+    labels = ["source-health"]
+    if has_alert:
+        labels.append("priority")
+    payload = {
+        "title": ISSUE_TITLE,
+        "body": body,
+        "labels": labels,
+    }
+    log("[health] creating new health issue")
+    result = github_request("POST", "/issues", token, payload)
+    if result and "number" in result:
+        log(f"[health] created issue #{result['number']}")
+        return True
+    # Fallback: try without labels (in case the label does not exist yet)
+    if result is None:
+        log("[health] retry create without labels")
+        payload.pop("labels", None)
+        result = github_request("POST", "/issues", token, payload)
+        if result and "number" in result:
+            log(f"[health] created issue #{result['number']} (no labels)")
+            return True
+    return False
+
+
+def main() -> int:
+    feed = load_feed()
+    if not feed:
+        return 0
+
+    body, unhealthy, has_alert = build_report(feed)
+
+    if not unhealthy:
+        log("[health] all accounts healthy — no issue action required")
+        # Optionally close an existing issue; for safety we leave it open
+        # and only update when problems exist.
+        return 0
+
+    log(f"[health] {len(unhealthy)} account(s) at or above WARN threshold")
+    for handle, count, st in unhealthy:
+        level = "ALERT" if count >= ALERT_THRESHOLD else "WARN"
+        log(f"  [{level}] @{handle}: {count} consecutive failures (status={st})")
+
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    if not token:
+        log("[health] GITHUB_TOKEN not set — printing report only (local run)")
+        print(body)
+        return 0
+
+    ok = create_or_update_issue(token, body, has_alert)
+    if not ok:
+        log("[health] failed to create/update GitHub issue")
+        # Still exit 0 so the workflow does not fail the whole job
+        return 0
+    log("[health] notification complete")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

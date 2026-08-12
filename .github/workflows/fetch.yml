@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: darkwatch-data-writes
@@ -51,3 +52,9 @@ jobs:
             git commit -m "chore: update threat intel feed"
             git push
           fi
+
+      - name: Notify source health
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/notify_health.py

@@ -58,6 +58,9 @@ assets/style.css, app.js      兩頁共用的樣式與程式
   目前篩選結果 CSV 匯出、每 60 則分批渲染、亮/暗色模式與 RSS 訂閱。
 - **安全呈現 / Safe rendering**:所有外部貼文先做 HTML escaping,外部連結僅允許
   HTTP(S),並以 Content Security Policy、`noopener` 與嚴格 referrer policy 限縮瀏覽器風險。
+- **來源健康監控 / Source health**:每次抓取後會檢查各帳號連續失敗次數。達到
+  WARN(≥5)或 ALERT(≥10)門檻時,自動建立或更新一張固定標題的 GitHub Issue
+  (`DARK//WATCH — Source health status`),方便維護者及時處理失效來源。
 
 ## 評鑑閉環 / Evaluation loop
 
