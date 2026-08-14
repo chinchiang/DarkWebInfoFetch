@@ -225,5 +225,37 @@ class LabelledSampleRegressions(unittest.TestCase):
         self.assertGreater(feed.score_post("【軟硬體漏洞資訊】Apple 緊急修復 2 個 0-day 漏洞 訂閱電子報"), 0)
 
 
+class MirrorFailureIsolationTests(unittest.TestCase):
+    """A bad mirror must cost that mirror, never the whole run.
+
+    Regression: the DOCTYPE guard raised a bare ValueError, which the
+    fetch loop did not catch, so a mirror serving an HTML error page
+    aborted every scheduled run for three days.
+    """
+
+    HTML_ERROR = b"<!DOCTYPE html>\n<html><body>502 Bad Gateway</body></html>"
+    GOOD_RSS = (b"<rss><channel><item><title>ransomware victim database leaked</title>"
+                b"<link>https://x.com/a/status/1</link>"
+                b"<pubDate>Fri, 14 Aug 2026 00:00:00 GMT</pubDate></item></channel></rss>")
+
+    def test_html_error_page_is_a_recoverable_rejection(self):
+        with self.assertRaises(feed.UpstreamRejected):
+            feed.parse_rss(self.HTML_ERROR, "acct")
+
+    def test_fetch_falls_through_to_the_next_mirror(self):
+        original = (feed.http_get, feed.ACCOUNTS, feed.MASTODON_FEEDS)
+        def fake_get(url, headers=None, timeout=25):
+            return 200, (self.HTML_ERROR if "nitter.net" in url else self.GOOD_RSS)
+        feed.http_get = fake_get
+        feed.ACCOUNTS = [{"handle": "acct", "category": "core"}]
+        feed.MASTODON_FEEDS = {}
+        try:
+            posts, status = feed.fetch_via_nitter()
+        finally:
+            feed.http_get, feed.ACCOUNTS, feed.MASTODON_FEEDS = original
+        self.assertEqual(status["acct"], "ok")
+        self.assertEqual(len(posts), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
