@@ -231,6 +231,7 @@ const I18N = {
     tagline: "彙整 12 個以暗網為主的精選 X(Twitter)情資帳號:暗網資料外洩、勒索軟體洩密網站、地下市場與惡意軟體動態,每日約 05:00 與 13:00(UTC+8)自動抓取更新。",
     updated: "最後更新", source: "資料來源", cadence: "每日 05:00 / 13:00 自動抓取",
     postsUnit: "則情資", newPosts: "本次新增",
+    staleNotice: hours => `⚠ 資料已 ${hours} 小時未更新(正常為每日兩次)—— 抓取排程可能中斷,請以原始來源為準。`,
     sampleNotice: "目前顯示為示範資料 — 首次排程抓取完成後,將自動替換為各帳號的即時貼文。",
     searchPlaceholder: "搜尋全部貼文:關鍵字、帳號、CVE…",
     catLabel: "分類", tagLabel: "主題",
@@ -275,6 +276,7 @@ const I18N = {
     tagline: "Aggregates 12 curated, dark-web-focused X (Twitter) accounts: dark web data leaks, ransomware leak sites, underground markets and malware activity — automatically fetched twice daily around 05:00 & 13:00 (UTC+8).",
     updated: "Updated", source: "Source", cadence: "Auto-fetch 05:00 & 13:00",
     postsUnit: "posts", newPosts: "new this update",
+    staleNotice: hours => `⚠ Data has not refreshed for ${hours}h (normally twice daily) — the fetch pipeline may be down; verify against the original sources.`,
     sampleNotice: "Showing sample data — it will be replaced with live posts after the first scheduled fetch completes.",
     searchPlaceholder: "Search all posts: keywords, accounts, CVEs…",
     catLabel: "Category", tagLabel: "Topic",
@@ -779,6 +781,15 @@ function renderMeta() {
   const hasNew = typeof d.new_count === "number";
   $("new-count-pill").hidden = !hasNew;
   if (hasNew) $("new-count").textContent = d.new_count;
+  // a pipeline outage is invisible from inside the data it stopped writing,
+  // so surface it where the reader is instead of only in the run logs
+  const built = Date.parse(d.rebuilt_at || d.generated_at);
+  const ageHours = isNaN(built) ? 0 : Math.floor((Date.now() - built) / 3600000);
+  const staleBanner = $("stale-banner");
+  if (staleBanner) {
+    staleBanner.hidden = ageHours <= 26;
+    if (ageHours > 26) staleBanner.textContent = L.staleNotice(ageHours);
+  }
   $("sample-banner").hidden = d.source !== "sample";
 }
 

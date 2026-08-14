@@ -1,8 +1,9 @@
 import pathlib
+import sys
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from scripts import fetch_feed as feed
 
@@ -255,6 +256,33 @@ class MirrorFailureIsolationTests(unittest.TestCase):
             feed.http_get, feed.ACCOUNTS, feed.MASTODON_FEEDS = original
         self.assertEqual(status["acct"], "ok")
         self.assertEqual(len(posts), 1)
+
+
+class StalenessAlertTests(unittest.TestCase):
+    """A pipeline outage is invisible to a report that reads the file the
+    pipeline stopped writing, so age is checked explicitly."""
+
+    def setUp(self):
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "scripts"))
+        import notify_health
+        self.health = notify_health
+
+    def _feed(self, hours_old):
+        stamp = datetime.now(timezone.utc) - timedelta(hours=hours_old)
+        return {"generated_at": stamp.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "account_failures": {"acct": 0}, "account_status": {"acct": "ok"},
+                "source": "nitter"}
+
+    def test_fresh_feed_raises_no_alert(self):
+        body, unhealthy, alert = self.health.build_report(self._feed(6))
+        self.assertFalse(alert)
+        self.assertNotIn("not updated for", body)
+
+    def test_stale_feed_raises_an_alert(self):
+        body, unhealthy, alert = self.health.build_report(self._feed(89))
+        self.assertTrue(alert)
+        self.assertIn("not updated for", body)
+        self.assertEqual(unhealthy, [])
 
 
 if __name__ == "__main__":
