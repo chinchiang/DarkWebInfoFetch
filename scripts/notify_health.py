@@ -34,6 +34,11 @@ FEED_FILE = ROOT / "data" / "feed.json"
 WARN_THRESHOLD = 5
 ALERT_THRESHOLD = 10
 
+# The feed is refreshed twice a day. If it has not moved for longer than
+# this, the pipeline itself is broken -- an outage the per-account report
+# cannot see, because it reads the very file that stopped updating.
+STALE_AFTER_HOURS = 26
+
 # GitHub identity
 OWNER = "chinchiang"
 REPO = "DarkWebInfoFetch"
@@ -107,6 +112,15 @@ def find_open_health_issue(token: str) -> dict | None:
     return None
 
 
+def feed_age_hours(feed: dict) -> float | None:
+    stamp = feed.get("generated_at") or feed.get("rebuilt_at")
+    try:
+        built = datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+    return (datetime.now(timezone.utc) - built).total_seconds() / 3600
+
+
 def build_report(feed: dict) -> tuple[str, list[tuple[str, int, str]], bool]:
     """
     Build markdown body and return (body, unhealthy_list, has_alert).
@@ -123,6 +137,10 @@ def build_report(feed: dict) -> tuple[str, list[tuple[str, int, str]], bool]:
             unhealthy.append((handle, count, str(status.get(handle, "unknown"))))
 
     has_alert = any(c >= ALERT_THRESHOLD for _, c, _ in unhealthy)
+    age = feed_age_hours(feed)
+    stale = age is not None and age > STALE_AFTER_HOURS
+    if stale:
+        has_alert = True
 
     lines = [
         f"## Source health report",
@@ -133,7 +151,21 @@ def build_report(feed: dict) -> tuple[str, list[tuple[str, int, str]], bool]:
         f"",
     ]
 
-    if not unhealthy:
+    if stale:
+        lines += [
+            f"### 🔴 ALERT: the feed has not updated for {age:.0f} hours",
+            "",
+            f"`data/feed.json` was last written at `{generated}`, more than "
+            f"{STALE_AFTER_HOURS}h ago. Scheduled fetches run twice a day, so the "
+            "pipeline itself is failing -- check the most recent runs of "
+            "`Fetch threat intel feed` in the Actions tab.",
+            "",
+            "Until this is resolved the site is serving stale intelligence and "
+            "the account table below reflects the last successful run, not today.",
+            "",
+        ]
+
+    if not unhealthy and not stale:
         lines += [
             "### Status: all clear",
             "",
@@ -143,6 +175,10 @@ def build_report(feed: dict) -> tuple[str, list[tuple[str, int, str]], bool]:
             "_This issue can be closed if no longer needed._",
         ]
         return "\n".join(lines), [], False
+
+    if not unhealthy:
+        lines += ["_All accounts are within the healthy threshold._", ""]
+        return "\n".join(lines), [], has_alert
 
     lines += [
         f"### Unhealthy accounts (consecutive failures ≥ {WARN_THRESHOLD})",
