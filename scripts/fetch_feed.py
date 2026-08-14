@@ -787,13 +787,23 @@ def run_fetch():
     # Track consecutive failed runs per account (reset on success) so
     # chronically dead accounts are easy to spot and retire.
     prev_failures = existing.get("account_failures", {})
-    failures = {}
+    prev_since = existing.get("account_failing_since", {})
+    now_iso = iso(datetime.now(timezone.utc))
+    failures, failing_since = {}, {}
     for account in ACCOUNTS:
         handle = account["handle"]
         ok = status.get(handle, "").startswith("ok")
         failures[handle] = 0 if ok else prev_failures.get(handle, 0) + 1
-        if failures[handle] >= 10:  # ~5 days at 2 runs/day
-            log(f"[health] {handle} has failed {failures[handle]} consecutive runs — consider removing")
+        if ok:
+            continue
+        # Count days, not runs: manual re-runs inflate a run counter and
+        # would retire an account long before the agreed grace period.
+        failing_since[handle] = prev_since.get(handle) or now_iso
+        started = parse_iso(failing_since[handle])
+        days = (datetime.now(timezone.utc) - started).days if started else 0
+        if days >= 5:
+            log(f"[health] {handle} has been failing for {days} days "
+                f"({failures[handle]} runs) — consider removing")
 
     feed = {
         "schema_version": SCHEMA_VERSION,
@@ -803,6 +813,7 @@ def run_fetch():
         "new_count": fresh_count,
         "account_status": status,
         "account_failures": failures,
+        "account_failing_since": failing_since,
         "categories": {a["handle"]: a["category"] for a in ACCOUNTS},
         "posts": posts,
     }
