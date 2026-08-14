@@ -333,6 +333,11 @@ def log(msg):
     print(msg, file=sys.stderr)
 
 
+class UpstreamRejected(ValueError):
+    """A mirror's response was refused (bad size, DOCTYPE, wrong shape).
+    Always recoverable: try the next mirror, never fail the run."""
+
+
 # Upstream mirrors are untrusted: cap how much we will read so a hostile
 # or broken instance cannot exhaust the runner's memory.
 MAX_RESPONSE_BYTES = 8 * 1024 * 1024
@@ -344,7 +349,7 @@ def http_get(url, headers=None, timeout=25):
         status = resp.status
         body = resp.read(MAX_RESPONSE_BYTES + 1)
     if len(body) > MAX_RESPONSE_BYTES:
-        raise ValueError(f"response exceeds {MAX_RESPONSE_BYTES} bytes: {url}")
+        raise UpstreamRejected(f"response exceeds {MAX_RESPONSE_BYTES} bytes: {url}")
     return status, body
 
 
@@ -354,8 +359,11 @@ DOCTYPE_RX = re.compile(rb"<!DOCTYPE", re.I)
 
 
 def parse_xml(xml_bytes):
+    # An HTML error page from a mirror starts with <!DOCTYPE html>, and a
+    # hostile feed could use a DOCTYPE for entity expansion. Both are
+    # simply "not a usable feed", so they are skipped alike.
     if DOCTYPE_RX.search(xml_bytes[:4096]):
-        raise ValueError("refusing XML with a DOCTYPE declaration")
+        raise UpstreamRejected("refusing XML with a DOCTYPE declaration")
     return ET.fromstring(xml_bytes)
 
 
@@ -508,7 +516,10 @@ def fetch_via_nitter():
                     status[handle] = "ok"
                     break
             except (urllib.error.URLError, urllib.error.HTTPError, ET.ParseError,
-                    TimeoutError, OSError):
+                    UpstreamRejected, TimeoutError, OSError):
+                continue
+            except Exception as exc:  # never let one mirror abort the run
+                log(f"[nitter] {handle} via {instance}: unexpected {type(exc).__name__}: {exc}")
                 continue
         if status[handle] != "ok" and handle in MASTODON_FEEDS:
             try:
@@ -519,7 +530,7 @@ def fetch_via_nitter():
                         posts.extend(account_posts)
                         status[handle] = "ok_mastodon"
             except (urllib.error.URLError, urllib.error.HTTPError, ET.ParseError,
-                    TimeoutError, OSError):
+                    UpstreamRejected, TimeoutError, OSError):
                 pass
         time.sleep(1)
     return posts, status
