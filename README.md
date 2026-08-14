@@ -6,12 +6,12 @@ Automatically fetches the latest posts from curated dark-web threat-intel
 accounts on X twice daily around 05:00 and 13:00 Taipei time (UTC+8), and
 presents them on an interactive bilingual (繁中/EN) website.
 
-## 追蹤帳號 / Tracked accounts(13,以暗網為主 dark-web-focused)
+## 追蹤帳號 / Tracked accounts(12,以暗網為主 dark-web-focused)
 
 | 分類 Category | 帳號 Accounts |
 |---|---|
 | 高度推薦(暗網專門)Top picks | @DailyDarkWeb, @DarkWebInformer, @ransomwatcher |
-| 強力推薦(暗網/地下威脅情報)Strong | @campuscodi, @GossiTheDog, @GroupIB_TI, @CTI_Alerts, @Bank_Security |
+| 強力推薦(暗網/地下威脅情報)Strong | @campuscodi, @GossiTheDog, @GroupIB_TI, @CTI_Alerts |
 | 補充推薦 Extra | @vxunderground, @Gi7w0rm, @MonThreat |
 | 中文情資 Chinese | @twcertcc, @TeamT5_Official |
 
