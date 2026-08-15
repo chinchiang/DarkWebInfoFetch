@@ -1,9 +1,9 @@
 {
  "schema_version": 2,
  "rules_version": "2026-08-11.1",
- "generated_at": "2026-08-14T22:07:50Z",
+ "generated_at": "2026-08-15T04:55:29Z",
  "source": "nitter",
- "new_count": 0,
+ "new_count": 70,
  "account_status": {
   "DailyDarkWeb": "ok",
   "DarkWebInformer": "ok",
@@ -12,7 +12,6 @@
   "GossiTheDog": "ok_mastodon",
   "GroupIB_TI": "ok",
   "CTI_Alerts": "ok",
-  "Bank_Security": "error",
   "vxunderground": "ok",
   "Gi7w0rm": "ok",
   "MonThreat": "ok",
@@ -27,16 +26,13 @@
   "GossiTheDog": 0,
   "GroupIB_TI": 0,
   "CTI_Alerts": 0,
-  "Bank_Security": 9,
   "vxunderground": 0,
   "Gi7w0rm": 0,
   "MonThreat": 0,
   "twcertcc": 0,
   "TeamT5_Official": 0
  },
- "account_failing_since": {
-  "Bank_Security": "2026-08-14T22:07:50Z"
- },
+ "account_failing_since": {},
  "categories": {
   "DailyDarkWeb": "core",
   "DarkWebInformer": "core",
@@ -53,6 +49,125 @@
  },
  "posts": [
   {
+   "id": "2088438601872761076",
+   "handle": "vxunderground",
+   "name": "vxunderground",
+   "text": "> be me > get dm > its my friend @Intel80x86 > author of @HyperDbg > wtf i love him > open message > \"smelly i got goop\" > wtf i love goop > \"i found malware campaign\" > wtf i love malware campaigns > \"The Threat Actor(s) have created a website which is specifically tailored to malware analysts, or reverse engineers, who utilize hypervisor-based frameworks. Their malware campaign appears to have begun about 8 days ago. I became aware of the issue when their \"product\" compared themselves to HyperDbg. Their website is clearly vibe coded, however parts appear to be in Mandarin\" > wtf theyre targeting people who like goop > sends url to website > vt01[.]com > look inside > lol ai slop > go to download page > vt01[.]com/en/download > immediately flagged as malware by firefox > allow download plz > split nanosecond touches the disk > windows: OMFG MALWARE!!! > ??? this malware STINKS > sha256: 5934d1a64afd62e7d1badb81e8613e01efe9cf9c7d6748271c6d0761e3b11eb7 > look inside > delphi, weird PE sections > throw into triage > YARA rules IMMEDIATELY identify the malware family > XRed > wtf is XRed? > cant remember any family named XRed > December, 2025: XRed impersonates Indian Ministry of Finance and Income Tax Department > December, 2025: XRed targets US and UK companies that do business in India > March, 2025: XRed targets manufacturing companies in the United Kingdom > May, 2025: Threat Actors compromise ProColored, their driver update was compromised to push XRed > July, 2025: Threat Actors compromise video game mouse company, push malware to video game players who use EndGame Gear for gaming this is strange goop",
+   "url": "https://x.com/vxunderground/status/2088438601872761076",
+   "created_at": "2026-08-15T01:32:18Z",
+   "tags": [
+    "malware",
+    "incident"
+   ],
+   "ingest_source": "nitter",
+   "score": 2,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [
+     "5934d1a64afd62e7d1badb81e8613e01efe9cf9c7d6748271c6d0761e3b11eb7"
+    ],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "> 是我 > 得到 dm > 它是我的朋友 @Intel80x86 > @HyperDbg 的作者 > wtf 我愛他 > 打開消息 > “smelly 我得到了 goop” > 我喜歡 goop > “我發現了惡意軟體活動” > wtf 我喜歡惡意軟體活動 > “威脅行為者創建了一個喜歡 goop > “我發現了惡意軟體活動” > wtf 我喜歡惡意軟體活動 > “威脅行為者創建了一個惡意活動的系統來為他們的惡意軟體活動天以前，當他們的「產品」將自己與 HyperDbg 進行比較時，我意識到了這個問題。允許下載 > 分割奈秒觸及磁碟 > windows：OMFG 惡意軟體！ ！ ！ > ???這個惡意軟體很臭 > sha256: 5934d1a64afd62e7d1badb81e8613e01efe9cf9c7d6748271c6d0761e3b11eb7 > wtf > delphi，惡意的裡面 PEA > 惡意程式分類> 記不起任何名為 XRed 的家族 > 2025 年 12 月：XRed 冒充印度財政部和所得稅部 > 2025 年 12 月：XRed 針對在印度開展業務的美國和英國公司 > 2025 年 3 月：XRed 瞄準英國的製造公司 > 2025 年 5 月：威脅行為者 Red Prored > 7 月：威脅行為者入侵電玩滑鼠公司向使用 EndGame Gear 玩遊戲的電玩玩家推送惡意軟體，這很奇怪",
+   "countries": [
+    "usa",
+    "uk"
+   ]
+  },
+  {
+   "id": "2088419447316840676",
+   "handle": "MonThreat",
+   "name": "MonThreat",
+   "text": "🚨 Apple Issues Mercenary Spyware Threat Notifications Across 110 Countries Apple has issued a new wave of threat notifications after detecting activity consistent with targeted mercenary spyware attacks against iPhone users across 110 countries. According to Apple, the notifications represent high-confidence assessments based on the company’s internal threat intelligence and investigations. The attacks are highly targeted, resource-intensive operations typically directed at a limited number of individuals based on their identity, occupation, or activities. Apple has not disclosed the vulnerability or exploit chain associated with the latest activity and stated that technical details behind its threat notifications are intentionally withheld to prevent spyware operators from adapting their techniques to evade detection. The company has also not attributed the campaign to a specific threat actor, spyware vendor, or geographic region. The latest notifications advise targeted users to update their devices to the latest available software and enable Lockdown Mode. Devices running older iOS versions remain exposed to security issues addressed by subsequent updates; however, Apple has not confirmed a specific affected version range for the exploit associated with the observed activity. Mercenary spyware operations represent some of the most sophisticated mobile threats currently observed and have historically been associated with state-linked operators and commercial spyware vendors. Successful compromise may provide access to sensitive communications, credentials, stored data, and device capabilities.",
+   "url": "https://x.com/MonThreat/status/2088419447316840676",
+   "created_at": "2026-08-15T00:16:11Z",
+   "tags": [
+    "malware",
+    "vuln",
+    "credential",
+    "access",
+    "incident"
+   ],
+   "ingest_source": "nitter",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "🚨 Apple 在 110 個國家/地區發布僱傭間諜軟體威脅通知 Apple 在檢測到 110 個國家/地區針對 iPhone 用戶的針對性僱傭間諜軟體攻擊活動後，發布了新一波威脅通知。蘋果表示，這些通知代表了基於公司內部威脅情報和調查的高可信度評估。這些攻擊是針對性很強、資源密集的行動，通常根據身分、職業或活動針對有限數量的個人。蘋果尚未披露與最新活動相關的漏洞或利用鏈，並表示有意隱瞞其威脅通知背後的技術細節，以防止間諜軟體營運商調整其技術來逃避偵測。該公司也沒有將該活動歸因於特定的威脅參與者、間諜軟體供應商或地理區域。最新通知建議目標用戶將其裝置更新到最新的可用軟體並啟用鎖定模式。執行較舊 iOS 版本的裝置仍面臨後續更新所解決的安全問題；但是，Apple 尚未確認與觀察到的活動相關的漏洞的具體受影響版本範圍。僱用間諜軟體操作代表了目前觀察到的一些最複雜的行動威脅，並且歷史上與國家相關營運商和商業間諜軟體供應商有關。成功的妥協可能會提供對敏感通訊、憑證、儲存資料和設備功能的存取。",
+   "countries": []
+  },
+  {
+   "id": "2088396909572440176",
+   "handle": "vxunderground",
+   "name": "vxunderground",
+   "text": "Looks like Christmas came early this year boys. We got ourselves a Threat Actor distributing malware masquerading as a reverse engineering tool, trying to compromise security researchers. Thanks for the goop, ya doofus",
+   "url": "https://x.com/vxunderground/status/2088396909572440176",
+   "created_at": "2026-08-14T22:46:38Z",
+   "tags": [
+    "malware",
+    "incident"
+   ],
+   "ingest_source": "nitter",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "看來今年的聖誕節來得早了，孩子們。我們遇到了一個威脅行為者，他們分發偽裝成逆向工程工具的惡意軟體，試圖危害安全研究人員。謝謝你的好意，你這傻瓜",
+   "countries": []
+  },
+  {
+   "id": "2088388910598549987",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "‼️ New Darknet Market: High-Way Market Stay Cautious! Dark Web IOC: http://highzzzknrlsmslulvwdbxx7aixpqiqz3n6tln7piamx5onxf7pi5bad[.]onion Dread Announcement: https://dreadytofatroptsdj6io7l3xptbet6onoyno2yv7jicoxknyazubrad[.]onion/post/56040bdea584a593c1c5",
+   "url": "https://x.com/DarkWebInformer/status/2088388910598549987",
+   "created_at": "2026-08-14T22:14:51Z",
+   "tags": [
+    "market",
+    "darkweb"
+   ],
+   "ingest_source": "nitter",
+   "score": 5,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "http://highzzzknrlsmslulvwdbxx7aixpqiqz3n6tln7piamx5onxf7pi5bad[.]onion",
+     "https://dreadytofatroptsdj6io7l3xptbet6onoyno2yv7jicoxknyazubrad[.]onion/post/56040bdea584a593c1c5"
+    ]
+   },
+   "self_reply": false,
+   "text_zh": "️新暗网市场：高速公路市场保持谨慎！暗網 IOC：http://highzzzknrlsmslulvwdbxx7aixpqiqz3n6tln7piamx5onxf7pi5bad[.]onion 恐懼公告：https://dreadytofatroptsdj6io7l3xptbet6onoyno2yv7jicoxknyazubrad/16io7l3xptbet6onoyno2yv7jicoxknyazubd/40050050500250b400b",
+   "countries": []
+  },
+  {
    "id": "md-117095890913238829",
    "handle": "GossiTheDog",
    "name": "GossiTheDog",
@@ -63,6 +178,7 @@
     "other"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "我很遺憾地通知你，埃隆馬斯克製作了一段 6 分鐘的人工智能視頻，將自己塑造成超級英雄，這是我見過的最令人毛骨悚然的狗屎。",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -75,7 +191,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "我很遺憾地通知你，埃隆馬斯克製作了一段 6 分鐘的人工智能視頻，將自己塑造成超級英雄，這是我見過的最令人毛骨悚然的狗屎。",
    "countries": []
   },
   {
@@ -89,6 +204,7 @@
     "other"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "這只是英國第三次全國警報（前兩次是測試）。而且......每次它讓我的狗的沃達豐物聯網追蹤項圈崩潰時，幾個小時後仍然無法工作。",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -101,7 +217,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "這只是英國第三次全國警報（前兩次是測試）。而且......每次它讓我的狗的沃達豐物聯網追蹤項圈崩潰時，幾個小時後仍然無法工作。",
    "countries": []
   },
   {
@@ -117,6 +232,7 @@
     "incident"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🇮🇱 以色列：Kibbutz Ketura 相關資料庫據稱被洩露 一名威脅行為者發布了他們聲稱與 http://bizstudio.co.il 相關的數據，帖子中顯示了 Kibbutz Ketura 的品牌。 * 攻擊者聲稱資料集包含 8,064 筆客戶記錄 * 列出的欄位包括 ID、名字和姓氏、電子郵件地址、電話號碼、驗證金鑰和令牌 * 廣告檔案包括 cred.json、auth_key.json、token.json 和 customer.xlsx * 論壇貼文包括包含明顯識別客戶資訊的樣本 * 識別分析師註：目前這是一個未經驗證的威脅攻擊者索賠。這張螢幕截圖並不能獨立證明 Kibbutz Ketura 的生產系統受到損害，也不能確認所稱認證材料的有效性或當前可用性。 #DDW #Intelligence #DarkWeb #DataLeak",
    "score": 3,
    "critical": true,
    "tier": "critical",
@@ -134,7 +250,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "🇮🇱 以色列：Kibbutz Ketura 相關資料庫據稱被洩露 一名威脅行為者發布了他們聲稱與 http://bizstudio.co.il 相關的數據，帖子中顯示了 Kibbutz Ketura 的品牌。 * 攻擊者聲稱資料集包含 8,064 筆客戶記錄 * 列出的欄位包括 ID、名字和姓氏、電子郵件地址、電話號碼、驗證金鑰和令牌 * 廣告檔案包括 cred.json、auth_key.json、token.json 和 customer.xlsx * 論壇貼文包括包含明顯識別客戶資訊的樣本 * 識別分析師註：目前這是一個未經驗證的威脅攻擊者索賠。這張螢幕截圖並不能獨立證明 Kibbutz Ketura 的生產系統受到損害，也不能確認所稱認證材料的有效性或當前可用性。 #DDW #Intelligence #DarkWeb #DataLeak",
    "countries": []
   },
   {
@@ -150,6 +265,7 @@
     "access"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🚨🇬🇧 國家電網 40GB 原始碼和基礎設施檔案涉嫌洩漏 一名論壇參與者聲稱已經入侵了國家電網（National Grid），這是一家總部位於英國的能源基礎設施公司，在英國和美國運營電力和天然氣網絡，並發布了他們所說的 40GB 內部數據壓縮檔案。據稱洩漏的材料包括： • 原始碼 • DevOps 和 CI/CD 腳本 • Docker 和 Terraform 配置 • ETL、SQL 和 Snowflake 資料管道 • 自動化測試材料 • 雲端基礎設施配置 • 內部專案文件 鑑於國家電網在能源基礎設施中的作用，如果真實，所指控的源代碼和雲端配置材料的文件可能會非常嚴重洩露。目前這一說法尚未得到證實。 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
    "score": 3,
    "critical": true,
    "tier": "critical",
@@ -166,7 +282,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "🚨🇬🇧 國家電網 40GB 原始碼和基礎設施檔案涉嫌洩漏 一名論壇參與者聲稱已經入侵了國家電網（National Grid），這是一家總部位於英國的能源基礎設施公司，在英國和美國運營電力和天然氣網絡，並發布了他們所說的 40GB 內部數據壓縮檔案。據稱洩漏的材料包括： • 原始碼 • DevOps 和 CI/CD 腳本 • Docker 和 Terraform 配置 • ETL、SQL 和 Snowflake 資料管道 • 自動化測試材料 • 雲端基礎設施配置 • 內部專案文件 鑑於國家電網在能源基礎設施中的作用，如果真實，所指控的源代碼和雲端配置材料的文件可能會非常嚴重洩露。目前這一說法尚未得到證實。 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
    "countries": [
     "usa",
     "uk"
@@ -183,6 +298,7 @@
     "phishing"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "順便說一句，還有更多神秘的野火。這就像網路釣魚警報訓練一樣，你只是訓練更多的人去做壞事。",
    "score": 1,
    "critical": false,
    "tier": "normal",
@@ -195,7 +311,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "順便說一句，還有更多神秘的野火。這就像網路釣魚警報訓練一樣，你只是訓練更多的人去做壞事。",
    "countries": []
   },
   {
@@ -209,6 +324,7 @@
     "other"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "我的乳齒象伺服器是英國香腸節（包括我）。我們需要更多的女性和獸迷來抱怨英國的緊急警報系統！",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -221,7 +337,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "我的乳齒象伺服器是英國香腸節（包括我）。我們需要更多的女性和獸迷來抱怨英國的緊急警報系統！",
    "countries": []
   },
   {
@@ -236,6 +351,7 @@
     "access"
    ],
    "ingest_source": "nitter",
+   "text_zh": "R 至@DarkWebInformer：資料來源：https://www.bka.de/DE/Presse/Listenseite_Pressemtteilungen/2026/Presse2026/260814_PM_Ermittlungserfolge_Computerbetrug.html",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -252,7 +368,6 @@
     ]
    },
    "self_reply": true,
-   "text_zh": "R 至@DarkWebInformer：資料來源：https://www.bka.de/DE/Presse/Listenseite_Pressemtteilungen/2026/Presse2026/260814_PM_Ermittlungserfolge_Computerbetrug.html",
    "countries": []
   },
   {
@@ -296,6 +411,7 @@
     "darkweb"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🚨🇦🇷 包含 104,612 筆記錄的 Universidad Nacional del Comahue 資料集涉嫌外洩 一名論壇參與者聲稱洩漏了與阿根廷公立大學 Universidad Nacional del Comahue (UNCo) 相關的資料集。演員聲稱該集包含 104,612 句台詞。與清單一起發布的樣本似乎包括電子郵件地址、訂戶識別碼、訂閱狀態、確認和黑名單欄位、建立和修改時間戳記、郵寄首選項以及與大學相關的群組資訊。目前這一說法尚未得到證實。 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
    "score": 2,
    "critical": true,
    "tier": "critical",
@@ -312,7 +428,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "🚨🇦🇷 包含 104,612 筆記錄的 Universidad Nacional del Comahue 資料集涉嫌外洩 一名論壇參與者聲稱洩漏了與阿根廷公立大學 Universidad Nacional del Comahue (UNCo) 相關的資料集。演員聲稱該集包含 104,612 句台詞。與清單一起發布的樣本似乎包括電子郵件地址、訂戶識別碼、訂閱狀態、確認和黑名單欄位、建立和修改時間戳記、郵寄首選項以及與大學相關的群組資訊。目前這一說法尚未得到證實。 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
    "countries": []
   },
   {
@@ -328,6 +443,7 @@
     "incident"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🇦🇷 阿根廷：科馬胡國立大學資料庫據稱遭洩露 威脅行為者發布了他們聲稱與阿根廷公立大學科馬胡國立大學 (UNCo) 相關的數據。 * 所謂的資料集包含 104,612 行。 * 暴露的樣本似乎包含與 http://uncoma.edu.ar 網域相關的郵件清單/訂閱者資訊。 * 可見欄位包括電子郵件地址、訂閱者確認和黑名單狀態、退回資訊、時間戳記、唯一識別碼、郵件清單名稱和相關訂閱元資料。 * 威脅行為者提供了樣本記錄，並將完整的所謂資料集放在基於論壇積分的下載後面。 * 範例中可見的一些時間戳記可以追溯到幾年前，這表示資料集可能包含歷史記錄，而不僅僅是最近的資訊。分析師註釋：論壇貼文將資料描述為 UNCo 資料庫，但僅憑螢幕截圖並不能確定資料的獲取時間或方式。 DDW 尚未獨立驗證真實性、新鮮度或聲稱的妥協。在評估聲明的重要性時，應考慮舊時間戳記的存在。 #DDW #Intelligence #DarkWeb #DataLeak #Argentina #UNCo #Cyber​​Security",
    "score": 3,
    "critical": true,
    "tier": "critical",
@@ -344,7 +460,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "🇦🇷 阿根廷：科馬胡國立大學資料庫據稱遭洩露 威脅行為者發布了他們聲稱與阿根廷公立大學科馬胡國立大學 (UNCo) 相關的數據。 * 所謂的資料集包含 104,612 行。 * 暴露的樣本似乎包含與 http://uncoma.edu.ar 網域相關的郵件清單/訂閱者資訊。 * 可見欄位包括電子郵件地址、訂閱者確認和黑名單狀態、退回資訊、時間戳記、唯一識別碼、郵件清單名稱和相關訂閱元資料。 * 威脅行為者提供了樣本記錄，並將完整的所謂資料集放在基於論壇積分的下載後面。 * 範例中可見的一些時間戳記可以追溯到幾年前，這表示資料集可能包含歷史記錄，而不僅僅是最近的資訊。分析師註釋：論壇貼文將資料描述為 UNCo 資料庫，但僅憑螢幕截圖並不能確定資料的獲取時間或方式。 DDW 尚未獨立驗證真實性、新鮮度或聲稱的妥協。在評估聲明的重要性時，應考慮舊時間戳記的存在。 #DDW #Intelligence #DarkWeb #DataLeak #Argentina #UNCo #Cyber​​Security",
    "countries": []
   },
   {
@@ -360,6 +475,7 @@
     "incident"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🇺🇸 美國 - Carient Heart & Vascular 資料外洩外洩 3.4TB 資料庫 Carient Heart & Vascular 是一家總部位於美國的領先心臟病學和血管護理提供商，據稱遭受了重大資料外洩。據報道，受損資料庫的大小為 3.4 TB。據稱被洩露的資料包括： 外洩資料的具體類型尚未詳細說明，但資料量大顯示涉及廣泛的敏感資訊。資料來源：https://darkforums[.]ru/Thread-DATABASE-3-4TB-carient-com-Database",
    "score": 5,
    "critical": false,
    "tier": "high",
@@ -374,7 +490,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "🇺🇸 美國 - Carient Heart & Vascular 資料外洩外洩 3.4TB 資料庫 Carient Heart & Vascular 是一家總部位於美國的領先心臟病學和血管護理提供商，據稱遭受了重大資料外洩。據報道，受損資料庫的大小為 3.4 TB。據稱被洩露的資料包括： 外洩資料的具體類型尚未詳細說明，但資料量大顯示涉及廣泛的敏感資訊。資料來源：https://darkforums[.]ru/Thread-DATABASE-3-4TB-carient-com-Database",
    "countries": [
     "usa"
    ]
@@ -397,6 +512,7 @@
     "fraud"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🇲🇽 墨西哥：CosmoTienda 客戶資料庫據稱遭洩露 威脅行為者發布了他們聲稱屬於墨西哥線上零售商 CosmoTienda (http://cosmotienda.com) 的新近遭到洩露的資料庫。 * 該演員聲稱入侵是由「DataLean」進行的。 * 據稱包含 69,455 筆客戶記錄。 * 據報道，暴露的 PII 包括姓名、出生日期、電子郵件地址、RFC 稅務識別碼和電話號碼。 * 據稱還存在密碼雜湊值，其中一些據說已經被破解。 * 據稱包含 83,587 筆訂單記錄。 * 據報道，81,190 筆地址記錄外洩。 * 涉及 OpenPay 和 PayPal 交易的付款日誌也據稱是資料集的一部分。 * 該資料庫已發佈在地下論壇上供下載。分析師註釋：如果真實，身分、帳戶、訂單、地址和付款相關資訊的組合可能會促進憑證攻擊、有針對性的網路釣魚、身分詐欺和客戶冒充。 DDW 尚未獨立驗證違規行為、資料集的真實性或所暴露的資訊是否是最新的。 #DDW #Intelligence #DarkWeb #DataBreach #Mexico #CosmoTienda",
    "score": 3,
    "critical": true,
    "tier": "critical",
@@ -413,7 +529,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "🇲🇽 墨西哥：CosmoTienda 客戶資料庫據稱遭洩露 威脅行為者發布了他們聲稱屬於墨西哥線上零售商 CosmoTienda (http://cosmotienda.com) 的新近遭到洩露的資料庫。 * 該演員聲稱入侵是由「DataLean」進行的。 * 據稱包含 69,455 筆客戶記錄。 * 據報道，暴露的 PII 包括姓名、出生日期、電子郵件地址、RFC 稅務識別碼和電話號碼。 * 據稱還存在密碼雜湊值，其中一些據說已經被破解。 * 據稱包含 83,587 筆訂單記錄。 * 據報道，81,190 筆地址記錄外洩。 * 涉及 OpenPay 和 PayPal 交易的付款日誌也據稱是資料集的一部分。 * 該資料庫已發佈在地下論壇上供下載。分析師註釋：如果真實，身分、帳戶、訂單、地址和付款相關資訊的組合可能會促進憑證攻擊、有針對性的網路釣魚、身分詐欺和客戶冒充。 DDW 尚未獨立驗證違規行為、資料集的真實性或所暴露的資訊是否是最新的。 #DDW #Intelligence #DarkWeb #DataBreach #Mexico #CosmoTienda",
    "countries": []
   },
   {
@@ -427,6 +542,7 @@
     "darkweb"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🚨🇰🇷 韓國交付平台 FLY 據稱在後端向匿名寫入訪問開放後被完全轉儲 https://darkwebinformer.com/korean-delivery-platform-fly-allegedly-dumped-in-full-after-backend-left-open-torite-acconymous-wter-backend-left-open-torite-",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -443,7 +559,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "🚨🇰🇷 韓國交付平台 FLY 據稱在後端向匿名寫入訪問開放後被完全轉儲 https://darkwebinformer.com/korean-delivery-platform-fly-allegedly-dumped-in-full-after-backend-left-open-torite-acconymous-wter-backend-left-open-torite-",
    "countries": []
   },
   {
@@ -458,6 +573,7 @@
     "darkweb"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🚨🇮🇱 與 Kibbutz Ketura 相關的客戶資料庫涉嫌洩漏 一名論壇參與者聲稱洩露了與以色列網站 http://bizzstodio.co.il 相關的 8,064 條客戶記錄。該清單使用 Kibbutz Ketura 品牌，並包含據稱洩漏的資料樣本。凱圖拉基布茲 (Kibbutz Ketura) 是以色列南部的一個基布茲社區。公佈的資料包括姓名、電子郵件地址、實際地址、電話號碼、客戶 ID、身分驗證金鑰和令牌。該攻擊者聲稱該集合包括 cred.json、auth key.json、token.json 和 customer.xlsx 檔案。目前這一說法尚未得到證實。 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
    "score": 2,
    "critical": true,
    "tier": "critical",
@@ -477,7 +593,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "🚨🇮🇱 與 Kibbutz Ketura 相關的客戶資料庫涉嫌洩漏 一名論壇參與者聲稱洩露了與以色列網站 http://bizzstodio.co.il 相關的 8,064 條客戶記錄。該清單使用 Kibbutz Ketura 品牌，並包含據稱洩漏的資料樣本。凱圖拉基布茲 (Kibbutz Ketura) 是以色列南部的一個基布茲社區。公佈的資料包括姓名、電子郵件地址、實際地址、電話號碼、客戶 ID、身分驗證金鑰和令牌。該攻擊者聲稱該集合包括 cred.json、auth key.json、token.json 和 customer.xlsx 檔案。目前這一說法尚未得到證實。 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
    "countries": []
   },
   {
@@ -494,6 +609,7 @@
     "access"
    ],
    "ingest_source": "nitter",
+   "text_zh": "據稱出售 TensorFlow Lite Micro 零日 RCE 漏洞 一名論壇賣家正在宣傳他們聲稱的 TensorFlow Lite Micro (tflite-micro) 中存在未修補的零日漏洞，該漏洞可透過惡意 .tflite 模型觸發。賣家將該問題描述為 ElementCount() 中的整數溢出，據稱會導致堆緩衝區溢出並最終導致遠端程式碼執行。此清單為該缺陷分配了 9.8 的 CVSS 分數，並聲明未分配 CVE。據稱，廣告中的軟體包包括技術報告、概念驗證程式碼、測試工具、崩潰證據、利用指南、修補程式繞過材料以及針對 ARM 和 x86 目標的預先建置有效負載元件。賣家聲稱該漏洞可能會影響物聯網、嵌入式、行動、汽車和其他使用 TensorFlow Lite Micro 的系統，並要求 1,500 美元的 XMR 購買該軟體包。清單中沒有引用公開供應商建議或 CVE，且賣家的技術聲明尚未經過獨立驗證。 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
    "score": 6,
    "critical": false,
    "tier": "high",
@@ -510,7 +626,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "據稱出售 TensorFlow Lite Micro 零日 RCE 漏洞 一名論壇賣家正在宣傳他們聲稱的 TensorFlow Lite Micro (tflite-micro) 中存在未修補的零日漏洞，該漏洞可透過惡意 .tflite 模型觸發。賣家將該問題描述為 ElementCount() 中的整數溢出，據稱會導致堆緩衝區溢出並最終導致遠端程式碼執行。此清單為該缺陷分配了 9.8 的 CVSS 分數，並聲明未分配 CVE。據稱，廣告中的軟體包包括技術報告、概念驗證程式碼、測試工具、崩潰證據、利用指南、修補程式繞過材料以及針對 ARM 和 x86 目標的預先建置有效負載元件。賣家聲稱該漏洞可能會影響物聯網、嵌入式、行動、汽車和其他使用 TensorFlow Lite Micro 的系統，並要求 1,500 美元的 XMR 購買該軟體包。清單中沒有引用公開供應商建議或 CVE，且賣家的技術聲明尚未經過獨立驗證。 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
    "countries": []
   },
   {
@@ -525,6 +640,7 @@
     "darkweb"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🚨🇲🇽 Playbros Casino 完整玩家資料庫據稱在網路犯罪論壇上洩露 一名論壇參與者聲稱已獲得併發布了屬於 Playbros Casino 的完整玩家資料庫，並共享了一份樣本記錄作為涉嫌違規的證據。 Playbros Casino 是一個在墨西哥營運的線上賭博平台。廣告資料包括玩家 ID、姓名、使用者名稱、電子郵件地址、電話號碼、出生日期、性別、帳戶狀態、CURP 和 RFC 識別碼、居住地址、IP 地址、CLABE 銀行資訊、臉部照片、INE 身分證件圖片和其他帳戶資料。目前這一說法尚未得到證實。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
    "score": 2,
    "critical": true,
    "tier": "critical",
@@ -541,7 +657,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "🚨🇲🇽 Playbros Casino 完整玩家資料庫據稱在網路犯罪論壇上洩露 一名論壇參與者聲稱已獲得併發布了屬於 Playbros Casino 的完整玩家資料庫，並共享了一份樣本記錄作為涉嫌違規的證據。 Playbros Casino 是一個在墨西哥營運的線上賭博平台。廣告資料包括玩家 ID、姓名、使用者名稱、電子郵件地址、電話號碼、出生日期、性別、帳戶狀態、CURP 和 RFC 識別碼、居住地址、IP 地址、CLABE 銀行資訊、臉部照片、INE 身分證件圖片和其他帳戶資料。目前這一說法尚未得到證實。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
    "countries": []
   },
   {
@@ -555,6 +670,7 @@
     "other"
    ],
    "ingest_source": "nitter",
+   "text_zh": "人類執行長的妻子與愛潑斯坦一起出去玩，並向他推銷色情業務的想法",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -567,7 +683,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "人類執行長的妻子與愛潑斯坦一起出去玩，並向他推銷色情業務的想法",
    "countries": []
   },
   {
@@ -582,6 +697,7 @@
     "darkweb"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🚨 新勒索軟體組織：BlueWhale 暗網 IOC：http://bluewh6bk2qt6wjib7qxdtplhgbwbi3p7cgofwnshfl5xo3xgwgstrid[.]onion",
    "score": 5,
    "critical": false,
    "tier": "high",
@@ -596,7 +712,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "🚨 新勒索軟體組織：BlueWhale 暗網 IOC：http://bluewh6bk2qt6wjib7qxdtplhgbwbi3p7cgofwnshfl5xo3xgwgstrid[.]onion",
    "countries": []
   },
   {
@@ -610,6 +725,7 @@
     "other"
    ],
    "ingest_source": "nitter",
+   "text_zh": "有人掌握了 LightLLM 相關的 TeamPCP 數據並願意分享嗎？",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -622,7 +738,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "有人掌握了 LightLLM 相關的 TeamPCP 數據並願意分享嗎？",
    "countries": []
   },
   {
@@ -639,6 +754,7 @@
     "fraud"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🇧🇪 比利時：據稱有 148,251 條消費者記錄遭到洩露，其中包括超過 40K 個 IBAN 威脅行為者發布了他們聲稱的洩露的比利時消費者營銷數據庫，其中包含大量個人和財務信息。 * 已認領的記錄總數：148,251。 * 據稱有 52,688 個唯一電子郵件地址外洩。 * 據報道，其中包含 43,234 個獨特的電話號碼。 * 資料集中聲明了 40,455 個獨特的比利時 IBAN。 * 據稱，暴露的資訊包括全名、出生日期、性別、郵寄地址、電話號碼、電子郵件、IBAN 和 BIC 代碼。 * 據報道，存在超過 132,000 個唯一訂單識別碼。 * 此資料集宣傳為 81 MB 標準化 CSV 匯出。 * 攻擊者聲稱無需身份驗證或加密即可存取資料庫。 * 此曝光日期為 2026 年 8 月 12 日。分析師註釋：身分、聯絡資訊、地址和銀行資訊的組合如果屬實，可能會造成重大的網路釣魚、冒充和金融詐欺風險。然而，DDW 尚未獨立驗證該資料庫的來源、所謂的未經身份驗證的洩露或所聲稱的 148,251 條記錄的準確性和新鮮度。 #DDW #Intelligence #DarkWeb #Belgium",
    "score": 3,
    "critical": true,
    "tier": "critical",
@@ -651,7 +767,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🇧🇪 比利時：據稱有 148,251 條消費者記錄遭到洩露，其中包括超過 40K 個 IBAN 威脅行為者發布了他們聲稱的洩露的比利時消費者營銷數據庫，其中包含大量個人和財務信息。 * 已認領的記錄總數：148,251。 * 據稱有 52,688 個唯一電子郵件地址外洩。 * 據報道，其中包含 43,234 個獨特的電話號碼。 * 資料集中聲明了 40,455 個獨特的比利時 IBAN。 * 據稱，暴露的資訊包括全名、出生日期、性別、郵寄地址、電話號碼、電子郵件、IBAN 和 BIC 代碼。 * 據報道，存在超過 132,000 個唯一訂單識別碼。 * 此資料集宣傳為 81 MB 標準化 CSV 匯出。 * 攻擊者聲稱無需身份驗證或加密即可存取資料庫。 * 此曝光日期為 2026 年 8 月 12 日。分析師註釋：身分、聯絡資訊、地址和銀行資訊的組合如果屬實，可能會造成重大的網路釣魚、冒充和金融詐欺風險。然而，DDW 尚未獨立驗證該資料庫的來源、所謂的未經身份驗證的洩露或所聲稱的 148,251 條記錄的準確性和新鮮度。 #DDW #Intelligence #DarkWeb #Belgium",
    "countries": []
   },
   {
@@ -668,6 +783,7 @@
     "access"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🇲🇽 墨西哥：Fuerza Civil 執法資料庫據稱遭洩露 威脅行為者發布了他們聲稱與墨西哥新萊昂州執法機構 Fuerza Civil 相關的資料庫。 * 泄露的样本似乎包含与 Fuerza Civil 人员相关的信息。 * 帖子中显示的暴露字段包括机构、警察级别、员工编号和全名。 * 多份涉嫌执法人员的记录将作为证据显示。 * 威胁行为者声称该信息是从 Fuerza Civil 的系统获得的。 * 没有提供有关所谓的入侵或初始访问向量的技术细节。分析师注释：执法人员信息的明显暴露可能会造成运营安全、假冒、网络钓鱼和目标风险（如果属实）。然而，这仍然是未经验证的威胁行为者的说法，DDW 尚未独立确认数据集的出处、范围、新鲜度或真实性。 #DDW #Intelligence #DarkWeb #Mexico",
    "score": 3,
    "critical": true,
    "tier": "critical",
@@ -680,7 +796,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🇲🇽 墨西哥：Fuerza Civil 執法資料庫據稱遭洩露 威脅行為者發布了他們聲稱與墨西哥新萊昂州執法機構 Fuerza Civil 相關的資料庫。 * 泄露的样本似乎包含与 Fuerza Civil 人员相关的信息。 * 帖子中显示的暴露字段包括机构、警察级别、员工编号和全名。 * 多份涉嫌执法人员的记录将作为证据显示。 * 威胁行为者声称该信息是从 Fuerza Civil 的系统获得的。 * 没有提供有关所谓的入侵或初始访问向量的技术细节。分析师注释：执法人员信息的明显暴露可能会造成运营安全、假冒、网络钓鱼和目标风险（如果属实）。然而，这仍然是未经验证的威胁行为者的说法，DDW 尚未独立确认数据集的出处、范围、新鲜度或真实性。 #DDW #Intelligence #DarkWeb #Mexico",
    "countries": []
   },
   {
@@ -697,6 +812,7 @@
     "fraud"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🇺🇦 烏克蘭在全國範圍內大規模打擊 94 個詐欺呼叫中心 據報道，烏克蘭執法部門對網路詐欺活動進行了重大打擊，關閉了全國 94 個詐欺呼叫中心。 * 據報道，當局進行了 411 次搜查。 * 3,336 台電腦和其他 IT 設備被查獲。 * 調查人員起獲 1,346 部手機和 5,200 多張 SIM 卡。 * 據報道，查獲了大約 200 萬美元和 64,000 歐元的現金，以及大約 1 公斤的銀行黃金。 * 當局還扣押了銀行卡、加密貨幣帳戶和 22 輛汽車。 * 據稱，呼叫中心運營的計劃涉及虛假銀行安全部門、欺詐性投資和加密平台、虛假經紀人、貸款、遠端存取軟體和其他社會工程策略。 🔎 分析師註：查獲的規模說明了網路詐欺如何演變成一種工業運作。這些詐騙者不僅僅是打電話的個人詐騙者，他們還可以運作結合社會工程、電信基礎設施、支付網路和加密貨幣的結構化組織。資料來源：烏克蘭國家警察/烏克蘭執法部門官方網路警察：https://cyberpolice.gov.ua/news/kiberpolicziya-vid-pochatku-roku-zneshkodyla--organizovanyx-zlochynnyx-ugrupovan-ta-provela--mizhnarodnyx-zlochynnyx-ugrupovan-ta-provela--mizhnarodnyx-specz12zix-ugrupovan-ta-provela--mizhnarodnyx-specz12/j-11321-11321F-1300303030 月 #T達 -1321-11321F-1303narodnyx-specz121-11321F-11321FF-1300303030202020g;",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -713,7 +829,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "🇺🇦 烏克蘭在全國範圍內大規模打擊 94 個詐欺呼叫中心 據報道，烏克蘭執法部門對網路詐欺活動進行了重大打擊，關閉了全國 94 個詐欺呼叫中心。 * 據報道，當局進行了 411 次搜查。 * 3,336 台電腦和其他 IT 設備被查獲。 * 調查人員起獲 1,346 部手機和 5,200 多張 SIM 卡。 * 據報道，查獲了大約 200 萬美元和 64,000 歐元的現金，以及大約 1 公斤的銀行黃金。 * 當局還扣押了銀行卡、加密貨幣帳戶和 22 輛汽車。 * 據稱，呼叫中心運營的計劃涉及虛假銀行安全部門、欺詐性投資和加密平台、虛假經紀人、貸款、遠端存取軟體和其他社會工程策略。 🔎 分析師註：查獲的規模說明了網路詐欺如何演變成一種工業運作。這些詐騙者不僅僅是打電話的個人詐騙者，他們還可以運作結合社會工程、電信基礎設施、支付網路和加密貨幣的結構化組織。資料來源：烏克蘭國家警察/烏克蘭執法部門官方網路警察：https://cyberpolice.gov.ua/news/kiberpolicziya-vid-pochatku-roku-zneshkodyla--organizovanyx-zlochynnyx-ugrupovan-ta-provela--mizhnarodnyx-zlochynnyx-ugrupovan-ta-provela--mizhnarodnyx-specz12zix-ugrupovan-ta-provela--mizhnarodnyx-specz12/j-11321-11321F-1300303030 月 #T達 -1321-11321F-1303narodnyx-specz121-11321F-11321FF-1300303030202020g;",
    "countries": []
   },
   {
@@ -730,6 +845,7 @@
     "incident"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🇷🇺 俄羅斯：據稱與 MAX Messenger 相關的 5500 萬條電話記錄正在出售 威脅行為者正在宣傳據稱從與俄羅斯 MAX 訊息傳遞平台相關的隱藏分析端點獲得的資料庫。 * 賣家聲稱資料庫包含 55,429,130​​ 筆指定電話號碼記錄。 * 大約有 202,069 個聯絡人清單或通訊錄所有者已被認領。 * 廣告資料似乎將通訊錄擁有者對應​​到電話號碼和聯絡人姓名。 * 據報導，其他欄位包括地區、國家、城市和行動營運商資訊。 * 資料集被宣傳為 SQL 轉儲。 * 賣家提供按特定地區或電信業者過濾的子集。 * 攻擊者聲稱資訊源自於據稱與 MAX 相關的隱藏開發分析端點。分析師註：如果所聲稱的資料集是真實的，其規模和接觸圖性質可能會造成重大的隱私和情報風險。然而，賣方提供的公開證據有限，且 DDW 尚未獨立驗證資料是否源自 MAX、端點是否遭到入侵，或所聲稱的 5,540 萬筆記錄是否真實。 #DDW #Intelligence #DarkWeb #Russia",
    "score": 2,
    "critical": true,
    "tier": "critical",
@@ -742,7 +858,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🇷🇺 俄羅斯：據稱與 MAX Messenger 相關的 5500 萬條電話記錄正在出售 威脅行為者正在宣傳據稱從與俄羅斯 MAX 訊息傳遞平台相關的隱藏分析端點獲得的資料庫。 * 賣家聲稱資料庫包含 55,429,130​​ 筆指定電話號碼記錄。 * 大約有 202,069 個聯絡人清單或通訊錄所有者已被認領。 * 廣告資料似乎將通訊錄擁有者對應​​到電話號碼和聯絡人姓名。 * 據報導，其他欄位包括地區、國家、城市和行動營運商資訊。 * 資料集被宣傳為 SQL 轉儲。 * 賣家提供按特定地區或電信業者過濾的子集。 * 攻擊者聲稱資訊源自於據稱與 MAX 相關的隱藏開發分析端點。分析師註：如果所聲稱的資料集是真實的，其規模和接觸圖性質可能會造成重大的隱私和情報風險。然而，賣方提供的公開證據有限，且 DDW 尚未獨立驗證資料是否源自 MAX、端點是否遭到入侵，或所聲稱的 5,540 萬筆記錄是否真實。 #DDW #Intelligence #DarkWeb #Russia",
    "countries": []
   },
   {
@@ -758,6 +873,7 @@
     "darkweb"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🚨 http://Z.ro Global 招聘資料庫據稱被洩露 — 聲稱有 55,866 條候選人記錄 威脅行為者正在宣傳他們聲稱是 http://Z.ro Global 內部招聘和候選人評估平台的完整導出內容，據稱包含截至 2026 年 8 月 8 日處理的數據。 * 攻擊者聲稱該資料集包含 55,866 筆候選人記錄。 * 據稱暴露的 PII 包括全名、個人電子郵件地址、電話號碼、工作經歷和完整的簡歷/簡歷文字。 * 據稱，洩漏的內容包括內部候選人分數、人工智慧生成的能力評估、決策時間表和招聘結果。 * 該演員聲稱包括專有的人工智慧提示、評分邏輯、加權機制、置信閾值和回退啟發法。 * 據稱候選人面試錄音也被揭露。 * 攻擊者聲稱該資訊是透過零身份驗證漏洞獲得的。 * 據報道，有 25 個樣本記錄正在作為證據分發。 * 賣方聲稱該資料集反映了 http://Z.ro Global 截至 2026 年 8 月 8 日的人工智慧輔助招募管道。分析師附註：如果屬實，該曝光可能會帶來重大的隱私、社會工程、企業情報和人工智慧治理風險，因為據稱它將候選人 PII 與內部自動招募評估和決策邏輯結合起來。然而，這些仍然是威脅行為者的主張，DDW 尚未獨立驗證所指控的漏洞、資料集來源、記錄計數或真實性。 #DDW #Intelligence #DarkWeb #DataBreach",
    "score": 3,
    "critical": true,
    "tier": "critical",
@@ -774,7 +890,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "🚨 http://Z.ro Global 招聘資料庫據稱被洩露 — 聲稱有 55,866 條候選人記錄 威脅行為者正在宣傳他們聲稱是 http://Z.ro Global 內部招聘和候選人評估平台的完整導出內容，據稱包含截至 2026 年 8 月 8 日處理的數據。 * 攻擊者聲稱該資料集包含 55,866 筆候選人記錄。 * 據稱暴露的 PII 包括全名、個人電子郵件地址、電話號碼、工作經歷和完整的簡歷/簡歷文字。 * 據稱，洩漏的內容包括內部候選人分數、人工智慧生成的能力評估、決策時間表和招聘結果。 * 該演員聲稱包括專有的人工智慧提示、評分邏輯、加權機制、置信閾值和回退啟發法。 * 據稱候選人面試錄音也被揭露。 * 攻擊者聲稱該資訊是透過零身份驗證漏洞獲得的。 * 據報道，有 25 個樣本記錄正在作為證據分發。 * 賣方聲稱該資料集反映了 http://Z.ro Global 截至 2026 年 8 月 8 日的人工智慧輔助招募管道。分析師附註：如果屬實，該曝光可能會帶來重大的隱私、社會工程、企業情報和人工智慧治理風險，因為據稱它將候選人 PII 與內部自動招募評估和決策邏輯結合起來。然而，這些仍然是威脅行為者的主張，DDW 尚未獨立驗證所指控的漏洞、資料集來源、記錄計數或真實性。 #DDW #Intelligence #DarkWeb #DataBreach",
    "countries": []
   },
   {
@@ -789,6 +904,7 @@
     "darkweb"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🇵🇰 巴基斯坦：據稱出售 40 GB 敏感政府機構資料 威脅行為者正在宣傳他們聲稱與多個巴基斯坦政府、情報和反恐組織相關的機密和敏感內部文件。 * 清單中指定的組織包括國家反恐局 (NACTA)。 * 巴基斯坦軍事情報局 (MI) 也被特別命名。 * 聯邦調查局 (FIA) 被列入據稱受影響的組織之列。 * 據稱還包括反恐部門 (CTD) 的數據。 * 據宣傳，資料集總大小約為 40 GB。 * 要價：6,000 美元。 * 賣方將該資料描述為機密且敏感的內部政府文件。 * 據報道，更多資訊正在私下提供給潛在買家。分析師註：如果屬實，情報、聯邦調查和反恐組織的參與將使這成為潛在的重大國家安全風險。然而，該清單提供的公開證據有限，且 DDW 尚未獨立驗證所聲稱的 40 GB 資料集的出處、新鮮度、內容或真實性。 #DDW #Intelligence #DarkWeb #Pakistan",
    "score": 3,
    "critical": true,
    "tier": "critical",
@@ -801,7 +917,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🇵🇰 巴基斯坦：據稱出售 40 GB 敏感政府機構資料 威脅行為者正在宣傳他們聲稱與多個巴基斯坦政府、情報和反恐組織相關的機密和敏感內部文件。 * 清單中指定的組織包括國家反恐局 (NACTA)。 * 巴基斯坦軍事情報局 (MI) 也被特別命名。 * 聯邦調查局 (FIA) 被列入據稱受影響的組織之列。 * 據稱還包括反恐部門 (CTD) 的數據。 * 據宣傳，資料集總大小約為 40 GB。 * 要價：6,000 美元。 * 賣方將該資料描述為機密且敏感的內部政府文件。 * 據報道，更多資訊正在私下提供給潛在買家。分析師註：如果屬實，情報、聯邦調查和反恐組織的參與將使這成為潛在的重大國家安全風險。然而，該清單提供的公開證據有限，且 DDW 尚未獨立驗證所聲稱的 40 GB 資料集的出處、新鮮度、內容或真實性。 #DDW #Intelligence #DarkWeb #Pakistan",
    "countries": []
   },
   {
@@ -817,6 +932,7 @@
     "incident"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🚨 關鍵 VMware vCenter 漏洞 - CVSS 9.8 Broadcom 已發布 VMSA-2026-0006.1，解決 VMware vCenter、ESX、Workstation、Fusion 和 Cloud Foundation 中的多個漏洞。 * CVE-2026-59309 — 關鍵的 vCenter 驗證繞過，CVSS 9.8。 * 具有 vCenter 網路存取權限的攻擊者可能會繞過身份驗證並獲得未經授權的存取。 * CVE-2026-59310 — 嚴重的 vCenter 目錄遍歷漏洞，CVSS 9.8。 * 具有網路存取權限的攻擊者可能會利用它在 vCenter 上執行任意程式碼。 * CVE-2026-47876 — 嚴重的 VMXNET3 越界寫入，CVSS 9.3，可能允許惡意 VM 管理員在 ESXi 主機上執行程式碼。 * Broadcom 也修補了 CVE-2026-41703 和 CVE-2026-41709。 * Broadcom 沒有列出關鍵漏洞的解決方法。組織應優先應用可用的補丁。 🔎分析師註：vCenter 代表著高價值的管理平面。妥協可以為攻擊者提供對虛擬化基礎架構的廣泛可見性和控制，使身分驗證繞過和遠端程式碼執行漏洞對於企業環境尤其嚴重。資料來源：博通 https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/38017 #DDW #Cyber​​security #VMware #Vulnerability",
    "score": 6,
    "critical": false,
    "tier": "high",
@@ -839,7 +955,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "🚨 關鍵 VMware vCenter 漏洞 - CVSS 9.8 Broadcom 已發布 VMSA-2026-0006.1，解決 VMware vCenter、ESX、Workstation、Fusion 和 Cloud Foundation 中的多個漏洞。 * CVE-2026-59309 — 關鍵的 vCenter 驗證繞過，CVSS 9.8。 * 具有 vCenter 網路存取權限的攻擊者可能會繞過身份驗證並獲得未經授權的存取。 * CVE-2026-59310 — 嚴重的 vCenter 目錄遍歷漏洞，CVSS 9.8。 * 具有網路存取權限的攻擊者可能會利用它在 vCenter 上執行任意程式碼。 * CVE-2026-47876 — 嚴重的 VMXNET3 越界寫入，CVSS 9.3，可能允許惡意 VM 管理員在 ESXi 主機上執行程式碼。 * Broadcom 也修補了 CVE-2026-41703 和 CVE-2026-41709。 * Broadcom 沒有列出關鍵漏洞的解決方法。組織應優先應用可用的補丁。 🔎分析師註：vCenter 代表著高價值的管理平面。妥協可以為攻擊者提供對虛擬化基礎架構的廣泛可見性和控制，使身分驗證繞過和遠端程式碼執行漏洞對於企業環境尤其嚴重。資料來源：博通 https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/38017 #DDW #Cyber​​security #VMware #Vulnerability",
    "countries": []
   },
   {
@@ -856,6 +971,7 @@
     "apt"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "-俄羅斯新的 Armored Likho 活動 -APT36 出現新的惡意軟體 -Jewelbug 共同託管電子犯罪和 APT 基礎設施 -學者破解波音飛機 -新的 VMware 漏洞在野外被利用 -新的 Plug and Pwn 攻擊 -新的 ShieldBreak Windows 零日漏洞 -新的 Zapscape 和 Copy2 Stealer -Akira 濫用安全模式 -Rapid7裁員 300 人 -DEFCON 2026 視頻",
    "score": 6,
    "critical": true,
    "tier": "critical",
@@ -868,7 +984,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "-俄羅斯新的 Armored Likho 活動 -APT36 出現新的惡意軟體 -Jewelbug 共同託管電子犯罪和 APT 基礎設施 -學者破解波音飛機 -新的 VMware 漏洞在野外被利用 -新的 Plug and Pwn 攻擊 -新的 ShieldBreak Windows 零日漏洞 -新的 Zapscape 和 Copy2 Stealer -Akira 濫用安全模式 -Rapid7裁員 300 人 -DEFCON 2026 視頻",
    "countries": []
   },
   {
@@ -885,6 +1000,7 @@
     "fraud"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "-俄羅斯將測試人工智慧模型的「傳統價值」 -黑山以高科技犯罪逮捕了 50 人 -烏克蘭擾亂了 94 個呼叫中心 -西班牙逮捕了人工智能換臉詐騙者 -蘋果發送新的僱傭間諜軟體警報 -78k TeamPCP 被盜信用信息在線洩露 -發現 737 個惡意 Chrome 擴展 -Vuln 冒充人工智能活動嗎-Crypter 生態系統有 24 個賣家 -Evooo1Bot 殭屍網絡",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -897,7 +1013,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "-俄羅斯將測試人工智慧模型的「傳統價值」 -黑山以高科技犯罪逮捕了 50 人 -烏克蘭擾亂了 94 個呼叫中心 -西班牙逮捕了人工智能換臉詐騙者 -蘋果發送新的僱傭間諜軟體警報 -78k TeamPCP 被盜信用信息在線洩露 -發現 737 個惡意 Chrome 擴展 -Vuln 冒充人工智能活動嗎-Crypter 生態系統有 24 個賣家 -Evooo1Bot 殭屍網絡",
    "countries": []
   },
   {
@@ -911,6 +1026,7 @@
     "vuln"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "回覆：https://infosec.exchange/@wdormann/117 089673520623548 我編寫了一些針對 CVE-2026-66804 漏洞利用的檢測：https://github.com/GossiTheDog/ThreatH unting/blob/master/684FVE20FVE.",
    "score": 6,
    "critical": false,
    "tier": "high",
@@ -929,7 +1045,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "回覆：https://infosec.exchange/@wdormann/117 089673520623548 我編寫了一些針對 CVE-2026-66804 漏洞利用的檢測：https://github.com/GossiTheDog/ThreatH unting/blob/master/684FVE20FVE.",
    "countries": []
   },
   {
@@ -943,6 +1058,7 @@
     "fraud"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "-Bybit 起訴北韓駭客攻擊 -Ravencoin 在駭客攻擊後回滾區塊鏈 -Clop 列出了 43 名新受害者 -CBP 工作人員濫用其權限來監視女友、同事 -Twitch 使用直播來訓練其人工智能 -Brave 增加了反 GPU 指紋識別保護 -Chrome 每天封鎖 7bord 條通知通知-美國終止受益所有權規則",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -955,7 +1071,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "-Bybit 起訴北韓駭客攻擊 -Ravencoin 在駭客攻擊後回滾區塊鏈 -Clop 列出了 43 名新受害者 -CBP 工作人員濫用其權限來監視女友、同事 -Twitch 使用直播來訓練其人工智能 -Brave 增加了反 GPU 指紋識別保護 -Chrome 每天封鎖 7bord 條通知通知-美國終止受益所有權規則",
    "countries": [
     "korea",
     "usa"
@@ -975,6 +1090,7 @@
     "incident"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "- 遠端利用導致 macOS 設備上的加密礦工 - 白宮允許私營公司進行進攻性網路行動 - 人工智慧駭客活動侵犯了台灣政府 - 肯亞命令網咖儲存日誌 - 哥倫比亞司法部遭受勒索軟體攻擊 - 勒索軟體襲擊危地馬拉最高法院 - 羅馬尼亞在網路攻擊後恢復土地登記 - ICO 因違規行為譴責 ACRO - Freight 和 httpsCentral ICO news.risky.biz/risky-bulletin-white-house-lets-private-companies-carry-out-offense-cyber-ops/ P：https://news.risky.biz/risky-bulletin-white-house-lets-private-companies-carry.",
    "score": 6,
    "critical": false,
    "tier": "high",
@@ -989,7 +1105,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "- 遠端利用導致 macOS 設備上的加密礦工 - 白宮允許私營公司進行進攻性網路行動 - 人工智慧駭客活動侵犯了台灣政府 - 肯亞命令網咖儲存日誌 - 哥倫比亞司法部遭受勒索軟體攻擊 - 勒索軟體襲擊危地馬拉最高法院 - 羅馬尼亞在網路攻擊後恢復土地登記 - ICO 因違規行為譴責 ACRO - Freight 和 httpsCentral ICO news.risky.biz/risky-bulletin-white-house-lets-private-companies-carry-out-offense-cyber-ops/ P：https://news.risky.biz/risky-bulletin-white-house-lets-private-companies-carry.",
    "countries": [
     "taiwan"
    ]
@@ -1006,6 +1121,7 @@
     "access"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "Watchtowr 透過眾多 Citrix Netscaler SAML 漏洞之一獲得了 RCE。 https://labs.watchtowr.com/youre-back-in-the-room-citrix-netscaler-pre-auth-rce-cve-2026-8452/",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -1022,7 +1138,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "Watchtowr 透過眾多 Citrix Netscaler SAML 漏洞之一獲得了 RCE。 https://labs.watchtowr.com/youre-back-in-the-room-citrix-netscaler-pre-auth-rce-cve-2026-8452/",
    "countries": []
   },
   {
@@ -1036,6 +1151,7 @@
     "market"
    ],
    "ingest_source": "nitter",
+   "text_zh": "️Trezor ShipMonk 數據正在出售。 13K 行。",
    "score": 2,
    "critical": false,
    "tier": "normal",
@@ -1048,7 +1164,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "️Trezor ShipMonk 數據正在出售。 13K 行。",
    "countries": []
   },
   {
@@ -1062,6 +1177,7 @@
     "market"
    ],
    "ingest_source": "nitter",
+   "text_zh": "R 致 @vxunderground：天哪，兄弟，我只是不小心發明了現代銀行系統。他們甚至偷走了我對「桌子」的想法。銀行之所以被稱為銀行，是因為它曾經是“長凳”，因為他們會坐在當地市場的長凳上談論業務 天哪，兄弟，人們總是偷我的想法",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -1074,7 +1190,6 @@
     "urls": []
    },
    "self_reply": true,
-   "text_zh": "R 致 @vxunderground：天哪，兄弟，我只是不小心發明了現代銀行系統。他們甚至偷走了我對「桌子」的想法。銀行之所以被稱為銀行，是因為它曾經是“長凳”，因為他們會坐在當地市場的長凳上談論業務 天哪，兄弟，人們總是偷我的想法",
    "countries": []
   },
   {
@@ -1088,6 +1203,7 @@
     "crypto"
    ],
    "ingest_source": "nitter",
+   "text_zh": "我不斷看到有關加密貨幣盜竊、綁架、駭客攻擊等的可怕消息。我想出了一個解決方案。我將建立一個特殊的地方，您可以在那裡安全地儲存您的加密貨幣。當你走進大樓時，會有禮貌的人向你打招呼，某種防火、防龍捲風、防洪水等的拱頂。這個地方會很乾淨，播放無聊的音樂，但它會讓你感覺很奇特。您可以將加密貨幣安全地存入這棟大樓。我會與當地警察局建立聯繫，安裝緊急按鈕，如果有人嘗試任何有趣的事情，我會立即通知他們。我還將實施無聊的規則、程序和協議，以確保員工無法竊取您的加密貨幣。作為持有您的加密貨幣的交換，我將按月或每年收取像徵性費用，或者我將以您的加密貨幣借款來投資其他事物。我將其稱為“桌子”，因為當我們談論業務時，我們會坐在一張桌子上。我真是個該死的天才",
    "score": 2,
    "critical": false,
    "tier": "normal",
@@ -1100,7 +1216,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "我不斷看到有關加密貨幣盜竊、綁架、駭客攻擊等的可怕消息。我想出了一個解決方案。我將建立一個特殊的地方，您可以在那裡安全地儲存您的加密貨幣。當你走進大樓時，會有禮貌的人向你打招呼，某種防火、防龍捲風、防洪水等的拱頂。這個地方會很乾淨，播放無聊的音樂，但它會讓你感覺很奇特。您可以將加密貨幣安全地存入這棟大樓。我會與當地警察局建立聯繫，安裝緊急按鈕，如果有人嘗試任何有趣的事情，我會立即通知他們。我還將實施無聊的規則、程序和協議，以確保員工無法竊取您的加密貨幣。作為持有您的加密貨幣的交換，我將按月或每年收取像徵性費用，或者我將以您的加密貨幣借款來投資其他事物。我將其稱為“桌子”，因為當我們談論業務時，我們會坐在一張桌子上。我真是個該死的天才",
    "countries": []
   },
   {
@@ -1115,6 +1230,7 @@
     "crypto"
    ],
    "ingest_source": "nitter",
+   "text_zh": "這正是我從不推薦硬體錢包的原因。這些人的 PII 被盜，使他們成為加密貨幣竊賊的潛在目標。我的推薦？生物錢包。比特幣存放在球中（就在小便旁邊）",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -1127,7 +1243,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "這正是我從不推薦硬體錢包的原因。這些人的 PII 被盜，使他們成為加密貨幣竊賊的潛在目標。我的推薦？生物錢包。比特幣存放在球中（就在小便旁邊）",
    "countries": []
   },
   {
@@ -1153,6 +1268,7 @@
     "urls": []
    },
    "self_reply": true,
+   "text_zh": "R 致@vxunderground：我不知道為什麼我的剃須刀需要我的名字、姓氏、電子郵件地址、電話號碼、安裝的應用程序、啟用藍牙、啟用位置共享以及啟用本地網絡設備查找......來修剪我的鬍鬚",
    "countries": []
   },
   {
@@ -1166,6 +1282,7 @@
     "other"
    ],
    "ingest_source": "nitter",
+   "text_zh": "> 做我 > 決定購買新的電動刮鬍刀 > 去商店 > 購買 > 239.99 美元 > 超級超級剃須刀 9000 > 回家 > 打開盒子 > 需要藍牙連接 > 需要創建一個帳戶 > 需要位置共享 > 收集有關剃須習慣的信息",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -1178,7 +1295,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "> 做我 > 決定購買新的電動刮鬍刀 > 去商店 > 購買 > 239.99 美元 > 超級超級剃須刀 9000 > 回家 > 打開盒子 > 需要藍牙連接 > 需要創建一個帳戶 > 需要位置共享 > 收集有關剃須習慣的信息",
    "countries": []
   },
   {
@@ -1192,6 +1308,7 @@
     "other"
    ],
    "ingest_source": "nitter",
+   "text_zh": "️ 又一個論壇，更垃圾的 OpSec。論壇 IOC：2crd[.]su IP IOC：46[.]149[.]74[.]99 ASN：216071 🇳🇱 組織：Servers Tech Fzco",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -1204,7 +1321,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "️ 又一個論壇，更垃圾的 OpSec。論壇 IOC：2crd[.]su IP IOC：46[.]149[.]74[.]99 ASN：216071 🇳🇱 組織：Servers Tech Fzco",
    "countries": []
   },
   {
@@ -1218,6 +1334,7 @@
     "other"
    ],
    "ingest_source": "nitter",
+   "text_zh": "NameCheap 重新上線。",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -1230,7 +1347,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "NameCheap 重新上線。",
    "countries": []
   },
   {
@@ -1245,6 +1361,7 @@
     "darkweb"
    ],
    "ingest_source": "nitter",
+   "text_zh": "勒索軟體攻擊更新 - 2026 年 8 月 13 日 https://darkwebinformer.com/ransomware-attack-update-august-13th-2026/",
    "score": 4,
    "critical": false,
    "tier": "high",
@@ -1261,7 +1378,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "勒索軟體攻擊更新 - 2026 年 8 月 13 日 https://darkwebinformer.com/ransomware-attack-update-august-13th-2026/",
    "countries": []
   },
   {
@@ -1275,6 +1391,7 @@
     "other"
    ],
    "ingest_source": "nitter",
+   "text_zh": "如果你很酷、很厲害，Apple 裝置現在會向你發出警報",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -1287,7 +1404,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "如果你很酷、很厲害，Apple 裝置現在會向你發出警報",
    "countries": []
   },
   {
@@ -1303,6 +1419,7 @@
     "access"
    ],
    "ingest_source": "nitter",
+   "text_zh": "R 致@DarkWebInformer：Dream 營運商於 2026 年 5 月被捕。您可以在以下來源閱讀更多：https://www.justice.gov/usao-ndga/pr/german-citizen-charged-laundering-funds-linked-prominent-darknet-marketplace-dream",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -1319,7 +1436,6 @@
     ]
    },
    "self_reply": true,
-   "text_zh": "R 致@DarkWebInformer：Dream 營運商於 2026 年 5 月被捕。您可以在以下來源閱讀更多：https://www.justice.gov/usao-ndga/pr/german-citizen-charged-laundering-funds-linked-prominent-darknet-marketplace-dream",
    "countries": []
   },
   {
@@ -1334,6 +1450,7 @@
     "darkweb"
    ],
    "ingest_source": "nitter",
+   "text_zh": "夢想－暗網的滲透 2013年，一個神秘的暗網市場出現了，這個市場在相當長的一段時間內基本上隱藏在陰影中。影片探討了圍繞該市場的神秘理論：夢想。",
    "score": 2,
    "critical": false,
    "tier": "normal",
@@ -1346,7 +1463,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "夢想－暗網的滲透 2013年，一個神秘的暗網市場出現了，這個市場在相當長的一段時間內基本上隱藏在陰影中。影片探討了圍繞該市場的神秘理論：夢想。",
    "countries": []
   },
   {
@@ -1360,6 +1476,7 @@
     "darkweb"
    ],
    "ingest_source": "nitter",
+   "text_zh": "R 至 @DarkWebInformer：影片來源：https://youtube.com/@BarelySociable",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -1376,7 +1493,6 @@
     ]
    },
    "self_reply": true,
-   "text_zh": "R 至 @DarkWebInformer：影片來源：https://youtube.com/@BarelySociable",
    "countries": []
   },
   {
@@ -1390,6 +1506,7 @@
     "other"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "西班牙逮捕了一名利用人工智慧換臉為其他人和企業獲取數位簽名證書的男子 https://www. Interior.gob.es/opencms/en/det ail-pages/article/國家政策拘留了透過人工智慧使用先鋒技術獲取電子簽名證書的網路犯罪分子/",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -1406,7 +1523,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "西班牙逮捕了一名利用人工智慧換臉為其他人和企業獲取數位簽名證書的男子 https://www. Interior.gob.es/opencms/en/det ail-pages/article/國家政策拘留了透過人工智慧使用先鋒技術獲取電子簽名證書的網路犯罪分子/",
    "countries": []
   },
   {
@@ -1421,6 +1537,7 @@
     "vuln"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "我已經懶得在社交媒體上發布了……但 Clop 在其洩密網站上列出了 40 多家公司，很可能來自 Windchill 的利用 列出了一些大型公司，如殼牌、飛利浦和通用電氣",
    "score": 2,
    "critical": false,
    "tier": "normal",
@@ -1433,7 +1550,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "我已經懶得在社交媒體上發布了……但 Clop 在其洩密網站上列出了 40 多家公司，很可能來自 Windchill 的利用 列出了一些大型公司，如殼牌、飛利浦和通用電氣",
    "countries": []
   },
   {
@@ -1447,6 +1563,7 @@
     "other"
    ],
    "ingest_source": "nitter",
+   "text_zh": "我見過的一些最瘋狂的狗屎，同時也是我見過的最簡單的狗屎",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -1459,7 +1576,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "我見過的一些最瘋狂的狗屎，同時也是我見過的最簡單的狗屎",
    "countries": []
   },
   {
@@ -1473,6 +1589,7 @@
     "other"
    ],
    "ingest_source": "nitter",
+   "text_zh": "R 致@vxunderground：有點奇怪，因為我現在是這個社交媒體個人資料上唯一的人（Bradley 仍然不在），而且我是現在唯一在 vx-underground 工作的人。但是，...好吧多基...",
    "score": 1,
    "critical": false,
    "tier": "normal",
@@ -1485,7 +1602,6 @@
     "urls": []
    },
    "self_reply": true,
-   "text_zh": "R 致@vxunderground：有點奇怪，因為我現在是這個社交媒體個人資料上唯一的人（Bradley 仍然不在），而且我是現在唯一在 vx-underground 工作的人。但是，...好吧多基...",
    "countries": []
   },
   {
@@ -1499,6 +1615,7 @@
     "other"
    ],
    "ingest_source": "nitter",
+   "text_zh": "我今天查看了我的 DM。感謝我在 DEFCON 資料複製村提供 vx-underground 驅動器 我不知道 vx-underground 副本會在 DEFCON 資料複製村 我被問及 DEFCON 上的 vx-underground 派對 我不知道 vx-underground 在 DEFCON 上有派對",
    "score": 1,
    "critical": false,
    "tier": "normal",
@@ -1511,7 +1628,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "我今天查看了我的 DM。感謝我在 DEFCON 資料複製村提供 vx-underground 驅動器 我不知道 vx-underground 副本會在 DEFCON 資料複製村 我被問及 DEFCON 上的 vx-underground 派對 我不知道 vx-underground 在 DEFCON 上有派對",
    "countries": []
   },
   {
@@ -1525,6 +1641,7 @@
     "other"
    ],
    "ingest_source": "nitter",
+   "text_zh": "R 致@vxunderground：然後每個人都鼓掌說，“哇，這真是一個獨特的想法”，然後他們說“天哪，中國一直在做這個，兄弟”",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -1537,7 +1654,6 @@
     "urls": []
    },
    "self_reply": true,
-   "text_zh": "R 致@vxunderground：然後每個人都鼓掌說，“哇，這真是一個獨特的想法”，然後他們說“天哪，中國一直在做這個，兄弟”",
    "countries": []
   },
   {
@@ -1552,6 +1668,7 @@
     "fraud"
    ],
    "ingest_source": "nitter",
+   "text_zh": "川普政府說，“勒索軟體、詐欺和網路犯罪是書呆子的事，而書呆子讓我非常生氣”，然後他說，“去他媽的，成功了，如果你很酷，我們會讓你進行黑客攻擊，這不再是什麼大不了的事了，管他媽的，兄弟，做你的事吧”",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -1564,7 +1681,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "川普政府說，“勒索軟體、詐欺和網路犯罪是書呆子的事，而書呆子讓我非常生氣”，然後他說，“去他媽的，成功了，如果你很酷，我們會讓你進行黑客攻擊，這不再是什麼大不了的事了，管他媽的，兄弟，做你的事吧”",
    "countries": []
   },
   {
@@ -1578,6 +1694,7 @@
     "ransomware"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "攻擊勒索軟體團體的想法絕對有其優點，而且它實際上已經發生了（不要問我是怎麼知道的）。但正確的激勵措施必須存在。",
    "score": 4,
    "critical": false,
    "tier": "high",
@@ -1590,7 +1707,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "攻擊勒索軟體團體的想法絕對有其優點，而且它實際上已經發生了（不要問我是怎麼知道的）。但正確的激勵措施必須存在。",
    "countries": []
   },
   {
@@ -1604,6 +1720,7 @@
     "ransomware"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "在過去 5 年裡，我在對抗勒索軟體方面遇到的最大問題是私人網路公司基本上遊說不做任何改變。很多公司已經賺了很多錢，所以讓他們負責阻止這種情況似乎很樂觀。",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -1616,7 +1733,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "在過去 5 年裡，我在對抗勒索軟體方面遇到的最大問題是私人網路公司基本上遊說不做任何改變。很多公司已經賺了很多錢，所以讓他們負責阻止這種情況似乎很樂觀。",
    "countries": []
   },
   {
@@ -1630,6 +1746,7 @@
     "malware"
    ],
    "ingest_source": "nitter",
+   "text_zh": "這則訊息獲得了近2000個讚。為了紀念您，我將上傳 2,000 個惡意軟體到 prod。只是在開玩笑。我正在推送 275,000 個惡意軟體（我已準備好獲得 275,000 個讚） 圖片無關",
    "score": 2,
    "critical": false,
    "tier": "normal",
@@ -1642,7 +1759,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "這則訊息獲得了近2000個讚。為了紀念您，我將上傳 2,000 個惡意軟體到 prod。只是在開玩笑。我正在推送 275,000 個惡意軟體（我已準備好獲得 275,000 個讚） 圖片無關",
    "countries": []
   },
   {
@@ -1656,6 +1772,7 @@
     "ransomware"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "RE: https://ioc.exchange/@jgreig/117088544 923920845 將打擊勒索軟體的鬥爭外包給直接從中獲利的公司並為他們提供更多利潤似乎存在潛在問題。",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -1670,7 +1787,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "RE: https://ioc.exchange/@jgreig/117088544 923920845 將打擊勒索軟體的鬥爭外包給直接從中獲利的公司並為他們提供更多利潤似乎存在潛在問題。",
    "countries": []
   },
   {
@@ -1684,6 +1800,7 @@
     "other"
    ],
    "ingest_source": "nitter",
+   "text_zh": "⭐ 很高興地宣布 ThreatMon 已獲得 CSA STAR 的 AI 1 級認證。對我們來說，這不僅僅是另一個徽章，它證明我們正在以正確的方式建立人工智慧。真正的治理、真正的透明度、真正的問責制。我們的客戶不僅需要相信我們的人工智慧可以做什麼，還需要相信我們如何建構和保護它。這只是開始。 Level 2 已經在我們的路線圖上。非常感謝我們的團隊讓這一切發生。 👏 閱讀完整公告：https://threatmon.io/threatmon-earns-csa-star-for-ai-level-1-reinforcing-its-commitment-to-ai-governance/ #ThreatMon #CloudSecurityAlliance #AIGovernance #Cyber​​security #RespibleAI",
    "score": 1,
    "critical": false,
    "tier": "normal",
@@ -1700,7 +1817,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "⭐ 很高興地宣布 ThreatMon 已獲得 CSA STAR 的 AI 1 級認證。對我們來說，這不僅僅是另一個徽章，它證明我們正在以正確的方式建立人工智慧。真正的治理、真正的透明度、真正的問責制。我們的客戶不僅需要相信我們的人工智慧可以做什麼，還需要相信我們如何建構和保護它。這只是開始。 Level 2 已經在我們的路線圖上。非常感謝我們的團隊讓這一切發生。 👏 閱讀完整公告：https://threatmon.io/threatmon-earns-csa-star-for-ai-level-1-reinforcing-its-commitment-to-ai-governance/ #ThreatMon #CloudSecurityAlliance #AIGovernance #Cyber​​security #RespibleAI",
    "countries": [
     "usa"
    ]
@@ -1716,6 +1832,7 @@
     "vuln"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "RE: https://mastodon.social/@serghei/11708 7005066622266 長期追蹤者會知道我已經使用輔助安裝程式來獲得 Windows 上的管理員權限（包括遠端）大約 5 年了。終於有人記錄了它是如何運作的。沒有補丁，Windows 生態系統的這一點很差。",
    "score": 1,
    "critical": false,
    "tier": "normal",
@@ -1728,7 +1845,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "RE: https://mastodon.social/@serghei/11708 7005066622266 長期追蹤者會知道我已經使用輔助安裝程式來獲得 Windows 上的管理員權限（包括遠端）大約 5 年了。終於有人記錄了它是如何運作的。沒有補丁，Windows 生態系統的這一點很差。",
    "countries": []
   },
   {
@@ -1742,6 +1858,7 @@
     "other"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "新的白宮備忘錄指示 NCC 制定一項計劃，私人公司可以透過該計劃申請批准對網路犯罪組織進行進攻性網路行動。 Whitehouse.gov/presidential-actions/2026/08/expanding-capability-to-combat-transnational-cyber-enabled-crime/ 情況說明書：https://www. Whitehouse.gov/fact-sheets/202 6/08/fact-sheet-president-donald-j-trump-expands-capability-to-combat-transnational-cyber-enabled-crime/",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -1758,7 +1875,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "新的白宮備忘錄指示 NCC 制定一項計劃，私人公司可以透過該計劃申請批准對網路犯罪組織進行進攻性網路行動。 Whitehouse.gov/presidential-actions/2026/08/expanding-capability-to-combat-transnational-cyber-enabled-crime/ 情況說明書：https://www. Whitehouse.gov/fact-sheets/202 6/08/fact-sheet-president-donald-j-trump-expands-capability-to-combat-transnational-cyber-enabled-crime/",
    "countries": []
   },
   {
@@ -1784,6 +1900,7 @@
     "urls": []
    },
    "self_reply": false,
+   "text_zh": "*嗅嗅* *嗅嗅* 我無法證明這一點，但這聞起來像勒索軟體",
    "countries": []
   },
   {
@@ -1797,6 +1914,7 @@
     "ai"
    ],
    "ingest_source": "nitter",
+   "text_zh": "您的半導體環境準備好應對人工智慧驅動的端點風險了嗎？請參閱 SEMICON 台灣 2026 上的 ThreatSonar Plus，了解組織如何： ✅ 評估 SEMI E187 準備情況 ✅ 跨端點檢測 AI 代理 ✅ 優先考慮端點安全風險 📅2026 年 9 月 2-4 日 | TaiNEX 1 & 📅2026 年 9 月 2-4 日 | TaiNEX 1 & 📅展館（攤位號碼：Q5346）#SEMICONTaiwan #SEMI #SEMIE187 #AISecurity #ThreatSonarPlus",
    "score": 1,
    "critical": false,
    "tier": "normal",
@@ -1809,7 +1927,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "您的半導體環境準備好應對人工智慧驅動的端點風險了嗎？請參閱 SEMICON 台灣 2026 上的 ThreatSonar Plus，了解組織如何： ✅ 評估 SEMI E187 準備情況 ✅ 跨端點檢測 AI 代理 ✅ 優先考慮端點安全風險 📅2026 年 9 月 2-4 日 | TaiNEX 1 & 📅2026 年 9 月 2-4 日 | TaiNEX 1 & 📅展館（攤位號碼：Q5346）#SEMICONTaiwan #SEMI #SEMIE187 #AISecurity #ThreatSonarPlus",
    "countries": []
   },
   {
@@ -1823,6 +1940,7 @@
     "other"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "這些信用的日期大約是三月。其中一個受影響的組織告訴我，他們已經輪換了所有這些，這沒什麼意義，所以我查看了他們負責任的披露政策，它允許嘗試信用，所以我嘗試了所有這些。幾乎每個人都工作了。已提交報告。美國最大的科技公司之一。",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -1835,7 +1953,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "這些信用的日期大約是三月。其中一個受影響的組織告訴我，他們已經輪換了所有這些，這沒什麼意義，所以我查看了他們負責任的披露政策，它允許嘗試信用，所以我嘗試了所有這些。幾乎每個人都工作了。已提交報告。美國最大的科技公司之一。",
    "countries": []
   },
   {
@@ -1849,6 +1966,7 @@
     "malware"
    ],
    "ingest_source": "nitter",
+   "text_zh": "1 個讚 = 1 個惡意軟體",
    "score": 2,
    "critical": false,
    "tier": "normal",
@@ -1861,7 +1979,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "1 個讚 = 1 個惡意軟體",
    "countries": []
   },
   {
@@ -1877,6 +1994,7 @@
     "ai"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "順便說一句，我已經確認了多個受害者組織的數據是合法的。它包含組織中大量的敏感內容 - Hudson Rock 曾經以低價銷售過這些內容。這是由於人工智慧安全性差而造成的大規模供應鏈漏洞 - 不是因為人工智慧是威脅，而是青少年可以在痴迷於淘汰人工智慧和糟糕的 DevOps 安全性的組織周圍轉圈。應該是一個警鐘。",
    "score": 6,
    "critical": false,
    "tier": "high",
@@ -1889,7 +2007,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "順便說一句，我已經確認了多個受害者組織的數據是合法的。它包含組織中大量的敏感內容 - Hudson Rock 曾經以低價銷售過這些內容。這是由於人工智慧安全性差而造成的大規模供應鏈漏洞 - 不是因為人工智慧是威脅，而是青少年可以在痴迷於淘汰人工智慧和糟糕的 DevOps 安全性的組織周圍轉圈。應該是一個警鐘。",
    "countries": []
   },
   {
@@ -1903,6 +2020,7 @@
     "other"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "IR 團隊，gooooooooooo",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -1915,7 +2033,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "IR 團隊，gooooooooooo",
    "countries": []
   },
   {
@@ -1930,6 +2047,7 @@
     "credential"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "開發人員執行 LiveLLM 的數千個組織的憑證和秘密大量洩露，數 TB 的憑證現在在網路上流傳。根本原因 = 組織在沒有適當安全性的情況下採用 GenAI 解決方案。威脅參與者 = TeamPCP 的孩子。螢幕截圖 = 微軟 https://www. hudsonrock.com/blog/largest-ai-supply-chain-breach-of-2026-litellm-hack-impacts-thousands-of-global-enterprises-claim-your-ethical-disclosure",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -1946,7 +2064,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "開發人員執行 LiveLLM 的數千個組織的憑證和秘密大量洩露，數 TB 的憑證現在在網路上流傳。根本原因 = 組織在沒有適當安全性的情況下採用 GenAI 解決方案。威脅參與者 = TeamPCP 的孩子。螢幕截圖 = 微軟 https://www. hudsonrock.com/blog/largest-ai-supply-chain-breach-of-2026-litellm-hack-impacts-thousands-of-global-enterprises-claim-your-ethical-disclosure",
    "countries": []
   },
   {
@@ -1960,6 +2077,7 @@
     "other"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "我已經發布了 ShieldBreak 的三個檢測和搜尋查詢。不應出現誤報，除非您使用多個 EDR 解決方案（可以新增排除項）。您可以將它們作為自訂檢測放入 MDE 中。 https://github.com/GossiTheDog/ThreatH unting/blob/master/AdvancedHuntingQueries/ShieldBreak.kql",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -1975,7 +2093,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "我已經發布了 ShieldBreak 的三個檢測和搜尋查詢。不應出現誤報，除非您使用多個 EDR 解決方案（可以新增排除項）。您可以將它們作為自訂檢測放入 MDE 中。 https://github.com/GossiTheDog/ThreatH unting/blob/master/AdvancedHuntingQueries/ShieldBreak.kql",
    "countries": []
   },
   {
@@ -1989,6 +2106,7 @@
     "other"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "RoguePlanet 是一個檔案系統競爭條件漏洞，它使用虛擬磁碟和 NT 本機檔案作業來欺騙隔離進程以覆寫系統檔案。 ShieldBreak 使用者模式回呼掛鉤，用於在 Defender 雲水合掃描期間透過 cfapi（雲端過濾器 API）變更檔案內容。",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -2001,7 +2119,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "RoguePlanet 是一個檔案系統競爭條件漏洞，它使用虛擬磁碟和 NT 本機檔案作業來欺騙隔離進程以覆寫系統檔案。 ShieldBreak 使用者模式回呼掛鉤，用於在 Defender 雲水合掃描期間透過 cfapi（雲端過濾器 API）變更檔案內容。",
    "countries": []
   },
   {
@@ -2015,6 +2132,7 @@
     "vuln"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "Nightmare Eclipse 在 Microsoft Defender 中發布了一個未修補的零日漏洞，名為 ShieldBreak，可以讓您從任何用戶帳戶獲得系統權限，他們將其稱為 RoguePlanet 2 - 但其操作方式卻截然不同。 https://git.projectnightcrawler.dev/Ni ghtmareEclipse/ShieldBreak/src/branch/main/ShieldBreak.cpp 我已經嘗試過了，它適用於最新的 Windows 11。",
    "score": 4,
    "critical": false,
    "tier": "high",
@@ -2030,7 +2148,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "Nightmare Eclipse 在 Microsoft Defender 中發布了一個未修補的零日漏洞，名為 ShieldBreak，可以讓您從任何用戶帳戶獲得系統權限，他們將其稱為 RoguePlanet 2 - 但其操作方式卻截然不同。 https://git.projectnightcrawler.dev/Ni ghtmareEclipse/ShieldBreak/src/branch/main/ShieldBreak.cpp 我已經嘗試過了，它適用於最新的 Windows 11。",
    "countries": []
   },
   {
@@ -2045,6 +2162,7 @@
     "incident"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🚨 涉嫌出售 5TB Lucid Motors 工程資料檔案 🚨 化名 Carport 的威脅行為者聲稱擁有屬於 Lucid Motors 的大型工程檔案，Lucid Motors 是一家專門從事電動汽車和自動駕駛技術的電動汽車製造商。根據清單，該數據集包含約 5.08TB 的數據，涵蓋 56,000 多個文件，涵蓋 2023 年至 2025 年間進行的工程工作。據稱受損的材料包括 3D CAD 模型、模擬結果、設計文件、ADAS 組件、LiDAR 系統、車輛顯示器、結構和 NVH 分析、FEA/CFD 模擬、BOM 和工程報告。該演員聲稱該檔案包含與 Lucid 的重力和中型車輛平台相關的專有智慧財產權。 #LucidMotors #DataLeak #Automotive #ThreatIntelligence",
    "score": 2,
    "critical": true,
    "tier": "critical",
@@ -2057,7 +2175,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🚨 涉嫌出售 5TB Lucid Motors 工程資料檔案 🚨 化名 Carport 的威脅行為者聲稱擁有屬於 Lucid Motors 的大型工程檔案，Lucid Motors 是一家專門從事電動汽車和自動駕駛技術的電動汽車製造商。根據清單，該數據集包含約 5.08TB 的數據，涵蓋 56,000 多個文件，涵蓋 2023 年至 2025 年間進行的工程工作。據稱受損的材料包括 3D CAD 模型、模擬結果、設計文件、ADAS 組件、LiDAR 系統、車輛顯示器、結構和 NVH 分析、FEA/CFD 模擬、BOM 和工程報告。該演員聲稱該檔案包含與 Lucid 的重力和中型車輛平台相關的專有智慧財產權。 #LucidMotors #DataLeak #Automotive #ThreatIntelligence",
    "countries": []
   },
   {
@@ -2071,6 +2188,7 @@
     "ransomware"
    ],
    "ingest_source": "nitter",
+   "text_zh": "📊 勒索软件的传播速度并未放缓。它正在改變。 2026 年 7 月，我們看到了由更快的攻擊週期、雙重勒索、資料竊取和操作方式截然不同的威脅團體所塑造的局面。在我們最新的部落格中，我們詳細分析了 7 月的勒索軟體活動對各組織的影響，從處於十字準線的行業到安全團隊在事件發生前應注意的信號。了解 7 月的勒索軟體活動告訴我們威脅的下一步：http://threatmon.io/the-rise-of-ransomware-in-july-2026-what-c​​ompanies-need-to-know #Ransomware #ThreatIntelligence #CTI #ThreatMon",
    "score": 2,
    "critical": false,
    "tier": "normal",
@@ -2087,7 +2205,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "📊 勒索软件的传播速度并未放缓。它正在改變。 2026 年 7 月，我們看到了由更快的攻擊週期、雙重勒索、資料竊取和操作方式截然不同的威脅團體所塑造的局面。在我們最新的部落格中，我們詳細分析了 7 月的勒索軟體活動對各組織的影響，從處於十字準線的行業到安全團隊在事件發生前應注意的信號。了解 7 月的勒索軟體活動告訴我們威脅的下一步：http://threatmon.io/the-rise-of-ransomware-in-july-2026-what-c​​ompanies-need-to-know #Ransomware #ThreatIntelligence #CTI #ThreatMon",
    "countries": [
     "usa"
    ]
@@ -2115,6 +2232,7 @@
     "urls": []
    },
    "self_reply": false,
+   "text_zh": "我認為「我們是一個隱私第一的搜尋引擎」和「你必須註冊一個帳戶才能使用我們」是兩個非常相反的事情",
    "countries": []
   },
   {
@@ -2131,6 +2249,7 @@
     "ddos"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "-今年大規模 DDoS 攻擊爆發 -ShinyHunters 聲稱元數據庫遭到黑客攻擊 -Kimwolf 回歸 -Gunra 和 DeadLock 勒索軟體、Abyssos RAT、CAV3RN、Aeternum、Camview 工具包的報告 -Insolent Hyena 從黑客行動轉向間諜活動 -俄羅斯信息行動旨在重新瓜分零日分零日分銀行 -Lazarus 部署新的德國漏洞 -2 -新的 Zoomsday 漏洞 -X33fcon 2026 視頻",
    "score": 4,
    "critical": false,
    "tier": "high",
@@ -2143,7 +2262,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "-今年大規模 DDoS 攻擊爆發 -ShinyHunters 聲稱元數據庫遭到黑客攻擊 -Kimwolf 回歸 -Gunra 和 DeadLock 勒索軟體、Abyssos RAT、CAV3RN、Aeternum、Camview 工具包的報告 -Insolent Hyena 從黑客行動轉向間諜活動 -俄羅斯信息行動旨在重新瓜分零日分零日分銀行 -Lazarus 部署新的德國漏洞 -2 -新的 Zoomsday 漏洞 -X33fcon 2026 視頻",
    "countries": [
     "germany"
    ]
@@ -2159,6 +2277,7 @@
     "fraud"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "-聯邦機構僱用朝鮮遠程工作者 -FTC 希望成為人工智能思想警察 -NIST 尋求針對 CVE 的人工智能採用反饋 -美國水網絡盾法案 -英國從海軍無人機上移除中國攝像頭 -泰國“考慮”黑客入侵後更好的安全 -在香港被捕的浪漫詐騙犯 -FBI 建議不要在網上存儲裸照——CERTz 的國家 評價返回 -ComzComz 。",
    "score": 1,
    "critical": false,
    "tier": "normal",
@@ -2171,7 +2290,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "-聯邦機構僱用朝鮮遠程工作者 -FTC 希望成為人工智能思想警察 -NIST 尋求針對 CVE 的人工智能採用反饋 -美國水網絡盾法案 -英國從海軍無人機上移除中國攝像頭 -泰國“考慮”黑客入侵後更好的安全 -在香港被捕的浪漫詐騙犯 -FBI 建議不要在網上存儲裸照——CERTz 的國家 評價返回 -ComzComz 。",
    "countries": [
     "china",
     "hongkong",
@@ -2190,6 +2308,7 @@
     "breach"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "-俄羅斯駭客跳上假求職面試列車 -葡萄牙人因開發 WormGPT 而面臨審判 -AI 助理黑客攻擊健身房網站 -OpenAI 為藍隊發佈網絡模型 -Flight 在遭到黑客攻擊後關閉了 WiFi，並將其歸咎於 DEFCON 黑客 -CEVA 漏洞影響了整個歐洲的運輸 -阿聯酋挫敗了網絡活動 - 黑客攻擊鑰匙 N：https:// news.risky.biz/risky-bulletin- Russian-hackers-adopt-the-fake-job-interview-tropics/ P: https://risky.biz/RBNEWS599/",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -2205,7 +2324,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "-俄羅斯駭客跳上假求職面試列車 -葡萄牙人因開發 WormGPT 而面臨審判 -AI 助理黑客攻擊健身房網站 -OpenAI 為藍隊發佈網絡模型 -Flight 在遭到黑客攻擊後關閉了 WiFi，並將其歸咎於 DEFCON 黑客 -CEVA 漏洞影響了整個歐洲的運輸 -阿聯酋挫敗了網絡活動 - 黑客攻擊鑰匙 N：https:// news.risky.biz/risky-bulletin- Russian-hackers-adopt-the-fake-job-interview-tropics/ P: https://risky.biz/RBNEWS599/",
    "countries": []
   },
   {
@@ -2219,6 +2337,7 @@
     "other"
    ],
    "ingest_source": "nitter",
+   "text_zh": "R 致@vxunderground：但是說真的，我向你保證，你的同事和同事都知道你在胡言亂語，你應該感到他媽的尷尬。就像，看到這些人生產污水，並認為它實際上給除了其他污水製造商之外的任何人留下了深刻的印象，好吧，非常愛你，mwah",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -2231,7 +2350,6 @@
     "urls": []
    },
    "self_reply": true,
-   "text_zh": "R 致@vxunderground：但是說真的，我向你保證，你的同事和同事都知道你在胡言亂語，你應該感到他媽的尷尬。就像，看到這些人生產污水，並認為它實際上給除了其他污水製造商之外的任何人留下了深刻的印象，好吧，非常愛你，mwah",
    "countries": []
   },
   {
@@ -2245,6 +2363,7 @@
     "other"
    ],
    "ingest_source": "nitter",
+   "text_zh": "我快要崩潰了，如果你用人工智慧來寫你的研究論文，你就是個混蛋。如果我再看到一篇“為什麼這很重要”，我會失去我的狗屎兄弟，你是一個他媽的流浪漢，不能做研究，你依靠訂閱模式來為你思考，而你的流浪漢甚至無法理解發生了什麼，所以你需要花更多的錢來讓它“寫”。然後我看到所有這些陳詞濫調的回复，人們喋喋不休，就像他們讀過“文章”一樣，當任何有一點自尊、正直和批判性思維能力的人都知道這是一大堆又臭又邋遢的豬屎，如果你什麼都不知道，你打算如何找到工作呢？好吧，我已經對著電腦顯示器尖叫了。我要去吃晚餐了，今晚我們吃披薩。我很興奮，因為我喜歡披薩，它讓我快樂。哇，親吻，很愛你們",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -2257,7 +2376,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "我快要崩潰了，如果你用人工智慧來寫你的研究論文，你就是個混蛋。如果我再看到一篇“為什麼這很重要”，我會失去我的狗屎兄弟，你是一個他媽的流浪漢，不能做研究，你依靠訂閱模式來為你思考，而你的流浪漢甚至無法理解發生了什麼，所以你需要花更多的錢來讓它“寫”。然後我看到所有這些陳詞濫調的回复，人們喋喋不休，就像他們讀過“文章”一樣，當任何有一點自尊、正直和批判性思維能力的人都知道這是一大堆又臭又邋遢的豬屎，如果你什麼都不知道，你打算如何找到工作呢？好吧，我已經對著電腦顯示器尖叫了。我要去吃晚餐了，今晚我們吃披薩。我很興奮，因為我喜歡披薩，它讓我快樂。哇，親吻，很愛你們",
    "countries": []
   },
   {
@@ -2271,6 +2389,7 @@
     "vuln"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "思科已在其 ASA、FMC 和 FTD 防火牆中修補了一個被廣泛利用導致其安全設備崩潰的零日漏洞：https://sec.cloudapps.cisco.com/securi ty/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-dos-dzv4mQhttpshttps Research.checkpoint.com/2026/s 當工作機會變成零時差攻擊時夢想成真/",
    "score": 6,
    "critical": true,
    "tier": "critical",
@@ -2286,7 +2405,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "思科已在其 ASA、FMC 和 FTD 防火牆中修補了一個被廣泛利用導致其安全設備崩潰的零日漏洞：https://sec.cloudapps.cisco.com/securi ty/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-dos-dzv4mQhttpshttps Research.checkpoint.com/2026/s 當工作機會變成零時差攻擊時夢想成真/",
    "countries": []
   },
   {
@@ -2304,6 +2422,7 @@
     "incident"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🚨 威脅行為者聲稱出售 Meta 執法門戶憑證 暗網論壇帖子顯示，一名地下行為者據稱正在提供對 Meta 執法在線請求系統 (LEORS) 的訪問權限。根據清單，賣家聲稱擁有經過驗證的執法機構 (LEA) 入口網站帳戶憑證，當局使用該憑證向 WhatsApp、Facebook 和 Instagram 等 Meta 平台提交資料揭露請求。該貼文聲稱買家可以使用這些憑證來提交基本訂戶資訊（BSI）請求。據報道，透過該系統可存取的資料類型包括： * 註冊時的姓名 * 電子郵件地址 * 電話號碼 * 註冊日期和時間 此外，該清單還聲稱這些帳戶具有「緊急請求」功能，可以優先處理緊急案件，並據稱在幾分鐘內即可做出答复。賣家聲明他們不保留任何日誌，並接受門羅幣 (XMR) 或 USDC 付款。該貼文背後的威脅行為者有在地下論壇上分發大量被盜憑證的歷史。先前的活動包括銷售數十萬行「Fresh Private HQ ULP LOGS」以及 Twitter 等平台的獨家組合清單。這種模式表明重點關注批量憑證盜竊和敏感系統存取的貨幣化。 Meta Inc. 是全球最大的科技公司之一，為全球數十億用戶營運關鍵基礎設施。如果是真實的，LEORS 憑證的洩露可能會導致對私人通訊的未經授權的監視，並以合法權威的虛假藉口洩露用戶資料。截至本報告發布之時，Meta 或安全研究人員尚未對涉嫌違反 LEORS 入口網站的行為進行獨立核實。",
    "score": 3,
    "critical": true,
    "tier": "critical",
@@ -2316,7 +2435,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🚨 威脅行為者聲稱出售 Meta 執法門戶憑證 暗網論壇帖子顯示，一名地下行為者據稱正在提供對 Meta 執法在線請求系統 (LEORS) 的訪問權限。根據清單，賣家聲稱擁有經過驗證的執法機構 (LEA) 入口網站帳戶憑證，當局使用該憑證向 WhatsApp、Facebook 和 Instagram 等 Meta 平台提交資料揭露請求。該貼文聲稱買家可以使用這些憑證來提交基本訂戶資訊（BSI）請求。據報道，透過該系統可存取的資料類型包括： * 註冊時的姓名 * 電子郵件地址 * 電話號碼 * 註冊日期和時間 此外，該清單還聲稱這些帳戶具有「緊急請求」功能，可以優先處理緊急案件，並據稱在幾分鐘內即可做出答复。賣家聲明他們不保留任何日誌，並接受門羅幣 (XMR) 或 USDC 付款。該貼文背後的威脅行為者有在地下論壇上分發大量被盜憑證的歷史。先前的活動包括銷售數十萬行「Fresh Private HQ ULP LOGS」以及 Twitter 等平台的獨家組合清單。這種模式表明重點關注批量憑證盜竊和敏感系統存取的貨幣化。 Meta Inc. 是全球最大的科技公司之一，為全球數十億用戶營運關鍵基礎設施。如果是真實的，LEORS 憑證的洩露可能會導致對私人通訊的未經授權的監視，並以合法權威的虛假藉口洩露用戶資料。截至本報告發布之時，Meta 或安全研究人員尚未對涉嫌違反 LEORS 入口網站的行為進行獨立核實。",
    "countries": []
   },
   {
@@ -2330,6 +2448,7 @@
     "vuln"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "Zoom 修復了一個錯誤，該錯誤可能允許參加會議的攻擊者在所有參與者之間運行惡意代碼 Zoomsday 錯誤不需要會議參與者進行交互，並且可以在所有 Zoom OS 客戶端上運行 https://a.security/blog/asecurity-zoom sday",
    "score": 1,
    "critical": false,
    "tier": "normal",
@@ -2344,7 +2463,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "Zoom 修復了一個錯誤，該錯誤可能允許參加會議的攻擊者在所有參與者之間運行惡意代碼 Zoomsday 錯誤不需要會議參與者進行交互，並且可以在所有 Zoom OS 客戶端上運行 https://a.security/blog/asecurity-zoom sday",
    "countries": []
   },
   {
@@ -2386,6 +2504,7 @@
     "incident"
    ],
    "ingest_source": "nitter",
+   "text_zh": "⚠️據稱出售印尼最高法院決策入口網站的管理員權限 據稱出售印尼最高法院官方決策目錄的管理員權限。據報道，該存取權限包括有效的管理員憑證和後端權限，可以查看、上傳、編輯和取消發布多個法院級別和案件類別的司法判決。管理存取權限的暴露會帶來重大的資料完整性風險，可能導致未經授權的修改、刪除或發布司法記錄。所指控的妥協尚未得到印尼最高法院或安全研究人員的獨立核實。",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -2398,7 +2517,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "⚠️據稱出售印尼最高法院決策入口網站的管理員權限 據稱出售印尼最高法院官方決策目錄的管理員權限。據報道，該存取權限包括有效的管理員憑證和後端權限，可以查看、上傳、編輯和取消發布多個法院級別和案件類別的司法判決。管理存取權限的暴露會帶來重大的資料完整性風險，可能導致未經授權的修改、刪除或發布司法記錄。所指控的妥協尚未得到印尼最高法院或安全研究人員的獨立核實。",
    "countries": []
   },
   {
@@ -2414,6 +2532,7 @@
     "fraud"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🚨 據稱西孟加拉邦 SHG 資料外洩揭露了 Aadhaar 和財務資訊 據稱影響西孟加拉邦政府自助團體和自營職業入口網站的大規模資料外洩暴露了一個包含敏感公民資訊的 80GB SQL 資料庫。據報道，該資料集包括 Aadhaar 號碼、銀行帳戶詳細資料、IFSC 代碼、貸款記錄、手機號碼、地址、身分證件以及與 Self Help Group 受益人相關的用戶照片。這起事件帶來了嚴重的隱私和財務安全問題，因為身分、銀行和聯絡資訊的組合可能被濫用於身分盜竊、金融詐欺、網路釣魚、帳戶接管嘗試和高度針對性的社會工程活動。",
    "score": 6,
    "critical": true,
    "tier": "critical",
@@ -2426,7 +2545,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🚨 據稱西孟加拉邦 SHG 資料外洩揭露了 Aadhaar 和財務資訊 據稱影響西孟加拉邦政府自助團體和自營職業入口網站的大規模資料外洩暴露了一個包含敏感公民資訊的 80GB SQL 資料庫。據報道，該資料集包括 Aadhaar 號碼、銀行帳戶詳細資料、IFSC 代碼、貸款記錄、手機號碼、地址、身分證件以及與 Self Help Group 受益人相關的用戶照片。這起事件帶來了嚴重的隱私和財務安全問題，因為身分、銀行和聯絡資訊的組合可能被濫用於身分盜竊、金融詐欺、網路釣魚、帳戶接管嘗試和高度針對性的社會工程活動。",
    "countries": []
   },
   {
@@ -2454,6 +2572,7 @@
     "urls": []
    },
    "self_reply": false,
+   "text_zh": "Kimwolf（又名 Aisuru）殭屍網路以新版本重新上線，在 FBI 12 月的打擊行動中倖存下來 https://unit42.paloaltonetworks.com/ki mwolf-v7-botnet-malware/",
    "countries": []
   },
   {
@@ -2483,6 +2602,7 @@
     ]
    },
    "self_reply": false,
+   "text_zh": "俄羅斯俄羅斯娃娃假訊息組織正在進行一項看似巨大的影響力行動，旨在重新分裂東西方德國 https://www. newsguardrealitycheck.com/p/ru ssias-push-to-re-divide-Germany",
    "countries": []
   },
   {
@@ -2535,6 +2655,7 @@
     "urls": []
    },
    "self_reply": false,
+   "text_zh": "RE: https://live.acarsdrama.com/@acarsdram a/117072256729860162 這條 ACARS 訊息是 Defcon 的一些人如何設法讓自己被捕的，不要在飛機上帶 wifi 菠蘿。",
    "countries": []
   },
   {
@@ -2560,6 +2681,7 @@
     "urls": []
    },
    "self_reply": false,
+   "text_zh": "ShinyHunters 聲稱元資料庫遭到駭客攻擊",
    "countries": []
   },
   {
@@ -2587,6 +2709,7 @@
     "urls": []
    },
    "self_reply": false,
+   "text_zh": "在前一個版本洩漏後，Mozilla 輪換官方 Firefox 和 Thunderbird 版本的 GPG 簽名子金鑰（它無意中提交到私人 GitHub 儲存庫）https://blog.mozilla.org/security/2026/08/10/updated-gpg-key-for-signing-firefox-and-thbird-relfox-and-thbird-relfox-and-thbird-relfox-and-thbird-relfox.",
    "countries": []
   },
   {
@@ -2614,6 +2737,7 @@
     "urls": []
    },
    "self_reply": false,
+   "text_zh": "俄羅斯 Sandworm 效仿北韓和伊朗，採用虛假 IT 工作面試作為惡意軟體傳播媒介 https://cert.gov.ua/article/6318863",
    "countries": [
     "korea"
    ]
@@ -4329,37 +4453,6 @@
     "urls": []
    },
    "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "2086521100993749311",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "R to @DarkWebInformer: Source: https://www.kucoin.com/news/flash/chinese-crypto-investor-harry-yeh-found-dead-after-falling-from-30th-floor-in-paraguay",
-   "url": "https://x.com/DarkWebInformer/status/2086521100993749311",
-   "created_at": "2026-08-09T18:32:50Z",
-   "tags": [
-    "darkweb",
-    "access"
-   ],
-   "ingest_source": "nitter",
-   "text_zh": "R 致@DarkWebInformer：來源：https://www.kucoin.com/news/flash/chinese-crypto-investor-harry-yeh-found-dead-after-falling-from-30th-floor-in-paraguay",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "www.kucoin.com"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "https://www.kucoin.com/news/flash/chinese-crypto-investor-harry-yeh-found-dead-after-falling-from-30th-floor-in-paraguay"
-    ]
-   },
-   "self_reply": true,
    "countries": []
   },
   {
@@ -6513,31 +6606,6 @@
    "countries": []
   },
   {
-   "id": "2084665555001201031",
-   "handle": "vxunderground",
-   "name": "vxunderground",
-   "text": "Someone is DDoSing vx-underground. This is terrible news. I was going to work on the website, but now all I can do is spend time with my family and enjoy a beautiful summer day Terrible, this is just plain terrible Welp, do your thing big dawg, hit me up when you're done",
-   "url": "https://x.com/vxunderground/status/2084665555001201031",
-   "created_at": "2026-08-04T15:39:34Z",
-   "tags": [
-    "other"
-   ],
-   "text_zh": "有人在 vx-underground 進行 DDoSing。這是一個可怕的消息。我原本打算在網站上工作，但現在我能做的就是與家人共度時光，享受美麗的夏日。 太糟糕了，這簡直太糟糕了 Welp，做你的事吧，大佬，完成後給我打電話",
-   "score": 1,
-   "critical": false,
-   "tier": "normal",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
    "id": "2084600238963143130",
    "handle": "Gi7w0rm",
    "name": "Gi7w0rm",
@@ -6578,31 +6646,6 @@
    "score": 3,
    "critical": false,
    "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "2084491239651467329",
-   "handle": "vxunderground",
-   "name": "vxunderground",
-   "text": "This social media profile is officially seven years old. Thank you for the love and support.",
-   "url": "https://x.com/vxunderground/status/2084491239651467329",
-   "created_at": "2026-08-04T04:06:54Z",
-   "tags": [
-    "other"
-   ],
-   "text_zh": "這份社群媒體資料正式已有七年歷史。感謝您的愛護與支持。",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
    "iocs": {
     "cves": [],
     "onions": [],
@@ -7276,39 +7319,6 @@
     "ips": [],
     "hashes": [],
     "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "2082470628167123044",
-   "handle": "MonThreat",
-   "name": "MonThreat",
-   "text": "🚨 Alleged Paris City Database Leak Exposes 320K Resident Records A darkweb forum post claims that a database containing personal information for over 320,000 residents of Paris has been compromised and is being offered for sale. The listing, titled \"[FR] Paris DB Leak 320K,\" alleges that the breach occurred on July 27, 2026, affecting the official website of the City of Paris, http://www.paris.fr. According to the post, the leaked dataset includes sensitive personally identifiable information (PII) for each record. The compromised data fields are listed as: * Last Name * First Name * Date of Birth * Full Address * Area Code * City * Phone Number * Email Address The seller lists the price for the full database at $150. Samples provided in the thread show records from various arrondissements in Paris and surrounding suburbs such as Drancy, Yerres, and Boulogne-Billancourt, with email addresses hosted on major providers like iCloud, Gmail, Yahoo, and Outlook. The City of Paris is a major municipal government entity responsible for administering one of the world's most populous cities. A breach of this scale could facilitate targeted phishing campaigns, identity theft, and social engineering attacks against residents and public servants. If authentic, the exposure of direct contact details alongside dates of birth presents a significant privacy risk to the affected individuals. At the time of reporting, the alleged breach has not been independently verified by the City of Paris or third-party security researchers.",
-   "url": "https://x.com/MonThreat/status/2082470628167123044",
-   "created_at": "2026-07-29T14:17:42Z",
-   "tags": [
-    "breach",
-    "market",
-    "darkweb",
-    "phishing",
-    "incident"
-   ],
-   "text_zh": "🚨 據稱巴黎城市資料庫洩露，暴露了 32 萬條居民記錄 一篇暗網論壇帖子聲稱，包含超過 32 萬巴黎居民個人信息的數據庫已被洩露並正在出售。清單標題為“[FR] Paris DB Leak 320K”，聲稱洩漏發生於 2026 年 7 月 27 日，影響了巴黎市的官方網站 http://www.paris.fr。根據該帖子，洩漏的資料集包含每筆記錄的敏感個人識別資訊（PII）。洩漏的資料欄位如下： * 姓氏 * 名字 * 出生日期 * 完整地址 * 區號 * 城市 * 電話號碼 * 電子郵件地址 賣家將完整資料庫的價格列為 150 美元。該貼文中提供的樣本顯示了巴黎各區及週邊郊區（例如德朗西、耶雷斯和布洛涅-比揚古）的記錄，電子郵件地址託管在 iCloud、Gmail、雅虎和 Outlook 等主要提供者上。巴黎市是一個主要的市政府實體，負責管理世界上人口最多的城市之一。這種規模的違規行為可能會促進針對居民和公務員的有針對性的網路釣魚活動、身份盜竊和社會工程攻擊。如果真實，直接聯絡方式和出生日期的暴露會對受影響的個人帶來重大的隱私風險。截至本報告發佈時，巴黎市或第三方安全研究人員尚未對所指控的違規行為進行獨立核實。",
-   "score": 3,
-   "critical": true,
-   "tier": "critical",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "www.paris.fr"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "http://www.paris.fr"
-    ]
    },
    "self_reply": false,
    "countries": []
@@ -8807,6 +8817,5 @@
    "self_reply": false,
    "countries": []
   }
- ],
- "rebuilt_at": "2026-08-14T22:08:56Z"
+ ]
 }
