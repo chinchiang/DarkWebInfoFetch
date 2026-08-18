@@ -1,12 +1,12 @@
 {
  "schema_version": 2,
  "rules_version": "2026-08-11.1",
- "generated_at": "2026-08-18T05:01:39Z",
+ "generated_at": "2026-08-18T20:45:41Z",
  "source": "nitter",
- "new_count": 67,
+ "new_count": 58,
  "account_status": {
-  "DailyDarkWeb": "ok",
-  "DarkWebInformer": "ok",
+  "DailyDarkWeb": "error",
+  "DarkWebInformer": "error",
   "ransomwatcher": "error",
   "campuscodi": "ok_mastodon",
   "GossiTheDog": "ok_mastodon",
@@ -14,27 +14,28 @@
   "CTI_Alerts": "ok",
   "vxunderground": "ok",
   "Gi7w0rm": "ok",
-  "MonThreat": "error",
+  "MonThreat": "ok",
   "twcertcc": "ok",
   "TeamT5_Official": "ok"
  },
  "account_failures": {
-  "DailyDarkWeb": 0,
-  "DarkWebInformer": 0,
-  "ransomwatcher": 1,
+  "DailyDarkWeb": 1,
+  "DarkWebInformer": 1,
+  "ransomwatcher": 2,
   "campuscodi": 0,
   "GossiTheDog": 0,
   "GroupIB_TI": 0,
   "CTI_Alerts": 0,
   "vxunderground": 0,
   "Gi7w0rm": 0,
-  "MonThreat": 1,
+  "MonThreat": 0,
   "twcertcc": 0,
   "TeamT5_Official": 0
  },
  "account_failing_since": {
-  "ransomwatcher": "2026-08-18T05:01:39Z",
-  "MonThreat": "2026-08-18T05:01:39Z"
+  "DailyDarkWeb": "2026-08-18T20:45:41Z",
+  "DarkWebInformer": "2026-08-18T20:45:41Z",
+  "ransomwatcher": "2026-08-18T05:01:39Z"
  },
  "categories": {
   "DailyDarkWeb": "core",
@@ -51,6 +52,198 @@
   "TeamT5_Official": "zhtw"
  },
  "posts": [
+  {
+   "id": "md-117117850542280216",
+   "handle": "campuscodi",
+   "name": "campuscodi",
+   "text": "US charges 17 members of the Mabna Institute, an Iranian cyber contractor: https://www. justice.gov/opa/pr/17-iranians -charged-conducting-massive-cyber-theft-campaign-behalf-islamic-revolutionary Offers a rewards too: https:// x.com/RFJ_USA/status/208976684 4500513209",
+   "url": "https://mastodon.social/@campuscodi/117117850542280216",
+   "created_at": "2026-08-18T18:09:36Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "mastodon",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "justice.gov"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "https://www"
+    ]
+   },
+   "self_reply": false,
+   "text_zh": "美國指控伊朗網路承包商馬布納研究所 (Mabna Institute) 的 17 名成員：https://www. Justice.gov/opa/pr/17-iranians -charged-conducting-massive-cyber-theft-campaign-behalf-islamic-revolutionary 也提供獎勵：https://x.com/RFJ28/RF28/RF 4500513209",
+   "countries": []
+  },
+  {
+   "id": "2089771163392102861",
+   "handle": "vxunderground",
+   "name": "vxunderground",
+   "text": "R to @vxunderground: And you only tipped the lady $5, you cheap little bitch. It's stolen money, how the fuck are you going to only tip $5 with stolen money? You're the worst thief oh my God bro",
+   "url": "https://x.com/vxunderground/status/2089771163392102861",
+   "created_at": "2026-08-18T17:47:26Z",
+   "tags": [
+    "breach"
+   ],
+   "ingest_source": "nitter",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": true,
+   "text_zh": "R 致@vxunderground：而你只给那位女士 5 美元小费，你这个小贱人。这是偷来的钱，你他妈怎么只用偷来的钱只给5美元小费？你是最壞的小偷哦天啊兄弟",
+   "countries": []
+  },
+  {
+   "id": "2089770787754459264",
+   "handle": "vxunderground",
+   "name": "vxunderground",
+   "text": "Shout out to whoever in San Francisco, California, just stole my credit card. If I had to guess, someone probably swiped my credit card number off an ATM skimmer. I'm a little disappointed you used my stolen credit card number to get a haircut. It was a $37 haircut. If you're going to commit identity theft, do something cool and badass like buy an air hockey table or something. Now I'm going to cancel this card, get my money back, the nice person who cut your hair is going to lose money, and you don't even have an air hockey table. You suck at identity theft bro, go big or go home",
+   "url": "https://x.com/vxunderground/status/2089770787754459264",
+   "created_at": "2026-08-18T17:45:56Z",
+   "tags": [
+    "breach"
+   ],
+   "ingest_source": "nitter",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "向加州舊金山的任何偷了我信用卡的人大聲喊叫。如果我必須猜測的話，可能有人從 ATM 盜刷器上盜走了我的信用卡號碼。我對你用偷來的我的信用卡號碼去理髮感到有點失望。理髮費用是 37 美元。如果你打算偷竊身份，那就做一些很酷很酷的事情，像是買一張空氣曲棍球桌之類的。現在我要把這張卡註銷，把錢拿回來，給你剪頭髮的好人就要賠錢了，而你連空氣曲棍球桌都沒有了。你的身分盜竊很糟糕，兄弟，要嘛做大，要嘛回家",
+   "countries": []
+  },
+  {
+   "id": "2089758827449143733",
+   "handle": "Gi7w0rm",
+   "name": "Gi7w0rm",
+   "text": "Interesting research into #EncroChat and how French authorities apparently hacked the service. https://www.computerweekly.com/news/366649396/Revealed-Cyber-spies-used-malware-from-GitHub-to-hack-EncroChat-cryptophone-network",
+   "url": "https://x.com/Gi7w0rm/status/2089758827449143733",
+   "created_at": "2026-08-18T16:58:24Z",
+   "tags": [
+    "malware",
+    "incident"
+   ],
+   "ingest_source": "nitter",
+   "score": 1,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "www.computerweekly.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "https://www.computerweekly.com/news/366649396/Revealed-Cyber-spies-used-malware-from-GitHub-to-hack-EncroChat-cryptophone-network"
+    ]
+   },
+   "self_reply": false,
+   "text_zh": "對 #EncroChat 以及法國當局如何駭客攻擊該服務的有趣研究。 https://www.computerweekly.com/news/366649396/Revealed-Cyber​​-spies-used-malware-from-GitHub-to-hack-EncroChat-c​​ryptophone-network",
+   "countries": []
+  },
+  {
+   "id": "2089748082044944648",
+   "handle": "vxunderground",
+   "name": "vxunderground",
+   "text": "The ordinary human mind simply cannot comprehend the mind of a Hacker. Every single second a hacker is awake they're thinking of hacking. Today I hacked the bathroom. I pooped while showering and mud stomped the poopy down the drain. I hacked time, the shower, and the drain",
+   "url": "https://x.com/vxunderground/status/2089748082044944648",
+   "created_at": "2026-08-18T16:15:43Z",
+   "tags": [
+    "crypto",
+    "incident"
+   ],
+   "ingest_source": "nitter",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "一般人的思維根本無法理解駭客的思維。每一秒都有駭客醒來，他們都在考慮進行駭客攻擊。今天我入侵了浴室。我在洗澡時大便，泥土把大便踩進了下水道。我破解了時間、淋浴間和排水管",
+   "countries": []
+  },
+  {
+   "id": "2089585466840395844",
+   "handle": "vxunderground",
+   "name": "vxunderground",
+   "text": "R to @vxunderground: I remember when some dude messaged me saying he's been following vx-underground since he was a kid. I was confused until he explained he found vx-underground when he was 12 and he's 19 now and in college I said, holy fuck bro, the kids are growing up on goop and schizo cat posts",
+   "url": "https://x.com/vxunderground/status/2089585466840395844",
+   "created_at": "2026-08-18T05:29:32Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "nitter",
+   "score": 1,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": true,
+   "text_zh": "R 致@vxunderground：我記得有個人傳訊息給我說他從小就關注 vx-underground。我很困惑，直到他解釋說他在 12 歲時發現了 vx-underground，現在他 19 歲了，在大學裡我說，天哪，兄弟，孩子們是在粘糊糊和精神分裂的貓帖子上長大的",
+   "countries": []
+  },
+  {
+   "id": "2089584379882258590",
+   "handle": "vxunderground",
+   "name": "vxunderground",
+   "text": "Chat, I've decided I'm going to continue working on vx-underground for the remainder of my life. I'm in my 30s. I'm 7.5 years deep. I work on my shitty website literally every single day, with the exception being major life events. After 7.5 years of malware nonstop, I am still not bored of it. I love it every single day. Every single day is fun and new to me. I also will not charge for my website ever. It will remain free for forever. Basically, it's 1am, I'm in my undies eating chocolate chip cookies, and I just decided I'll keep doing what I'm doing until I am physically unable to do so anymore. Okay, that's all I wanted to say",
+   "url": "https://x.com/vxunderground/status/2089584379882258590",
+   "created_at": "2026-08-18T05:25:13Z",
+   "tags": [
+    "malware"
+   ],
+   "ingest_source": "nitter",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "聊天，我決定餘生繼續從事 vx-underground 工作。我30多歲了。我已經7.5歲了。我幾乎每天都在我的糟糕網站上工作，除了重大生活事件。經過 7.5 年不間斷的惡意軟體攻擊，我仍然不厭倦它。我每天都喜歡它。每一天對我來說都是有趣而新鮮的。我也永遠不會為我的網站收費。它將永遠免費。基本上，現在是凌晨 1 點，我穿著內褲吃著巧克力餅乾，我決定繼續做我正在做的事情，直到我身體無法再這樣做為止。好吧，這就是我想說的",
+   "countries": []
+  },
   {
    "id": "2089557917422817362",
    "handle": "DailyDarkWeb",
@@ -88,6 +281,7 @@
     "malware"
    ],
    "ingest_source": "nitter",
+   "text_zh": "R 致@vxunderground：今天沒有上社交媒體，非常忙碌，我今天下午跳上來看看我錯過了什麼，我錯過的只是人們不斷參與的那些老廢話人工智能論點，請開始討論其他事情。我想從混亂的個人生活中回歸到 AI sloponomics 以外的領域。感謝所有向我發送惡意軟體的人，我真的很感激，不幸的是，由於家庭事務和生活事務，我一直超級超級忙碌。我愛你。我非常感激。不管怎樣，我的網站上有一些惡意軟體，一有機會我就會推送它。我愛你 Mwah Mwah Kisses xoxoxoxo - 臭味靈頓",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -100,7 +294,6 @@
     "urls": []
    },
    "self_reply": true,
-   "text_zh": "R 致@vxunderground：今天沒有上社交媒體，非常忙碌，我今天下午跳上來看看我錯過了什麼，我錯過的只是人們不斷參與的那些老廢話人工智能論點，請開始討論其他事情。我想從混亂的個人生活中回歸到 AI sloponomics 以外的領域。感謝所有向我發送惡意軟體的人，我真的很感激，不幸的是，由於家庭事務和生活事務，我一直超級超級忙碌。我愛你。我非常感激。不管怎樣，我的網站上有一些惡意軟體，一有機會我就會推送它。我愛你 Mwah Mwah Kisses xoxoxoxo - 臭味靈頓",
    "countries": []
   },
   {
@@ -114,6 +307,7 @@
     "other"
    ],
    "ingest_source": "nitter",
+   "text_zh": "我當時想，「不，等我有了孩子，我就有足夠的時間用棍子敲東西了。父母戲劇性地說，這既費力又花時間」聊天，我錯了。我唯一的空閒時間是洗澡、大便、凌晨 2 點大家都睡覺的時候，或是我睡覺的時候",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -126,7 +320,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "我當時想，「不，等我有了孩子，我就有足夠的時間用棍子敲東西了。父母戲劇性地說，這既費力又花時間」聊天，我錯了。我唯一的空閒時間是洗澡、大便、凌晨 2 點大家都睡覺的時候，或是我睡覺的時候",
    "countries": []
   },
   {
@@ -572,6 +765,7 @@
     "vuln"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "Netscaler 中的 CVE-2026-8452 正在受到積極的祈禱和噴霧利用 - 今天有人用它破壞了我的蜜罐。三個 webshel​​l，x.php、y.php 和 z.php 我不認為這一個在違規數量方面會產生超級影響，因為大多數組織沒有啟用 SAML IDP - 您可以檢查我上面發布的路徑。",
    "score": 5,
    "critical": false,
    "tier": "high",
@@ -590,7 +784,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "Netscaler 中的 CVE-2026-8452 正在受到積極的祈禱和噴霧利用 - 今天有人用它破壞了我的蜜罐。三個 webshel​​l，x.php、y.php 和 z.php 我不認為這一個在違規數量方面會產生超級影響，因為大多數組織沒有啟用 SAML IDP - 您可以檢查我上面發布的路徑。",
    "countries": []
   },
   {
@@ -636,6 +829,7 @@
     "other"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "十月份，我從事網路安全工作已有 27 年了。我沒有在公司之間休息過，也沒有在職業生涯中休息過。",
    "score": 1,
    "critical": false,
    "tier": "normal",
@@ -648,7 +842,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "十月份，我從事網路安全工作已有 27 年了。我沒有在公司之間休息過，也沒有在職業生涯中休息過。",
    "countries": []
   },
   {
@@ -5352,32 +5545,6 @@
    "countries": []
   },
   {
-   "id": "2086609577051582488",
-   "handle": "vxunderground",
-   "name": "vxunderground",
-   "text": "R to @vxunderground: Maybe someone will pick it up and I can have it published at a fancy place like Barnes and Noble, then I can be called cool and badass and people can make fun of me",
-   "url": "https://x.com/vxunderground/status/2086609577051582488",
-   "created_at": "2026-08-10T00:24:25Z",
-   "tags": [
-    "other"
-   ],
-   "ingest_source": "nitter",
-   "text_zh": "R 致@vxunderground：也許有人會拿起它，我可以將它發佈在 Barnes and Noble 這樣的高檔地方，然後我就可以被稱為“酷”和“壞蛋”，人們就可以取笑我",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": true,
-   "countries": []
-  },
-  {
    "id": "2086609148456689874",
    "handle": "vxunderground",
    "name": "vxunderground",
@@ -5429,31 +5596,6 @@
     "urls": []
    },
    "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "2086549264386130052",
-   "handle": "vxunderground",
-   "name": "vxunderground",
-   "text": "R to @vxunderground: my idea failed",
-   "url": "https://x.com/vxunderground/status/2086549264386130052",
-   "created_at": "2026-08-09T20:24:45Z",
-   "tags": [
-    "other"
-   ],
-   "score": 0,
-   "text_zh": "R 致@vxunderground：我的想法失敗了",
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": true,
    "countries": []
   },
   {
@@ -5880,32 +6022,6 @@
    "countries": []
   },
   {
-   "id": "2085958316962787657",
-   "handle": "vxunderground",
-   "name": "vxunderground",
-   "text": "> be me > get email > \"smelly, is this malware?\" > look inside > 23,000 line VBS file",
-   "url": "https://x.com/vxunderground/status/2085958316962787657",
-   "created_at": "2026-08-08T05:16:32Z",
-   "tags": [
-    "malware"
-   ],
-   "ingest_source": "nitter",
-   "text_zh": "> 做我自己 > 接收電子郵件 > “臭臭，這是惡意軟體嗎？” > 查看內部 > 23,000 行 VBS 文件",
-   "score": 2,
-   "critical": false,
-   "tier": "normal",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
    "id": "md-117057212395352154",
    "handle": "GossiTheDog",
    "name": "GossiTheDog",
@@ -5917,32 +6033,6 @@
    ],
    "ingest_source": "mastodon",
    "text_zh": "先生，您在 LinkedIn 上精神錯亂了。他們甚至還附上了這個人的照片，哈哈。",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "2085870710270947638",
-   "handle": "vxunderground",
-   "name": "vxunderground",
-   "text": "Clickbait slop accounts are experiencing a psychiatric implosion at the moment. It turns out, the ominous figures behind X (three guys in a trench coat) no longer will give you monies for reposting memes, adding your goofy ass face in front of something, or saying \"lol crazy\" on a repost. They also no longer allow you to paraphrase a video, or news article, and expect big monies. Instead, you have to be something called \"original\" and bring something called \"value\" to the platform. What this means no one is sure of. Many X \"content\" creators are enraged because they were spending on average 10, sometimes 20, minutes a day plastering their face on slop from Instagram to make $6. Consequences have never been the same",
-   "url": "https://x.com/vxunderground/status/2085870710270947638",
-   "created_at": "2026-08-07T23:28:25Z",
-   "tags": [
-    "other"
-   ],
-   "ingest_source": "nitter",
-   "text_zh": "Clickbait slop 帳戶目前正在經歷精神崩潰。事實證明，X 背後的不祥人物（三個穿著風衣的傢伙）不再會給你轉發表情包、在某物前面添加你那張傻乎乎的屁股臉、或者在轉發時說“哈哈瘋狂”的錢。他們也不再允許你解釋影片或新聞文章並期望賺大錢。相反，你必須成為「原創」的東西，並為平台帶來「價值」的東西。這意味著什麼，沒有人能確定。許多 X「內容」創作者都被激怒了，因為他們平均每天花 10 分鐘，有時甚至是 20 分鐘，把自己的臉貼在 I​​nstagram 上，只賺 6 美元。後果從來都不相同",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -6112,32 +6202,6 @@
    ]
   },
   {
-   "id": "2085820913040175151",
-   "handle": "vxunderground",
-   "name": "vxunderground",
-   "text": "Them: \"Great meeting you at DEFCON! Thanks for the stuff!\" Then: *Sends picture of people and stuff* Me: - I'm not there - I don't know who you are - I didn't give you anything - I don't know what you got - I don't know the people in the photo Me: \"No problem, bro\" (I don't know what's going on)",
-   "url": "https://x.com/vxunderground/status/2085820913040175151",
-   "created_at": "2026-08-07T20:10:33Z",
-   "tags": [
-    "other"
-   ],
-   "ingest_source": "nitter",
-   "text_zh": "他們：「很高興在 DEFCON 見到你！謝謝你的東西！」然後： *發送人物和東西的照片* 我： - 我不在那裡 - 我不知道你是誰 - 我沒有給你任何東西 - 我不知道你得到了什麼 - 我不認識照片中的人 我：「沒問題，兄弟」（我不知道發生了什麼）",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
    "id": "md-117054483452378870",
    "handle": "campuscodi",
    "name": "campuscodi",
@@ -6182,34 +6246,6 @@
    "score": 0,
    "critical": false,
    "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "md-117053220010401108",
-   "handle": "campuscodi",
-   "name": "campuscodi",
-   "text": "-Backdoor found in Zbtlink routers -Apple's Private Relay leaks your IP address -New TONTOU and PromptSpy attacks -New PleaseFix vulnerability class -Bugtraq announces return -New dotdotslash_bot Mastodon -WhatsApp asks Indians for DOB -Signal adds multi-device linking -Blogger accounts locked after fake malware alerts -Ad libraries steal location data -Meta launches Muse Cod",
-   "url": "https://mastodon.social/@campuscodi/117053220010401108",
-   "created_at": "2026-08-07T08:13:13Z",
-   "tags": [
-    "breach",
-    "malware",
-    "vuln"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "-Zbtlink 路由器中發現後門 -Apple 的 Private Relay 洩露你的 IP 位址 -新的 TONTOU 和 PromptSpy 攻擊 -新的 PleaseFix 漏洞類別 -Bugtraq 宣布回歸 -新的 dotdotslash_bot Mastodon -WhatsApp 向印度人索要 DOB -Signal 警報器上-Meta 推出 Muse Cod",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
    "iocs": {
     "cves": [],
     "onions": [],
