@@ -1,41 +1,40 @@
 {
  "schema_version": 2,
  "rules_version": "2026-08-11.1",
- "generated_at": "2026-08-18T20:45:41Z",
+ "generated_at": "2026-08-19T05:01:12Z",
  "source": "nitter",
- "new_count": 58,
+ "new_count": 96,
  "account_status": {
-  "DailyDarkWeb": "error",
-  "DarkWebInformer": "error",
-  "ransomwatcher": "error",
+  "DailyDarkWeb": "ok",
+  "DarkWebInformer": "ok",
+  "ransomwatcher": "ok",
   "campuscodi": "ok_mastodon",
   "GossiTheDog": "ok_mastodon",
   "GroupIB_TI": "ok",
   "CTI_Alerts": "ok",
-  "vxunderground": "ok",
+  "vxunderground": "error",
   "Gi7w0rm": "ok",
   "MonThreat": "ok",
   "twcertcc": "ok",
-  "TeamT5_Official": "ok"
+  "TeamT5_Official": "error"
  },
  "account_failures": {
-  "DailyDarkWeb": 1,
-  "DarkWebInformer": 1,
-  "ransomwatcher": 2,
+  "DailyDarkWeb": 0,
+  "DarkWebInformer": 0,
+  "ransomwatcher": 0,
   "campuscodi": 0,
   "GossiTheDog": 0,
   "GroupIB_TI": 0,
   "CTI_Alerts": 0,
-  "vxunderground": 0,
+  "vxunderground": 1,
   "Gi7w0rm": 0,
   "MonThreat": 0,
   "twcertcc": 0,
-  "TeamT5_Official": 0
+  "TeamT5_Official": 1
  },
  "account_failing_since": {
-  "DailyDarkWeb": "2026-08-18T20:45:41Z",
-  "DarkWebInformer": "2026-08-18T20:45:41Z",
-  "ransomwatcher": "2026-08-18T05:01:39Z"
+  "vxunderground": "2026-08-19T05:01:12Z",
+  "TeamT5_Official": "2026-08-19T05:01:12Z"
  },
  "categories": {
   "DailyDarkWeb": "core",
@@ -53,6 +52,663 @@
  },
  "posts": [
   {
+   "id": "2089875271822315742",
+   "handle": "DailyDarkWeb",
+   "name": "DailyDarkWeb",
+   "text": "🇪🇨 ECUADOR: Threat Actor Claims 20M+ Health Ministry Database Records, Offers 73GB Dataset for Sale A threat actor is advertising what they claim is a large-scale database obtained from Ecuador's Ministry of Public Health (Ministerio de Salud Pública). According to the underground forum listing: * More than 20 million database rows are allegedly available * Total dataset size is claimed to be approximately 73 GB * The actor is asking $900 for the complete database * Individual databases are reportedly available separately * The actor claims the data comes from Ecuador's national public healthcare infrastructure * The seller identifies themselves as \"cantpwn\" and claims to now operate independently * The actor also states \"Next Target: PERU\" ⚠️ The potentially national-scale nature of the claimed healthcare exposure makes this particularly significant if the dataset is authentic. 🔎 Analyst Note: This remains an unverified threat-actor claim. The advertised 20M+ figure refers to database rows and should NOT be interpreted as 20 million unique individuals without validation. The screenshot also does not establish the method of compromise, freshness of the records, or whether the entire 73GB dataset genuinely originated from Ecuador's Ministry of Public Health. #DDW #Ecuador #DarkWeb #CyberSecurity #ThreatIntelligence #DataBreach #Healthcare",
+   "url": "https://x.com/DailyDarkWeb/status/2089875271822315742",
+   "created_at": "2026-08-19T00:41:07Z",
+   "tags": [
+    "breach",
+    "market",
+    "darkweb",
+    "incident"
+   ],
+   "ingest_source": "nitter",
+   "score": 3,
+   "critical": true,
+   "tier": "critical",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "🇪🇨 厄瓜多爾：威脅行為者聲稱擁有超過 2000 萬條衛生部資料庫記錄，並提供 73GB 資料集出售 威脅行為者正在宣傳他們聲稱從厄瓜多爾公共衛生部 (Ministerio de Salud Pública) 獲得的大型資料庫。根據地下論壇清單： * 據稱有超過 2000 萬個資料庫行 * 據稱總資料集大小約為 73 GB * 攻擊者要價 900 美元以獲得完整的資料庫 * 據報道，各個資料庫單獨提供 * 攻擊者聲稱資料來自厄瓜多爾的國家公共醫療基礎設施 * 賣家將自己標識為「cancan +n」，並聲稱現在運作 * 目標所聲稱的醫療保健暴露的潛在全國規模性質使得如果數據集是真實的，這一點尤其重要。 🔎 分析師註釋：這仍然是未經證實的威脅行為者的說法。廣告中的 2000 萬以上數字指的是資料庫行，未經驗證不應被解釋為 2000 萬個唯一個體。該螢幕截圖也無法確定妥協的方法、記錄的新鮮度，或者整個 73GB 資料集是否真正源自厄瓜多爾公共衛生部。 #DDW #厄瓜多 #DarkWeb #Cyber​​Security #ThreatIntelligence #DataBreach #Healthcare",
+   "countries": []
+  },
+  {
+   "id": "2089856202301735038",
+   "handle": "DailyDarkWeb",
+   "name": "DailyDarkWeb",
+   "text": "🥣 The Cereal Whistle That Accidentally Sparked Apple Did you know a 1960s breakfast cereal toy helped launch the personal computer revolution? Here’s the wild, true story of how a plastic toy exposed a billion-dollar glitch in AT&T’s network. 👇 1. The 2,600 Hz Glitch 🔊 In 1965, Quaker Oats included a plastic Bo'sun Whistle as a prize inside Cap'n Crunch boxes. By pure coincidence, blowing the whistle emitted a pitch at exactly 2,600 Hz. At the time, AT&T used in-band signaling, meaning control tones traveled over the same audio lines as phone calls. The 2,600 Hz tone signaled to AT&T’s routing equipment that a long-distance line was clear, allowing callers to manipulate the switchboard and make free long-distance phone calls worldwide. 2. The Rise of \"Phone Phreaking\" 📞 This flaw gave birth to an underground subculture of early hackers known as Phone Phreaks. Josef Engressia (Joybubbles): A blind kid with perfect pitch discovered he could whistle the 2,600 Hz tone with his mouth. John Draper: Popularized using the cereal whistle and officially adopted the hacker handle \"Captain Crunch.\" 3. Enter Wozniak & Jobs 🍏 In 1971, Steve Wozniak read an Esquire article about phone phreaks and teamed up with Steve Jobs. Together, they engineered digital tone generators called \"Blue Boxes\" to replicate the tones automatically. Woz built them, and Jobs sold them door-to-door in college dorms. Years later, Steve Jobs famously admitted: \"If it hadn't been for the Blue Boxes, there wouldn't have been an Apple. I'm 100% sure of that. Woz and I learned how to work together, and we gained confidence that we could build tech and take it to market.\" 💡 The Takeaway Silicon Valley wasn't just built in a garage, it was kickstarted by a 5-cent plastic whistle in a cereal box. 🥣✨ #History #TechHistory #Apple #SteveJobs #Hackers #FunFacts #CapnCrunch",
+   "url": "https://x.com/DailyDarkWeb/status/2089856202301735038",
+   "created_at": "2026-08-18T23:25:20Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "nitter",
+   "score": 1,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "🥣 意外引發蘋果公司的麥片口哨 您知道 20 世紀 60 年代的早餐麥片玩具推動了個人電腦革命嗎？這是一個真實的故事，講述了一個塑膠玩具如何暴露了 AT&T 網路中價值數十億美元的故障。 👇 1. 2,600 Hz 故障 🔊 1965 年，桂格燕麥公司在 Cap'n Crunch 盒子裡附贈了一個塑膠 Bo'sun 口哨作為獎品。純屬巧合，吹哨子時發出的音調恰好為 2,600 赫茲。當時，AT&T 使用帶內訊號，這​​意味著控制音與電話透過相同的音訊線路傳輸。 2,600 Hz 的音調向 AT&T 的路由設備發出信號，表明長途線路已暢通，呼叫者可以操縱總機並在全球範圍內撥打免費長途電話。 2.「Phone Phreaking」的興起 📞 ​​這個缺陷催生了一種被稱為 Phone Phreaks 的早期黑客地下次文化。 Josef Engressia (Joybubbles)：一個具有完美音調的盲童發現他可以用嘴吹出 2,600 Hz 的音調。約翰·德雷珀（John Draper）：使用麥片口哨進行普及，並正式採用黑客名稱“Captain Crunch”。 3. 沃茲尼亞克和賈伯斯登場 🍏 1971 年，史蒂夫·沃茲尼亞克 (Steve Wozniak) 閱讀了《Esquire》雜誌上一篇​​有關電話飛客的文章，並與史蒂夫·喬布斯 (Steve Jobs) 合作。他們共同設計了名為“藍盒”的數位音調產生器來自動複製音調。沃茲製造了它們，賈伯斯在大學宿舍挨家挨戶地推銷它們。多年後，史蒂夫·賈伯斯承認：「如果沒有藍盒子，就不會有蘋果。我百分之百確定這一點。沃茲和我學會瞭如何合作，我們對我們能夠開發技術並將其推向市場充滿信心。」💡 外賣矽穀不僅僅是建在車庫裡的，它是由裝在麥片盒裡的一個 5 美分的塑膠哨子啟動的。 🥣✨ #History #TechHistory #Apple #SteveJobs #Hackers #FunFacts #CapnCrunch",
+   "countries": []
+  },
+  {
+   "id": "2089848278540017957",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "Nah, you're all wrong, especially that bottom guy.",
+   "url": "https://x.com/DarkWebInformer/status/2089848278540017957",
+   "created_at": "2026-08-18T22:53:51Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "nitter",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "不，你們都錯了，尤其是那個底層的傢伙。",
+   "countries": []
+  },
+  {
+   "id": "2089840778117816542",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "🚨🇨🇷 Costa Rica's Supreme Electoral Tribunal allegedly breached, 3.75M records claimed leaked on a cybercrime forum ⠀ A forum user claims to have breached the Supreme Electoral Tribunal of Costa Rica (Tribunal Supremo de Elecciones) and obtained 3,751,244 records containing information tied to individuals across the country. ⠀ The exposed data shown in the sample includes: ⠀ • Full names • Document and identification numbers • Locality information • Date-related fields • Paternal surnames • Maternal surnames • Internal record identifiers ⠀ The listing also claims the leak contains a file that can associate an identification number with the location of an individual. ⠀ A 250,000-row proof of concept has been released, while the complete database is described as approximately 365 MB in DB format. ⠀ The claims and the authenticity, source and scope of the allegedly exposed data have not been independently verified. ⠀ 💥 No delays. No guessing. No redactions. Get the intel threat actors see, the moment they post it. http://darkwebinformer.com/pricing",
+   "url": "https://x.com/DarkWebInformer/status/2089840778117816542",
+   "created_at": "2026-08-18T22:24:03Z",
+   "tags": [
+    "breach",
+    "darkweb",
+    "access"
+   ],
+   "ingest_source": "nitter",
+   "score": 3,
+   "critical": true,
+   "tier": "critical",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "darkwebinformer.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "http://darkwebinformer.com/pricing"
+    ]
+   },
+   "self_reply": false,
+   "text_zh": "🚨🇨🇷 哥斯達黎加最高選舉法庭涉嫌違規，網絡犯罪論壇聲稱有 375 萬條記錄被洩露 ⠀ 一名論壇用戶聲稱違反了哥斯達黎加最高選舉法庭（Tribunal Supremo de Elecciones）的規定，獲得了 3,751,244 條，其中包含與全國各地記錄相關的信息。 ⠀ 樣本中顯示的暴露資料包括： ⠀ • 全名 • 檔案與身分證號碼 • 地點資訊 • 日期相關欄位 • 父親姓氏 • 母親姓氏 • 內部記錄識別碼 ⠀ 此清單也聲稱洩漏包含一個可以將身分識別號碼與個人位置相關聯的檔案。 ⠀ 已發布 250,000 行的概念驗證，而完整資料庫的 DB 格式約為 365 MB。 ⠀ 聲明以及據稱洩漏資料的真實性、來源和範圍尚未得到獨立驗證。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
+   "countries": []
+  },
+  {
+   "id": "2089828744374501688",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "‼️ An updated Joint Cybersecurity Advisory on Medusa ransomware was provided by the FBI, CISA, and HHS. PDF: https://www.ic3.gov/CSA/2026/260818.pdf",
+   "url": "https://x.com/DarkWebInformer/status/2089828744374501688",
+   "created_at": "2026-08-18T21:36:14Z",
+   "tags": [
+    "ransomware"
+   ],
+   "ingest_source": "nitter",
+   "score": 4,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "www.ic3.gov",
+     "260818.pdf"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "https://www.ic3.gov/CSA/2026/260818.pdf"
+    ]
+   },
+   "self_reply": false,
+   "text_zh": "️ FBI、CISA 和 HHS 提供了關於 Medusa 勒索軟體的最新聯合網路安全諮詢。 PDF：https://www.ic3.gov/CSA/2026/260818.pdf",
+   "countries": []
+  },
+  {
+   "id": "2089814339754610745",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "R to @DarkWebInformer: Video Credit: https://youtube.com/@Cryton",
+   "url": "https://x.com/DarkWebInformer/status/2089814339754610745",
+   "created_at": "2026-08-18T20:39:00Z",
+   "tags": [
+    "darkweb"
+   ],
+   "ingest_source": "nitter",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "youtube.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "https://youtube.com/@Cryton"
+    ]
+   },
+   "self_reply": true,
+   "text_zh": "R 至 @DarkWebInformer：影片來源：https://youtube.com/@Cryton",
+   "countries": []
+  },
+  {
+   "id": "2089804585938341999",
+   "handle": "DailyDarkWeb",
+   "name": "DailyDarkWeb",
+   "text": "🇧🇷 BRAZIL: Ministry of Culture Database Allegedly Leaked A threat actor has published a database allegedly belonging to Brazil's Ministry of Culture (Ministério da Cultura) on an underground cybercrime forum. According to the threat actor: * The dataset allegedly originates from the Brazilian Ministry of Culture * The actor describes the database as relatively small but containing \"valuable information\" * A download link to the alleged dataset was included in the forum post * The material appears to be distributed rather than merely advertised for sale 🔎 Analyst Note: This is currently an unverified threat-actor claim. The screenshot alone does not establish when the data was obtained, how the alleged compromise occurred, what specific records are contained in the dataset, or whether the material is new versus previously exposed information. No independent confirmation from Brazil's Ministry of Culture or another authoritative source has been established based on the information shown. #DDW #Brazil #DarkWeb #CyberSecurity #ThreatIntelligence #DataLeak #Government",
+   "url": "https://x.com/DailyDarkWeb/status/2089804585938341999",
+   "created_at": "2026-08-18T20:00:14Z",
+   "tags": [
+    "breach",
+    "market",
+    "darkweb",
+    "access",
+    "incident"
+   ],
+   "ingest_source": "nitter",
+   "score": 3,
+   "critical": true,
+   "tier": "critical",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "🇧🇷 巴西：文化部資料庫據稱遭洩露 一名威脅行為者在地下網路犯罪論壇上發布了據稱屬於巴西文化部 (Minisério da Cultura) 的資料庫。根據威脅行為者的說法： * 該資料集據稱源自巴西文化部 * 該行為者將資料庫描述為相對較小，但包含「有價值的資訊」 * 論壇帖子中包含了所謂資料集的下載連結 * 該資料似乎是分發的，而不僅僅是廣告銷售 🔎 分析師註釋：這是目前未經驗證的威脅行為者的聲明。僅憑螢幕截圖並不能確定資料何時獲得、所謂的洩漏是如何發生的、資料集中包含哪些具體記錄，或者該資料是否是新的與先前曝光的資訊。巴西文化部或其他權威來源尚未根據所顯示的資訊進行獨立確認。 #DDW #巴西 #DarkWeb #Cyber​​Security #ThreatIntelligence #DataLeak #Government",
+   "countries": []
+  },
+  {
+   "id": "2089804189002006859",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "Prolific Chinese Money Launderer Sentenced to 15 Years in Prison for Laundering Drug Trafficking Proceeds Following Homeland Security Task Force Investigation Image via DoJ https://www.justice.gov/opa/pr/prolific-chinese-money-launderer-sentenced-15-years-prison-laundering-drug-trafficking",
+   "url": "https://x.com/DarkWebInformer/status/2089804189002006859",
+   "created_at": "2026-08-18T19:58:39Z",
+   "tags": [
+    "access"
+   ],
+   "ingest_source": "nitter",
+   "score": 1,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "www.justice.gov"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "https://www.justice.gov/opa/pr/prolific-chinese-money-launderer-sentenced-15-years-prison-laundering-drug-trafficking"
+    ]
+   },
+   "self_reply": false,
+   "text_zh": "國土安全工作小組調查後，多產的中國洗錢犯因洗錢販毒收益被判處 15 年監禁 https://www.justice.gov/opa/pr/prolific-chinese-money-launderer-sentenced-15-years-prison-laundering-drug-trafficking",
+   "countries": [
+    "china"
+   ]
+  },
+  {
+   "id": "2089803098734600370",
+   "handle": "DailyDarkWeb",
+   "name": "DailyDarkWeb",
+   "text": "Pinned: 🚨 Dark web marketplaces never stand still. Markets disappear, rebrand, exit scam, get seized and new platforms quickly emerge to compete for users and vendors. Our latest overview looks at 10 dark web markets that have played a role in this constantly evolving underground economy. * Stolen data & credentials * Fraud-related goods * Illicit digital products * Cybercrime services * Compromised accounts * Underground vendor ecosystems Dark web market rankings should always be treated as a snapshot, not a permanent leaderboard. Availability, reputation, activity, and operational status can change rapidly and historical names should not be confused with currently active markets. Tracking these ecosystems can provide valuable intelligence into emerging threats, criminal infrastructure, fraud trends, and the evolution of underground economies. Any dark web marketplace you would like to share? 👇 #DDW #DarkWeb #CyberSecurity #ThreatIntelligence #Cybercrime #OSINT",
+   "url": "https://x.com/DailyDarkWeb/status/2089803098734600370",
+   "created_at": "2026-08-18T19:54:20Z",
+   "tags": [
+    "breach",
+    "market",
+    "darkweb",
+    "credential",
+    "incident",
+    "fraud"
+   ],
+   "ingest_source": "nitter",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "固定：🚨 暗網市場永遠不會停滯不前。市場消失、品牌重塑、退出騙局、被佔領，新平台迅速出現以爭奪用戶和供應商。我們最新的概述著眼於在不斷發展的地下經濟中發揮作用的 10 個暗網市場。 * 被盜資料和憑證 * 詐欺相關商品 * 非法數位產品 * 網路犯罪服務 * 受損帳戶 * 地下供​​應商生態系統 暗網市場排名應始終被視為快照，而不是永久排行榜。可用性、聲譽、活動和營運狀態可能會迅速變化，歷史名稱不應與當前活躍的市場混淆。追蹤這些生態系統可以為新興威脅、犯罪基礎設施、詐欺趨勢和地下經濟的演變提供有價值的情報。您想分享任何暗網市場嗎？ #DDW #DarkWeb #Cyber​​Security #ThreatIntelligence #Cyber​​crime #OSINT",
+   "countries": []
+  },
+  {
+   "id": "2089801833996755429",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "🚨 Never assume that \"checking a box\" will remove your image's metadata for you on upload. Use something like ExifCleaner: https://github.com/szTheory/exifcleaner. Windows, Mac, and Linux versions available.",
+   "url": "https://x.com/DarkWebInformer/status/2089801833996755429",
+   "created_at": "2026-08-18T19:49:18Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "nitter",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "github.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "https://github.com/szTheory/exifcleaner"
+    ]
+   },
+   "self_reply": false,
+   "text_zh": "🚨 切勿認為「選取核取方塊」會在上傳時刪除影像的元資料。使用 ExifCleaner 之類的東西：https://github.com/szTheory/exifcleaner。提供 Windows、Mac 和 Linux 版本。",
+   "countries": []
+  },
+  {
+   "id": "2089798570597855397",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "🚨🇲🇾🇬🇧 Access to Malaysian investment holding and UK telecommunications companies advertised for sale on a cybercrime forum ⠀ A forum seller is advertising two separate corporate access listings, one targeting a Malaysian investment holding company and another involving VPN access to a UK telecommunications company. ⠀ The Malaysian listing claims: ⠀ • Verified credentials • Company revenue exceeding $10 billion • Asking price of $500 • Escrow-only transaction ⠀ The UK telecommunications listing claims: ⠀ • VPN access • Verified credentials • Company revenue exceeding $20 billion • Asking price of $1,000 • Escrow-only transaction ⠀ The claims and the authenticity, availability and scope of the advertised corporate access have not been independently verified. ⠀ 💥 No delays. No guessing. No redactions. Get the intel threat actors see, the moment they post it. http://darkwebinformer.com/pricing",
+   "url": "https://x.com/DarkWebInformer/status/2089798570597855397",
+   "created_at": "2026-08-18T19:36:20Z",
+   "tags": [
+    "market",
+    "darkweb",
+    "credential"
+   ],
+   "ingest_source": "nitter",
+   "score": 2,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "darkwebinformer.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "http://darkwebinformer.com/pricing"
+    ]
+   },
+   "self_reply": false,
+   "text_zh": "🚨🇲🇾🇬🇧 訪問網路犯罪論壇上廣告出售的馬來西亞投資控股和英國電信公司 ⠀ 一名論壇賣家正在宣傳兩個獨立的公司訪問列表，一個針對馬來西亞投資控股公司，另一個涉及對英國電信公司的 VPN 訪問。 ⠀ 馬來西亞上市聲稱： ⠀ • 經驗證的憑證 • 公司收入超過 100 億美元 • 要價 500 美元 • 僅託管交易 ⠀ 英國電信上市聲稱： ⠀ • VPN 訪問 • 已驗證憑證 • 公司收入超過 200 億美元 • 要價 1,000 美元 • 僅 1,000 美元該聲明以及所宣傳的公司訪問的真實性、可用性和範圍尚未經過獨立驗證。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
+   "countries": [
+    "uk"
+   ]
+  },
+  {
+   "id": "2089797695472914868",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "For companies looking to purchase API access to Dark Web Informer: I will NEVER provide my personal information, identification, home address, proof of residence, personal banking documents, or any other information that would identify me to satisfy your invoicing or accounting requirements. There are no exceptions. NONE! If your company cannot process a purchase without obtaining my private information, then you simply cannot purchase the service and this has always been stated on the API Details page. My privacy is NOT negotiable.",
+   "url": "https://x.com/DarkWebInformer/status/2089797695472914868",
+   "created_at": "2026-08-18T19:32:51Z",
+   "tags": [
+    "darkweb"
+   ],
+   "ingest_source": "nitter",
+   "score": 2,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "對於希望購買 Dark Web Informer API 存取權限的公司：我絕不會提供我的個人資訊、身分證明、家庭住址、居住證明、個人銀行文件或任何其他可以識別我身分的信息，以滿足您的發票或會計要求。沒有例外。沒有任何！如果您的公司在沒有獲取我的私人資訊的情況下無法處理購買，那麼您根本無法購買該服務，並且這一點始終在 API 詳細資訊頁面上說明。我的隱私權不容談判。",
+   "countries": []
+  },
+  {
+   "id": "2089793254363423081",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "R to @DarkWebInformer: RIP",
+   "url": "https://x.com/DarkWebInformer/status/2089793254363423081",
+   "created_at": "2026-08-18T19:15:12Z",
+   "tags": [
+    "darkweb"
+   ],
+   "ingest_source": "nitter",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": true,
+   "text_zh": "R 至 @DarkWebInformer：安息吧",
+   "countries": []
+  },
+  {
+   "id": "2089786008342560983",
+   "handle": "DailyDarkWeb",
+   "name": "DailyDarkWeb",
+   "text": "🌐 Telegram Reportedly Applies for the .gram Domain Zone Pavel Durov says Telegram has applied to ICANN for the creation of a new .gram top-level domain, potentially expanding Telegram identities beyond the messaging platform and into the broader web. * If approved, Telegram usernames could potentially become second-level domains * A Telegram username such as @alert could, for example, correspond to alert.gram * The proposed system could allow .gram domains to host interactive websites connected to the Telegram ecosystem * Users could potentially create and customize these websites by describing what they want through prompts * The concept could remove the need for users to separately configure conventional web hosting for these sites * The proposal would effectively transform Telegram usernames from platform-specific identities into potentially web-addressable digital identities ⚠️ Analyst Note: If implemented as described, .gram could represent a significant expansion of Telegram's ecosystem beyond messaging, channels and Mini Apps. Connecting usernames, domains and AI-generated websites could lower the barrier to publishing online dramatically. It could also create new challenges around impersonation, phishing, domain abuse and identity governance. ⚠️ Verification Note: The reported .gram application has not yet been independently verified by DDW through a publicly available ICANN application or an official Telegram/Durov source. The details should therefore be treated as reported rather than confirmed until primary documentation becomes available. #DDW #Telegram #ICANN #Intelligence",
+   "url": "https://x.com/DailyDarkWeb/status/2089786008342560983",
+   "created_at": "2026-08-18T18:46:25Z",
+   "tags": [
+    "phishing",
+    "access"
+   ],
+   "ingest_source": "nitter",
+   "score": 1,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "alert.gram"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "據報道，Telegram 申請了 .gram 域名區域 Pavel Durov 表示，Telegram 已向 ICANN 申請創建新的 .gram 頂級域名，這有可能將 Telegram 身份擴展到消息傳遞平台之外並擴展到更廣泛的網絡。 * 如果獲得批准，Telegram 使用者名稱可能會成為二級網域 * 例如，@alert 等 Telegram 使用者名稱可能對應於alert.gram * 建議的系統可以允許 .gram 網域託管連接到 Telegram 生態系統的互動網站 * 使用者可以透過提示描述他們想要的內容來建立和自訂這些網站會使用者名稱從特定於平台的身份轉變為潛在的可透過網路尋址的數位身分⚠️分析師註釋：如果按照描述的方式實施，.gram 可能代表 Telegram 生態系統在訊息、管道和迷你應用之外的重大擴展。連接使用者名稱、網域名稱和人工智慧生成的網站可以顯著降低線上發布的障礙。它還可能在假冒、網路釣魚、網域濫用和身分治理方面帶來新的挑戰。 ⚠️ 驗證說明：所報告的 .gram 申請尚未由 DDW 透過公開的 ICANN 申請或官方 Telegram/Durov 來源進行獨立驗證。因此，在獲得主要文件之前，應將詳細資訊視為報告而不是確認。 #DDW #Telegram #ICANN #Intelligence",
+   "countries": []
+  },
+  {
+   "id": "2089784785941966924",
+   "handle": "DailyDarkWeb",
+   "name": "DailyDarkWeb",
+   "text": "🐧 Linux Kernel 7.2 Officially Released Linux 7.2 has officially been released and is now the latest mainline version of the Linux kernel. * The Linux Kernel Archives lists Linux 7.2 as the current mainline kernel * The official release date is August 16, 2026 * Linux 7.2 succeeds the 7.1 kernel series, while Linux 7.1.8 currently remains listed as a stable release * The new kernel is available through the official http://kernel.org infrastructure and Linus Torvalds' upstream Git repository * As with any new mainline kernel release, Linux 7.2 represents another development milestone before fixes begin flowing through subsequent stable 7.2.x releases ⚠️ Analyst Note: Linux kernel releases have security implications far beyond traditional Linux desktops and servers. The kernel underpins enormous portions of modern cloud infrastructure, containers, embedded systems and other critical technology. Organizations should evaluate new kernel releases against hardware compatibility, security requirements and operational stability rather than treating an immediate production upgrade as automatic. Source: Linux Kernel Organization https://www.kernel.org/ Official Linus Torvalds Linux Git Repository: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/ #DDW #Linux #LinuxKernel #OpenSource",
+   "url": "https://x.com/DailyDarkWeb/status/2089784785941966924",
+   "created_at": "2026-08-18T18:41:33Z",
+   "tags": [
+    "access"
+   ],
+   "ingest_source": "nitter",
+   "score": 1,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "kernel.org",
+     "www.kernel.org",
+     "git.kernel.org",
+     "linux.git"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "http://kernel.org",
+     "https://www.kernel.org/",
+     "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/"
+    ]
+   },
+   "self_reply": false,
+   "text_zh": "🐧 Linux Kernel 7.2 正式發布 Linux 7.2 已經正式發布，現在是 Linux 核心的最新主線版本。 * Linux Kernel Archives 將 Linux 7.2 列為當前主線核心 * 官方發布日期為 2026 年 8 月 16 日 * Linux 7.2 繼承了 7.1 核心系列，而 Linux 7.1.8 目前仍被列為穩定版本 * 新核心可透過官方 http://kernelinus.org 基礎設施和上游執行的主線使用 Lux 核心式7.2 代表了修復開始之前的另一個開發里程碑後續穩定的 7.2.x 版本 ⚠️ 分析師註釋：Linux 核心版本的安全影響遠遠超出了傳統的 Linux 桌面和伺服器。核心支撐著現代雲端基礎設施、容器、嵌入式系統和其他關鍵技術的很大一部分。組織應根據硬體相容性、安全要求和操作穩定性來評估新核心版本，而不是將立即生產升級視為自動。資料來源：Linux 核心組織 https://www.kernel.org/ 官方 Linus Torvalds Linux Git 儲存庫：https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/ #DDW #Linux #LinuxKernel #OpenSource",
+   "countries": []
+  },
+  {
+   "id": "2089784704274669812",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "The about page from the CyberLeek website. Hope you have good OpSec bro. Rockstar Games doesn't fuck around.😅",
+   "url": "https://x.com/DarkWebInformer/status/2089784704274669812",
+   "created_at": "2026-08-18T18:41:14Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "nitter",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "Cyber​​Leek 網站的「關於」頁面。希望你有好的 OpSec 兄弟。 Rockstar Games 不亂搞。 😅",
+   "countries": []
+  },
+  {
+   "id": "2089782888996749717",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "R to @DarkWebInformer: solana:ApZuxdpzMrbEYTGEzeY9afh5pj9d6qPRJCTgQYiipbKg 👀",
+   "url": "https://x.com/DarkWebInformer/status/2089782888996749717",
+   "created_at": "2026-08-18T18:34:01Z",
+   "tags": [
+    "darkweb"
+   ],
+   "ingest_source": "nitter",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": true,
+   "text_zh": "R 至 @DarkWebInformer：solana:ApZuxdpzMrbEYTGEzeY9afh5pj9d6qPRJCTgQYiipbKg 👀",
+   "countries": []
+  },
+  {
+   "id": "2089782437115052060",
+   "handle": "DailyDarkWeb",
+   "name": "DailyDarkWeb",
+   "text": "🇦🇷 ARGENTINA: Access to Municipal Government System Allegedly Offered for Sale A threat actor is advertising alleged unauthorized access to an Argentine municipal government environment associated with a *.gob.ar domain. According to the listing, the access allegedly includes: * Administrative panel access * Government Gmail/SMTP access * AWS storage keys * MySQL database access * More than 2,000 records * Contracts and PDF documents The actor claims the exposed information includes DNI numbers, CUIT/CUIL identifiers, dates of birth, phone numbers, government email addresses, physical addresses, postal codes and professional information. 🔎 Analyst Note: If authentic, the combination of administrative access, cloud credentials and database access could represent a broader infrastructure compromise rather than a standalone database leak. The specific municipality is not identified in the visible listing. The claims remain unverified, and no independent confirmation of the access or exposed data has been established. #DDW #Argentina #DarkWeb #CyberSecurity #ThreatIntelligence #DataBreach #Government",
+   "url": "https://x.com/DailyDarkWeb/status/2089782437115052060",
+   "created_at": "2026-08-18T18:32:13Z",
+   "tags": [
+    "breach",
+    "market",
+    "darkweb",
+    "credential",
+    "incident"
+   ],
+   "ingest_source": "nitter",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "gob.ar"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "🇦🇷 阿根廷：據稱出售對市政府系統的訪問權限 威脅行為者正在宣傳涉嫌未經授權訪問與 *.gob.ar 域相關的阿根廷市政府環境。根據清單，據稱的存取權限包括： * 管理面板存取 * 政府 Gmail/SMTP 存取 * AWS 儲存金鑰 * MySQL 資料庫存取 * 2,000 多筆記錄 * 合約和 PDF 文件 攻擊者聲稱，暴露的資訊包括 DNI 號碼、CUIT/CUIL 識別碼、出生日期、電話號碼、政府電子郵件地址、實際地址、郵遞區號和專業地址。 🔎 分析師註釋：如果屬實，管理存取、雲端憑證和資料庫存取的組合可能代表更廣泛的基礎設施洩露，而不是獨立的資料庫洩漏。可見列表中未標明具體的城市。這些說法尚未得到證實，也沒有對訪問或暴露的數據進行獨立確認。 #DDW #阿根廷 #DarkWeb #Cyber​​Security #ThreatIntelligence #DataBreach #Government",
+   "countries": []
+  },
+  {
+   "id": "2089780835226406988",
+   "handle": "DailyDarkWeb",
+   "name": "DailyDarkWeb",
+   "text": "🇦🇪 UAE: College Website Allegedly Breached, Databases and Source Code Leaked A threat actor claims to have compromised http://tahoor.ae, described in the underground forum post as a college website affiliated with Jawaharlal Nehru Technological University. According to the threat actor: * The website's databases and source code were allegedly extracted * Exposed files reportedly include XLSX, CSV, PDF, SQL and source-code files * The compressed archive is approximately 128 MB * The extracted data is reportedly approximately 361 MB * The material is being distributed for free * The actor claims the intrusion occurred in 2026 🔎 Analyst Note: This is currently an unverified threat-actor claim. No independent confirmation of the alleged compromise or the authenticity and provenance of the leaked files has been established. There is also a notable attribution issue: the actor labels the target as UAE-based while referencing Jawaharlal Nehru Technological University in India. The precise relationship between the affected website and the university should therefore be independently verified before attributing the incident directly to JNTU. #DDW #DarkWeb #UAE #India #Education #DataLeak #CyberSecurity #ThreatIntelligence",
+   "url": "https://x.com/DailyDarkWeb/status/2089780835226406988",
+   "created_at": "2026-08-18T18:25:52Z",
+   "tags": [
+    "breach",
+    "market",
+    "darkweb",
+    "access",
+    "incident"
+   ],
+   "ingest_source": "nitter",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "tahoor.ae"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "http://tahoor.ae"
+    ]
+   },
+   "self_reply": false,
+   "text_zh": "🇦🇪 阿聯酋：大學網站據稱遭到破壞，資料庫和原始碼被洩露 一名威脅行為者聲稱已經入侵了 http://tahoor.ae，該網站在地下論壇帖子中被描述為隸屬於賈瓦哈拉爾尼赫魯科技大學的大學網站。根據威脅行為者的說法： * 據稱提取了該網站的數據庫和源代碼 * 據報道，暴露的文件包括 XLSX、CSV、PDF、SQL 和源代碼文件 * 壓縮存檔約為 128 MB * 據報道，提取的數據約為 361 MB * 該材料正在免費分發 * 行為者聲稱入侵發生在 2026 年 2026 年未驗證的行為者。目前還沒有對所謂的洩漏或洩漏文件的真實性和來源進行獨立確認。還有一個值得注意的歸因問題：攻擊者將目標標記為阿聯酋，同時提到了印度賈瓦哈拉爾尼赫魯理工大學。因此，在將事件直接歸因於 JNTU 之前，應獨立核實受影響網站與大學之間的確切關係。 #DDW #DarkWeb #UAE #India #Education #DataLeak #Cyber​​Security #ThreatIntelligence",
+   "countries": []
+  },
+  {
+   "id": "2089780551934693534",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "Alleged Grand Theft Auto 6 video has leaked.",
+   "url": "https://x.com/DarkWebInformer/status/2089780551934693534",
+   "created_at": "2026-08-18T18:24:44Z",
+   "tags": [
+    "breach"
+   ],
+   "ingest_source": "nitter",
+   "score": 2,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "涉嫌《俠盜獵車手 6》的影片已洩露。",
+   "countries": []
+  },
+  {
+   "id": "2089779657310879767",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "🚨🇰🇷 Full administrative access to thousands of NVR devices advertised for sale on a cybercrime forum ⠀ A forum seller is advertising access to network video recorder (NVR) devices from multiple vendors, with the majority of the systems described as South Korean. ⠀ The listing claims: ⠀ • Access to 2,980 of 3,943 tested NVR devices • Claimed success rate of 75.6% • Account credentials • Root-level access • Devices from multiple vendors • Approximately 130,000 dedicated public IP addresses referenced in the listing ⠀ The access is being offered for $120,000, with interested buyers directed to contact the seller privately through Telegram. ⠀ The claims and the authenticity, availability and scope of the advertised NVR access have not been independently verified. ⠀ 💥 No delays. No guessing. No redactions. Get the intel threat actors see, the moment they post it. http://darkwebinformer.com/pricing",
+   "url": "https://x.com/DarkWebInformer/status/2089779657310879767",
+   "created_at": "2026-08-18T18:21:11Z",
+   "tags": [
+    "market",
+    "darkweb",
+    "credential"
+   ],
+   "ingest_source": "nitter",
+   "score": 2,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "darkwebinformer.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "http://darkwebinformer.com/pricing"
+    ]
+   },
+   "self_reply": false,
+   "text_zh": "🚨🇰🇷 對網路犯罪論壇上宣傳銷售的數千台 NVR 設備進行完全管理訪問 ⠀ 一名論壇賣家正在宣傳對多個供應商的網絡錄影機 (NVR) 設備的訪問權限，其中大多數系統被描述為韓國的。 。 Telegram 私下聯絡賣家。 ⠀ 聲明以及所宣傳的 NVR 訪問的真實性、可用性和範圍尚未經過獨立驗證。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
+   "countries": [
+    "korea"
+   ]
+  },
+  {
+   "id": "2089777379732320571",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "🚨🇫🇷 Taveau allegedly breached, 21.2 GB of data leaked on a cybercrime forum ⠀ A forum actor claims to have leaked data allegedly belonging to Taveau, a French company specializing in the sale and distribution of new and used agricultural machinery. The release is labeled \"BlgCloud Leak #10\" and is described as part of a wider series of leaks. ⠀ The alleged leak reportedly contains 21.2 GB of data across 107,125 files. ⠀ The exposed data shown in the samples includes: ⠀ • Customer and CRM records • Names and contact information • Email addresses • Phone numbers • Physical addresses • Postal codes and locality information • Geographic coordinates • Company and account information • Customer and supplier references • Billing and invoicing fields • Internal user and account identifiers • Commercial document metadata • PDF documents and attachments • File names, hashes and storage paths • Internal database and application records ⠀ The thread includes CRM and document samples from the alleged dataset. ⠀ The listing also teases another French company as the next intended release in the same leak series. ⠀ The claims and the authenticity, source and scope of the allegedly exposed data have not been independently verified. ⠀ 💥 No delays. No guessing. No redactions. Get the intel threat actors see, the moment they post it. http://darkwebinformer.com/pricing",
+   "url": "https://x.com/DarkWebInformer/status/2089777379732320571",
+   "created_at": "2026-08-18T18:12:08Z",
+   "tags": [
+    "breach",
+    "darkweb",
+    "access"
+   ],
+   "ingest_source": "nitter",
+   "score": 6,
+   "critical": true,
+   "tier": "critical",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "darkwebinformer.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "http://darkwebinformer.com/pricing"
+    ]
+   },
+   "self_reply": false,
+   "text_zh": "🚨🇫🇷 Taveau 涉嫌洩露，網路犯罪論壇上洩露了 21.2 GB 數據 ⠀ 一名論壇演員聲稱洩露了據稱屬於 Taveau 的數據，Taveau 是一家專門從事新舊農業機械銷售和分銷的法國公司。該版本被標記為“BlgCloud Leak #10”，並被描述為更廣泛的洩漏系列的一部分。據報道，涉嫌外洩的資料包含 107,125 個檔案中的 21.2 GB 資料。 ⠀ 樣本中顯示的暴露資料包括： ⠀ • 客戶和 CRM 記錄 • 姓名和聯絡資訊 • 電子郵件地址 • 電話號碼 • 實體地址 • 郵遞區號和位置資訊 • 地理座標 • 公司和帳戶資訊 • 客戶和供應商參考資訊 • 計費和發票資料該線程包括來自所謂資料集的 CRM 和文件樣本。 ⠀ 該清單還戲弄另一家法國公司作為同一洩漏系列中的下一個預期版本。 ⠀ 聲明以及據稱洩漏資料的真實性、來源和範圍尚未得到獨立驗證。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
+   "countries": []
+  },
+  {
    "id": "md-117117850542280216",
    "handle": "campuscodi",
    "name": "campuscodi",
@@ -63,6 +719,7 @@
     "other"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "美國指控伊朗網路承包商馬布納研究所 (Mabna Institute) 的 17 名成員：https://www. Justice.gov/opa/pr/17-iranians -charged-conducting-massive-cyber-theft-campaign-behalf-islamic-revolutionary 也提供獎勵：https://x.com/RFJ28/RF28/RF 4500513209",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -79,7 +736,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "美國指控伊朗網路承包商馬布納研究所 (Mabna Institute) 的 17 名成員：https://www. Justice.gov/opa/pr/17-iranians -charged-conducting-massive-cyber-theft-campaign-behalf-islamic-revolutionary 也提供獎勵：https://x.com/RFJ28/RF28/RF 4500513209",
    "countries": []
   },
   {
@@ -135,6 +791,100 @@
    "countries": []
   },
   {
+   "id": "2089768073045696576",
+   "handle": "DailyDarkWeb",
+   "name": "DailyDarkWeb",
+   "text": "🇮🇷 Iran: Garage724 Database Allegedly Leaked on Underground Forum A threat actor has published what they claim is a database dump associated with http://Garage724.ir, an Iranian automotive-related platform. According to the underground forum listing: * Approximately 4,000 user records are allegedly included * Around 1,000 vehicle records are reportedly exposed * Six address records are also listed * The data is separated into users.csv, cars.csv and addresses.csv * The advertised registration dates span approximately 2019 to 2026 * The actor is providing the purported datasets for download 🔎 Analyst Note: This is currently an unverified threat-actor claim. The forum listing alone does not establish that Garage724's systems were recently compromised, and the data could potentially originate from an older exposure, scraping, or another source. The relatively small record count also makes it important not to characterize this as a large-scale Iranian automotive breach without further validation. DDW is monitoring for additional evidence or confirmation regarding the source and authenticity of the dataset. #DDW #DarkWeb #Iran #Garage724 #DataLeak #Automotive #CyberSecurity #ThreatIntelligence",
+   "url": "https://x.com/DailyDarkWeb/status/2089768073045696576",
+   "created_at": "2026-08-18T17:35:09Z",
+   "tags": [
+    "breach",
+    "market",
+    "darkweb",
+    "access",
+    "incident"
+   ],
+   "ingest_source": "nitter",
+   "score": 3,
+   "critical": true,
+   "tier": "critical",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "garage724.ir"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "http://Garage724.ir"
+    ]
+   },
+   "self_reply": false,
+   "text_zh": "🇮🇷 伊朗：Garage724 資料庫據稱在地下論壇上洩露 威脅行為者發布了他們聲稱的與伊朗汽車相關平台 http://Garage724.ir 相關的資料庫轉儲。根據地下論壇清單： * 據稱包含約 4,000 條使用者記錄 * 據報道約有 1,000 條車輛記錄被曝光 * 還列出了 6 條地址記錄 * 數據分為 users.csv、cars.csv 和 地址.csv * 廣告註冊日期大約為 2019 年至 2026 年 地址.csv * 廣告註冊日期大約為 2019 年至 2026 年的攻擊地址。分析師注意：這是目前未經驗證的威脅攻擊者的聲明。僅論壇清單並不能證明 Garage724 的系統最近受到損害，且資料可能來自較早的曝光、抓取或其他來源。相對較少的記錄數量也使得在未經進一步驗證的情況下不要將其定性為大規模伊朗汽車違規事件很重要。 DDW 正在監控有關資料集來源和真實性的其他證據或確認。 #DDW #DarkWeb #Iran #Garage724 #DataLeak #Automotive #Cyber​​Security #ThreatIntelligence",
+   "countries": []
+  },
+  {
+   "id": "2089766828130054356",
+   "handle": "DailyDarkWeb",
+   "name": "DailyDarkWeb",
+   "text": "🇰🇷 South Korea: RS Automation Allegedly Hit With 637GB Data Leak A threat actor on an underground forum claims to have published a large dataset allegedly stolen from RS Automation Co., Ltd., a South Korean industrial automation company. According to the listing: * Approximately 637GB of data is allegedly involved * The dump reportedly contains 1,156,455 files * Claimed contents include source code, technical schematics, emails and personal information * The actor describes the leak as a \"whole infrastructure dump\" * The seller claims the data was obtained last month and has not previously been distributed * The actor says the material was published after the company allegedly refused to cooperate RS Automation operates in industrial automation, including robot motion control, smart-factory technologies and energy-control systems. 🔎 Analyst Note: This is currently an unverified threat-actor claim. The advertised volume and inclusion of source code and engineering documentation could make the incident particularly significant if authenticated, potentially extending the impact beyond conventional PII exposure to intellectual property and industrial-security risks. DDW has not independently verified the 637GB dataset, the claimed 1.15M files, or the threat actor's description of how the information was obtained. #DDW #DarkWeb #SouthKorea #RSAutomation #DataBreach #IndustrialSecurity #OTSecurity #CyberSecurity #ThreatIntelligence",
+   "url": "https://x.com/DailyDarkWeb/status/2089766828130054356",
+   "created_at": "2026-08-18T17:30:12Z",
+   "tags": [
+    "breach",
+    "market",
+    "darkweb",
+    "access"
+   ],
+   "ingest_source": "nitter",
+   "score": 6,
+   "critical": true,
+   "tier": "critical",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "🇰🇷 韓國：RS Automation 據稱遭遇 637GB 資料外洩 地下論壇上的威脅者聲稱發布了據稱從韓國工業自動化公司 RS Automation Co., Ltd. 竊取的大型資料集。根據清單： * 據稱涉及約 637GB 數據 * 據報道，該轉儲包含 1,156,455 個文件 * 聲稱的內容包括源代碼、技術原理圖、電子郵件和個人信息 * 攻擊者將此次洩漏描述為“整個基礎設施轉儲” * 賣家聲稱這些數據是上個月獲得的，之前從未分發過 * 攻擊者，該材料是據稱與 RSmation合作開展工業自動化業務（包括機器人運動控制、智慧工廠技術和能源控制）後發布的系統。 🔎 分析師註：這是目前未經證實的威脅行為者的說法。如果經過驗證，廣告中包含的原始程式碼和工程文件的數量和包含的內容可能會使該事件變得特別重要，從而可能將影響範圍擴大到傳統 PII 暴露的智慧財產權和工業安全風險之外。 DDW 尚未獨立驗證 637GB 資料集、聲稱的 115 萬個檔案或威脅行為者對如何取得資訊的描述。 #DDW #DarkWeb #SouthKorea #RSAutomation #DataBreach #InduscialSecurity #OTSecurity #Cyber​​Security #ThreatIntelligence",
+   "countries": [
+    "korea"
+   ]
+  },
+  {
+   "id": "2089765423013081365",
+   "handle": "DailyDarkWeb",
+   "name": "DailyDarkWeb",
+   "text": "🇬🇹 Guatemala: Threat Actor Publishes Alleged New Data Leak and References Election Manipulation A threat actor on an underground forum has announced what they describe as a \"fresh\" batch of leaked data related to Guatemala. According to the post: * The dataset allegedly contains information on people born around 2004, 2005, 2006 and 2008 * The actor provides a sample and a link to the purported dataset * More concerningly, the actor explicitly states that the data is intended to be used to \"rig the elections again\" * The post attempts to recruit individuals familiar with Guatemala, politics, logistics or hacking 🔎 Analyst Note: The alleged dataset and the actor's claims have not been independently verified. DDW also found no credible public reporting corroborating the identity presented in the post or establishing that this dataset has previously been used to manipulate an election. However, the explicit reference to election interference makes this more significant than a conventional data-leak advertisement. If authentic, the activity could warrant investigation as a potential cyber-enabled influence or election-interference operation. The actor's statements should therefore be treated as claims and indicators of intent — not evidence that any Guatemalan election has actually been compromised or manipulated. #DDW #DarkWeb #Guatemala #ElectionSecurity #CyberThreat #DataLeak #ThreatIntelligence #CyberSecurity",
+   "url": "https://x.com/DailyDarkWeb/status/2089765423013081365",
+   "created_at": "2026-08-18T17:24:37Z",
+   "tags": [
+    "breach",
+    "market",
+    "darkweb",
+    "incident"
+   ],
+   "ingest_source": "nitter",
+   "score": 6,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "🇬🇹 危地馬拉：威脅行為者發布了所謂的新資料外洩並提及選舉操縱 地下論壇上的威脅行為者宣布了他們所說的一批與危地馬拉有關的「新鮮」洩漏資料。根據該帖子： * 據稱，該數據集包含 2004 年、2005 年、2006 年和 2008 年左右出生的人的信息 * 攻擊者提供了樣本和指向所謂數據集的鏈接 * 更令人擔憂的是，攻擊者明確表示，這些數據旨在“再次操縱選舉” * 該帖子試圖招募熟悉的政治、政治、後勤活動或分析師註：所謂的資料集和攻擊者的說法未經獨立核實。 DDW 還發現沒有可靠的公開報告證實帖子中提供的身份或證實該數據集之前曾被用來操縱選舉。然而，明確提及選舉幹擾使得這比傳統的資料外洩廣告更重要。如果屬實，該活動可能需要作為潛在的網路影響或選舉幹擾行動進行調查。因此，演員的言論應被視為主張和意圖指標，而不是任何危地馬拉選舉實際上受到損害或操縱的證據。 #DDW #DarkWeb #Guatemala #ElectionSecurity #Cyber​​Threat #DataLeak #ThreatIntelligence #Cyber​​Security",
+   "countries": []
+  },
+  {
    "id": "2089758827449143733",
    "handle": "Gi7w0rm",
    "name": "Gi7w0rm",
@@ -146,6 +896,7 @@
     "incident"
    ],
    "ingest_source": "nitter",
+   "text_zh": "對 #EncroChat 以及法國當局如何駭客攻擊該服務的有趣研究。 https://www.computerweekly.com/news/366649396/Revealed-Cyber​​-spies-used-malware-from-GitHub-to-hack-EncroChat-c​​ryptophone-network",
    "score": 1,
    "critical": false,
    "tier": "normal",
@@ -162,7 +913,40 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "對 #EncroChat 以及法國當局如何駭客攻擊該服務的有趣研究。 https://www.computerweekly.com/news/366649396/Revealed-Cyber​​-spies-used-malware-from-GitHub-to-hack-EncroChat-c​​ryptophone-network",
+   "countries": []
+  },
+  {
+   "id": "2089755526494138659",
+   "handle": "DailyDarkWeb",
+   "name": "DailyDarkWeb",
+   "text": "🚨 Stripe-Related Data & 1,033 API Keys Allegedly Compromised in 33GB Leak A high-reputation threat actor on an underground forum is claiming a significant Stripe-related data exposure. According to the listing: * 662 databases are allegedly compromised * 1,033 API keys are claimed to be exposed * The advertised dataset reportedly totals approximately 33GB * The actor explicitly associates the material with http://Stripe.com 🔎 Analyst Note: This should NOT currently be characterized as a confirmed breach of Stripe itself. The screenshot does not establish whether the 662 databases belong to Stripe, Stripe customers, third-party applications integrating Stripe, or another source entirely. The distinction is critical. Exposed Stripe API keys and databases belonging to merchants would represent a very different incident from unauthorized access to Stripe's corporate or production infrastructure. The actor behind the post has an established forum account dating to September 2023 with substantial activity and reputation, which makes the claim worth monitoring but does not validate it. DDW is tracking the allegation for additional technical evidence, affected organizations, and any confirmation from Stripe. #DDW #DarkWeb #Stripe #DataBreach #APIKeys #FinTech #CyberSecurity #ThreatIntelligence",
+   "url": "https://x.com/DailyDarkWeb/status/2089755526494138659",
+   "created_at": "2026-08-18T16:45:17Z",
+   "tags": [
+    "breach",
+    "market",
+    "darkweb",
+    "access",
+    "incident"
+   ],
+   "ingest_source": "nitter",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "stripe.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "http://Stripe.com"
+    ]
+   },
+   "self_reply": false,
+   "text_zh": "🚨 Stripe 相關資料和 1,033 個 API 金鑰據稱在 33GB 外洩中遭到外洩 地下論壇上的一位高聲譽威脅參與者聲稱與 Stripe 相關的重大資料外洩。根據清單： * 662 個資料庫據稱遭到破壞 * 1,033 個 API 金鑰據稱被揭露 * 據報道，宣傳的資料集總計約為 33GB * 攻擊者明確將該資料與 http://Stripe.com 關聯起來 🔎 分析師注意：目前這不應被定性為已確認的對 Stripe 本身的破壞。螢幕截圖並未確定這 662 個資料庫是否屬於 Stripe、Stripe 客戶、整合 Stripe 的第三方應用程式或完全屬於其他來源。這種區別至關重要。暴露的 Stripe API 金鑰和屬於商家的資料庫與未經授權存取 Stripe 的公司或生產基礎設施所代表的事件截然不同。該貼文背後的攻擊者擁有一個可追溯到 2023 年 9 月的既定論壇帳戶，該帳戶具有大量活動和聲譽，這使得該聲明值得監控，但並未得到驗證。 DDW 正在追蹤該指控，以獲取更多技術證據、受影響的組織以及 Stripe 的任何確認。 #DDW #DarkWeb #Stripe #DataBreach #APIKeys #FinTech #Cyber​​Security #ThreatIntelligence",
    "countries": []
   },
   {
@@ -2215,32 +2999,6 @@
    "countries": []
   },
   {
-   "id": "2089032993650172414",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "‼️ SafePal was breached... shocker.",
-   "url": "https://x.com/DarkWebInformer/status/2089032993650172414",
-   "created_at": "2026-08-16T16:54:12Z",
-   "tags": [
-    "breach"
-   ],
-   "ingest_source": "nitter",
-   "text_zh": "️ SafePal 被攻破……令人震驚。",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
    "id": "2089028458974232755",
    "handle": "vxunderground",
    "name": "vxunderground",
@@ -2317,143 +3075,6 @@
     "ips": [],
     "hashes": [],
     "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "2089024803428528635",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "🚨🇰🇷 South Korea National Health Insurance Service dataset allegedly leaked on a cybercrime forum, 48M records advertised for sale ⠀ A forum seller claims to be offering a dataset allegedly containing personal and health insurance-related information from South Korea's National Health Insurance Service (NHIS). The seller says the dataset contains approximately 48 million records. ⠀ The advertised data includes: ⠀ • Names • Resident registration numbers • Gender and dates of birth • Ages • Insurance types • Subscriber classifications • Employer information • Household identifiers • Monthly income information • Monthly insurance premiums • Premium share information • Number of dependents • Regional information • Insurance acquisition dates • Last health checkup dates • Long-term care grades • Payment arrears status • Card status • Data export dates ⠀ The seller is asking $450 for the dataset and has published sample records in the forum listing. ⠀ The seller's claims and the authenticity, source and scope of the allegedly exposed data have not been independently verified. ⠀ 💥 No delays. No guessing. No redactions. Get the intel threat actors see, the moment they post it. http://darkwebinformer.com/pricing",
-   "url": "https://x.com/DarkWebInformer/status/2089024803428528635",
-   "created_at": "2026-08-16T16:21:39Z",
-   "tags": [
-    "breach",
-    "market",
-    "darkweb",
-    "access"
-   ],
-   "ingest_source": "nitter",
-   "text_zh": "🚨🇰🇷 韓國國民健康保險局資料集據稱在網路犯罪論壇上洩露，4,800 萬筆記錄廣告出售 ⠀ 論壇賣家聲稱提供的資料集據稱包含來自韓國國民健康保險局 (NHIS) 的個人和健康保險相關資訊。賣家稱該資料集包含約 4,800 萬筆記錄。 ⠀ 廣告資料包括： ⠀ • 姓名 • 居民登記號碼 • 性別和出生日期 • 年齡 • 保險類型 • 訂閱者分類 • 雇主資訊 • 家庭識別碼 • 每月收入資訊 • 每月保險費 • 保費份額資訊 • 受扶養人人數 • 地區資訊 • 購買日期 50 筆美元購買資料集並已發布論壇列表中的範例記錄。 ⠀ 賣家的說法以及據稱洩漏資料的真實性、來源和範圍尚未得到獨立核實。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
-   "score": 2,
-   "critical": true,
-   "tier": "critical",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "darkwebinformer.com"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "http://darkwebinformer.com/pricing"
-    ]
-   },
-   "self_reply": false,
-   "countries": [
-    "korea"
-   ]
-  },
-  {
-   "id": "2089022970903585172",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "🚨🇺🇸 Gap Inc. internal employee dataset allegedly stolen from Azure tenant, 80K+ records advertised on a cybercrime forum ⠀ A forum seller claims to be offering an internal Gap Inc. employee dataset allegedly downloaded directly from an Azure tenant using compromised credentials. The seller says the dataset contains more than 80,000 records. ⠀ The advertised data includes: ⠀ • Full names • Employee IDs • Email addresses • Job titles • Departments • Phone numbers • Physical addresses • Employee account records • Service account records • Other Azure tenant account information ⠀ The seller has published a sample containing approximately 1,000 records and is asking interested buyers to submit offers. The poster also claims to possess additional company datasets available for sale. ⠀ The seller's claims and the authenticity, source and scope of the allegedly exposed data have not been independently verified. ⠀ 💥 No delays. No guessing. No redactions. Get the intel threat actors see, the moment they post it. http://darkwebinformer.com/pricing",
-   "url": "https://x.com/DarkWebInformer/status/2089022970903585172",
-   "created_at": "2026-08-16T16:14:23Z",
-   "tags": [
-    "breach",
-    "market",
-    "darkweb",
-    "credential",
-    "access",
-    "incident"
-   ],
-   "ingest_source": "nitter",
-   "text_zh": "🚨🇺🇸 Gap Inc. 內部員工資料集據稱從 Azure 租用戶竊取，網路犯罪論壇上公佈了超過 8 萬筆記錄 ⠀ 論壇賣家聲稱提供據稱使用受損憑證直接從 Azure 租用戶下載的內部 Gap Inc. 員工資料集。賣家稱該資料集包含超過 80,000 筆記錄。 ⠀ 廣告資料包括： ⠀ • 全名 • 員工 ID • 電子郵件地址 • 職位 • 部門 • 電話號碼 • 實際地址 • 員工帳戶記錄 • 服務帳戶記錄 • 其他 Azure 租用戶帳戶資訊 ⠀ 賣家已發布包含約 1,000 筆記錄的樣本，並要求有興趣的買家提交報價。該發文者還聲稱擁有其他可供出售的公司資料集。 ⠀ 賣家的說法以及據稱洩漏資料的真實性、來源和範圍尚未得到獨立核實。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
-   "score": 2,
-   "critical": true,
-   "tier": "critical",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "darkwebinformer.com"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "http://darkwebinformer.com/pricing"
-    ]
-   },
-   "self_reply": false,
-   "countries": [
-    "usa"
-   ]
-  },
-  {
-   "id": "2089021157076865181",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "🚨🇫🇷 Cravero Motoculture dataset allegedly leaked on a cybercrime forum ⠀ A forum user claims to have leaked a database allegedly belonging to Cravero Motoculture, a French agricultural and outdoor equipment business. The post is labeled as part of the actor's \"BlgCloud Leak\" series. ⠀ The advertised leak reportedly contains approximately 3.7 GB of data across 49,168 files. ⠀ The exposed data shown in the samples includes: ⠀ • Customer and CRM records • Contact names • Email addresses • Phone numbers • Physical addresses • Company and account information • Customer and supplier references • Billing and invoicing fields • Commercial document metadata • PDF sales proposals and other documents • File names, hashes and storage paths • Internal record and attachment identifiers ⠀ The poster's claims and the authenticity, source and scope of the allegedly exposed data have not been independently verified. ⠀ 💥 No delays. No guessing. No redactions. Get the intel threat actors see, the moment they post it. http://darkwebinformer.com/pricing",
-   "url": "https://x.com/DarkWebInformer/status/2089021157076865181",
-   "created_at": "2026-08-16T16:07:10Z",
-   "tags": [
-    "breach",
-    "darkweb",
-    "access"
-   ],
-   "ingest_source": "nitter",
-   "text_zh": "🚨🇫🇷 Cravero Motoculture 資料集據稱在網路犯罪論壇上洩露 ⠀ 一名論壇用戶聲稱洩露了據稱屬於法國農業和戶外設備公司 Cravero Motoculture 的資料庫。該帖子被標記為該演員的“BlgCloud Leak”系列的一部分。據報道，所公佈的洩漏內容包含 49,168 個文件中約 3.7 GB 的資料。樣本中顯示的暴露資料包括： 客戶和 CRM 記錄 聯絡人姓名 電子郵件地址 電話號碼 實際地址 公司和帳戶資訊 客戶和供應商參考 計費和發票欄位 商業文件元資料 PDF 銷售提案和其他文件 檔案名稱、雜湊值和儲存路徑 內部記錄和附件識別碼 發布者的聲明以及據稱揭露資料的真實性、來源和範圍尚未驗證。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
-   "score": 2,
-   "critical": false,
-   "tier": "normal",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "darkwebinformer.com"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "http://darkwebinformer.com/pricing"
-    ]
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "2089019076932682065",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "🚨🇫🇷 FranceCasse customer and order dataset allegedly scraped and leaked on a cybercrime forum ⠀ A forum user claims to have released a newly obtained dataset from FranceCasse, a French automotive parts platform. The poster says the data was scraped during August 2026 and published samples from multiple files containing customer, address, order and product information. ⠀ The advertised data includes: ⠀ • Customer names and usernames • Email addresses • Physical addresses and postal codes • Customer account information • Hashed passwords • Order and cart identifiers • Invoice and delivery information • Payment method fields • Order totals and shipping costs • Product IDs and descriptions • Product pricing and inventory information • Vehicle and automotive part information • Manufacturer and supplier fields • Customer and delivery address records ⠀ The forum post includes samples from files identified as addresses.csv, customers.csv, orders.jsonl and products.jsonl, with the full FranceCasse dataset placed behind hidden forum content. ⠀ The poster's claims and the authenticity, source and scope of the allegedly exposed data have not been independently verified. ⠀ 💥 No delays. No guessing. No redactions. Get the intel threat actors see, the moment they post it. http://darkwebinformer.com/pricing",
-   "url": "https://x.com/DarkWebInformer/status/2089019076932682065",
-   "created_at": "2026-08-16T15:58:54Z",
-   "tags": [
-    "breach",
-    "darkweb",
-    "credential",
-    "access"
-   ],
-   "ingest_source": "nitter",
-   "text_zh": "🚨🇫🇷 FranceCasse 客戶和訂單資料集據稱在網路犯罪論壇上被抓取和洩露 ⠀ 一名論壇用戶聲稱發布了從法國汽車零件平台 FranceCasse 新獲得的資料集。發文人稱，這些資料是在 2026 年 8 月抓取的，並發布了多個文件的樣本，其中包含客戶、地址、訂單和產品資訊。 ⠀ 廣告資料包括： ⠀ • 客戶姓名和使用者名稱 • 電子郵件地址 • 實際地址和郵遞區號 • 客戶帳戶資訊 • 雜湊密碼 • 訂單和購物車識別碼 • 發票和送貨資訊 • 付款方式欄位 • 訂單總額和運費 • 產品 ID 和說明 • 產品定價和庫存資訊 • 車輛和汽車地址資訊論壇貼文包括來自標識為addresses.csv、customers.csv、orders.jsonl 的檔案的範例products.jsonl，完整的 FranceCasse 資料集放置在隱藏的論壇內容後面。 ⠀ 發文者的說法以及據稱洩漏資料的真實性、來源和範圍尚未得到獨立核實。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "darkwebinformer.com"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "http://darkwebinformer.com/pricing"
-    ]
    },
    "self_reply": false,
    "countries": []
@@ -2580,104 +3201,6 @@
    ]
   },
   {
-   "id": "2088968776720978224",
-   "handle": "DailyDarkWeb",
-   "name": "DailyDarkWeb",
-   "text": "🇲🇽 Alleged Mexican Banking Database Leak Shared on Underground Forum A threat actor has published what they claim is a database containing information associated with customers of multiple Mexican banks. * The actor explicitly states that the leaked information is not recent, describing it as “not recent, but not too old either” * According to the post, exposed information allegedly includes full names, bank account numbers and other data * The accompanying screenshot shows numerous XLSX, XLS and ODS files, including datasets labeled with Mexican locations such as Veracruz and Sonora * The material appears to consist of multiple separate datasets rather than a clearly identified breach of a single Mexican financial institution * The threat actor provided a download location for the alleged data ⚠️ Analyst Note: At this stage, the provenance, authenticity, number of affected individuals and specific financial institutions represented in the dataset have not been independently verified. The actor's own statement also indicates that the information is not newly obtained, raising the possibility that this is a compilation or redistribution of previously exposed datasets. #DDW #Intelligence #DarkWeb #Mexico",
-   "url": "https://x.com/DailyDarkWeb/status/2088968776720978224",
-   "created_at": "2026-08-16T12:39:02Z",
-   "tags": [
-    "breach",
-    "market",
-    "darkweb"
-   ],
-   "ingest_source": "nitter",
-   "text_zh": "🇲🇽 據稱墨西哥銀行資料庫洩露在地下論壇上分享 威脅行為者發布了他們聲稱的資料庫，其中包含與多家墨西哥銀行客戶相關的資訊。 * 攻擊者明確表示洩露的資訊不是最近的，將其描述為“不是最近的，但也不是太舊” * 根據該帖子，據稱暴露的信息包括全名、銀行帳號和其他數據 * 隨附的屏幕截圖顯示了大量 XLSX、XLS 和 ODS 文件，包括標有韋拉克魯斯和索諾拉等地點的明確數據集威脅攻擊者提供了所指控資料的下載位置⚠️分析師說明：現階段，資料集中代表的出處、真實性、受影響個人和特定金融機構的數量尚未得到獨立驗證。該行為者自己的聲明還表明，這些資訊並不是新獲得的，這增加了這是對先前公開的數據集的編譯或重新分發的可能性。 #DDW #Intelligence #DarkWeb #Mexico",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "2088967382517575842",
-   "handle": "DailyDarkWeb",
-   "name": "DailyDarkWeb",
-   "text": "🚨 New Linux Botnet “Evooo1Bot” Turns Compromised Devices Into DDoS Bots, Proxies and Internal Network Pivot Points FortiGuard Labs has uncovered a previously undocumented Linux botnet dubbed Evooo1Bot, which has been actively targeting internet-facing devices since July 2026. * Evooo1Bot reuses the leaked Mirai DDoS engine but significantly expands its capabilities * Fortinet observed active exploitation involving vulnerabilities affecting D-Link, NETGEAR, Tenda, Mitsubishi Electric, Telesquare and Alcatel devices * The malware supports 12 CPU architectures, allowing it to infect a broad range of Linux-based edge and IoT systems * It contains a 28-command remote administration interface supporting interactive shell access, file transfers, persistence and self-updates * A built-in SSH brute-force module contains more than 150 credentials, including enterprise-oriented accounts such as jenkins, postgres, oracle, nagios and deploy * Evooo1Bot actively checks for honeypots, sandboxes, debuggers, VMs and security-analysis tools before proceeding * Its DDoS component provides 16 different flooding methods * An integrated CVE exploitation engine targets vulnerabilities across routers, firewalls, IP cameras, Confluence, Kubernetes ingress-nginx, WSO2 and other technologies, although Fortinet notes that some exploit implementations do not work as shipped * The malware also includes credential sniffing capable of intercepting HTTP Basic Authorization and Cookie headers * One of its most significant capabilities is a SOCKS5 relay module that converts compromised devices into attacker-controlled proxy infrastructure * This means an infected router, firewall, camera or other edge device can potentially be used to hide attacker origins, relay malicious traffic and pivot toward internal networks ⚠️ Analyst Note: Evooo1Bot demonstrates how modern Mirai descendants are evolving beyond simple DDoS botnets. Compromised edge devices increasingly provide something potentially more valuable than raw attack bandwidth: trusted network positioning. Turning thousands of routers and other internet-facing devices into distributed proxy and pivot infrastructure can provide threat actors with both anonymity and pathways into otherwise inaccessible networks. Source: FortiGuard Labs August 13, 2026 https://www.fortinet.com/blog/threat-research/multi-functional-linux-botnet-evooo1bot #DDW #Botnet #Linux #ThreatIntelligence",
-   "url": "https://x.com/DailyDarkWeb/status/2088967382517575842",
-   "created_at": "2026-08-16T12:33:29Z",
-   "tags": [
-    "breach",
-    "malware",
-    "vuln",
-    "ddos",
-    "credential",
-    "access",
-    "incident"
-   ],
-   "ingest_source": "nitter",
-   "text_zh": "🚨 新的 Linux 殭屍網絡「Evooo1Bot」將受感染的設備轉變為 DDoS 機器人、代理和內部網絡樞軸點 FortiGuard 實驗室發現了一個先前未記錄的名為 Evooo1Bot 的 Linux 殭屍網絡，該殭屍網絡自 2026 年 7 月以來一直積極瞄準面向互聯網的設備。涉及影響 D-Link、NETGEAR、Tenda、Mitsubishi Electric、Telesquare 和 Alcatel 設備的漏洞 * 此惡意軟體支援 12 個 CPU 架構，使其能夠感染各種基於 Linux 的邊緣和物聯網系統 * 它包含一個 28 個命令的遠端管理介面，支援互動式 shell 存取、檔案傳輸、持久性和自我破解 SSH 150多個憑證，包括以企業為導向的帳戶，例如jenkins、postgres、oracle、nagios 和部署 * Evooo1Bot 在繼續操作之前會主動檢查蜜罐、沙箱、調試器、虛擬機和安全分析工具 * 其 DDoS 元件提供 16 種不同的泛洪方法 * 整合的 CVE 漏洞利用引擎針對跨路由器、S準和其他技術的漏洞，儘管 Fortinet 指出某些漏洞利用實現無法按交付方式工作 * 惡意軟體還包括能夠攔截 HTTP 基本授權和 Cookie 標頭的憑證嗅探 * 其最重要的功能之一是 SOCKS5 中繼模組，可將受感染的設備轉換為攻擊者控制的代理基礎設施 * 這意味著惡意系統中的路由器、防火牆、可能會被感染的設備轉換為攻擊者控制的裝置基礎設施*分析師說明：Evooo1Bot 展示了現代 Mirai 後代如何超越簡單的 DDoS 殭屍網路。受損的邊緣設備越來越多地提供比原始攻擊頻寬更有價值的東西：可信任網路定位。將數千個路由器和其他面向互聯網的設備轉變為分散式代理和樞紐基礎設施，可以為威脅行為者提供匿名性和進入其他無法訪問的網路的路徑。資料來源：FortiGuard 實驗室，2026 年 8 月 13 日 https://www.fortinet.com/blog/threat-research/multi-function-linux-botnet-evooo1bot #DDW #Botnet #Linux #ThreatIntelligence",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "www.fortinet.com"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "https://www.fortinet.com/blog/threat-research/multi-functional-linux-botnet-evooo1bot"
-    ]
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "2088966744207446314",
-   "handle": "DailyDarkWeb",
-   "name": "DailyDarkWeb",
-   "text": "🇫🇷 Cyberattack on French Tax Agency Exposes Data of 678,000 Users France’s Finance Ministry has confirmed that taxpayer data was stolen in a cyberattack targeting the country’s General Directorate of Public Finances (DGFiP). * A malicious actor claimed on August 12 to have compromised the French tax authority in late June. * An investigation subsequently confirmed unauthorized access and the consultation and extraction of taxpayer information. * France’s Finance Ministry later confirmed that data belonging to approximately **678,000 users** was stolen. * The affected population includes both individual taxpayers and professionals. * Authorities are still investigating exactly which categories of information were accessed or extracted. * Affected taxpayers will be individually notified about the information potentially compromised and any precautionary measures they should take. * The ministry has not publicly attributed the attack to a specific threat actor in the information released so far. ⚠️ Analyst Note: The confirmation materially changes the assessment from an unverified threat-actor claim to a government-confirmed data breach. With 678,000 affected users, follow-on phishing, impersonation and tax-related fraud should be considered potential downstream risks, particularly if the compromised records contain sufficient identity or financial context. Source: Reuters / French Finance Ministry August 14, 2026 https://www.reuters.com/legal/litigation/french-taxpayers-data-stolen-cyber-attack-french-finance-ministry-says-2026-08-14/ #DDW #CyberSecurity #DataBreach #France",
-   "url": "https://x.com/DailyDarkWeb/status/2088966744207446314",
-   "created_at": "2026-08-16T12:30:57Z",
-   "tags": [
-    "breach",
-    "phishing",
-    "access",
-    "incident",
-    "fraud"
-   ],
-   "ingest_source": "nitter",
-   "text_zh": "🇫🇷 法國稅務局遭受網路攻擊，678,000 名用戶資料外洩 法國財政部已確認，針對該國公共財政總局 (DGFiP) 的網路攻擊中，納稅人資料被盜。 * 8 月 12 日，一名惡意行為者聲稱在 6 月下旬入侵了法國稅務機關。 * 隨後的調查證實了未經授權的存取以及納稅人資訊的查詢和提取。 * 法國財政部後來證實，大約**678,000名用戶**的資料被盜。 * 受影響人群包括個人納稅人和專業人士。 * 當局仍在確切調查哪些類別的資訊被存取或提取。 * 受影響的納稅人將收到有關可能洩露的資訊以及他們應採取的任何預防措施的單獨通知。 * 迄今為止發布的信息中，該部尚未公開將這次攻擊歸因於特定的威脅行為者。 ⚠️分析師註釋：這項確認極大地改變了評估，從未經證實的威脅行為者聲稱變為政府確認的資料外洩。受影響的用戶有 678,000 名，後續網路釣魚、冒充和稅務相關詐欺應被視為潛在的下游風險，特別是在受損記錄包含足夠的身份或財務背景的情況下。資料來源：路透社/法國財政部 2026 年 8 月 14 日 https://www.reuters.com/legal/litigation/french-taxpayers-data-stolen-cyber-attack-french-finance-ministry-says-2026-08-14/ #DDW #CyacheSecurity",
-   "score": 6,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "www.reuters.com"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "https://www.reuters.com/legal/litigation/french-taxpayers-data-stolen-cyber-attack-french-finance-ministry-says-2026-08-14/"
-    ]
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
    "id": "md-117105193321658897",
    "handle": "GossiTheDog",
    "name": "GossiTheDog",
@@ -2692,131 +3215,6 @@
    "score": 0,
    "critical": false,
    "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "2088965941329543196",
-   "handle": "DailyDarkWeb",
-   "name": "DailyDarkWeb",
-   "text": "🇰🇷 South Korea’s National Health Insurance Service Data Allegedly Offered for Sale — 48M Records Claimed A threat actor on an underground forum is advertising what they claim to be a dataset originating from South Korea’s National Health Insurance Service (NHIS), containing approximately 48 million records. * Seller claims the dataset contains personal information belonging to Korean citizens * 48 million records allegedly included * Sample fields shown include names, resident registration numbers (RRNs), gender and dates of birth * Insurance type and subscriber classification data * Employer and household information * Monthly income and insurance-premium information * Dependents and regional information * Medical checkup-related dates and long-term-care grades * Dataset is advertised for $450 * Seller account has VIP status, joined in October 2024 and currently shows 92 posts and a reputation score of 21 Analyst Note: If authentic, the combination of national identifiers, financial/insurance information and health-related metadata would make this a potentially high-impact exposure affecting a substantial portion of South Korea’s population. However, the forum listing alone does not establish that NHIS was breached or that the advertised data originated directly from its systems. The 48M-record claim and dataset provenance remain unverified. #DDW #DarkWeb #SouthKorea #DataBreach",
-   "url": "https://x.com/DailyDarkWeb/status/2088965941329543196",
-   "created_at": "2026-08-16T12:27:46Z",
-   "tags": [
-    "breach",
-    "market",
-    "darkweb"
-   ],
-   "ingest_source": "nitter",
-   "text_zh": "🇰🇷 據稱出售韓國國民健康保險服務數據 — 聲稱有 4800 萬條記錄 地下論壇上的一名威脅行為者正在宣傳他們聲稱源自韓國國民健康保險服務 (NHIS) 的數據集，其中包含約 4800 萬條記錄。 * 賣家聲稱該資料集包含屬於韓國公民的個人資訊 * 據稱包含 4800 萬筆記錄 * 顯示的範例欄位包括姓名、居民登記號碼 (RRN)、性別和出生日期 * 保險類型和訂戶分類資料 * 雇主和家庭資訊 * 月收入和保險費資訊 * 家屬和地區資訊 * 體檢相關日期和長期照護資料集年，目前顯示 92 個帖子，聲譽評分為 21 分析師註：如果真實，國家標識符、金融/保險信息和健康相關元數據的結合將使該事件成為潛在的高影響力曝光，影響韓國很大一部分人口。然而，僅論壇列表並不能證明 NHIS 遭到破壞，或廣告資料直接源自於其係統。 4800 萬筆記錄的聲明和資料集來源尚未得到驗證。 #DDW #DarkWeb #SouthKorea #DataBreach",
-   "score": 3,
-   "critical": true,
-   "tier": "critical",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": [
-    "korea"
-   ]
-  },
-  {
-   "id": "2088963799076233647",
-   "handle": "DailyDarkWeb",
-   "name": "DailyDarkWeb",
-   "text": "🇺🇸⚠️ McDonald’s 1.7M+ Employee Records Allegedly Offered for Sale A threat actor on an underground forum claims to be selling an internal McDonald’s dataset allegedly obtained directly from an Azure tenant using compromised credentials. * More than 1.7 million records claimed * Alleged fields include full names, employee IDs, email addresses, job titles, departments, phone numbers and addresses * Seller claims the dataset includes employee accounts, service accounts and other tenant account records * An 8,000-record sample is advertised as proof * Seller account joined the forum in March 2026 and currently shows 9 posts, 9 threads and zero reputation Analyst Note: The claim is particularly notable because it appears consistent with the broader Azure credential-compromise/exfiltration activity recently reported by Hudson Rock, which specifically named McDonald’s among the allegedly affected organizations. However, this individual forum listing and its claimed 1.7M+ records have not been independently verified. The listing should therefore be treated as an allegation rather than confirmation of a new McDonald’s breach. #DDW #DarkWeb #McDonalds #DataBreach",
-   "url": "https://x.com/DailyDarkWeb/status/2088963799076233647",
-   "created_at": "2026-08-16T12:19:15Z",
-   "tags": [
-    "breach",
-    "market",
-    "darkweb",
-    "credential",
-    "incident"
-   ],
-   "ingest_source": "nitter",
-   "text_zh": "🇺🇸⚠️ 麥當勞 170 多萬條員工記錄據稱被出售 地下論壇上的一名威脅行為者聲稱正在出售據稱使用受損憑證直接從 Azure 租戶處獲取的麥當勞內部資料集。 * 超過 170 萬筆記錄被索賠 * 涉嫌欄位包括全名、員工 ID、電子郵件地址、職務、部門、電話號碼和地址 * 賣家聲稱資料集包括員工帳戶、服務帳戶和其他租用戶帳戶記錄 * 宣傳 8,000 筆記錄的樣本作為證據 * 賣家帳戶於 2026 年 3 月加入論壇，目前顯示出零點信、9 個分析師，因為它值得信賴一致Hudson Rock 最近報告了憑證洩露/滲透活動，其中特別將麥當勞列為據稱受影響的組織之一。然而，這個單獨的論壇清單及其聲稱的 170 萬+ 筆記錄尚未得到獨立驗證。因此，此次上市應被視為一項指控，而不是對麥當勞新違規行為的確認。 #DDW #DarkWeb #麥當勞 #DataBreach",
-   "score": 3,
-   "critical": true,
-   "tier": "critical",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": [
-    "usa"
-   ]
-  },
-  {
-   "id": "2088956982275240221",
-   "handle": "DailyDarkWeb",
-   "name": "DailyDarkWeb",
-   "text": "🚨 12 KB Windows Backdoor Hid Its C2 Address in `desktop.ini` Whitespace Gen Digital researchers have documented an unusual custom Windows backdoor discovered on a single corporate workstation, using an uncommon technique to conceal its command-and-control infrastructure. * The implant is only **12,288 bytes** and was disguised using the legitimate-looking Realtek filename `RtkNGUI64.exe`. * Researchers found the malware on exactly **one domain-joined Windows 7 SP1 workstation**, suggesting the possibility of a deliberately targeted operation rather than a mass campaign. * Persistence was achieved through a **WMI event subscription** configured to trigger at 19:50 rather than immediately at system startup. * Most notably, the malware stored its C2 domain inside a seemingly ordinary Windows `desktop.ini` file. * Instead of storing the domain as plaintext or encrypted data, each character was represented by the **number of trailing spaces on individual lines**. * Decoding those whitespace counts revealed the C2 domain `diagrtrack[.]com`, a typosquat referencing Windows' DiagTrack telemetry service. * The backdoor first sends an **ICMP echo request** containing an eight-character victim identifier before initiating HTTP communications. * Its C2 supports only three commands: `system` for executing shell commands, `put` for writing files and `time` for modifying the polling interval. * Researchers found no related samples in their corpus or VirusTotal and did not attribute the implant to any known threat actor or campaign. The most interesting aspect is not the malware's size or capabilities but its operational subtlety. Encoding infrastructure through whitespace in a legitimate Windows configuration file illustrates how highly targeted implants can deliberately optimize for low prevalence and weak static indicators. A binary appearing on only one endpoint should not automatically receive lower investigative priority. Source: Gen Digital Threat Research https://www.gendigital.com/blog/insights/research/kb-backdoor #DDW #Malware #ThreatIntelligence #CyberSecurity",
-   "url": "https://x.com/DailyDarkWeb/status/2088956982275240221",
-   "created_at": "2026-08-16T11:52:10Z",
-   "tags": [
-    "malware",
-    "access"
-   ],
-   "ingest_source": "nitter",
-   "text_zh": "🚨 12 KB Windows 後門將其 C2 位址隱藏在「desktop.ini」中 Whitespace Gen Digital 研究人員記錄了在單一企業工作站上發現的一個不尋常的自訂 Windows 後門，該後門使用一種不常見的技術來隱藏其命令和控制基礎設施。 * 植入程式只有 **12,288 位元組**，並使用看似合法的 Realtek 檔案名稱「RtkNGUI64.exe」進行偽裝。 * 研究人員在**一個加入網域的 Windows 7 SP1 工作站**上發現了該惡意軟體，這表明該惡意軟體可能是故意有針對性的操作，而不是大規模活動。 * 持久性是透過配置為在 19:50 觸發而不是在系統啟動時立即觸發的 **WMI 事件訂閱** 來實現的。 * 最值得注意的是，該惡意軟體將其 C2 網域儲存在看似普通的 Windows「desktop.ini」檔案中。 * 每個字元不是將網域儲存為明文或加密數據，而是由**各行上的尾隨空格數**表示。 * 解碼這些空白計數揭示了 C2 網域“diagrtrack[.]com”，這是一個引用 Windows 的 DiagTrack 遙測服務的拼字錯誤。 * 在啟動 HTTP 通訊之前，後門首先發送包含八個字元的受害者識別碼的 **ICMP 回顯請求**。 * 它的C2僅支援三個命令：用於執行shell命令的「system」、用於寫入檔案的「put」和用於修改輪詢間隔的「time」。 * 研究人員在他們的語料庫或 VirusTotal 中沒有發現相關樣本，並且沒有將植入歸因於任何已知的威脅行為者或活動。最有趣的方面不是惡意軟體的大小或功能，而是其操作的微妙性。透過合法 Windows 設定檔中的空格對基礎設施進行編碼，說明了高度針對性的植入程序可以如何針對低流行率和弱靜態指標進行故意優化。僅出現在一個端點上的二進位檔案不應自動獲得較低的調查優先順序。資料來源：Gen Digital Threat Research https://www.gendigital.com/blog/insights/research/kb-backdoor #DDW #Malware #ThreatIntelligence #Cyber​​Security",
-   "score": 6,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "desktop.ini",
-     "rtkngui64.exe",
-     "www.gendigital.com"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "https://www.gendigital.com/blog/insights/research/kb-backdoor"
-    ]
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "2088955954314297553",
-   "handle": "DailyDarkWeb",
-   "name": "DailyDarkWeb",
-   "text": "⚠️ Notion User Database Allegedly Offered for Sale — 150M+ Records Claimed A threat actor on an underground forum is advertising what they claim is a database containing more than 150 million unique Notion user records. * Dataset allegedly contains user email addresses * Hashed passwords are claimed to be included * Registration and account activity dates * Signup and last-login IP addresses * Locale, timezone and country information * Workspace-related metadata * Seller provides what appears to be a sample of the alleged dataset * The forum account dates to July 2023 and currently shows VIP status, 41 posts and a reputation score of 17 ⚠️ Important: There is currently no evidence in the forum post establishing that Notion itself was breached. The provenance, authenticity, freshness and claimed 150M+ record count have not been independently verified. The dataset could potentially originate from another source, aggregation, or previously exposed information. Analyst Note: The inclusion of alleged hashed passwords and account metadata would substantially increase the potential impact if the dataset is authentic. Organizations should avoid treating the listing as a confirmed Notion breach until the source of the records is independently established. #DDW #DarkWeb #Notion #DataBreach #CyberThreatIntelligence",
-   "url": "https://x.com/DailyDarkWeb/status/2088955954314297553",
-   "created_at": "2026-08-16T11:48:05Z",
-   "tags": [
-    "breach",
-    "market",
-    "darkweb",
-    "credential",
-    "access"
-   ],
-   "ingest_source": "nitter",
-   "text_zh": "⚠️ Notion 用戶資料庫據稱正在出售 — 聲稱擁有超過 1.5 億筆記錄 地下論壇上的一名威脅行為者正在宣傳他們聲稱的資料庫，其中包含超過 1.5 億筆獨特的 Notion 用戶記錄。 * 資料集據稱包含使用者電子郵件地址 * 據稱包含雜湊密碼 * 註冊和帳戶活動日期 * 註冊和上次登入 IP 位址 * 區域設定、時區和國家資訊 * 工作區相關元資料 * 賣家提供了所謂資料集的樣本 * 論壇帳戶日期為 2023 年 7 月，目前顯示 VIP 狀態、41 個貼文來源、真實性、新鮮度和聲稱的 1.5 億以上記錄數尚未得到獨立驗證。資料集可能來自其他來源、聚合或先前公開的資訊。分析師註釋：如果資料集是真實的，那麼包含所謂的雜湊密碼和帳戶元資料將大大增加潛在影響。在獨立建立記錄來源之前，組織應避免將清單視為已確認的 Notion 違規行為。 #DDW #DarkWeb #Notion #DataBreach #Cyber​​ThreatIntelligence",
-   "score": 3,
-   "critical": true,
-   "tier": "critical",
    "iocs": {
     "cves": [],
     "onions": [],
@@ -2855,388 +3253,6 @@
    "countries": []
   },
   {
-   "id": "2088796691877052484",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "🚨🇺🇸 McDonald’s internal employee dataset allegedly stolen from Azure tenant, 1.7M+ records advertised on a cybercrime forum ⠀ A forum seller claims to be offering an internal McDonald’s Corporation employee dataset allegedly downloaded directly from an Azure tenant using compromised credentials. The seller says the dump contains more than 1.7 million records. ⠀ The advertised data includes: ⠀ • Full names • Employee IDs • Email addresses • Job titles • Departments • Phone numbers • Physical addresses • Employee account records • Service account records • Other tenant account information ⠀ The seller has published a sample containing approximately 8,000 records and is asking interested buyers to submit offers. The poster also claims to possess additional company datasets available for sale. ⠀ The seller's claims and the authenticity, source and scope of the allegedly exposed data have not been independently verified. ⠀ 💥 No delays. No guessing. No redactions. Get the intel threat actors see, the moment they post it. http://darkwebinformer.com/pricing",
-   "url": "https://x.com/DarkWebInformer/status/2088796691877052484",
-   "created_at": "2026-08-16T01:15:13Z",
-   "tags": [
-    "breach",
-    "market",
-    "darkweb",
-    "credential",
-    "access",
-    "incident"
-   ],
-   "ingest_source": "nitter",
-   "text_zh": "🚨🇺🇸 麥當勞內部員工資料集據稱從 Azure 租戶竊取，網路犯罪論壇上公佈了超過 170 萬筆記錄 ⠀ 一名論壇賣家聲稱提供麥當勞公司內部員工資料集，據稱該資料集據稱是使用租戶的憑證直接從 Azure 租戶下載的。賣家稱該轉儲包含超過 170 萬筆記錄。 ⠀ 廣告資料包括： ⠀ • 全名 • 員工 ID • 電子郵件地址 • 職位 • 部門 • 電話號碼 • 實際地址 • 員工帳戶記錄 • 服務帳戶記錄 • 其他租戶帳戶資訊 ⠀ 賣家已發布包含約 8,000 筆記錄的樣本，並要求有興趣的買家提交報價。該發文者還聲稱擁有其他可供出售的公司資料集。 ⠀ 賣家的說法以及據稱洩漏資料的真實性、來源和範圍尚未得到獨立核實。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
-   "score": 2,
-   "critical": true,
-   "tier": "critical",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "darkwebinformer.com"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "http://darkwebinformer.com/pricing"
-    ]
-   },
-   "self_reply": false,
-   "countries": [
-    "usa"
-   ]
-  },
-  {
-   "id": "2088780351925891211",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "🚨🇺🇸 TaxAct user dataset allegedly leaked on a cybercrime forum, 450,000 accounts exposed ⠀ A forum user claims to have obtained and released a 115 MB dataset containing 450,000 TaxAct user accounts. The poster alleges the data came from a user-account backend and lists the dump date as August 15, 2026. ⠀ The advertised dataset includes: ⠀ • 450,000 usernames • 449,996 unique email addresses • 347,293 unique U.S. phone numbers • 357,221 email and phone pairs • Account status information • Email and phone verification flags • Last sign-in fields • Internal campaign IDs • Dummy phone number indicators ⠀ The seller says 146,651 usernames were automatically generated from email addresses. According to the listing, the dump does not contain passwords, Social Security numbers, tax returns or financial information. ⠀ The poster claims the dataset was obtained through a broader \"CredHarvester V6\" pipeline and provided samples of individual account records, phone number distributions and email domains. ⠀ The poster's claims and the authenticity, source and scope of the allegedly exposed data have not been independently verified. ⠀ 💥 No delays. No guessing. No redactions. Get the intel threat actors see, the moment they post it. http://darkwebinformer.com/pricing",
-   "url": "https://x.com/DarkWebInformer/status/2088780351925891211",
-   "created_at": "2026-08-16T00:10:18Z",
-   "tags": [
-    "breach",
-    "darkweb",
-    "credential",
-    "access"
-   ],
-   "ingest_source": "nitter",
-   "text_zh": "🚨🇺🇸 TaxAct 用戶資料集據稱在網路犯罪論壇上洩露，450,000 個帳戶被暴露 ⠀ 一名論壇用戶聲稱已獲取並發布了包含 450,000 個 TaxAct 用戶帳戶的 115 MB 資料集。發布者聲稱資料來自使用者帳戶後端，並將轉儲日期列為 2026 年 8 月 15 日。 ⠀ 廣告資料集包括： ⠀ • 450,000 個使用者名稱 • 449,996 個唯一電子郵件地址 • 347,293 個唯一美國電話號碼 • 357,221 個電子郵件和電話對 • 帳戶狀態資訊 • 電子郵件和電話驗證標誌 • 最後登入 • 號碼內部功能 ID⠀欄位或賣家，虛擬電話個使用者名稱是根據電子郵件地址自動產生的。根據清單，轉儲不包含密碼、社會安全號碼、報稅表或財務資訊。 ⠀ 發布者聲稱該資料集是透過更廣泛的「CredHarvester V6」管道獲得的，並提供了個人帳戶記錄、電話號碼分佈和電子郵件網域的樣本。 ⠀ 發文者的說法以及據稱洩漏資料的真實性、來源和範圍尚未得到獨立核實。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
-   "score": 3,
-   "critical": true,
-   "tier": "critical",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "darkwebinformer.com"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "http://darkwebinformer.com/pricing"
-    ]
-   },
-   "self_reply": false,
-   "countries": [
-    "usa"
-   ]
-  },
-  {
-   "id": "2088743850063921363",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "https://updap[.]com:7080/login.php 206[.]168[.]149[.]26 ASN: 26042 🇺🇸 Org: FiberState, LLC",
-   "url": "https://x.com/DarkWebInformer/status/2088743850063921363",
-   "created_at": "2026-08-15T21:45:15Z",
-   "tags": [
-    "other"
-   ],
-   "ingest_source": "nitter",
-   "text_zh": "https://updap[.]com:7080/login.php 206[.]168[.]149[.]26 ASN: 26042 🇺🇸 組織：FiberState, LLC",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "login.php"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "https://updap[.]com:7080/login.php"
-    ]
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "2088741273796534579",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "🚨 This is at least the 3rd one I've seen since the recent disclosure. 🚨 Trezor customer data allegedly exposed through ShipMonk breach, 11,742 records advertised for sale ⠀ A cybercrime forum seller is advertising customer data allegedly connected to Trezor, claiming the information was exposed through a breach involving shipping provider ShipMonk. The listing says 11,742 customers are affected across the United States, United Kingdom, Sweden, Colombia, Brazil, Italy and Portugal. ⠀ The advertised data includes: ⠀ • Customer names and surnames • Email addresses • Phone numbers • Shipping addresses • Cities, regions and postal codes • Country information • Checkout IDs • Order timestamps • Order contents and quantities • Currency and total purchase price ⠀ The seller claims the affected records relate to customers who placed orders within the 90 days preceding August 8, 2026. Sample entries shown in the listing include Trezor Model T purchases and associated customer and shipping information. ⠀ The dataset is being advertised for $10,000. ⠀ The seller's claims and the authenticity, source and scope of the advertised data have not been independently verified. ⠀ 💥 No delays. No guessing. No redactions. Get the intel threat actors see, the moment they post it. http://darkwebinformer.com/pricing",
-   "url": "https://x.com/DarkWebInformer/status/2088741273796534579",
-   "created_at": "2026-08-15T21:35:01Z",
-   "tags": [
-    "breach",
-    "market",
-    "vuln",
-    "darkweb",
-    "access"
-   ],
-   "ingest_source": "nitter",
-   "text_zh": "🚨 自從最近披露以來，這至少是我看到的第三個。 🚨 Trezor 客戶數據據稱因 ShipMonk 洩露而暴露，11,742 條記錄廣告出售 ⠀ 網路犯罪論壇賣家正在宣傳據稱與 Trezor 有關的客戶數據，聲稱該信息是因涉及運輸提供商 ShipMonk 的洩露而洩露的。清單顯示，美國、英國、瑞典、哥倫比亞、巴西、義大利和葡萄牙的 11,742 名客戶受到影響。 ⠀ 廣告資料包括： ⠀ • 客戶姓名 • 電子郵件地址 • 電話號碼 • 送貨地址 • 城市、地區和郵遞區號 • 國家/地區資訊 • 結帳 ID • 訂單時間戳 • 訂單內容和數量 • 貨幣和總購買價格 ⠀ 賣家聲稱受影響的記錄與 2026 年 8 月 8 日之前的訂單清單中顯示的範例條目包括 Trezor Model T 購買以及相關的客戶和送貨資訊。 ⠀ 該資料集的廣告售價為 10,000 美元。 ⠀ 賣家的主張以及廣告資料的真實性、來源和範圍尚未得到獨立驗證。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
-   "score": 2,
-   "critical": false,
-   "tier": "normal",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "darkwebinformer.com"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "http://darkwebinformer.com/pricing"
-    ]
-   },
-   "self_reply": false,
-   "countries": [
-    "usa",
-    "uk"
-   ]
-  },
-  {
-   "id": "2088740250801561637",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "🚨🇺🇸 Threat actor advertising interest in purchasing U.S. e-commerce web shells and administrative access ⠀ A cybercrime forum user operating under the name \"Atlantic Service\" is advertising an ongoing effort to purchase compromised access targeting the U.S. market, with a particular focus on e-commerce and retail environments. ⠀ The buyer is specifically seeking: ⠀ • Web shells on e-commerce and retail websites • Logs and administrative panel access • Recently compromised systems • Targets with high levels of U.S. traffic • Large online stores and retail platforms ⠀ The poster says priority will be given to large stores, high-traffic targets and recently obtained access. The advertisement describes the operation as a serious purchasing effort and states that only currently active access is wanted. ⠀ The poster's claims and the availability of the advertised access have not been independently verified. ⠀ 💥 No delays. No guessing. No redactions. Get the intel threat actors see, the moment they post it. http://darkwebinformer.com/pricing",
-   "url": "https://x.com/DarkWebInformer/status/2088740250801561637",
-   "created_at": "2026-08-15T21:30:57Z",
-   "tags": [
-    "darkweb",
-    "access",
-    "incident"
-   ],
-   "ingest_source": "nitter",
-   "score": 2,
-   "critical": false,
-   "tier": "normal",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "darkwebinformer.com"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "http://darkwebinformer.com/pricing"
-    ]
-   },
-   "self_reply": false,
-   "text_zh": "🚨🇺🇸 威脅行為者宣傳有興趣購買美國電子商務網路 shell 和管理存取權限 ⠀ 一名以「Atlantic Service」名義經營的網路犯罪論壇使用者正在宣傳一項持續努力購買針對美國市場的受損存取權限，特別關注電子商務和零售環境。 ⠀ 買家特別尋求： ⠀ • 電子商務和零售網站上的 Web shell • 日誌和管理面板訪問權限 • 最近受到入侵的系統 • 美國流量較高的目標 • 大型線上商店和零售平台 ⠀ 發文者表示，將優先考慮大型商店、高流量目標和最近獲得的訪問權限。該廣告將此次操作描述為一次認真的購買努力，並聲明只需要當前的主動訪問。 ⠀ 發文者的聲明和所宣傳的存取權限的可用性尚未得到獨立驗證。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
-   "countries": [
-    "usa"
-   ]
-  },
-  {
-   "id": "2088738429815128401",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "🚨 Experienced penetration testers recruited for corporate network intrusions on a cybercrime forum ⠀ A forum actor is recruiting experienced operators for what they describe as ongoing work targeting corporate networks. The poster says this is intended to be long-term cooperation with a regular workload and payment based on successfully completed operations. ⠀ The advertised skills and responsibilities include: ⠀ • Network reconnaissance and mapping • Discovery of hosts, ports and exposed services • Enumeration of SMB shares, NAS and file servers • Active Directory reconnaissance • Identification of domain controllers, trusts and hidden network segments • Privilege escalation from local user to Domain Admin • Kerberoasting and AS-REP Roasting • DCSync, Pass-the-Hash and Pass-the-Ticket • Golden Ticket and Silver Ticket techniques • Active Directory ACL abuse • AD CS exploitation, including ESC1 through ESC8 • Lateral movement through WMI, PSRemoting, SMB, RDP and WinRM • EDR and antivirus evasion • Experience with CrowdStrike, SentinelOne, Microsoft Defender for Endpoint, Sophos and Bitdefender • Data exfiltration from corporate file shares and servers • Identification and prioritization of financial, legal and personal data • Classification of stolen data for GDPR, CCPA, HIPAA and other regulatory exposure ⠀ The poster claims recruits will receive access to an internal C2 environment and an AI-based system for analyzing stolen data. Payment is advertised in XMR, USDT or USDC after each completed stage, with the possibility of progressing to a team lead role receiving a percentage of profits. ⠀ Applicants are expected to complete a test using a GOAD Active Directory lab before being assigned a live operation. The poster specifically states that inexperienced applicants and people with only course-based training are not being sought. ⠀ The poster's claims and the nature of the advertised operation have not been independently verified. ⠀ 💥 No delays. No guessing. No redactions. Get the intel threat actors see, the moment they post it. http://darkwebinformer.com/pricing",
-   "url": "https://x.com/DarkWebInformer/status/2088738429815128401",
-   "created_at": "2026-08-15T21:23:43Z",
-   "tags": [
-    "breach",
-    "vuln",
-    "darkweb",
-    "access"
-   ],
-   "ingest_source": "nitter",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "darkwebinformer.com"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "http://darkwebinformer.com/pricing"
-    ]
-   },
-   "self_reply": false,
-   "text_zh": "🚨 網路犯罪論壇上招募了經驗豐富的滲透測試人員來入侵企業網路 ⠀ 論壇參與者正在招募經驗豐富的操作員，以進行他們所說的針對企業網路的持續工作。發文者表示，這是一種長期合作，定期工作量和基於成功完成的操作的付款。 ⠀ 宣傳的技能和職責包括： ⠀ • 網路偵察和映射 • 主機、連接埠和公開服務的發現 • SMB 共享、NAS 和檔案伺服器的枚舉 • Active Directory 偵察 • 網域控制器、信任和隱藏網段的識別 • 從本地用戶到網域管理員的證書 Direct技術濫用 • AD CS 漏洞利用，包括 ESC1 到 ESC8 • 透過 WMI、PSRemoting、SMB、RDP 和 WinRM 進行橫向移動 • EDR 和防病毒規避 • 使用 CrowdStrike、SentinelOne、Microsoft Defender for Endpoint、Sophos 和 Bitdefender 的經驗 • 從企業文件共享和伺服器中。和標準對被盜資料進行分類其他監管曝光 海報聲稱新員工將有權存取內部 C2 環境和基於人工智慧的系統來分析被盜資料。每個完成階段後，付款都會以 XMR、USDT 或 USDC 的形式公佈，並有可能晉升為團隊領導角色，獲得一定比例的利潤。 ⠀ 在分配實際操作之前，申請人應使用 GOAD Active Directory 實驗室完成測試。海報特別指出，不尋求缺乏經驗的申請人和僅接受過課程培訓的人。 ⠀ 發文者的說法和所宣傳活動的性質尚未得到獨立核實。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
-   "countries": []
-  },
-  {
-   "id": "2088736568148394119",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "🚨🇺🇸 Dataset allegedly containing full personal information and SSNs of 154,000 U.S. individuals advertised on a cybercrime forum ⠀ A forum seller claims to be offering a 2026 dataset containing approximately 154,000 records tied to individuals in the United States. The seller describes the data as fresh and says the dataset has not previously been used. ⠀ The advertised data includes: ⠀ • First, middle, last and preferred names • Dates of birth • Social Security numbers • Personal and work email addresses • Home, cell, work and alternate phone numbers • Current and historical home addresses • Job codes and descriptions • Department IDs and descriptions • Associate numbers • Employment status information • Hire and termination dates • Termination reasons • Manager and reporting information ⠀ The seller is asking $500 for a single copy of the dataset and says escrow is accepted. ⠀ The seller's claims and the authenticity, source and scope of the advertised data have not been independently verified. ⠀ 💥 No delays. No guessing. No redactions. Get the intel threat actors see, the moment they post it. http://darkwebinformer.com/pricing",
-   "url": "https://x.com/DarkWebInformer/status/2088736568148394119",
-   "created_at": "2026-08-15T21:16:19Z",
-   "tags": [
-    "darkweb",
-    "access"
-   ],
-   "ingest_source": "nitter",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "darkwebinformer.com"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "http://darkwebinformer.com/pricing"
-    ]
-   },
-   "self_reply": false,
-   "text_zh": "🚨🇺🇸 據稱包含網路犯罪論壇上廣告的 154,000 名美國個人的完整個人資訊和 SSN 的資料集 ⠀ 一名論壇賣家聲稱提供 2026 年的資料集，其中包含與美國個人相關的約 154,000 條記錄。賣家稱這些數據是新鮮的，並表示該數據集以前從未使用過。 ⠀ 廣告資料包括： ⠀ • 姓名、中間名、姓氏和首選姓名 • 出生日期 • 社會安全號碼 • 個人和工作電子郵件地址 • 家庭、手機、工作和備用電話號碼 • 當前和歷史家庭住址 • 工作代碼和描述 • 部門 ID 和描述 • 員工編號 • 就業狀態資訊 • 僱用和就業和終止原因美元購買一份資料集副本，並表示接受託管。 ⠀ 賣家的主張以及廣告資料的真實性、來源和範圍尚未得到獨立驗證。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
-   "countries": [
-    "usa"
-   ]
-  },
-  {
-   "id": "2088733766248288309",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "Scwapper now monitors 27 forums.",
-   "url": "https://x.com/DarkWebInformer/status/2088733766248288309",
-   "created_at": "2026-08-15T21:05:11Z",
-   "tags": [
-    "other"
-   ],
-   "ingest_source": "nitter",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "text_zh": "Scwapper 現在監控 27 個論壇。",
-   "countries": []
-  },
-  {
-   "id": "2088725454505082933",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "‼️ Forum: UpDap Forums Looks and feels just like BF. https://updap[.]com",
-   "url": "https://x.com/DarkWebInformer/status/2088725454505082933",
-   "created_at": "2026-08-15T20:32:09Z",
-   "tags": [
-    "other"
-   ],
-   "ingest_source": "nitter",
-   "text_zh": "️ 論壇：UpDap 論壇 看起來和感覺都像 BF。 https://updap[.]com",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "https://updap[.]com"
-    ]
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "2088709069318086889",
-   "handle": "DailyDarkWeb",
-   "name": "DailyDarkWeb",
-   "text": "🇮🇷 Bank Saderat Iran Database Allegedly Leaked — 63M+ Records A high-reputation underground forum user has published a database allegedly associated with Bank Saderat Iran (BSI), one of Iran's major banking institutions. * The listing claims more than 63 million records * Dataset size is reportedly 4.35 GB in CSV format * The seller identifies the leak date as 2025 * Visible database fields appear to include account numbers, full names, card numbers, email addresses, phone numbers, usernames, branch identifiers and other account-related information * Sample records containing Iranian-language data were provided as purported evidence Analyst Note: This does NOT appear to be a new August 2026 breach. The forum listing itself identifies the underlying leak as dating from 2025, meaning this may represent the resurfacing or redistribution of an older dataset. The authenticity, completeness and claimed 63M+ record count have not been independently verified. #DDW #DarkWeb #Iran #BankSaderat #DataLeak #CyberThreatIntelligence",
-   "url": "https://x.com/DailyDarkWeb/status/2088709069318086889",
-   "created_at": "2026-08-15T19:27:03Z",
-   "tags": [
-    "breach",
-    "market",
-    "darkweb"
-   ],
-   "ingest_source": "nitter",
-   "text_zh": "🇮🇷 伊朗薩德拉特銀行資料庫據稱遭洩露 — 6300 萬條以上記錄 一位享有盛譽的地下論壇用戶發布了一個據稱與伊朗主要銀行機構之一伊朗薩德拉特銀行 (BSI) 有關的數據庫。 * 該清單聲稱有超過 6300 萬筆記錄 * 據報道，CSV 格式的資料集大小為 4.35 GB * 賣家將洩漏日期確定為 2025 年 * 可見的資料庫欄位似乎包括帳號、全名、卡號、電子郵件地址、電話號碼、使用者名稱、分行識別碼和其他帳戶相關資訊 包含伊朗資料的樣本記錄月的新違規行為。論壇清單本身將潛在洩漏確定為 2025 年，這意味著這可能代表舊資料集的重新出現或重新分發。真實性、完整性和聲稱的 63M+ 記錄數尚未得到獨立驗證。 #DDW #DarkWeb #Iran #BankSaderat #DataLeak #Cyber​​ThreatIntelligence",
-   "score": 3,
-   "critical": true,
-   "tier": "critical",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "2088707464069799972",
-   "handle": "DailyDarkWeb",
-   "name": "DailyDarkWeb",
-   "text": "🇹🇷 Turkish SMS & School Management Database Allegedly Offered for Sale A threat actor on an underground forum is advertising a database allegedly belonging to an unidentified Turkish company providing SMS, school-management and software services. * Seller claims the complete database exceeds 70 GB * More than 1 million unique phone numbers allegedly included * More than 20,000 unique email addresses allegedly included * Database fields shown in the sample appear to include user information, telephone numbers, emails, authentication-related fields, SMS records and school-management data * Samples appear to contain school-related records and message templates involving students and parents * The actor describes the offering as a one-time sale and provides encrypted-messaging contacts Analyst Note: The presence of school-management records could make this particularly sensitive if student or parent information is involved. However, the affected company is not identified in the listing, and the claimed volume, provenance and authenticity of the database have not been independently verified. #DDW #DarkWeb #Turkey #DataBreach #CyberThreatIntelligence",
-   "url": "https://x.com/DailyDarkWeb/status/2088707464069799972",
-   "created_at": "2026-08-15T19:20:40Z",
-   "tags": [
-    "breach",
-    "market",
-    "darkweb"
-   ],
-   "ingest_source": "nitter",
-   "text_zh": "🇹🇷 據稱出售土耳其短信和學校管理數據庫 地下論壇上的一名威脅行為者正在宣傳一個數據庫，該數據庫據稱屬於一家身份不明的土耳其公司，提供短信、學校管理和軟體服務。 * 賣家聲稱完整資料庫超過 70 GB * 據稱包含超過 100 萬個唯一電話號碼 * 據稱包含超過 20,000 個唯一電子郵件地址 * 樣本中顯示的資料庫欄位似乎包括使用者資訊、電話號碼、電子郵件、身分驗證相關欄位、簡訊記錄和學校管理資料 * 範本似乎包含涉及學生和家長的學校相關資料分析師註：學校管理記錄的存在可能會導致如果涉及學生或家長訊息，請使其特別敏感。然而，受影響的公司並未在列表中列出，並且所聲稱的資料庫數量、來源和真實性尚未得到獨立驗證。 #DDW #DarkWeb #土耳其 #DataBreach #Cyber​​ThreatIntelligence",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "2088704439200968835",
-   "handle": "DailyDarkWeb",
-   "name": "DailyDarkWeb",
-   "text": "🇦🇷 Cabralés Online Store Data Allegedly Offered on Underground Forum A threat actor is advertising a database allegedly associated with http://tienda.cabrales.com, the online store of Argentine coffee company Cabralés. * The listing claims approximately 120,000 database lines * Exposed fields shown in the sample appear to include names, email addresses, telephone numbers, company information, VAT/tax identifiers and physical address data * The sample also appears to contain customer, billing and shipping-related database fields * The dataset is being offered to prospective buyers through private contact Analyst Note: The forum post includes a substantial-looking data sample, but the authenticity, freshness, total record count and source of the dataset have not been independently verified. This should currently be treated as an alleged data exposure rather than a confirmed Cabralés breach. #DDW #DarkWeb #Argentina #DataBreach #Cabralés",
-   "url": "https://x.com/DailyDarkWeb/status/2088704439200968835",
-   "created_at": "2026-08-15T19:08:39Z",
-   "tags": [
-    "breach",
-    "market",
-    "darkweb",
-    "access"
-   ],
-   "ingest_source": "nitter",
-   "text_zh": "🇦🇷 據稱在地下論壇上提供的 Cabralés 線上商店資料 威脅行為者正在宣傳據稱與阿根廷咖啡公司 Cabralés 線上商店 http://tienda.cabrales.com 相關的資料庫。 * 該清單聲稱有大約 120,000 條資料庫行 * 範例中顯示的公開欄位似乎包括姓名、電子郵件地址、電話號碼、公司資訊、增值稅/稅務識別碼和實際地址資料 * 範例似乎還包含客戶、帳單和運輸相關的資料庫欄位 * 此資料集透過私人聯絡方式提供給潛在資料目前，這應被視為涉嫌資料洩露，而不是已確認的卡布拉萊斯違規行為。 #DDW #DarkWeb #Argentina #DataBreach #Cabralés",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "tienda.cabrales.com"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "http://tienda.cabrales.com"
-    ]
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
    "id": "2088657826579120388",
    "handle": "vxunderground",
    "name": "vxunderground",
@@ -3251,67 +3267,6 @@
    "score": 0,
    "critical": false,
    "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "2088653429115588807",
-   "handle": "DailyDarkWeb",
-   "name": "DailyDarkWeb",
-   "text": "🇮🇳 Bank of Baroda Database Allegedly Offered for Sale A threat actor on an underground forum claims to possess a database associated with Bank of Baroda, one of India's largest public-sector banks. * The actor claims the dataset contains approximately 1.5 billion \"sensitive files\" * Allegedly exposed information includes customer data, financial records, certificates and other bank-related information * The dataset is being offered for sale at a negotiable price * The seller is directing prospective buyers to communicate through Session * The forum account appears newly created, with no established reputation Analyst Note: The claim is currently unverified. No evidence shown in the listing independently demonstrates that 1.5 billion files were compromised or that the advertised data originated from Bank of Baroda. The unusually large claim and newly created seller account warrant additional scrutiny before treating this as a confirmed breach. #DDW #DarkWeb #India #BankOfBaroda",
-   "url": "https://x.com/DailyDarkWeb/status/2088653429115588807",
-   "created_at": "2026-08-15T15:45:57Z",
-   "tags": [
-    "breach",
-    "market",
-    "darkweb",
-    "incident"
-   ],
-   "ingest_source": "nitter",
-   "text_zh": "🇮🇳 巴羅達銀行資料庫據稱被出售 地下論壇上的一名威脅行為者聲稱擁有與印度最大的公共部門銀行之一巴羅達銀行相關的資料庫。 * 攻擊者聲稱該資料集包含約 15 億個「敏感文件」 * 據稱暴露的資訊包括客戶資料、財務記錄、證書和其他銀行相關資訊 * 該資料集正在以可協商的價格出售 * 賣家正在指導潛在買家透過會話進行溝通 * 論壇帳戶似乎是新創建的，沒有建立聲譽 分析師注：該聲明目前未經驗證。清單中顯示的任何證據都沒有獨立表明 15 億個文件已洩露或廣告資料源自巴羅達銀行。在將其視為已確認的違規行為之前，異常大的索賠和新建立的賣家帳戶需要進行額外的審查。 #DDW #DarkWeb #印度 #BankOfBaroda",
-   "score": 3,
-   "critical": true,
-   "tier": "critical",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "2088647051613467129",
-   "handle": "DailyDarkWeb",
-   "name": "DailyDarkWeb",
-   "text": "🇹🇷 ÇiçekSepeti VPN Access Allegedly Offered for Sale on Underground Forum A threat actor is advertising what appears to be unauthorized VPN access associated with ÇiçekSepeti, a major Turkish e-commerce and gifting platform. * The listing advertises VPN access connected to a Turkish target * Information accompanying the listing identifies the organization as ÇiçekSepeti * If valid, VPN access could potentially provide an initial foothold into internal corporate resources * Such access is commonly sought by ransomware operators, initial-access brokers and other financially motivated threat actors * The current evidence does not establish what privileges or internal resources are accessible through the advertised account Analyst Note: DDW has not independently verified that the advertised credentials remain valid, that access reaches ÇiçekSepeti's internal environment, or that the company has suffered a broader compromise. The listing should therefore be treated as an unverified initial-access claim rather than a confirmed breach. #DDW #DarkWeb #Turkey #CicekSepeti #InitialAccess #CyberSecurity #ThreatIntelligence",
-   "url": "https://x.com/DailyDarkWeb/status/2088647051613467129",
-   "created_at": "2026-08-15T15:20:36Z",
-   "tags": [
-    "ransomware",
-    "breach",
-    "market",
-    "darkweb",
-    "credential",
-    "access",
-    "incident"
-   ],
-   "ingest_source": "nitter",
-   "text_zh": "🇹🇷 ÇiçekSepeti VPN 访问据称在地下论坛上出售 威胁行为者正在宣传与土耳其主要电子商务和礼品平台 ÇiçekSepeti 相关的未经授权的 VPN 访问。 * 该列表宣传连接到土耳其目标的 VPN 访问 * 列表随附的信息将组织标识为 ÇiçekSepeti * 如果有效，VPN 访问可能会提供进入内部公司资源的初始立足点 * 勒索软件运营商、初始访问经纪人和其他出于经济动机的威胁行为者通常会寻求此类访问 * 当前证据并未确定通过广告帐户可以访问哪些权限或内部资源 分析师注：DDW尚未獨立驗證廣告憑證是否仍然有效、可存取達到ÇiçekSepeti的內部環境，或者說公司遭受了更廣泛的妥協。因此，該清單應被視為未經驗證的初始存取聲明，而不是已確認的違規行為。 #DDW #DarkWeb #Turkey #CicekSepeti #InitialAccess #Cyber​​Security #ThreatIntelligence",
-   "score": 6,
-   "critical": false,
-   "tier": "high",
    "iocs": {
     "cves": [],
     "onions": [],
