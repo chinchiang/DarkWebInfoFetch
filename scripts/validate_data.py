@@ -2,6 +2,7 @@
 """Fail CI when DARK//WATCH data and generated artifacts drift."""
 
 import json
+import re
 import sys
 import urllib.parse
 import xml.etree.ElementTree as ET
@@ -152,6 +153,42 @@ for filename in ("index.html", "archive.html", "metrics.html"):
     for asset in inventory.local_assets:
         if not (ROOT / asset).is_file():
             fail(f"{filename}: missing local asset {asset}")
+
+def _relative_luminance(hex_colour):
+    value = hex_colour.lstrip("#")
+    channels = [int(value[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    linear = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+
+def _contrast(a, b):
+    la, lb = _relative_luminance(a), _relative_luminance(b)
+    return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
+
+
+# --deep is painted on every vivid fill (pressed chips, active tabs). A
+# palette edit once left it white while the dark-mode accents were light,
+# so selected filters rendered at a contrast ratio of 1.11 -- invisible.
+_css = (ROOT / "assets" / "style.css").read_text(encoding="utf-8")
+for _theme, _pattern in (("light", r":root\{(.*?)\}"),
+                         ("dark", r'html\[data-theme="dark"\]\{(.*?)\}')):
+    _block = re.search(_pattern, _css, re.S)
+    if not _block:
+        fail(f"{_theme} theme tokens not found in assets/style.css")
+        continue
+    _tokens = dict(re.findall(r"--([\w-]+):\s*(#[0-9a-fA-F]{6})", _block.group(1)))
+    _deep = _tokens.get("deep")
+    if not _deep:
+        fail(f"{_theme} theme is missing --deep")
+        continue
+    for _fill in ("ink", "red", "orange", "purple", "blue", "magenta", "mint"):
+        _colour = _tokens.get(_fill)
+        if not _colour:
+            continue
+        _ratio = _contrast(_deep, _colour)
+        if _ratio < 4.5:
+            fail(f"{_theme} theme: --deep on --{_fill} is {_ratio:.2f}:1 "
+                 f"(needs 4.5:1; text on that fill would be unreadable)")
 
 if errors:
     print("DARK//WATCH validation failed:", file=sys.stderr)
