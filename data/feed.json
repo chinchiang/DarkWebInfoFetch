@@ -1,42 +1,47 @@
 {
  "schema_version": 2,
  "rules_version": "2026-08-11.1",
- "generated_at": "2026-08-19T20:52:09Z",
+ "generated_at": "2026-08-20T05:02:28Z",
  "source": "nitter",
- "new_count": 72,
+ "new_count": 17,
  "account_status": {
   "DailyDarkWeb": "ok",
-  "DarkWebInformer": "ok",
-  "ransomwatcher": "ok",
+  "DarkWebInformer": "error",
+  "ransomwatcher": "error",
   "campuscodi": "ok_mastodon",
   "GossiTheDog": "ok_mastodon",
   "GroupIB_TI": "error",
   "CTI_Alerts": "error",
-  "vxunderground": "ok",
+  "vxunderground": "error",
   "Gi7w0rm": "error",
-  "MonThreat": "ok",
+  "MonThreat": "error",
   "twcertcc": "error",
-  "TeamT5_Official": "ok"
+  "TeamT5_Official": "error"
  },
  "account_failures": {
   "DailyDarkWeb": 0,
-  "DarkWebInformer": 0,
-  "ransomwatcher": 0,
+  "DarkWebInformer": 1,
+  "ransomwatcher": 1,
   "campuscodi": 0,
   "GossiTheDog": 0,
-  "GroupIB_TI": 1,
-  "CTI_Alerts": 1,
-  "vxunderground": 0,
-  "Gi7w0rm": 1,
-  "MonThreat": 0,
-  "twcertcc": 1,
-  "TeamT5_Official": 0
+  "GroupIB_TI": 2,
+  "CTI_Alerts": 2,
+  "vxunderground": 1,
+  "Gi7w0rm": 2,
+  "MonThreat": 1,
+  "twcertcc": 2,
+  "TeamT5_Official": 1
  },
  "account_failing_since": {
+  "DarkWebInformer": "2026-08-20T05:02:28Z",
+  "ransomwatcher": "2026-08-20T05:02:28Z",
   "GroupIB_TI": "2026-08-19T20:52:09Z",
   "CTI_Alerts": "2026-08-19T20:52:09Z",
+  "vxunderground": "2026-08-20T05:02:28Z",
   "Gi7w0rm": "2026-08-19T20:52:09Z",
-  "twcertcc": "2026-08-19T20:52:09Z"
+  "MonThreat": "2026-08-20T05:02:28Z",
+  "twcertcc": "2026-08-19T20:52:09Z",
+  "TeamT5_Official": "2026-08-20T05:02:28Z"
  },
  "categories": {
   "DailyDarkWeb": "core",
@@ -53,6 +58,370 @@
   "TeamT5_Official": "zhtw"
  },
  "posts": [
+  {
+   "id": "2090252213771809067",
+   "handle": "DailyDarkWeb",
+   "name": "DailyDarkWeb",
+   "text": "Are these autonomous combat robots the future of military defense or a terrifying step toward autonomous warfare? As the US and China race to test armed humanoid and dog prototypes, the battlefield is changing forever. Safe or concerned? 🤖💥 #TechNews #DarkWeb #AI #Robotics #MilitaryTech #FutureOfWarfare",
+   "url": "https://x.com/DailyDarkWeb/status/2090252213771809067",
+   "created_at": "2026-08-20T01:38:57Z",
+   "tags": [
+    "darkweb"
+   ],
+   "ingest_source": "nitter",
+   "score": 2,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "這些自主戰鬥機器人是軍事防禦的未來還是邁向自主戰爭的可怕一步？隨著美國和中國競相測試武裝人形和狗原型，戰場正在永遠的變化。安全還是擔心？ 🤖💥 #TechNews #DarkWeb #AI #Robotics #MilitaryTech #FutureOfWarfare",
+   "countries": [
+    "china",
+    "usa"
+   ]
+  },
+  {
+   "id": "2090242342141796627",
+   "handle": "DailyDarkWeb",
+   "name": "DailyDarkWeb",
+   "text": "🇺🇸🇮🇷 U.S. Offers Up to $10 Million for Information on Iranian Hackers The U.S. State Department's Rewards for Justice program is offering a reward of up to $10 million for information leading to the location of five alleged Iranian cyber actors following the unsealing of new federal charges. * Behzad Mesri, aka \"Skote Vahshat\" * Keyvan Fayaz, aka \"Achilles,\" \"The Joker\" and \"http://bc.monster\" * Mojtaba Galekuhi, aka \"Mojtaba Ghaleh Koui\" * Arman Kahzadian * Saber Shahbazi Ballojeh The five are among 17 alleged members of Iran-based Mabna Institute charged in a massive cyber-theft campaign. * Prosecutors say Mabna Institute targeted 144 U.S. universities and 178 foreign universities * At least 42 U.S. companies and 11 foreign companies were targeted * At least five U.S. federal and state government agencies and two NGOs were also targeted * More than 31 TB of academic data and intellectual property was allegedly stolen * Prosecutors say the university spearphishing operation was conducted on behalf of Iran's Islamic Revolutionary Guard Corps (IRGC) * Some defendants allegedly used password spraying, unauthorized system access and data exfiltration against private-sector and government targets * Behzad Mesri and several of the defendants were also allegedly involved in the 2017 HBO intrusion, in which proprietary information was stolen and approximately $6 million in Bitcoin was demanded ⚠️ Analyst Note: This is not simply a historical wanted notice. The reward announcement accompanies a newly unsealed superseding indictment and illustrates the U.S. government's continued use of indictments, attribution and financial incentives to impose costs on state-linked cyber operators years after their alleged operations. Official Source: U.S. Department of Justice https://www.justice.gov/opa/pr/17-iranians-charged-conducting-massive-cyber-theft-campaign-behalf-islamic-revolutionary #DDW #Iran #CyberSecurity #ThreatIntelligence #IRGC",
+   "url": "https://x.com/DailyDarkWeb/status/2090242342141796627",
+   "created_at": "2026-08-20T00:59:43Z",
+   "tags": [
+    "breach",
+    "phishing",
+    "credential",
+    "access"
+   ],
+   "ingest_source": "nitter",
+   "score": 3,
+   "critical": true,
+   "tier": "critical",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "bc.monster",
+     "www.justice.gov"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "http://bc.monster",
+     "https://www.justice.gov/opa/pr/17-iranians-charged-conducting-massive-cyber-theft-campaign-behalf-islamic-revolutionary"
+    ]
+   },
+   "self_reply": false,
+   "text_zh": "🇺🇸🇮🇷 美國懸賞高達 1000 萬美元，以獲取有關伊朗黑客的信息 美國國務院的司法獎勵計劃在新的聯邦指控公佈後，懸賞高達 1000 萬美元，以尋找能夠查明 5 名伊朗網絡行為者所在位置的信息。 * Behzad Mesri，又名「Skote Vahshat」 * Keyvan Fayaz，又名「Achilles」、「小丑」和「http://bc.monster」 * Mojtaba Galekuhi，又名「Mojtaba Ghaleh Koui」 * Arman Kahzadian * Saber Shahbazi Ball * 檢察官稱 Mabna Institute 的目標是 144 所美國大學和 178 所外國大學 * 至少 42 家美國公司和 11 家外國公司成為目標 * 至少 5 個美國聯邦和州政府機構以及兩家非政府組織也成為目標 * 據稱超過 31 TB 的學術數據和美國聯邦和州政府機構以及兩家非政府組織也成為目標 * 據稱超過 31 TB 的學術數據和伊斯蘭革命部隊。一些被告涉嫌針對私營部門和政府目標使用密碼噴灑、未經授權的系統存取和資料外洩 * Behzad Mesri 和幾名被告還涉嫌參與 2017 年 HBO 入侵，其中專有資訊被盜，並被索要約 600 萬美元的比特幣 ⚠️ 分析師緝注：這不僅僅是一份歷史通緝令。該懸賞公告伴隨著一份新啟封的替代起訴書，顯示美國政府在涉嫌運營多年後繼續利用起訴書、歸屬和經濟激勵措施對與國家有關的網路營運商施加成本。官方來源：美國司法部 https://www.justice.gov/opa/pr/17-iranians-charged-conducting-massive-cyber-theft-campaign-behalf-islamic-revolutionary #DDW #Iran #Cyber​​Security #ThreatIntelligence #IRGC",
+   "countries": [
+    "usa"
+   ]
+  },
+  {
+   "id": "2090235969286873569",
+   "handle": "DailyDarkWeb",
+   "name": "DailyDarkWeb",
+   "text": "🇲🇽 Mexican Government Account Allegedly Compromised — Credentials Published A threat actor claims to have compromised an account associated with Mexico’s Ministry of Finance and Public Credit (SHCP), using the http://hacienda.gob.mx domain. According to the dark web post: * The actor claims access was obtained using previously leaked credentials * A weak authentication process allegedly enabled access to the government account * The actor claims the compromised account provides access to government records * More significantly, the actor alleges the account has permissions allowing records to be modified * Credentials providing access were reportedly published on the forum * Allegedly accessible information includes federal funds and transfers * Budget and expenditure amounts are reportedly exposed * Information concerning the use and allocation of government funds is allegedly accessible * Funded-project information is also claimed to be exposed ⚠️ The allegation is potentially more serious than a conventional data leak because the actor claims authenticated access with modification capabilities. If valid and still active, this could create confidentiality and data-integrity risks for government financial records. 🔎 Analyst Note: This is currently an unverified threat-actor claim. DDW has not independently validated the credentials, confirmed unauthorized access to SHCP systems, or established whether the alleged access remains active. The claim that records can be modified is particularly significant and should be treated as unconfirmed until independently corroborated. #DDW #DarkWeb #Mexico #SHCP #CyberSecurity #Government #DataBreach #ThreatIntelligence",
+   "url": "https://x.com/DailyDarkWeb/status/2090235969286873569",
+   "created_at": "2026-08-20T00:34:24Z",
+   "tags": [
+    "breach",
+    "darkweb",
+    "credential",
+    "incident"
+   ],
+   "ingest_source": "nitter",
+   "score": 6,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "hacienda.gob.mx"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "http://hacienda.gob.mx"
+    ]
+   },
+   "self_reply": false,
+   "text_zh": "🇲🇽 墨西哥政府帳戶據稱遭到洩露 — 憑證已發布 威脅行為者聲稱已使用 http://hacienda.gob.mx 網域洩露了與墨西哥財政和公共信貸部 (SHCP) 相關的帳戶。根據暗網貼文： * 攻擊者聲稱使用先前洩露的憑證獲得存取權限 * 據稱弱身份驗證過程允許存取政府帳戶 * 攻擊者聲稱受感染的帳戶可以存取政府記錄 * 更重要的是，攻擊者聲稱帳戶具有允許修改記錄的權限 * 據報道，提供存取權的憑證已在論壇上發布 * 據稱已存取的資訊資助專案資訊也可存取聲稱已揭露 ⚠️ 該指控可能比傳統的資料外洩更嚴重，因為攻擊者聲稱具有修改功能的身份驗證存取權。如果有效且仍然有效，這可能會為政府財務記錄帶來機密性和資料完整性風險。 🔎 分析師註：這是目前未經證實的威脅行為者的說法。 DDW 尚未獨立驗證憑證、確認對 SHCP 系統的未經授權的存取或確定所指控的存取是否仍然有效。記錄可以修改的主張特別重要，在得到獨立證實之前應被視為未經證實。 #DDW #DarkWeb #墨西哥 #SHCP #Cyber​​Security #Government #DataBreach #ThreatIntelligence",
+   "countries": []
+  },
+  {
+   "id": "2090234259504058862",
+   "handle": "DailyDarkWeb",
+   "name": "DailyDarkWeb",
+   "text": "🇰🇼 Kuwaiti Army Personnel Data Allegedly Offered for Sale A threat actor is advertising what they claim to be a dataset containing personal and military-related information associated with Kuwaiti Army personnel. According to the dark web post, the alleged dataset contains: * Full names * Mothers’ full names * Phone numbers * Dates of birth * Residential addresses * Military ranks * Military status * Marital status The actor claims the data is available in 2026 and is offering it for $2,500, negotiable, with samples reportedly available upon request. ⚠️ If authentic, this dataset could present elevated operational-security risks because it allegedly combines PII with military affiliation and rank information. Potential abuse could include highly targeted phishing, impersonation, surveillance and intelligence collection against service members. 🔎 Analyst Note: This is currently an unverified threat-actor claim. DDW has not independently authenticated the dataset, established its record count or provenance, confirmed its freshness, or verified that the information originated from a compromise of Kuwaiti Army systems. The post itself does not demonstrate how the data was obtained. #DDW #DarkWeb #Kuwait #KuwaitiArmy #DataLeak #Military #ThreatIntelligence #CyberSecurity",
+   "url": "https://x.com/DailyDarkWeb/status/2090234259504058862",
+   "created_at": "2026-08-20T00:27:36Z",
+   "tags": [
+    "breach",
+    "market",
+    "darkweb",
+    "phishing",
+    "incident"
+   ],
+   "ingest_source": "nitter",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "據稱出售科威特陸軍人員資料 威脅行為者正在宣傳他們聲稱包含與科威特陸軍人員相關的個人和軍事相關資訊的資料集。根據暗網帖子，所謂的數據集包含： * 全名 * 母親的全名 * 電話號碼 * 出生日期 * 居住地址 * 軍銜 * 軍事狀況 * 婚姻狀況 該演員聲稱這些數據將於 2026 年提供，並以 2,500 美元的價格提供，可協商，據報道可根據要求提供樣本。 ⚠️ 如果真實，該資料集可能會帶來更高的操作安全風險，因為據稱它將 PII 與軍事背景和軍階資訊結合在一起。 Potential abuse could include highly targeted phishing, impersonation, surveillance and intelligence collection against service members. 🔎 分析師註釋：這是目前未經證實的威脅行為者的說法。 DDW 尚未獨立驗證該資料集、確定其記錄計數或出處、確認其新鮮度或驗證該資訊是否源自科威特陸軍系統的入侵。 The post itself does not demonstrate how the data was obtained. #DDW #DarkWeb #Kuwait #KuwaitiArmy #DataLeak #Military #ThreatIntelligence #Cyber​​Security",
+   "countries": []
+  },
+  {
+   "id": "2090233242897232071",
+   "handle": "DailyDarkWeb",
+   "name": "DailyDarkWeb",
+   "text": "🇵🇦 Panama Automotive Businesses — CRM Data Allegedly Leaked A threat actor claims to have obtained a CRM data export associated with multiple Panamanian automotive-sector businesses. The companies named in the dark web post are: * Repuesto Viejo — http://repuestosviejopty.com * LocatorSoft — http://locatorsoft.com * Pilla Tu Pieza — http://pillatupieza.com According to the actor, the companies provide services including auto-parts search, commercial vehicle route tracking and vehicle towing. * The actor claims the companies' CRM systems were consolidated into a common platform * The forum thread is titled “Panama 5 800 000 automotive business,” suggesting a claimed dataset involving approximately 5.8 million records * The post specifically describes the material as a CRM data export * The screenshot does not provide sufficient detail to independently establish what personal information is contained in the alleged dataset ⚠️ If authentic, compromise of a shared CRM environment could potentially create exposure across several businesses rather than a single organization. 🔎 Analyst Note: This is currently an unverified threat-actor claim. DDW has not independently confirmed the breach, the claimed 5.8 million figure, the provenance of the data, or whether the named companies were compromised. The record count should therefore be treated as actor-reported. #DDW #DarkWeb #Panama #DataBreach #Automotive #CyberSecurity #ThreatIntelligence",
+   "url": "https://x.com/DailyDarkWeb/status/2090233242897232071",
+   "created_at": "2026-08-20T00:23:34Z",
+   "tags": [
+    "breach",
+    "darkweb",
+    "incident"
+   ],
+   "ingest_source": "nitter",
+   "score": 3,
+   "critical": true,
+   "tier": "critical",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "repuestosviejopty.com",
+     "locatorsoft.com",
+     "pillatupieza.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "http://repuestosviejopty.com",
+     "http://locatorsoft.com",
+     "http://pillatupieza.com"
+    ]
+   },
+   "self_reply": false,
+   "text_zh": "🇵🇦 巴拿馬汽車企業 — CRM 資料據稱洩露 威脅行為者聲稱已獲得與多個巴拿馬汽車行業企業相關的 CRM 資料匯出。暗网帖子中点名的公司是： * Repuesto Viejo — http://repuestosviejopty.com * LocatorSoft — http://locatorsoft.com * Pilla Tu Pieza — http://pillatupieza.com 据该演员称，这些公司提供的服务包括汽车零部件搜索、商用车路线跟踪和车辆牵引。 * 该行为者声称公司的 CRM 系统已整合到一个通用平台中 * 论坛主题的标题为“巴拿马 5 800 000 个汽车企业”，表明所声称的数据集涉及约 580 万条记录 * 该帖子特别将该材料描述为 CRM 数据导出 * 屏幕截图没有提供足够的详细信息来独立确定所声称的数据集中包含哪些个人信息 ⚠️ 如果属实，共享 CRM環境的洩漏可能會在多個企業而不是單一組織中造成暴露。 🔎 分析師註：這是目前未經證實的威脅行為者的說法。 DDW 尚未獨立證實此外洩、所稱的 580 萬資料、資料的來源或指定公司是否受到損害。 The record count should therefore be treated as actor-reported. #DDW #DarkWeb #Panama #DataBreach #Automotive #Cyber​​Security #ThreatIntelligence",
+   "countries": [
+    "taiwan"
+   ]
+  },
+  {
+   "id": "2090228833509110241",
+   "handle": "DailyDarkWeb",
+   "name": "DailyDarkWeb",
+   "text": "🚨 http://WorkL.com Database Allegedly Leaked — 29K Users Reportedly Exposed A threat actor claims to have leaked a database belonging to http://WorkL.com, a workplace intelligence and employee engagement platform. According to the dark web post: * Approximately 29,000 user records are allegedly included * Exposed data reportedly includes names and email addresses * Phone numbers, company names and job titles are allegedly included * Geolocation and device-related information are reportedly present * Password-related data is also claimed to be exposed * The actor dates the alleged compromise to August 18, 2026 * The database has reportedly been published for download ⚠️ The combination of employee identity, corporate affiliation and contact information could be particularly useful for targeted phishing, credential attacks and business impersonation. 🔎 Analyst Note: This is currently an unverified threat-actor claim. DDW has not independently confirmed that http://WorkL.com suffered a breach or authenticated the provenance of the dataset. Notably, the visible sample contains timestamps from 2022–2023, so the claimed August 2026 compromise date should not be interpreted as evidence that all records are recent. #DDW #DarkWeb #WorkL #DataBreach #DataLeak #CyberSecurity #ThreatIntelligence",
+   "url": "https://x.com/DailyDarkWeb/status/2090228833509110241",
+   "created_at": "2026-08-20T00:06:03Z",
+   "tags": [
+    "breach",
+    "darkweb",
+    "phishing",
+    "credential",
+    "incident"
+   ],
+   "ingest_source": "nitter",
+   "score": 3,
+   "critical": true,
+   "tier": "critical",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "workl.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "http://WorkL.com"
+    ]
+   },
+   "self_reply": false,
+   "text_zh": "🚨 http://WorkL.com 数据库涉嫌泄露 — 据报道有 29,000 名用户受到威胁 一名威胁行为者声称泄露了属于工作场所情报和员工参与平台 http://WorkL.com 的数据库。根据暗网帖子： * 据称包含约 29,000 条用户记录 * 据报道，暴露的数据包括姓名和电子邮件地址 * 据称包括电话号码、公司名称和职位 * 据报道存在地理位置和设备相关信息 * 据称还暴露了密码相关数据 * 攻击者将涉嫌泄露的日期定为 2026 年 8 月 18 日 * 据报道，该数据库已发布供下载 ⚠️員工身分、公司隸屬關係和聯絡資訊的組合可能對目標特別有用網路釣魚、憑證攻擊和商業冒充。 🔎 分析師註：這是目前未經證實的威脅行為者的說法。 DDW 尚未獨立確認 http://WorkL.com 遭受破壞或驗證資料集的來源。值得注意的是，可见样本包含 2022 年至 2023 年的时间戳，因此所声称的 2026 年 8 月妥协日期不应被解释为所有记录都是最近的证据。 #DDW #DarkWeb #WorkL #DataBreach #DataLeak #Cyber​​Security #ThreatIntelligence",
+   "countries": []
+  },
+  {
+   "id": "2090227784564011392",
+   "handle": "DailyDarkWeb",
+   "name": "DailyDarkWeb",
+   "text": "🇫🇷 French Flight Reservation Platform http://Reserver.fr Data Allegedly Leaked A threat actor claims to have released a database obtained from http://Reserver.fr, described as a French flight reservation platform. According to the forum post: * 19,495 database entries are allegedly exposed * Records reportedly span 2016–2024 * The actor claims an API misconfiguration allowed data extraction without authentication * The alleged exposure includes names, phone numbers and email addresses * Flight reservation data reportedly includes departure/arrival cities, travel dates, passenger counts, cabin/class and baggage information * Additional datasets reportedly contain customer contact messages, callback phone numbers and animal-transport information * The actor claims the vulnerability was subsequently patched * The datasets were published for free on August 19, 2026 ⚠️ The combination of identity, contact and historical travel information could increase phishing, impersonation and social-engineering risks for affected individuals. 🔎 Analyst Note: This is currently a threat-actor claim. DDW has not independently verified the reported API vulnerability, the provenance of the approximately 19.5K records, or whether the exposed information originated directly from http://Reserver.fr. #DDW #DarkWeb #France #DataBreach #DataLeak #Travel #CyberSecurity #ThreatIntelligence",
+   "url": "https://x.com/DailyDarkWeb/status/2090227784564011392",
+   "created_at": "2026-08-20T00:01:53Z",
+   "tags": [
+    "breach",
+    "vuln",
+    "darkweb",
+    "phishing"
+   ],
+   "ingest_source": "nitter",
+   "score": 3,
+   "critical": true,
+   "tier": "critical",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "reserver.fr"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "http://Reserver.fr"
+    ]
+   },
+   "self_reply": false,
+   "text_zh": "🇫🇷 法国航班预订平台 http://Reserver.fr 数据据称泄露 威胁行为者声称已经发布了从 http://Reserver.fr 获得的数据库，该数据库被描述为法国航班预订平台。根据论坛帖子： * 据称有 19,495 个数据库条目被泄露 * 据报道记录跨度为 2016 年至 2024 年 * 攻击者声称 API 错误配置允许在未经身份验证的情况下提取数据 * 所谓的泄露包括姓名、电话号码和电子邮件地址 * 据报道航班预订数据包括出发/到达城市、旅行日期、乘客数量、舱位/舱位和行李信息 * 据报道其他数据集包含客户联系信息、回拨电话号码和动物运输信息 * 攻击者声称该漏洞随后被修补 *数据集于 2026 年 8 月 19 日免费发布⚠️ 身份、联系方式和历史旅行信息的结合可能会增加受影响个人的网络钓鱼、冒充和社会工程风险。 🔎 Analyst Note: This is currently a threat-actor claim. DDW 尚未独立验证所报告的 API 漏洞、大约 19.5K 条记录的来源，或者暴露的信息是否直接源自 http://Reserver.fr。 #DDW #DarkWeb #France #DataBreach #DataLeak #Travel #Cyber​​Security #ThreatIntelligence",
+   "countries": []
+  },
+  {
+   "id": "2090226867953455483",
+   "handle": "DailyDarkWeb",
+   "name": "DailyDarkWeb",
+   "text": "🇧🇴 Bolivia's National Identification Service SEGIP Allegedly Breached A threat actor using the alias \"kr1pt0n\" claims to have exfiltrated data from Bolivia's Servicio General de Identificación Personal (SEGIP), the government agency responsible for personal identification services. According to the forum post: * Approximately 4 GB of allegedly confidential documents were exfiltrated * The material reportedly includes agreements with public and private institutions * Cooperation agreements and institutional documentation are allegedly included * Internal and user manuals are reportedly part of the leak * The actor published screenshots of numerous documents as purported evidence * Visible samples appear to reference agreements involving SEGIP and other Bolivian institutions ⚠️ Unlike a conventional PII database leak, the material shown appears primarily institutional and operational. If authentic, internal agreements and documentation could reveal relationships, processes and potentially sensitive administrative information. 🔎 Analyst Note: The screenshots provide some supporting evidence that the actor possesses documents referencing SEGIP, but they do not independently establish how the files were obtained or confirm the claimed 4 GB compromise. DDW has not independently verified the intrusion or full dataset. #DDW #DarkWeb #Bolivia #SEGIP #DataBreach #Government #ThreatIntelligence",
+   "url": "https://x.com/DailyDarkWeb/status/2090226867953455483",
+   "created_at": "2026-08-19T23:58:14Z",
+   "tags": [
+    "breach",
+    "darkweb",
+    "access",
+    "incident"
+   ],
+   "ingest_source": "nitter",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "🇧🇴 玻利維亞國家識別服務 SEGIP 據稱遭到破壞 一名化名「kr1pt0n」的威脅行為者聲稱已從負責個人識別服務的政府機構玻利維亞個人識別服務總局 (SEGIP) 中竊取了資料。根據論壇貼文： * 大約 4 GB 的所謂機密文件被洩露 * 據報道，這些資料包括與公共和私人機構的協議 * 據稱其中包括合作協議和機構文件 * 據報道，內部和用戶手冊是洩露的一部分 * 攻擊者發布了許多文件的屏幕截圖作為所謂的證據 * 可見樣本似乎參考了涉及 SEGIP 和其他玻利維亞機構的協議的 ⚠資料庫外洩不同，所顯示的材料主要是機構和操作性的。如果真實，內部協議和文件可能會揭示關係、流程和潛在的敏感管理資訊。 🔎 分析師註釋：螢幕截圖提供了一些支持證據，表明攻擊者擁有引用 SEGIP 的文件，但它們沒有獨立確定這些文件是如何獲取的，也沒有確認所聲稱的 4 GB 洩漏。 DDW 尚未獨立驗證入侵或完整資料集。 #DDW #DarkWeb #Bolivia #SEGIP #DataBreach #Government #ThreatIntelligence",
+   "countries": []
+  },
+  {
+   "id": "2090225891217395871",
+   "handle": "DailyDarkWeb",
+   "name": "DailyDarkWeb",
+   "text": "🚨 Hackers Are Poisoning Hotel Wi-Fi to Steal Microsoft 365 Accounts ReliaQuest has uncovered a widespread campaign targeting Wi-Fi infrastructure at hotels, conference centers and other shared venues, allowing attackers to redirect travelers to malicious Microsoft 365 infrastructure without compromising their devices or sending phishing emails. * The campaign has been active since at least June 2026 * Compromised Wi-Fi gateways were identified across multiple U.S. cities as well as India and Saudi Arabia * Attackers gain administrative control of captive-portal gateways and manipulate DNS responses * Once a gateway is compromised, users connecting to that Wi-Fi network can be silently redirected to attacker-controlled infrastructure * ReliaQuest observed Microsoft-themed domains being used to facilitate credential and account compromise * In some cases, attackers abused Microsoft's device-code authentication flow, potentially obtaining MFA-satisfied Microsoft 365 access through valid OAuth tokens * WPAD abuse was also attempted in roughly one-third of observed cases, potentially allowing additional application traffic to be routed through attacker-controlled proxies * Victims connecting to affected gateways came from financial services, legal, healthcare, energy, retail and professional-services organizations 🇷🇺 ReliaQuest says the techniques overlap with tradecraft previously associated with APT28 / Fancy Bear / Forest Blizzard, the Russian military intelligence-linked threat group. However, researchers are NOT directly attributing this campaign to APT28 because they have not identified direct technical links such as shared infrastructure or code reuse. ⚠️ Analyst Note: This attack changes the traditional phishing model. The employee doesn't need to click a malicious email or connect to an obviously suspicious website. Compromising infrastructure that users already trust allows attackers to move the interception point from the endpoint to the network itself. For corporate travelers, ReliaQuest's primary recommendation is straightforward: enforce an always-on, full-tunnel VPN so DNS traffic passes through trusted corporate infrastructure rather than the hotel gateway. Source: ReliaQuest Threat Research https://reliaquest.com/blog/threat-spotlight-dns-poisoning-tactics-expand-to-hospitality/ #DDW #CyberSecurity #ThreatIntelligence #APT28 #Microsoft365",
+   "url": "https://x.com/DailyDarkWeb/status/2090225891217395871",
+   "created_at": "2026-08-19T23:54:21Z",
+   "tags": [
+    "phishing",
+    "apt",
+    "credential",
+    "access",
+    "incident"
+   ],
+   "ingest_source": "nitter",
+   "score": 6,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "reliaquest.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "https://reliaquest.com/blog/threat-spotlight-dns-poisoning-tactics-expand-to-hospitality/"
+    ]
+   },
+   "self_reply": false,
+   "text_zh": "🚨 黑客正在毒害酒店 Wi-Fi 以窃取 Microsoft 365 帐户 ReliaQuest 发现了一项针对酒店、会议中心和其他共享场所的 Wi-Fi 基础设施的广泛活动，该活动允许攻击者将旅客重定向到恶意 Microsoft 365 基础设施，而不会损害他们的设备或发送网络钓鱼电子邮件。 * 该活动至少自 2026 年 6 月起就开始活跃 * 在美国多个城市以及印度和沙特阿拉伯发现了受感染的 Wi-Fi 网关 * 攻击者获得了对强制门户网关的管理控制并操纵 DNS 响应 * 一旦网关受到威胁，连接到该 Wi-Fi 网络的用户就可以悄悄地重定向到攻击者控制的基础设施 * ReliaQuest 观察到 Microsoft 主题域被用来促进凭据和帐户泄露 * 在某些情况下，攻击者滥用 Microsoft设备代码身份验证流程，可能通过有效的 OAuth 令牌获得 MFA 满意的 Microsoft 365 访问 * 在大约三分之一的观察到的案例中也尝试了 WPAD 滥用，可能允许通过攻击者控制的代理路由额外的应用程序流量 * 连接到受影响网关的受害者来自金融服务、法律、医疗保健、能源、零售和专业服务组织 🇷🇺 ReliaQuest 表示这些技术与之前与 APT28 / Fancy相關的技術重疊Bear / Forest Blizzard，俄羅斯軍事情報相關威脅組織。然而，研究人員並未直接將此活動歸因於 APT28，因為他們尚未確定共享基礎設施或代碼重用等直接技術聯繫。 ⚠️分析師註解：這種攻擊改變了傳統的網路釣魚模式。員工不需要點擊惡意電子郵件或連接到明顯可疑的網站。破壞用戶已經信任的基礎設施使攻擊者可以將攔截點從端點移動到網路本身。对于商务旅行者，ReliaQuest 的主要建议很简单：实施始终在线的全隧道 VPN，以便 DNS 流量通过受信任的企业基础设施而不是酒店网关。资料来源：ReliaQuest 威胁研究 https://reliaquest.com/blog/threat-spotlight-dns-poisoning-tropics-expand-to-hospitality/ #DDW #Cyber​​Security #ThreatIntelligence #APT28 #Microsoft365",
+   "countries": [
+    "usa"
+   ]
+  },
+  {
+   "id": "2090190208683889012",
+   "handle": "DailyDarkWeb",
+   "name": "DailyDarkWeb",
+   "text": "🇯🇵 Taiun Company Ltd. Data Allegedly Leaked on Cybercrime Forum A threat actor has published a new listing claiming to have leaked 2026 data belonging to Taiun Company Ltd. According to the forum post: * The alleged leak contains 76 files * File formats reportedly include CSV, BIN, TXT and SQL * A database sample was published as purported evidence * Visible database fields include user IDs, account codes, password-related fields, permissions, activation status and creation/modification dates * The sample appears to include administrative account and permission information * The actor provides Telegram, Signal and Session contact details 🔎 Analyst Note: The presence of SQL/database structures and account-related fields may indicate exposure of backend application data rather than a simple customer list. However, the screenshot does not establish the total volume, complete contents, intrusion method or authenticity of the dataset. DDW has not independently verified the threat actor's claim. #DDW #DarkWeb #DataLeak #DataBreach #ThreatIntelligence #CyberSecurity",
+   "url": "https://x.com/DailyDarkWeb/status/2090190208683889012",
+   "created_at": "2026-08-19T21:32:34Z",
+   "tags": [
+    "breach",
+    "darkweb",
+    "credential",
+    "access"
+   ],
+   "ingest_source": "nitter",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "🇯🇵 Taiun Company Ltd. 資料據稱在網路犯罪論壇上洩露 威脅行為者發布了一份新清單，聲稱洩露了 Taiun Company Ltd. 的 2026 年資料。根據論壇貼文： * 涉嫌外洩包含 76 個文件 * 報告道文件格式包括 CSV、BIN、TXT 和 SQL * 資料庫樣本發佈為所謂的證據 * 可見資料庫欄位包括使用者 ID、帳戶代碼、密碼相關欄位、權限、啟動狀態和建立/修改日期 * 範例似乎包括管理帳號和權限 * 參與者提供 Telegram、Signal 和 Sess 聯絡方式分析師注意：SQL/資料庫結構和帳戶相關欄位的存在可能表明後端應用程式資料的暴露，而不是簡單的客戶清單。不过，该截图并未确定数据集的总体积、完整内容、入侵方式或真实性。 DDW 尚未独立核实威胁行为者的说法。 #DDW #DarkWeb #DataLeak #DataBreach #ThreatIntelligence #Cyber​​Security",
+   "countries": [
+    "japan"
+   ]
+  },
+  {
+   "id": "2090186401228701964",
+   "handle": "DailyDarkWeb",
+   "name": "DailyDarkWeb",
+   "text": "🇰🇷 33M+ Coupang Customer Records Allegedly Offered for Sale A threat actor on a cybercrime forum claims to be selling a database allegedly associated with South Korean e-commerce giant Coupang. According to the listing: * More than 33 million records are allegedly included * Data is claimed to originate from 2025 * Exposed fields reportedly include full names, email addresses and phone numbers * Physical addresses, cities, districts and postal codes are allegedly included * Purchase information reportedly includes order dates, orders and total spending * Device IDs are also claimed to be present * The seller provides an external sample as purported evidence ⚠️ If authentic, the combination of contact information, physical addresses, purchasing history and device identifiers could enable highly targeted phishing, social engineering and fraud. 🔎 Analyst Note: The scale of the claim is significant, but the forum listing alone does not establish that Coupang suffered a new breach. The dataset could potentially contain previously compromised, aggregated or recycled information. DDW has not independently verified the claimed 33M+ records, their provenance, or their freshness. #DDW #DarkWeb #SouthKorea #Coupang #DataBreach #Ecommerce #ThreatIntelligence",
+   "url": "https://x.com/DailyDarkWeb/status/2090186401228701964",
+   "created_at": "2026-08-19T21:17:26Z",
+   "tags": [
+    "breach",
+    "market",
+    "darkweb",
+    "phishing",
+    "access",
+    "incident",
+    "fraud"
+   ],
+   "ingest_source": "nitter",
+   "score": 3,
+   "critical": true,
+   "tier": "critical",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "🇰🇷 據稱出售超過 3300 萬筆 Coupang 客戶記錄 網路犯罪論壇上的一名威脅行為者聲稱正在出售據稱與韓國電子商務巨頭 Coupang 有關的資料庫。根據清單： * 據稱包含超過 3300 萬筆記錄 * 資料據稱源自 2025 年 * 據報道暴露字段包括全名、電子郵件地址和電話號碼 * 據稱包括實際地址、城市、地區和郵政編碼 * 據報道購買信息包括訂單日期、訂單和總支出 * 設備 ID 也據稱存在 * 賣家提供外部樣本作為的證據 ⚠️如果屬實，聯絡資訊、實際地址、購買歷史和裝置識別碼的組合可能會被洩露實現高度針對性的網路釣魚、社會工程和詐欺。 🔎 分析師註釋：索賠規模很大，但僅論壇列表並不能證明 Coupang 遭受了新的違規行為。該資料集可能包含先前被洩露、聚合或回收的資訊。 DDW 尚未獨立驗證所聲稱的 3300 萬筆以上記錄、其來源或新鮮度。 #DDW #DarkWeb #SouthKorea #Coupang #DataBreach #Ecommerce #ThreatIntelligence",
+   "countries": [
+    "korea"
+   ]
+  },
   {
    "id": "2090172891174146110",
    "handle": "DarkWebInformer",
@@ -247,6 +616,7 @@
     "access"
    ],
    "ingest_source": "nitter",
+   "text_zh": "🕵️ 新的 OSINT 工具：TrackWanted 將通緝人員、私人飛機和軍用飛機放在一張地圖上 一個名為 TrackWanted 的新開源情報平台已經出現，它將多個公共資料來源組合到一個互動式 3D 地球儀中。 * 該平台目前索引了 35 起公共通緝案件 * 它包括來自公開警察和政府機構資訊的通緝通知 * 通緝犯條目包括估計的地理區域、不確定性可視化和置信度分數 * 該平台還跟踪與億萬富翁、知名人士和國家元首有關的 81 架私人飛機 * 飛機登記與航空登記來源 *用戶還可以搜尋飛機登記並檢查估計的飛機與飛行相關的碳排放 * 該服務是免費的，不需要註冊 ⚠️ 重要提示：TrackWanted 聲明，通緝犯位置是根據公開報告得出的估計值，不應被解釋為實時位置。該平台還將飛機位置描述為基於實際時間表的模擬遙測，而不是確認的即時位置。 ⚠️分析師註釋：有趣的部分不是任何單獨的資料集——大多數基礎資訊已經公開。該值是聚合。將通緝令、航空登記、軍用飛機資訊和地理情報整合到一個介面中可以顯著減少初步開源情報研究所需的時間。在得出結論之前，分析師仍應根據原始權威來源驗證每個結果。來源：https://track-wanted.live #DDW #OSINT #Intelligence #ThreatIntelligence",
    "score": 1,
    "critical": false,
    "tier": "normal",
@@ -263,7 +633,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "🕵️ 新的 OSINT 工具：TrackWanted 將通緝人員、私人飛機和軍用飛機放在一張地圖上 一個名為 TrackWanted 的新開源情報平台已經出現，它將多個公共資料來源組合到一個互動式 3D 地球儀中。 * 該平台目前索引了 35 起公共通緝案件 * 它包括來自公開警察和政府機構資訊的通緝通知 * 通緝犯條目包括估計的地理區域、不確定性可視化和置信度分數 * 該平台還跟踪與億萬富翁、知名人士和國家元首有關的 81 架私人飛機 * 飛機登記與航空登記來源 *用戶還可以搜尋飛機登記並檢查估計的飛機與飛行相關的碳排放 * 該服務是免費的，不需要註冊 ⚠️ 重要提示：TrackWanted 聲明，通緝犯位置是根據公開報告得出的估計值，不應被解釋為實時位置。該平台還將飛機位置描述為基於實際時間表的模擬遙測，而不是確認的即時位置。 ⚠️分析師註釋：有趣的部分不是任何單獨的資料集——大多數基礎資訊已經公開。該值是聚合。將通緝令、航空登記、軍用飛機資訊和地理情報整合到一個介面中可以顯著減少初步開源情報研究所需的時間。在得出結論之前，分析師仍應根據原始權威來源驗證每個結果。來源：https://track-wanted.live #DDW #OSINT #Intelligence #ThreatIntelligence",
    "countries": []
   },
   {
@@ -509,7 +878,8 @@
     ]
    },
    "self_reply": false,
-   "countries": []
+   "countries": [],
+   "text_zh": "🚨 針對高嚴重性 Android ContactsProvider 缺陷的公共 PoC https://github.com/qm4rs/cve-2026-0075 CVE-2026-0075 影響 Android 14、15、16 和 16 QPR2，並且可以允許交互Researcher QM4RS has now released a controlled Android PoC that intentionally requests neither READ_CONTACTS nor WRITE_CONTACTS.此問題涉及 ContactsProvider2 將詳細的 SQLite 錯誤傳回給缺乏聯絡人權限的呼叫者。這些錯誤可能會被濫用為資訊側通道。 Google 的修復會從未經授權的呼叫者中刪除與 JSON 相關的敏感 SQLite 異常詳細資訊。研究人員警告說，PoC 是特定於構建的，並沒有展示跨所有 Android 設備的通用利用路徑。具有 2026 年 6 月 5 日 Android 安全性修補程式等級或更高版本的裝置可以解決該問題。"
   },
   {
    "id": "2090155103693029608",
@@ -1203,6 +1573,7 @@
     "other"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "我們需要讓 1k mastodon 用戶登入",
    "score": 0,
    "critical": true,
    "tier": "critical",
@@ -1215,7 +1586,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "我們需要讓 1k mastodon 用戶登入",
    "countries": []
   },
   {
@@ -1229,6 +1599,7 @@
     "other"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "回覆：https://infosec.exchange/@BleepingComputer/117121120169040130 專注於網路彈性，而不是人工智慧行銷。",
    "score": 1,
    "critical": false,
    "tier": "normal",
@@ -1243,7 +1614,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "回覆：https://infosec.exchange/@BleepingComputer/117121120169040130 專注於網路彈性，而不是人工智慧行銷。",
    "countries": []
   },
   {
@@ -1260,6 +1630,7 @@
     "ai"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "-法國調查俄羅斯虛假資訊行動 -俄羅斯和美國在艾伯塔省資訊行動中攜手合作 -伊朗網路釣魚行動針對以色列記者 -美國對 Mabna 駭客提出更多指控 -Fortinet 收購 VirtueAI -報告關注勒索軟體收入 -KEV 中添加了 4 個錯誤 -AI 代理在 Snowflake 的生產中引入了錯誤 -本週大量惡意軟體報告",
    "score": 6,
    "critical": false,
    "tier": "high",
@@ -1272,7 +1643,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "-法國調查俄羅斯虛假資訊行動 -俄羅斯和美國在艾伯塔省資訊行動中攜手合作 -伊朗網路釣魚行動針對以色列記者 -美國對 Mabna 駭客提出更多指控 -Fortinet 收購 VirtueAI -報告關注勒索軟體收入 -KEV 中添加了 4 個錯誤 -AI 代理在 Snowflake 的生產中引入了錯誤 -本週大量惡意軟體報告",
    "countries": [
     "usa"
    ]
@@ -1292,6 +1662,7 @@
     "supplychain"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "-BlueSky 和 GitHub 遭受伊朗 DDoS 攻擊 -SafePal 和 Bits of Gold 漏洞 -TheHatman 洩露了十幾家公司的員工資料 -Windows 11 放棄了 WMIC -Firefox 154 已退出 -iOS 版 Firefox 獲得廣告攔截器 -SMS 勒索者在馬來西亞被取代 -LockerGoga 開發者在瑞士冒充資料公司附屬計畫 -LockerGoga -5k -LockerGoga.大華攝影機在俄羅斯、烏克蘭遭到駭客攻擊-StopAndProtect 威脅參與者設定檔 -駭客掃描 FUXA SCADA 裝置 -RubyGems 上的 16 個惡意包",
    "score": 6,
    "critical": false,
    "tier": "high",
@@ -1304,7 +1675,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "-BlueSky 和 GitHub 遭受伊朗 DDoS 攻擊 -SafePal 和 Bits of Gold 漏洞 -TheHatman 洩露了十幾家公司的員工資料 -Windows 11 放棄了 WMIC -Firefox 154 已退出 -iOS 版 Firefox 獲得廣告攔截器 -SMS 勒索者在馬來西亞被取代 -LockerGoga 開發者在瑞士冒充資料公司附屬計畫 -LockerGoga -5k -LockerGoga.大華攝影機在俄羅斯、烏克蘭遭到駭客攻擊-StopAndProtect 威脅參與者設定檔 -駭客掃描 FUXA SCADA 裝置 -RubyGems 上的 16 個惡意包",
    "countries": []
   },
   {
@@ -1322,6 +1692,7 @@
     "fraud"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "- 斯洛伐克在交通攝影機中發現俄羅斯後門 - 法國警察利用公共漏洞攻擊 EncroChat - 由於 AI 漏洞大量湧入，微軟推遲了 Exchange 更新 - 勒索軟體附屬公司偽裝成數據恢復公司 - 詐騙者瞄準了英國首相 - 駭客瞄準了烏克蘭的 ARMA 機構 - 柏林政府在駭客攻擊後關閉了 2 個機構 - 貝勒遺傳學行為risky.biz/RBNEWS602/ N：https://news.risky.biz/risky-bulletin-slovakia-finds- Russian-backdoor-in-traffic-speed-cameras/",
    "score": 6,
    "critical": false,
    "tier": "high",
@@ -1337,7 +1708,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "- 斯洛伐克在交通攝影機中發現俄羅斯後門 - 法國警察利用公共漏洞攻擊 EncroChat - 由於 AI 漏洞大量湧入，微軟推遲了 Exchange 更新 - 勒索軟體附屬公司偽裝成數據恢復公司 - 詐騙者瞄準了英國首相 - 駭客瞄準了烏克蘭的 ARMA 機構 - 柏林政府在駭客攻擊後關閉了 2 個機構 - 貝勒遺傳學行為risky.biz/RBNEWS602/ N：https://news.risky.biz/risky-bulletin-slovakia-finds- Russian-backdoor-in-traffic-speed-cameras/",
    "countries": [
     "uk"
    ]
@@ -2601,197 +2971,6 @@
    "countries": []
   },
   {
-   "id": "2089530301168963615",
-   "handle": "DailyDarkWeb",
-   "name": "DailyDarkWeb",
-   "text": "🚨 OpenAI Expands Daybreak and Introduces GPT-5.6-Cyber for Advanced Cyber Defense OpenAI has officially announced a major expansion of its Daybreak cybersecurity initiative alongside GPT-5.6-Cyber, its latest cybersecurity-specific model. * GPT-5.6-Cyber is a purpose-built cybersecurity model based on GPT-5.6 Sol and designed for advanced defensive security work * OpenAI says GPT-5.6-Cyber completed 95% of requests in its internal advanced cybersecurity evaluation, compared with 1.5% for standard GPT-5.6 Sol * Daybreak Blue will provide approved defenders access to GPT-5.6 Sol with safeguards specifically designed for authorized defensive cybersecurity work * Daybreak Red provides vetted security researchers access to purpose-trained cyber models for advanced vulnerability research, exploit validation and security testing * OpenAI says GPT-5.6-Cyber discovered two previously unknown vulnerabilities in Google's V8 JavaScript engine that could be chained to corrupt memory and escape the V8 heap sandbox * Google fixed one of the findings as CVE-2026-15903 * OpenAI also reports identifying more than 400 potential privilege-escalation vulnerabilities in a widely used operating-system kernel * Under OpenAI's Preparedness Framework, GPT-5.6-Cyber has been classified as having High cybersecurity capability while remaining below the company's Critical capability threshold * OpenAI warns that threat actors will increasingly use AI to conduct cyberattacks at unprecedented speed and scale, potentially including fully autonomous operations ⚠️ Analyst Note: The significance here extends beyond another cybersecurity-focused AI model. OpenAI is explicitly preparing for a security environment where advanced offensive and defensive cyber capabilities become increasingly automated. The emergence of models capable of independently discovering previously unknown vulnerabilities suggests the vulnerability-research cycle itself may be entering a new phase — potentially compressing the time between vulnerability discovery, exploitation and remediation. Source: OpenAI https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/ #DDW #OpenAI #CyberSecurity #AI",
-   "url": "https://x.com/DailyDarkWeb/status/2089530301168963615",
-   "created_at": "2026-08-18T01:50:20Z",
-   "tags": [
-    "vuln",
-    "access",
-    "incident",
-    "ai"
-   ],
-   "ingest_source": "nitter",
-   "score": 6,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [
-     "CVE-2026-15903"
-    ],
-    "onions": [],
-    "domains": [
-     "openai.com"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/"
-    ]
-   },
-   "self_reply": false,
-   "text_zh": "🚨 OpenAI 擴展 Daybreak 並推出用於高級網路防禦的 GPT-5.6-Cyber​​ OpenAI 正式宣布對其 Daybreak 網路安全計劃及其最新的網路安全專用模型 GPT-5.6-Cyber​​ 進行重大擴展。 * GPT-5.6-Cyber 是基於 GPT-5.6 Sol 的專用網路安全模型，專為高級防禦性安全工作而設計 * OpenAI 表示，GPT-5.6-Cyber 在其內部高級網路安全評估中完成了 95% 的請求，而標準 GPT-5.6 Sol 為 1.5% * 1.5%的權限，並提供專為授權防禦性網路安全工作設計的保障措施 * Daybreak Red 提供經過審查的安全研究人員可以訪問經過專門訓練的網絡模型，以進行高級漏洞研究、漏洞利用驗證和安全測試 * OpenAI 表示，GPT-5.6-Cyber 在 Google 的 V8 JavaScript 引擎中發現了兩個以前未知的漏洞，這些漏洞可能會在 Google 的 V8 CVE-2026-15903 * OpenAI 也報告在廣泛使用的作業系統核心中發現了 400 多個潛在的權限升級漏洞 * 在 OpenAI 的報告下準備框架，GPT-5.6-Cyber 被歸類為具有高網路安全能力，但仍低於公司的關鍵能力閾值 * OpenAI 越來越稱，使用自主行為者將可能以前所未有的主動操作規模和自主操作率分析師註：此處的重要性超越了另一個以網路安全為重點的 AI 模型。 OpenAI 明確地正在為先進的進攻和防禦網路能力變得越來越自動化的安全環境做準備。能夠獨立發現以前未知漏洞的模型的出現表明漏洞研究週期本身可能正在進入一個新階段——可能會壓縮漏洞發現、利用和修復之間的時間。資料來源：OpenAI https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/ #DDW #OpenAI #Cyber​​Security #AI",
-   "countries": []
-  },
-  {
-   "id": "2089529163866640771",
-   "handle": "DailyDarkWeb",
-   "name": "DailyDarkWeb",
-   "text": "🚨 ExfilSquad Data Extortion Campaign Exposes 27M+ Microsoft Dynamics 365 Records Fortra Intelligence and Research Experts (FIRE) has published new analysis of ExfilSquad, an emerging data-extortion group that claims to have stolen information from multiple organizations using Microsoft Dynamics 365. * ExfilSquad first appeared on July 26, 2026, initially claiming 15 victims * Fortra obtained and analyzed data samples subsequently released by the group and says the evidence supports ExfilSquad's claim that it gained access to sensitive data * On August 7, ExfilSquad published data associated with 13 victims through torrents * Fortra says the released material totals approximately 382.64 GB and contains more than 27 million records * The leaked information appears strongly associated with Microsoft Dynamics 365 CRM and ERP environments and is consistent with Microsoft Dataverse exports * Fortra found NO evidence of ransomware encryption, lateral movement, traditional network compromise or exploitation of a vulnerability in Dynamics 365 * The leading theory is instead misconfigured Microsoft Power Pages portals that permitted anonymous public read access to Dataverse information * Fortra identified more than 10,000 potentially publicly accessible Power Pages instances during its research * Organizations named in the published dataset include Microsoft, Allstate, Frontier Airlines, the City of Atlanta, the City of Houston, DC Public Schools, the UK Department for Education and others * Fortra stresses that its investigation is based on open and dark-web evidence and that researchers did not collaborate directly with the organizations named by ExfilSquad ⚠️ Analyst Note: This distinction is critical. Current evidence does not indicate that attackers compromised Microsoft Dynamics 365 itself or exploited a D365 zero-day. Instead, the evidence points toward exposed SaaS data resulting from potentially misconfigured Power Pages permissions. This is another example of how cloud configuration weaknesses can create breach-scale exposure without attackers ever needing to compromise the underlying cloud platform. Source: Fortra Intelligence and Research Experts (FIRE) August 13, 2026 https://www.fortra.com/blog/exfilsquad-data-extortion-group-ransoming-microsoft-d365-data #DDW #DataBreach #Microsoft365 #ThreatIntelligence",
-   "url": "https://x.com/DailyDarkWeb/status/2089529163866640771",
-   "created_at": "2026-08-18T01:45:48Z",
-   "tags": [
-    "ransomware",
-    "breach",
-    "vuln",
-    "access",
-    "incident"
-   ],
-   "ingest_source": "nitter",
-   "score": 6,
-   "critical": true,
-   "tier": "critical",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "www.fortra.com"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "https://www.fortra.com/blog/exfilsquad-data-extortion-group-ransoming-microsoft-d365-data"
-    ]
-   },
-   "self_reply": false,
-   "text_zh": "🚨 ExfilSquad 資料勒索活動揭露了超過 2700 萬個 Microsoft Dynamics 365 記錄 Fortra 情報和研究專家 (FIRE) 發布了對 ExfilSquad 的新分析，ExfilSquad 是一個新興的資料勒索組織，聲稱使用 Microsoft Dynamics 365 從多個組織竊取資訊。 * ExfilSquad 首次出現於 2026 年 7 月 26 日，最初聲稱有 15 名受害者 * Fortra 獲取並分析了隨後發布的數據樣本該組織表示，證據支持 ExfilSquad 聲稱其獲得了敏感數據的訪問權限 * 8 月 7 日，ExfilSquad 通過 torrent 發布了與 13 For 相關者相關的材料 * 8 月 26432 的材料，總計超過 GB 3862 發布數據2700 萬筆記錄 * 洩漏的資訊似乎與 Microsoft Dynamics 365 CRM 和 ERP 環境密切相關，並且與 Microsoft Dataverse 匯出一致 * Fortra 並未發現勒索軟體加密、橫向移動、傳統的證據網路入侵或利用 Dynamics 365 中的漏洞Pages 實例 * 已發布資料集中指定的組織包括 Microsoft、Allstate、Frontier Airlines、亞特蘭大市、休士頓市、DC 公立學校、英國教育部等 * Fortra 強調其調查基於開放和暗網證據研究人員並沒有直接與 ExfilSquad 點名的組織合作。 分析師註：這種區別至關重要。目前的證據並未顯示攻擊者破壞了 Microsoft Dynamics 365 本身或利用了 D365 零日漏洞。相反，證據表明 SaaS 資料可能會因 Power Pages 權限配置錯誤而導致暴露。這是雲端配置弱點如何造成大規模洩漏的另一個例子，而攻擊者無需破壞底層雲端平台。資料來源：Fortra 情報與研究專家 (FIRE) 2026 年 8 月 13 日 https://www.fortra.com/blog/exfilsquad-data-extortion-group-ransoming-microsoft-d365-data #DDW #DataBreach #Microsoft365 #ThreatIntelligence",
-   "countries": [
-    "uk"
-   ]
-  },
-  {
-   "id": "2089528672134795286",
-   "handle": "DailyDarkWeb",
-   "name": "DailyDarkWeb",
-   "text": "Plot twist: For years we worried AI would take human jobs. Meanwhile, this guy took AI’s job first. 😂 Human-in-the-loop taken a little too literally. #AI #TechHumor #ArtificialIntelligence #DDW",
-   "url": "https://x.com/DailyDarkWeb/status/2089528672134795286",
-   "created_at": "2026-08-18T01:43:51Z",
-   "tags": [
-    "other"
-   ],
-   "ingest_source": "nitter",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "text_zh": "情節轉折：多年來我們一直擔心人工智慧會搶走人類的工作。同時，這個傢伙搶先搶走了人工智慧的工作。 😂 人機互動有點太字面意思了。 #AI #TechHumor #ArtificialIntelligence #DDW",
-   "countries": []
-  },
-  {
-   "id": "2089527963381338122",
-   "handle": "DailyDarkWeb",
-   "name": "DailyDarkWeb",
-   "text": "🌐 3 Million eCommerce Store Records Reposted on Underground Forum An underground forum user has reposted a dataset advertised as containing information on approximately 3 million eCommerce stores. According to the forum listing: * Dataset is advertised as approximately 4 GB in CSV format * Compressed archive is reportedly around 740 MB * Records appear to contain store domains, company information and geographic data * Fields include estimated monthly sales, average product prices and product information * Technology-stack and installed-app information is included * Social-media accounts, URLs and follower statistics are present * Contact and employee-related fields appear in the dataset * Sample records shown include major online retailers such as SHEIN and GoodRx ⚠️ Importantly, the listing is explicitly marked as a \"Re-post,\" and the visible fields strongly resemble large-scale eCommerce intelligence/web-crawling data rather than evidence of a compromise affecting 3 million stores. 🔎 Analyst Note: DDW would NOT classify this as a newly confirmed data breach based on the available evidence. The dataset appears to aggregate publicly obtainable and commercially derived information about eCommerce websites. Its original source, collection methodology, age and accuracy have not been independently verified. #DDW #DarkWeb #eCommerce #DataLeak #OSINT #ThreatIntelligence #CyberSecurity",
-   "url": "https://x.com/DailyDarkWeb/status/2089527963381338122",
-   "created_at": "2026-08-18T01:41:02Z",
-   "tags": [
-    "breach",
-    "market",
-    "darkweb",
-    "access",
-    "incident"
-   ],
-   "ingest_source": "nitter",
-   "score": 6,
-   "critical": true,
-   "tier": "critical",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "text_zh": "🌐 地下論壇上轉發了 300 萬筆電子商務商店記錄 一位地下論壇用戶轉發了一個資料集，廣告中包含大約 300 萬個電子商務商店的資訊。根據論壇清單： * 資料集以 CSV 格式宣傳為約 4 GB * 據報道，壓縮存檔約為 740 MB * 記錄似乎包含商店域、公司資訊和地理資料 * 欄位包括估計每月銷售額、平均產品價格和產品資訊 * 包括技術堆疊和安裝的應用程式資訊 * 存在社交資料列、URL 和資料追蹤者⚠️ 重要的是，該列表被明確標記為“重新發布”，並且可見字段非常類似於大規模電子商務情報/網絡爬行數據，而不是影響 300 萬家商店的妥協證據。 🔎 分析師註釋：DDW 不會根據現有證據將其歸類為新確認的資料外洩事件。該資料集似乎匯總了有關電子商務網站的公開可獲得的和商業衍生的資訊。其原始來源、收集方法、年代和準確性尚未獨立驗證。 #DDW #DarkWeb #eCommerce #DataLeak #OSINT #ThreatIntelligence #Cyber​​Security",
-   "countries": []
-  },
-  {
-   "id": "2089507643945546071",
-   "handle": "DailyDarkWeb",
-   "name": "DailyDarkWeb",
-   "text": "🇷🇸 Serbia: http://MobilLand.rs Customer Database Allegedly Leaked A threat actor has published what they claim is a customer database associated with http://MobilLand.rs, a Serbian online retailer specializing in smartphones, mobile devices and consumer electronics. According to the underground forum post: * Approximately 7,500 records are allegedly included * Full names * Phone numbers * Email addresses * Street addresses * Cities * The alleged database is being distributed for free rather than offered for sale ⚠️ If authentic, the combination of names, contact information and physical addresses could facilitate targeted phishing, smishing, impersonation and other social-engineering attacks against affected customers. 🔎 Analyst Note: This is currently an unverified threat-actor claim observed on an underground forum. DDW has not independently confirmed that the records originated from http://MobilLand.rs, whether they resulted from a recent breach, or whether the claimed 7,500 records are unique and authentic. #DDW #DarkWeb #Serbia #DataLeak #DataBreach #CyberSecurity #ThreatIntelligence #OSINT",
-   "url": "https://x.com/DailyDarkWeb/status/2089507643945546071",
-   "created_at": "2026-08-18T00:20:18Z",
-   "tags": [
-    "breach",
-    "market",
-    "darkweb",
-    "phishing"
-   ],
-   "ingest_source": "nitter",
-   "score": 3,
-   "critical": true,
-   "tier": "critical",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "mobilland.rs"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "http://MobilLand.rs"
-    ]
-   },
-   "self_reply": false,
-   "text_zh": "🇷🇸 塞爾維亞：http://MobilLand.rs 客戶資料庫據稱遭洩露 威脅行為者發布了他們聲稱與 http://MobilLand.rs 相關的客戶資料庫，這是一家專門從事智慧型手機、行動裝置和消費性電子產品的塞爾維亞線上零售商。根據地下論壇帖子： * 據稱包含大約 7,500 條記錄 * 全名 * 電話號碼 * 電子郵件地址 * 街道地址 * 城市 * 所謂的數據庫是免費分發而不是出售 ⚠️ 如果屬實，姓名、聯絡資訊和實際地址的組合可能會促進針對受影響客戶的有針對性的網絡釣魚、詐騙、冒充和其他社交攻擊。 🔎 分析師註釋：這是目前在地下論壇上觀察到的未經驗證的威脅行為者的說法。 DDW 尚未獨立確認這些記錄是否源自 http://MobilLand.rs，是否源自於最近的違規行為，或所聲稱的 7,500 筆記錄是否唯一且真實。 #DDW #DarkWeb #Serbia #DataLeak #DataBreach #Cyber​​Security #ThreatIntelligence #OSINT",
-   "countries": []
-  },
-  {
-   "id": "2089506321573814479",
-   "handle": "DailyDarkWeb",
-   "name": "DailyDarkWeb",
-   "text": "🇫🇷🚨 France: 346M Records Allegedly Stolen from National Education Systems A threat actor claims to have breached systems associated with France’s Ministry of National Education and is offering a partial database for sale. According to the underground forum post: * 346,178,591 raw lines allegedly obtained across multiple datasets * Actor says the figure is NOT deduplicated and should not be interpreted as 346M affected individuals * Approximately 4.35M unique employee/teacher IDs are claimed within I-Prof-related data, reportedly including current and historical personnel records * Approximately 1.22M unique students are claimed * Data allegedly includes school-system exports and national-level SCONET 2025/2026 information * Staff-related datasets reportedly contain personnel, session, training and availability information * Two alleged LDAP dumps associated with Créteil and Versailles reportedly contain network accounts, hashed passwords and staff records * Additional datasets allegedly involve monitoring of students experiencing academic difficulties * The actor dates the alleged breach to July 15, 2026 ⚠️ If authentic, the inclusion of education records alongside employee directory and authentication-related data could create significant phishing, credential-attack and identity-fraud risks. 🔎 Analyst Note: The 346M figure represents the threat actor’s claimed number of raw database lines, NOT 346 million unique people. DDW has not independently verified the breach, dataset authenticity, claimed unique-record counts, or the actor’s description of how the data was obtained. #DDW #DarkWeb #France #Education #DataBreach #CyberSecurity #ThreatIntelligence #OSINT",
-   "url": "https://x.com/DailyDarkWeb/status/2089506321573814479",
-   "created_at": "2026-08-18T00:15:02Z",
-   "tags": [
-    "breach",
-    "market",
-    "darkweb",
-    "phishing",
-    "credential",
-    "fraud"
-   ],
-   "ingest_source": "nitter",
-   "score": 3,
-   "critical": true,
-   "tier": "critical",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "text_zh": "🇫🇷🚨 法國：據稱國民教育系統 3.46 億筆記錄被盜威脅行為者聲稱已破壞了與法國國民教育部相關的系統，並正在出售部分資料庫。根據地下論壇帖子： * 據稱從多個數據集獲得了 346,178,591 條原始行 * 演員表示該數字未進行重複數據刪除，不應被解釋為 3.46 億受影響的個人 * 在 I-Prof 相關數據中聲稱有大約 435 萬個唯一的員工/教師 ID，據報道包括當前和歷史記錄 2 國家記錄SCONET 2025/2026 資訊 * 據報道，與員工相關的資料集包含人員、課程、培訓和可用性資訊 * 據報道，與克雷泰伊和凡爾賽相關的兩個所謂的 LDAP 轉儲包含網路帳戶、散列密碼和員工記錄 * 據稱其他資料集涉及對遇到學業困難的學生的監控如果屬實，將教育記錄與員工目錄和身分驗證相關資料一起包含在內可能會造成嚴重的網路釣魚，憑證攻擊和身分詐欺風險。 🔎 分析師註：3.46 億數字代表威脅行為者聲稱的原始資料庫行數，而不是 3.46 億唯一人口。 DDW 尚未獨立驗證違規行為、資料集真實性、聲稱的唯一記錄計數或參與者對如何取得資料的描述。 #DDW #DarkWeb #France #Education #DataBreach #Cyber​​Security #ThreatIntelligence #OSINT",
-   "countries": []
-  },
-  {
    "id": "2089502554354749465",
    "handle": "DarkWebInformer",
    "name": "DarkWebInformer",
@@ -2816,42 +2995,6 @@
    "self_reply": false,
    "text_zh": "️🇩🇪 xpl0itrs 宣布寶馬集團售價 12000 美元",
    "countries": []
-  },
-  {
-   "id": "2089497914070429931",
-   "handle": "DailyDarkWeb",
-   "name": "DailyDarkWeb",
-   "text": "🇯🇵 Japan: http://SPSSOrder.com Sales Database Offered for Sale A threat actor is offering what they claim to be sales/order data associated with http://SPSSOrder.com, with the original records reportedly in Japanese. According to the underground forum listing: * Dataset is reportedly provided in CSV format * Sales/order records allegedly span November 29, 2023 through August 3, 2026 * Exposed fields appear to include customer email addresses and phone numbers * Postal codes and physical addresses are reportedly included * Order numbers, product information and shipping details are present * Payment-related fields reportedly include payment method, status and amount * Additional fields include delivery dates, tracking numbers, coupons, membership IDs and customer messages ⚠️ The combination of contact, address, purchasing and transaction-related information could increase the risk of highly targeted phishing, impersonation and fraud if the dataset is authentic. 🔎 Analyst Note: This is currently a threat-actor claim observed on an underground forum. The screenshot shows purported database column names, but DDW has not independently verified the origin, authenticity, number of affected records, or whether the data resulted from a breach of http://SPSSOrder.com itself. #DDW #DarkWeb #Japan #DataBreach #DataLeak #CyberSecurity #ThreatIntelligence #OSINT",
-   "url": "https://x.com/DailyDarkWeb/status/2089497914070429931",
-   "created_at": "2026-08-17T23:41:38Z",
-   "tags": [
-    "breach",
-    "market",
-    "darkweb",
-    "phishing",
-    "fraud"
-   ],
-   "ingest_source": "nitter",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "spssorder.com"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "http://SPSSOrder.com"
-    ]
-   },
-   "self_reply": false,
-   "text_zh": "🇯🇵 日本：出售 http://SPSSOrder.com 销售数据库 威胁行为者正在提供他们声称与 http://SPSSOrder.com 相关的销售/订单数据，据报道原始记录是日语的。根据地下论坛列表： * 据报道以 CSV 格式提供数据集 * 据称销售/订单记录跨度为 2023 年 11 月 29 日至 2026 年 8 月 3 日 * 公开字段似乎包括客户电子邮件地址和电话号码 * 据报道包括邮政编码和实际地址 * 存在订单号、产品信息和运输详细信息 * 提供与付款相关的字段包括付款方式、状态和金额 * 其他字段包括交货日期、跟踪号码、优惠券、会员 ID 和客户消息 ⚠️ 组合如果数据集是真实的，那么联系方式、地址、购买和交易相关信息的泄露可能会增加高度针对性的网络钓鱼、冒充和欺诈的风险。 🔎 分析師註釋：這是目前在地下論壇上觀察到的威脅行為者的聲明。屏幕截图显示了所谓的数据库列名称，但 DDW 尚未独立验证来源、真实性、受影响记录的数量，或者数据是否是由于 http://SPSSOrder.com 本身遭到破坏而产生的。 #DDW #DarkWeb #Japan #DataBreach #DataLeak #Cyber​​Security #ThreatIntelligence #OSINT",
-   "countries": [
-    "japan"
-   ]
   },
   {
    "id": "2089495866948071897",
@@ -2880,32 +3023,6 @@
    },
    "self_reply": false,
    "text_zh": "🚨 Placebo：一個非常強調言論自由的網路聊天社群。暗網：http://placebordtyjrxo3mmlfg5i4mwsotzguplvblb6b775gs2x7lnftfrid[.]onion 可怕公告：https://dreadytofatroptsdj6io7l3xptdanoyno2yv7jicoxknyazubrad[61/postf",
-   "countries": []
-  },
-  {
-   "id": "2089472877175210223",
-   "handle": "DailyDarkWeb",
-   "name": "DailyDarkWeb",
-   "text": "Asked USB co-inventor Ajay Bhatt how to plug in a USB on the first try. His solution: Use USB-C. 💀 Turns out, making standard USB flippable back in 1992 was just too expensive to adopt. Fair point! #USB #TechHumor #Design #USBTypeC",
-   "url": "https://x.com/DailyDarkWeb/status/2089472877175210223",
-   "created_at": "2026-08-17T22:02:09Z",
-   "tags": [
-    "other"
-   ],
-   "ingest_source": "nitter",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "text_zh": "詢問 USB 聯合發明人 Ajay Bhatt 如何在第一次嘗試時插入 USB。 His solution: Use USB-C. 💀 事實證明，在 1992 年制定標準 USB 可翻轉的成本太高，無法採用。 Fair point! #USB #TechHumor #Design #USBTypeC",
    "countries": []
   },
   {
@@ -3110,95 +3227,6 @@
     ]
    },
    "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "2089427891545055529",
-   "handle": "DailyDarkWeb",
-   "name": "DailyDarkWeb",
-   "text": "🇧🇴 Bolivian Database and Infrastructure Data Allegedly Leaked A threat actor on an underground forum has published a listing titled “Bolivian database, config, infrastructure,” claiming to have released data associated with an unidentified Bolivian target. * Listing explicitly references Bolivia * Actor claims the material includes database, configuration and infrastructure information * A file-sharing link is provided for the allegedly compromised material * No specific victim organization is identified in the visible portion of the post * No record count or data volume is disclosed * Threat actor account was created in August 2026 * Account currently shows 7 posts, 7 threads and a reputation score of 1 Analyst Note: The available evidence is insufficient to attribute this claim to a particular Bolivian organization or government entity. The nature, provenance and authenticity of the allegedly leaked files remain unverified. Until the contents can be independently validated, this should be treated strictly as a threat-actor claim. #DDW #DarkWeb #Bolivia #DataLeak #CyberThreatIntelligence",
-   "url": "https://x.com/DailyDarkWeb/status/2089427891545055529",
-   "created_at": "2026-08-17T19:03:23Z",
-   "tags": [
-    "breach",
-    "market",
-    "darkweb",
-    "incident"
-   ],
-   "ingest_source": "nitter",
-   "score": 6,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "text_zh": "🇧🇴 玻利維亞資料庫和基礎設施資料涉嫌洩露 地下論壇上的一名威脅行為者發布了一份名為「玻利維亞資料庫、配置、基礎設施」的列表，聲稱已發布與身份不明的玻利維亞目標相關的資料。 * 清單明確引用玻利維亞 * 攻擊者聲稱該材料包括資料庫、配置和基礎設施資訊 * 為據稱遭到破壞的材料提供了文件共享連結 * 在帖子的可見部分中沒有識別出具體的受害者組織 * 沒有披露記錄數或數據量 * 威脅攻擊者帳戶於 2026 年 8 月創建 * 帳戶當前顯示 7 個帖子、7 個線程，信譽為 1分析師註：現有證據不足以將此聲明歸因於特定的玻利維亞組織或政府實體。據稱洩漏的文件的性質、來源和真實性尚未得到證實。在內容能夠獨立驗證之前，這應嚴格視為威脅行為者的聲明。 #DDW #DarkWeb #Bolivia #DataLeak #Cyber​​ThreatIntelligence",
-   "countries": []
-  },
-  {
-   "id": "2089426289484837350",
-   "handle": "DailyDarkWeb",
-   "name": "DailyDarkWeb",
-   "text": "🇧🇪 EVA Charleroi Customer Database Allegedly Leaked A threat actor on an underground forum has published what they claim is a database associated with EVA (Esports Virtual Arenas) users in Charleroi, Belgium. * Listing is labeled “Eva Charleroi DATABASE-2K” * Actor claims the dataset specifically contains users from the Charleroi location * The post lists the alleged breach date as August 16, 2026 * The actor references an earlier dataset allegedly covering EVA users across the country * Visible text indicates approximately 2,558 lines in the Charleroi dataset * The database is being offered for download through the forum * Seller account joined in July 2026 and currently has zero reputation Analyst Note: Despite the forum title using “[FR],” Charleroi is in Belgium, so this incident should be attributed to Belgium rather than France. The alleged breach and dataset have not been independently verified, and the post alone does not establish how the information was obtained or whether EVA's internal systems were directly compromised. #DDW #DarkWeb #Belgium #Charleroi #EVA #DataLeak #CyberThreatIntelligence",
-   "url": "https://x.com/DailyDarkWeb/status/2089426289484837350",
-   "created_at": "2026-08-17T18:57:01Z",
-   "tags": [
-    "breach",
-    "market",
-    "darkweb",
-    "incident"
-   ],
-   "ingest_source": "nitter",
-   "score": 3,
-   "critical": true,
-   "tier": "critical",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "text_zh": "🇧🇪 EVA 沙勒羅瓦客戶資料庫據稱遭洩露 地下論壇上的一名威脅行為者發布了他們聲稱與比利時沙勒羅瓦 EVA（電競虛擬競技場）用戶相關的資料庫。 * 清單標記為「Eva Charleroi DATABASE-2K」 * 攻擊者聲稱該資料集專門包含來自沙勒羅瓦位置的用戶 * 該貼文列出了所謂的違規日期為 2026 年 8 月 16 日 * 攻擊者引用了據稱覆蓋全國 EVA 使用者的早期資料集 * 可見文字指示沙勒羅瓦資料庫年 7 月加入，目前信譽為零 分析師註釋：儘管論壇標題使用“[FR]”，但沙勒羅瓦位於比利時，因此該事件應歸咎於比利時而不是法國。所指控的違規行為和數據集尚未得到獨立驗證，並且該帖子本身並沒有確定資訊是如何獲得的，也沒有說明 EVA 的內部系統是否受到直接損害。 #DDW #DarkWeb #比利時 #沙勒羅瓦 #EVA #DataLeak #Cyber​​ThreatIntelligence",
-   "countries": []
-  },
-  {
-   "id": "2089411082972450937",
-   "handle": "DailyDarkWeb",
-   "name": "DailyDarkWeb",
-   "text": "🚨 GitHub Experiencing Major Global Service Disruption GitHub is experiencing a major service outage affecting developers and organizations across multiple parts of its platform. * GitHub reports approximately 20% error rates affecting web experiences and API traffic * Archive downloads and raw repository content are experiencing error rates of approximately 50% * Affected GitHub services include API Requests, Actions, Issues, Pull Requests and Webhooks * GitHub Copilot is also experiencing disruption * Authentication-related services including SAML, OIDC, SCIM and Team Sync have reportedly been affected * Git operations remain available, meaning this is a major platform degradation rather than a complete shutdown of GitHub * GitHub says its engineering teams are investigating the performance problems * No final root cause has been publicly established at this stage ⚠️ Analyst Note: GitHub has become critical infrastructure for modern software development. An outage affecting repositories, APIs, CI/CD workflows, webhooks and AI development tooling simultaneously can propagate well beyond GitHub itself, potentially disrupting software builds, deployments and automated development pipelines across thousands of organizations. Source: GitHub Status August 17, 2026 https://www.githubstatus.com/ #DDW #GitHub #Outage #CyberSecurity",
-   "url": "https://x.com/DailyDarkWeb/status/2089411082972450937",
-   "created_at": "2026-08-17T17:56:36Z",
-   "tags": [
-    "access",
-    "incident"
-   ],
-   "ingest_source": "nitter",
-   "score": 1,
-   "critical": false,
-   "tier": "normal",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "www.githubstatus.com"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "https://www.githubstatus.com/"
-    ]
-   },
-   "self_reply": false,
-   "text_zh": "🚨 GitHub 遭遇重大全球服務中斷 GitHub 正在經歷重大服務中斷，影響了其平台多個部分的開發人員和組織。 * GitHub 報告約 20% 的錯誤率影響 Web 體驗和 API 流量 * 存檔下載和原始存儲庫內容的錯誤率約為 50% * 受影響的 GitHub 服務包括 API 請求、操作、問題、拉取請求和 Webhooks * GitHub Copilot 也遇到中斷 * 據報道，包括 SAMLs、SCIM 在內的身份驗證服務操作仍然可用，這意味著這是主要的平台降級，而不是 GitHub 的完全關閉 * GitHub 表示其工程團隊正在調查性能問題 * 現階段尚未公開確定最終根本原因 ⚠️ 分析師註釋：GitHub 已成為現代軟體開發的關鍵基礎設施。同時影響儲存庫、API、CI/CD 工作流程、Webhook 和 AI 開發工具的中斷可能會遠遠超出 GitHub 本身，可能會擾亂數千個組織的軟體建置、部署和自動化開發管道。資料來源：GitHub Status 2026 年 8 月 17 日 https://www.githubstatus.com/ #DDW #GitHub #Outage #Cyber​​Security",
    "countries": []
   },
   {
