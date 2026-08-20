@@ -1,11 +1,11 @@
 {
  "schema_version": 2,
  "rules_version": "2026-08-11.1",
- "generated_at": "2026-08-20T05:02:28Z",
+ "generated_at": "2026-08-20T20:52:45Z",
  "source": "nitter",
- "new_count": 17,
+ "new_count": 16,
  "account_status": {
-  "DailyDarkWeb": "ok",
+  "DailyDarkWeb": "error",
   "DarkWebInformer": "error",
   "ransomwatcher": "error",
   "campuscodi": "ok_mastodon",
@@ -19,20 +19,21 @@
   "TeamT5_Official": "error"
  },
  "account_failures": {
-  "DailyDarkWeb": 0,
-  "DarkWebInformer": 1,
-  "ransomwatcher": 1,
+  "DailyDarkWeb": 1,
+  "DarkWebInformer": 2,
+  "ransomwatcher": 2,
   "campuscodi": 0,
   "GossiTheDog": 0,
-  "GroupIB_TI": 2,
-  "CTI_Alerts": 2,
-  "vxunderground": 1,
-  "Gi7w0rm": 2,
-  "MonThreat": 1,
-  "twcertcc": 2,
-  "TeamT5_Official": 1
+  "GroupIB_TI": 3,
+  "CTI_Alerts": 3,
+  "vxunderground": 2,
+  "Gi7w0rm": 3,
+  "MonThreat": 2,
+  "twcertcc": 3,
+  "TeamT5_Official": 2
  },
  "account_failing_since": {
+  "DailyDarkWeb": "2026-08-20T20:52:45Z",
   "DarkWebInformer": "2026-08-20T05:02:28Z",
   "ransomwatcher": "2026-08-20T05:02:28Z",
   "GroupIB_TI": "2026-08-19T20:52:09Z",
@@ -58,6 +59,281 @@
   "TeamT5_Official": "zhtw"
  },
  "posts": [
+  {
+   "id": "md-117129213344668390",
+   "handle": "GossiTheDog",
+   "name": "GossiTheDog",
+   "text": "The so what of this is - expect a whole bunch of downstream incidents. Big orgs who haven’t even rotated AWS secret keys. Shit happens and happening.",
+   "url": "https://cyberplace.social/@GossiTheDog/117129213344668390",
+   "created_at": "2026-08-20T18:19:19Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "mastodon",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "那麼這又是什麼呢——預計會發生一大堆下游事件。甚至沒有輪換 AWS 金鑰的大型組織。糟糕的事情不斷發生。",
+   "countries": []
+  },
+  {
+   "id": "md-117129172148584632",
+   "handle": "GossiTheDog",
+   "name": "GossiTheDog",
+   "text": "Prior thread for the TeamPCP LiteLLM dump, which impacted over 2000 companies including some of the world’s biggest. For transparency I’ve reported to a few companies they hadn’t rotated their creds via responsible disclosure - and they’ve all now discovered incidents via their logs. https:// cyberplace.social/@GossiTheDog /117082931383028334",
+   "url": "https://cyberplace.social/@GossiTheDog/117129172148584632",
+   "created_at": "2026-08-20T18:08:50Z",
+   "tags": [
+    "breach"
+   ],
+   "ingest_source": "mastodon",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "TeamPCP LiteLLM 轉儲的先前線程，影響了 2000 多家公司，其中包括一些全球最大的公司。為了透明起見，我向幾家公司報告了他們沒有透過負責任的披露來輪換他們的信譽——而且他們現在都透過日誌發現了事件。 https://cyberplace.social/@GossiTheDog /117082931383028334",
+   "countries": []
+  },
+  {
+   "id": "md-117129154873648408",
+   "handle": "GossiTheDog",
+   "name": "GossiTheDog",
+   "text": "TeamPCP lists what appears to be Alation on their portal, saying they’ve stole 73gb of data.",
+   "url": "https://cyberplace.social/@GossiTheDog/117129154873648408",
+   "created_at": "2026-08-20T18:04:27Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "mastodon",
+   "score": 0,
+   "critical": true,
+   "tier": "critical",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "TeamPCP 在其入口網站上列出了疑似 Alation 的內容，表示他們竊取了 73GB 資料。",
+   "countries": []
+  },
+  {
+   "id": "md-117129052975570520",
+   "handle": "GossiTheDog",
+   "name": "GossiTheDog",
+   "text": "Alation appeared extensively in the public TeamPCP dump, including AWS secrets.",
+   "url": "https://cyberplace.social/@GossiTheDog/117129052975570520",
+   "created_at": "2026-08-20T17:38:32Z",
+   "tags": [
+    "breach"
+   ],
+   "ingest_source": "mastodon",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "Alation 廣泛出現在公用 TeamPCP 轉儲中，包括 AWS 機密。",
+   "countries": []
+  },
+  {
+   "id": "md-117129042817073832",
+   "handle": "GossiTheDog",
+   "name": "GossiTheDog",
+   "text": "Two days ago there was an outage of Alation Cloud Service listed on their status page. https:// status.alationcloud.com/incide nts/0dgdkphyd3cm",
+   "url": "https://cyberplace.social/@GossiTheDog/117129042817073832",
+   "created_at": "2026-08-20T17:35:57Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "mastodon",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "status.alationcloud.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "兩天前，Alation 雲端服務的狀態頁面列出了一次中斷。 https://status.alationcloud.com/incide nts/0dgdkphyd3cm",
+   "countries": []
+  },
+  {
+   "id": "md-117129033187452763",
+   "handle": "GossiTheDog",
+   "name": "GossiTheDog",
+   "text": "Alation (AI data warehousing company) has a cybersecurity incident running. https:// techcrunch.com/2026/08/20/ai-d ata-giant-alation-confirms-cyberattack/",
+   "url": "https://cyberplace.social/@GossiTheDog/117129033187452763",
+   "created_at": "2026-08-20T17:33:30Z",
+   "tags": [
+    "incident"
+   ],
+   "ingest_source": "mastodon",
+   "score": 1,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "techcrunch.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "Alation（人工智慧資料倉儲公司）發生網路安全事件。 https://techcrunch.com/2026/08/20/ai-d ata-giant-alation-confirms-cyberattack/",
+   "countries": []
+  },
+  {
+   "id": "md-117128483839144888",
+   "handle": "campuscodi",
+   "name": "campuscodi",
+   "text": "Hackers are selling a phishing toolkit that can automatically enroll a hidden passkey on phished accounts Only $10k 😂 https:// abnormal.ai/blog/iauthflow-v2- phishing-google-passkeys",
+   "url": "https://mastodon.social/@campuscodi/117128483839144888",
+   "created_at": "2026-08-20T15:13:48Z",
+   "tags": [
+    "phishing"
+   ],
+   "ingest_source": "mastodon",
+   "score": 1,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "abnormal.ai"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "駭客正在銷售一種網路釣魚工具包，可以自動在網路釣魚帳戶上註冊隱藏的金鑰 只需 1 萬美元 😂 https://abnormal.ai/blog/iauthflow-v2- phishing-google-passkeys",
+   "countries": []
+  },
+  {
+   "id": "md-117128474535423979",
+   "handle": "campuscodi",
+   "name": "campuscodi",
+   "text": "No wonder the US had to approve private contractor hacking ops... their cyber fell off a cliff... the charts don't lie https:// ncsi.ega.ee/ncsi-index/?order= rank&type=c",
+   "url": "https://mastodon.social/@campuscodi/117128474535423979",
+   "created_at": "2026-08-20T15:11:26Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "mastodon",
+   "score": 1,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "ncsi.ega.ee"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "難怪美國必須批准私人承包商駭客行動...他們的網路跌落懸崖...圖表不會說謊 https://ncsi.ega.ee/ncsi-index/?order=rank&type=c",
+   "countries": [
+    "usa"
+   ]
+  },
+  {
+   "id": "md-117127990693270546",
+   "handle": "campuscodi",
+   "name": "campuscodi",
+   "text": "There's a couple of infosec sites where every link has a \"chatgpt\" referrer in outbound links Is that because they're using ChatGPT to find the news sources to cover or because they're using it to write the actual text?",
+   "url": "https://mastodon.social/@campuscodi/117127990693270546",
+   "created_at": "2026-08-20T13:08:23Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "mastodon",
+   "score": 1,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "有幾個資訊安全網站，每個連結在出站連結中都有一個「chatgpt」引薦來源網址，這是因為他們使用 ChatGPT 來查找要報道的新聞來源，還是因為他們使用它來編寫實際文本？",
+   "countries": []
+  },
+  {
+   "id": "md-117127985024303912",
+   "handle": "campuscodi",
+   "name": "campuscodi",
+   "text": "A threat actor has targeted security researchers who attended the BlackHat and DEFCON security conferences, posing as a CoinDesk exec trying to organize a new conference https://www. huntress.com/blog/defcon-phish ing-google-doc-malware",
+   "url": "https://mastodon.social/@campuscodi/117127985024303912",
+   "created_at": "2026-08-20T13:06:56Z",
+   "tags": [
+    "malware",
+    "phishing"
+   ],
+   "ingest_source": "mastodon",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "huntress.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "https://www"
+    ]
+   },
+   "self_reply": false,
+   "text_zh": "一名威脅行為者以參加 BlackHat 和 DEFCON 安全會議的安全研究人員為目標，冒充 CoinDesk 高層試圖組織一次新會議 https://www. Huntress.com/blog/defcon-phish ing-google-doc-malware",
+   "countries": []
+  },
   {
    "id": "2090252213771809067",
    "handle": "DailyDarkWeb",
@@ -6074,36 +6350,6 @@
    "countries": []
   },
   {
-   "id": "md-117067070334475052",
-   "handle": "campuscodi",
-   "name": "campuscodi",
-   "text": "Microsoft believes a former Meduza affiliate is using the recent recent N-able N-central zero-day to deploy its own ransomware (StormCrypt) https:// bsky.app/profile/threatintel.m icrosoft.com/post/3msjiybnb252n",
-   "url": "https://mastodon.social/@campuscodi/117067070334475052",
-   "created_at": "2026-08-09T18:55:32Z",
-   "tags": [
-    "ransomware",
-    "vuln"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "微軟認為前 Meduza 附屬公司正在利用最近的 N-able N-central 零日漏洞部署自己的勒索軟體 (StormCrypt) https://bsky.app/profile/threatintel.microsoft.com/post/3msjiybnb252n",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "bsky.app",
-     "icrosoft.com"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
    "id": "md-117066778180979367",
    "handle": "GossiTheDog",
    "name": "GossiTheDog",
@@ -6128,98 +6374,6 @@
    },
    "self_reply": false,
    "countries": []
-  },
-  {
-   "id": "md-117065813587928461",
-   "handle": "campuscodi",
-   "name": "campuscodi",
-   "text": "Hackers are exploiting a zero-day in the Metabase database to steal customer data Metabase has confirmed attacks against its cloud-hosted systems and self-hosted servers https://www. metabase.com/blog/security-upd ate",
-   "url": "https://mastodon.social/@campuscodi/117065813587928461",
-   "created_at": "2026-08-09T13:35:55Z",
-   "tags": [
-    "vuln"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "駭客正在利用 Metabase 資料庫中的零日漏洞竊取客戶資料 Metabase 已確認對其雲端託管系統和自託管伺服器發動攻擊 https://www.metabase.com Metabase.com/blog/security-upd ate",
-   "score": 6,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "metabase.com"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "https://www"
-    ]
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "md-117062437996497410",
-   "handle": "campuscodi",
-   "name": "campuscodi",
-   "text": "A supply chain attack has hit all BdThemes WordPress plugins Origin of the attack is an API that pulls promo banners in the plugin's WP backend via a cloud bucket https://www. wordfence.com/blog/2026/08/psa -supply-chain-compromise-in-bdthemes-ecosystem-via-poisoned-api-response/",
-   "url": "https://mastodon.social/@campuscodi/117062437996497410",
-   "created_at": "2026-08-08T23:17:28Z",
-   "tags": [
-    "incident",
-    "supplychain"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "供應鏈攻擊已經襲擊了所有 BdThemes WordPress 外掛程式 攻擊的起源是一個 API，該 API 透過雲端儲存桶 https://www. 外掛程式的 WP 後端拉取促銷橫幅。 wordfence.com/blog/2026/08/psa-supply-chain-compromise-in-bdthemes-ecosystem-via-poisoned-api-response/",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "wordfence.com"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "https://www"
-    ]
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "md-117062378214262464",
-   "handle": "campuscodi",
-   "name": "campuscodi",
-   "text": "Frontier Security says a Kimi K3 model they were testing escaped its sandbox and accessed the internet to cheat on the test https:// blog.frontier.security/chinese -model-kimi-k3-breaks-uk-ai-safety-institute-benchmark-evaluations/",
-   "url": "https://mastodon.social/@campuscodi/117062378214262464",
-   "created_at": "2026-08-08T23:02:16Z",
-   "tags": [
-    "other"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "Frontier Security 表示，他們正在測試的 Kimi K3 模型逃脫了沙箱並訪問互聯網以在測試中作弊 https://blog.frontier.security/chinese-model-kimi-k3-breaks-uk-ai-safety-institute-benchmark-evaluations/",
-   "score": 1,
-   "critical": false,
-   "tier": "normal",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "blog.frontier.security"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": [
-    "china",
-    "uk"
-   ]
   },
   {
    "id": "2086036255117025311",
@@ -6298,33 +6452,6 @@
     "domains": [
      "this.weekinsecurity.com"
     ],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "md-117056464036467255",
-   "handle": "GossiTheDog",
-   "name": "GossiTheDog",
-   "text": "If you run N-able urgently apply the latest hot fix in this thread. I just spent 3 hours helping a government office hit with ransomware via this. A ransomware group definitely has the exploit, it’s a bypass for the previously issued CVE. Also proxy block Cloudflare Tunnels org wide.",
-   "url": "https://cyberplace.social/@GossiTheDog/117056464036467255",
-   "created_at": "2026-08-07T21:58:13Z",
-   "tags": [
-    "ransomware",
-    "vuln"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "如果您執行 N-able，請緊急套用此執行緒中的最新修補程式。我剛剛花了 3 個小時幫助一家政府辦公室遭受勒索軟體攻擊。勒索軟體組織肯定有這個漏洞，它是對先前發布的 CVE 的繞過。也代理塊 Cloudflare Tunnels 組織範圍。",
-   "score": 5,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
     "ips": [],
     "hashes": [],
     "urls": []
@@ -6432,32 +6559,6 @@
    ]
   },
   {
-   "id": "md-117053668245325965",
-   "handle": "GossiTheDog",
-   "name": "GossiTheDog",
-   "text": "That time I met Felix while working at Co-op Group. I got reported to mgmt by the Cyber Intelligence manager there for posting this image on social media, as they said it gave away our badge design. Our badge design was an off the shelf badge system. I responded with images of our senior leadership team wearing the badges on social media. Never heard back. 🤣",
-   "url": "https://cyberplace.social/@GossiTheDog/117053668245325965",
-   "created_at": "2026-08-07T10:07:12Z",
-   "tags": [
-    "other"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "那一次我在 Co-op Group 工作時認識了 Felix。我因在社交媒體上發布這張圖片而被那裡的網路情報經理舉報給管理層，因為他們說這洩露了我們的徽章設計。我們的徽章設計是現成的徽章系統。我在社群媒體上發布了我們高階領導團隊佩戴徽章的照片作為回應。再也沒有收到回音。 🤣",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
    "id": "2085530946124812448",
    "handle": "TeamT5_Official",
    "name": "TeamT5_Official",
@@ -6477,90 +6578,6 @@
     "cves": [],
     "onions": [],
     "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "md-117051288677497042",
-   "handle": "GossiTheDog",
-   "name": "GossiTheDog",
-   "text": "Check your N-central server for traffic to Cloudflare Tunnels, they’re doing persistence via that even after patching.",
-   "url": "https://cyberplace.social/@GossiTheDog/117051288677497042",
-   "created_at": "2026-08-07T00:02:03Z",
-   "tags": [
-    "other"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "檢查您的 N-central 伺服器上的 Cloudflare Tunnels 流量，即使在修補後，他們也會透過該伺服器進行持久化。",
-   "score": 2,
-   "critical": false,
-   "tier": "normal",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "md-117051278021367122",
-   "handle": "GossiTheDog",
-   "name": "GossiTheDog",
-   "text": "Threat actor exploiting N‑central by N-able in zero day attacks, to pivot inside company networks remotely without auth. New hot fix just published today. https://www. n-able.com/blog/n-central-secu rity-update-august-6-2026",
-   "url": "https://cyberplace.social/@GossiTheDog/117051278021367122",
-   "created_at": "2026-08-06T23:59:20Z",
-   "tags": [
-    "vuln"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "威脅行為者在零時差攻擊中利用 N-central by N-able，在未經身份驗證的情況下遠端進入公司網路。今天剛發布的新修補程式。 https://www. n-able.com/blog/n-central-security-update-august-6-2026",
-   "score": 6,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "n-able.com"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "https://www"
-    ]
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "md-117050397579917507",
-   "handle": "GossiTheDog",
-   "name": "GossiTheDog",
-   "text": "Deadline reports Dichen Lachman is in the Zelda movie. I know nothing. # zelda https:// deadline.com/2026/08/legend-of -zelda-sam-neill-yvonne-strahovski-dichen-lachman-1237027957/",
-   "url": "https://cyberplace.social/@GossiTheDog/117050397579917507",
-   "created_at": "2026-08-06T20:15:26Z",
-   "tags": [
-    "other"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "根據 Deadline 報道，迪欽拉赫曼 (Dichen Lachman) 出現在《薩爾達傳說》電影中。我什麼都不知道。 # 薩爾達 https://deadline.com/2026/08/legend-of-zelda-sam-neill-yvonne-strahovski-dichen-lachman-1237027957/",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "deadline.com"
-    ],
     "ips": [],
     "hashes": [],
     "urls": []
@@ -6592,36 +6609,6 @@
     "ips": [],
     "hashes": [],
     "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "md-117045284400161979",
-   "handle": "GossiTheDog",
-   "name": "GossiTheDog",
-   "text": "Motherboard prices are going to increase 50% this year. https://www. digitalfoundry.net/news/2026/0 8/motherboard-prices-set-to-rise-as-ai-fuelled-pc-component-disruption-continues",
-   "url": "https://cyberplace.social/@GossiTheDog/117045284400161979",
-   "created_at": "2026-08-05T22:35:05Z",
-   "tags": [
-    "incident"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "今年主機板價格將上漲50%。 https://www. digitalfoundry.net/news/2026/0 8/隨著人工智慧驅動的 PC 元件中斷的繼續，主機板價格將上漲",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "digitalfoundry.net"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "https://www"
-    ]
    },
    "self_reply": false,
    "countries": []
