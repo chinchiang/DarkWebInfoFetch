@@ -1,9 +1,9 @@
 {
  "schema_version": 2,
  "rules_version": "2026-08-11.1",
- "generated_at": "2026-08-21T05:02:26Z",
+ "generated_at": "2026-08-21T20:45:54Z",
  "source": "nitter",
- "new_count": 6,
+ "new_count": 11,
  "account_status": {
   "DailyDarkWeb": "error",
   "DarkWebInformer": "error",
@@ -19,18 +19,18 @@
   "TeamT5_Official": "error"
  },
  "account_failures": {
-  "DailyDarkWeb": 2,
-  "DarkWebInformer": 3,
-  "ransomwatcher": 3,
+  "DailyDarkWeb": 3,
+  "DarkWebInformer": 4,
+  "ransomwatcher": 4,
   "campuscodi": 0,
   "GossiTheDog": 0,
-  "GroupIB_TI": 4,
-  "CTI_Alerts": 4,
-  "vxunderground": 3,
-  "Gi7w0rm": 4,
-  "MonThreat": 3,
-  "twcertcc": 4,
-  "TeamT5_Official": 3
+  "GroupIB_TI": 5,
+  "CTI_Alerts": 5,
+  "vxunderground": 4,
+  "Gi7w0rm": 5,
+  "MonThreat": 4,
+  "twcertcc": 5,
+  "TeamT5_Official": 4
  },
  "account_failing_since": {
   "DailyDarkWeb": "2026-08-20T20:52:45Z",
@@ -59,6 +59,122 @@
   "TeamT5_Official": "zhtw"
  },
  "posts": [
+  {
+   "id": "md-117134921152803148",
+   "handle": "GossiTheDog",
+   "name": "GossiTheDog",
+   "text": "Cyber insurers Resilience, At-Bay, Cowbell Cyber and Root Evidence are all saying now they've had zero pay outs for Generative AI cyber incidents. All are saying payouts have been from incidents caused by foundational issues. Verizons DBIR and their follow-up insurance report, the Breach Impact Study, also say the same. It's also the same if you look at good DFIR vendors yearly reports. Are you doing cybersecurity, or are you chasing budget by crying wolf?",
+   "url": "https://cyberplace.social/@GossiTheDog/117134921152803148",
+   "created_at": "2026-08-21T18:30:53Z",
+   "tags": [
+    "breach"
+   ],
+   "ingest_source": "mastodon",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "網路保險公司 Resilience、At-Bay、Cowbell Cyber​​ 和 Root Evidence 都表示，他們現在對 Generative AI 網路事件的賠償為零。所有人都说，支出是由基本问题引起的事件造成的。 Verizon 的 DBIR 及其后续保险报告《违规影响研究》也给出了同样的说法。如果您查看优秀的 DFIR 供应商的年度报告，也会发现同样的情况。您是在做网络安全，还是在“狼来了”来追逐预算？",
+   "countries": []
+  },
+  {
+   "id": "md-117133449404373875",
+   "handle": "campuscodi",
+   "name": "campuscodi",
+   "text": "-New SilkParasite group -Cloudflare saw no Spectre attacks -New CDN Tsunami attack -New GitLab, Zimbra, and MLflow exploitation -Researchers lose access to OpenAI TAC -New SpecterOps and Uber tools -YouTube updates how view counts work -Bot traffic exploits RAM shortage -Windows publishes device recovery guide",
+   "url": "https://mastodon.social/@campuscodi/117133449404373875",
+   "created_at": "2026-08-21T12:16:36Z",
+   "tags": [
+    "vuln"
+   ],
+   "ingest_source": "mastodon",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "-新的 SilkParasite 組織 -Cloudflare 未發現 Spectre 攻擊 -新的 CDN 海嘯攻擊 -新的 GitLab、Zimbra 和 MLflow 漏洞利用 -研究人員失去對 OpenAI TAC 的訪問權限 -新的 SpecterOps 和 Uber 工具 -YouTube",
+   "countries": []
+  },
+  {
+   "id": "md-117133443206761121",
+   "handle": "campuscodi",
+   "name": "campuscodi",
+   "text": "-Rust supply chain attack -Malicious Firefox add-ons steal crypto & creds -StubMaker campaign expands to npm -Collaboration phishing explodes -Peer2Profit feeds AstroProxy -Profile on DOUBLOON DREDGER and UAT-10147 groups -Hacker targets security researchers -New Manic Android and ToxicPanda 2.0 banking trojans -Balonx Sistema PhaaS -New PlikanLocker -Clop's new custom web shell -Report on North Korean crypto-to-fiat ops and Russia's new-age phishing ops",
+   "url": "https://mastodon.social/@campuscodi/117133443206761121",
+   "created_at": "2026-08-21T12:15:02Z",
+   "tags": [
+    "malware",
+    "phishing",
+    "supplychain"
+   ],
+   "ingest_source": "mastodon",
+   "score": 1,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "-Rust 供應鏈攻擊 -惡意 Firefox 外掛程式竊取加密貨幣和信用 -StubMaker 活動擴展到 npm -協作網路釣魚爆發 -Peer2Profit 為 AstroProxy 提供資訊 -DOUBLOON DREDGER 和 UAT-10147 群組的資料 - 瞄準安全研究人員 -新駭客的 Manic Android 和 ToxicPanda 2.的新自訂 Web shell -有關朝鮮加密貨幣到法定貨幣操作和俄羅斯新時代網路釣魚操作的報告",
+   "countries": [
+    "korea"
+   ]
+  },
+  {
+   "id": "md-117133428978907757",
+   "handle": "campuscodi",
+   "name": "campuscodi",
+   "text": "-Academics find source code overlaps between Geedge and China's Great Firewall -Hackers breach Latvia's road traffic agency -US warns of AI attacks on Siemens PLCs -Hacking tool enrolls an attacker's passkey to your account -Applebee's leak -Sakura Internet discloses breach -T-Mobile cut cables to prevent hacks -Alation reports breach -Court delays Google-Spirit data acquisition -Calls to designate AI as critical infrastructure N: https:// news.risky.biz/risky-bulletin- academics-find-source-code-overlaps-between-geedge-and-chinas-great-firewall/ P: https:// risky.biz/RBNEWS603/",
+   "url": "https://mastodon.social/@campuscodi/117133428978907757",
+   "created_at": "2026-08-21T12:11:24Z",
+   "tags": [
+    "breach",
+    "credential",
+    "access"
+   ],
+   "ingest_source": "mastodon",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "news.risky.biz",
+     "risky.biz"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "-學者發現Geedge和中國防火牆之間的源代碼重疊 -黑客入侵拉脫維亞道路交通機構 -美國警告人工智能對西門子PLC的攻擊 -黑客工具將攻擊者的密鑰註冊到您的帳戶 -Applebee的洩露 -Sakura Internet披露漏洞 -T-Mobile斷開電纜以防止黑客 -Alation報告漏洞 -法院延遲谷歌-Spirit數據採集 -數據採集news.risky.biz/risky-bulletin-academics-find-source-code-overlaps- Between-geedge-and-chinas-great-firewall/ P: https://risky.biz/RBNEWS603/",
+   "countries": [
+    "china",
+    "usa"
+   ]
+  },
   {
    "id": "md-117129213344668390",
    "handle": "GossiTheDog",
@@ -6238,65 +6354,6 @@
    "countries": []
   },
   {
-   "id": "md-117067315824449467",
-   "handle": "campuscodi",
-   "name": "campuscodi",
-   "text": "Another one of those WordPress pre-auth RCEs This one's named XSS2Shell, CVE-2026-64638, found with AI, patched in v7.0.3, released on Thursday https:// pwn.ai/blog/xss2shell",
-   "url": "https://mastodon.social/@campuscodi/117067315824449467",
-   "created_at": "2026-08-09T19:57:58Z",
-   "tags": [
-    "vuln"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "另一款 WordPress 預授權 RCE 名為 XSS2Shell，CVE-2026-64638，由 AI 發現，在 v7.0.3 中修補，於週四發布 https://pwn.ai/blog/xss2shell",
-   "score": 4,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [
-     "CVE-2026-64638"
-    ],
-    "onions": [],
-    "domains": [
-     "pwn.ai"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "md-117067238558719207",
-   "handle": "campuscodi",
-   "name": "campuscodi",
-   "text": "The Silent ransom group made $28m in just two attacks ≖‿≖ https:// bsky.app/profile/raphae.li/pos t/3msjcgdmqxk2h",
-   "url": "https://mastodon.social/@campuscodi/117067238558719207",
-   "created_at": "2026-08-09T19:38:19Z",
-   "tags": [
-    "ransomware"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "Silent 勒索組織僅透過兩次攻擊就賺了 2,800 萬美元 ≖‿≖ https://bsky.app/profile/raphae.li/pos t/3msjcgdmqxk2h",
-   "score": 4,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "bsky.app",
-     "raphae.li"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
    "id": "2086532583794368770",
    "handle": "vxunderground",
    "name": "vxunderground",
@@ -6314,34 +6371,6 @@
     "cves": [],
     "onions": [],
     "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "md-117067072432298126",
-   "handle": "campuscodi",
-   "name": "campuscodi",
-   "text": "A new attack can poison NAT tables and hijack or crash connections https:// natjack.io/",
-   "url": "https://mastodon.social/@campuscodi/117067072432298126",
-   "created_at": "2026-08-09T18:56:04Z",
-   "tags": [
-    "other"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "新的攻擊可能會毒害 NAT 表並劫持或崩潰連接 https://natjack.io/",
-   "score": 1,
-   "critical": false,
-   "tier": "normal",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "natjack.io"
-    ],
     "ips": [],
     "hashes": [],
     "urls": []
@@ -6424,34 +6453,6 @@
     "cves": [],
     "onions": [],
     "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "md-117056812986187528",
-   "handle": "GossiTheDog",
-   "name": "GossiTheDog",
-   "text": "Microsoft wins 'lamest vendor' at Pwnie Awards 2026 for threatening security researchers with legal action https:// this.weekinsecurity.com/micros oft-wins-lamest-vendor-at-pwnie-awards-2026-for-threatening-security-researchers-with-legal-action/",
-   "url": "https://cyberplace.social/@GossiTheDog/117056812986187528",
-   "created_at": "2026-08-07T23:26:57Z",
-   "tags": [
-    "other"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "微軟因威脅安全研究人員採取法律行動而在 2026 年 Pwnie 獎上榮獲「最蹩腳供應商」https://this.weekinsecurity.com/micros oft-wins-lamest-vendor-at-pwnie-awards-2026-for-throne-security-researchers-with-legal",
-   "score": 1,
-   "critical": false,
-   "tier": "normal",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "this.weekinsecurity.com"
-    ],
     "ips": [],
     "hashes": [],
     "urls": []
