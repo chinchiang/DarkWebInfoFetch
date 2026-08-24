@@ -1,9 +1,9 @@
 {
  "schema_version": 2,
  "rules_version": "2026-08-11.1",
- "generated_at": "2026-08-23T20:49:59Z",
+ "generated_at": "2026-08-24T05:14:53Z",
  "source": "nitter",
- "new_count": 9,
+ "new_count": 8,
  "account_status": {
   "DailyDarkWeb": "error",
   "DarkWebInformer": "error",
@@ -19,18 +19,18 @@
   "TeamT5_Official": "error"
  },
  "account_failures": {
-  "DailyDarkWeb": 7,
-  "DarkWebInformer": 8,
-  "ransomwatcher": 8,
+  "DailyDarkWeb": 8,
+  "DarkWebInformer": 9,
+  "ransomwatcher": 9,
   "campuscodi": 0,
   "GossiTheDog": 0,
-  "GroupIB_TI": 9,
-  "CTI_Alerts": 9,
-  "vxunderground": 8,
-  "Gi7w0rm": 9,
-  "MonThreat": 8,
-  "twcertcc": 9,
-  "TeamT5_Official": 8
+  "GroupIB_TI": 10,
+  "CTI_Alerts": 10,
+  "vxunderground": 9,
+  "Gi7w0rm": 10,
+  "MonThreat": 9,
+  "twcertcc": 10,
+  "TeamT5_Official": 9
  },
  "account_failing_since": {
   "DailyDarkWeb": "2026-08-20T20:52:45Z",
@@ -60,6 +60,116 @@
  },
  "posts": [
   {
+   "id": "md-117147113900294691",
+   "handle": "GossiTheDog",
+   "name": "GossiTheDog",
+   "text": "I don’t want to spell it out too much, but essentially - if Microsoft don’t fight those court orders, you’re going to get a line of private companies and dodgy governments tracking people via Microsoft telemetry. The security teams very much risks causing harms to individuals due to the poor balance on privacy.",
+   "url": "https://cyberplace.social/@GossiTheDog/117147113900294691",
+   "created_at": "2026-08-23T22:11:40Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "mastodon",
+   "score": 1,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "我不想說太多，但本質上來說，如果微軟不反抗這些法院命令，你會看到一系列私人公司和狡猾的政府透過微軟遙測技術追蹤人們。由於隱私權衡不佳，安全團隊非常有可能對個人造成傷害。",
+   "countries": []
+  },
+  {
+   "id": "md-117147094904414736",
+   "handle": "GossiTheDog",
+   "name": "GossiTheDog",
+   "text": "Some other reading: https:// protonvpn.com/blog/windows-is- spyware?srsltid=AfmBOooNoXxXDns11mWSvQspSGf7cP9n97eMwjaKrVR6tXlIM-JKKXLR",
+   "url": "https://cyberplace.social/@GossiTheDog/117147094904414736",
+   "created_at": "2026-08-23T22:06:50Z",
+   "tags": [
+    "malware"
+   ],
+   "ingest_source": "mastodon",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "protonvpn.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "其他一些閱讀：https://protonvpn.com/blog/windows-is-spyware?srsltid=AfmBOooNoXxXDns11mWSvQspSGf7cP9n97eMwjaKrVR6tXlIM-JKKXLR",
+   "countries": []
+  },
+  {
+   "id": "md-117147091126547546",
+   "handle": "GossiTheDog",
+   "name": "GossiTheDog",
+   "text": "Some background reading: https:// web.archive.org/web/2022051207 2122/https://twitter.com/gossithedog/status/1476130079617040384",
+   "url": "https://cyberplace.social/@GossiTheDog/117147091126547546",
+   "created_at": "2026-08-23T22:05:52Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "mastodon",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "web.archive.org"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "https://twitter.com/gossithedog/status/1476130079617040384"
+    ]
+   },
+   "self_reply": false,
+   "text_zh": "一些背景閱讀：https://web.archive.org/web/2022051207 2122/https://twitter.com/gossithedog/status/1476130079617040384",
+   "countries": []
+  },
+  {
+   "id": "md-117147075368709482",
+   "handle": "GossiTheDog",
+   "name": "GossiTheDog",
+   "text": "For anybody the media covering the privacy beat, you might want to have a look at the Take2 court orders to Microsoft over the Grand Theft Auto 6 leaks. There’s a big story. I’ll give you some hints - MachineGuid and MSA device identifiers.",
+   "url": "https://cyberplace.social/@GossiTheDog/117147075368709482",
+   "created_at": "2026-08-23T22:01:52Z",
+   "tags": [
+    "breach"
+   ],
+   "ingest_source": "mastodon",
+   "score": 2,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "對於任何媒體報道隱私問題的人，您可能想看看 Take2 法院就俠盜獵車手 6 洩密事件向微軟發出的命令。有一個大故事。我會給您一些提示 - MachineGuid 和 MSA 設備標識符。",
+   "countries": []
+  },
+  {
    "id": "md-117146628711480627",
    "handle": "GossiTheDog",
    "name": "GossiTheDog",
@@ -82,6 +192,7 @@
     "urls": []
    },
    "self_reply": false,
+   "text_zh": "最後會給你一份心理報告。這是我13年的人生。",
    "countries": []
   },
   {
@@ -95,6 +206,7 @@
     "other"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "我花了 13 年終於完成了《GTA 5》。我的原始存檔也是 2013 年的。事实上，我在发布时请了两周的假，但我因为做一些随机的事情而分心，所以我从未真正完成它，只完成了一半。",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -107,7 +219,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "我花了 13 年終於完成了《GTA 5》。我的原始存檔也是 2013 年的。事实上，我在发布时请了两周的假，但我因为做一些随机的事情而分心，所以我从未真正完成它，只完成了一半。",
    "countries": []
   },
   {
@@ -123,6 +234,7 @@
     "incident"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "ShinyHunters 組織在暗網清單中聲稱他們入侵了安全公司 ReliaQuest。但他們沒有提供任何證據。然而。該組織似乎對該公司不滿，聲稱其最近的一些報告不準確。 https://databreaches.net/2026/08/23/sh inyhunters-claims-hack-of-reliaquest-but-provides-no-proof/",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -137,7 +249,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "ShinyHunters 組織在暗網清單中聲稱他們入侵了安全公司 ReliaQuest。但他們沒有提供任何證據。然而。該組織似乎對該公司不滿，聲稱其最近的一些報告不準確。 https://databreaches.net/2026/08/23/sh inyhunters-claims-hack-of-reliaquest-but-provides-no-proof/",
    "countries": []
   },
   {
@@ -167,6 +278,7 @@
     ]
    },
    "self_reply": false,
+   "text_zh": "「伊朗在一場史無前例的網路攻擊中關閉了英國一家發電廠四天」 https://www. telegraph.co.uk/news/2026/08/2 2/iranian-hackers-shut-down-uk-power-plant/",
    "countries": [
     "uk"
    ]
@@ -197,6 +309,7 @@
     "urls": []
    },
    "self_reply": false,
+   "text_zh": "安全研究人員發現了第一個感染現代智慧汽車基於 Android 的主機的惡意軟體菌株。該惡意軟體是 BADBOX 的一部分，並將汽車添加到從事廣告詐欺和代理流量的殭屍網路中。 https://securelist.com/android-head-un it-malware/121106/",
    "countries": []
   },
   {
@@ -5914,60 +6027,6 @@
    "countries": []
   },
   {
-   "id": "md-117076977804761460",
-   "handle": "GossiTheDog",
-   "name": "GossiTheDog",
-   "text": "don't tamper with in flight wi-fi, it's a federal crime in the US.",
-   "url": "https://cyberplace.social/@GossiTheDog/117076977804761460",
-   "created_at": "2026-08-11T12:55:08Z",
-   "tags": [
-    "other"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "不要篡改飛行中的無線網絡，這在美國是聯邦犯罪。",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "md-117076927617680058",
-   "handle": "GossiTheDog",
-   "name": "GossiTheDog",
-   "text": "RE: https:// live.acarsdrama.com/@acarsdram a/117072256729860162 This ACARS message is how some people at Defcon managed to get themselves arrested, don't take a wifi pineapple on the plane.",
-   "url": "https://cyberplace.social/@GossiTheDog/117076927617680058",
-   "created_at": "2026-08-11T12:42:22Z",
-   "tags": [
-    "other"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "RE: https://live.acarsdrama.com/@acarsdram a/117072256729860162 這條 ACARS 訊息是 Defcon 的一些人如何設法讓自己被捕的，不要在飛機上帶 wifi 菠蘿。",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "live.acarsdrama.com"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
    "id": "md-117076847283546270",
    "handle": "campuscodi",
    "name": "campuscodi",
@@ -6287,38 +6346,6 @@
    "countries": []
   },
   {
-   "id": "md-117070812059223819",
-   "handle": "GossiTheDog",
-   "name": "GossiTheDog",
-   "text": "CEVA Logistics (critical in supply chain) has a very big cybersecurity incident playing out. (ransomware) https://www. freightwaves.com/news/cyberatt ack-on-ceva-logistics-warehouses-in-europe-impacts-retailers",
-   "url": "https://cyberplace.social/@GossiTheDog/117070812059223819",
-   "created_at": "2026-08-10T10:47:06Z",
-   "tags": [
-    "ransomware",
-    "incident",
-    "supplychain"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "CEVA Logistics（在供應鏈中至關重要）發生了非常大的網路安全事件。 （勒索軟體）https://www. Freightwaves.com/news/cyberatt ack-on-ceva- Logistics-warehouses-in-europe-impacts-retailers",
-   "score": 4,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "freightwaves.com"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "https://www"
-    ]
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
    "id": "2086717743202460132",
    "handle": "vxunderground",
    "name": "vxunderground",
@@ -6363,34 +6390,6 @@
     "cves": [],
     "onions": [],
     "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "md-117068098637806450",
-   "handle": "GossiTheDog",
-   "name": "GossiTheDog",
-   "text": "I never fast travel in Skyrim and know all the places by memory. It’s going to save my brain. https:// theconversation.com/taxi-drive rs-rarely-die-of-alzheimers-how-complex-mental-maps-and-spatial-reasoning-protect-your-brain-286650",
-   "url": "https://cyberplace.social/@GossiTheDog/117068098637806450",
-   "created_at": "2026-08-09T23:17:03Z",
-   "tags": [
-    "other"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "我從來沒有在《天際》中快速旅行，並且憑記憶知道所有的地方。這會拯救我的大腦。 https://theconversation.com/taxi-drive rs-rarely-die-of-alzheimers-how-complex-mental-maps-and-spatial-reasoning-protect-your-brain-286650",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "theconversation.com"
-    ],
     "ips": [],
     "hashes": [],
     "urls": []
