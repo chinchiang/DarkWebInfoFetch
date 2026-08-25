@@ -1,9 +1,9 @@
 {
  "schema_version": 2,
  "rules_version": "2026-08-11.1",
- "generated_at": "2026-08-25T05:02:35Z",
+ "generated_at": "2026-08-25T20:51:48Z",
  "source": "nitter",
- "new_count": 8,
+ "new_count": 10,
  "account_status": {
   "DailyDarkWeb": "error",
   "DarkWebInformer": "error",
@@ -19,18 +19,18 @@
   "TeamT5_Official": "error"
  },
  "account_failures": {
-  "DailyDarkWeb": 10,
-  "DarkWebInformer": 11,
-  "ransomwatcher": 11,
+  "DailyDarkWeb": 11,
+  "DarkWebInformer": 12,
+  "ransomwatcher": 12,
   "campuscodi": 0,
   "GossiTheDog": 0,
-  "GroupIB_TI": 12,
-  "CTI_Alerts": 12,
-  "vxunderground": 11,
-  "Gi7w0rm": 12,
-  "MonThreat": 11,
-  "twcertcc": 12,
-  "TeamT5_Official": 11
+  "GroupIB_TI": 13,
+  "CTI_Alerts": 13,
+  "vxunderground": 12,
+  "Gi7w0rm": 13,
+  "MonThreat": 12,
+  "twcertcc": 13,
+  "TeamT5_Official": 12
  },
  "account_failing_since": {
   "DailyDarkWeb": "2026-08-20T20:52:45Z",
@@ -60,6 +60,145 @@
  },
  "posts": [
   {
+   "id": "md-117156986625918765",
+   "handle": "GossiTheDog",
+   "name": "GossiTheDog",
+   "text": "kevin discovers how mastodon DMs work",
+   "url": "https://cyberplace.social/@GossiTheDog/117156986625918765",
+   "created_at": "2026-08-25T16:02:26Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "mastodon",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "凱文發現乳齒象 DM 的工作原理",
+   "countries": []
+  },
+  {
+   "id": "md-117156798721826503",
+   "handle": "campuscodi",
+   "name": "campuscodi",
+   "text": "I am absolutely shocked that someone who published a blog post titled \"How to start up your own Ponzi scheme in Nigeria\" might be involved in online scams.... SHOCKED I TELL YOU https://www. nrk.no/dokumentar/xl/the-scam- hunt-1.17997585",
+   "url": "https://mastodon.social/@campuscodi/117156798721826503",
+   "created_at": "2026-08-25T15:14:38Z",
+   "tags": [
+    "fraud"
+   ],
+   "ingest_source": "mastodon",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "nrk.no"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "https://www"
+    ]
+   },
+   "self_reply": false,
+   "text_zh": "我非常震驚，有人發表了一篇題為“如何在尼日利亞啟動自己的龐氏騙局”的博客文章，可能涉及在線詐騙……我告訴你，我感到震驚 https://www. nrk.no/dokumentar/xl/the-scam- Hunt-1.17997585",
+   "countries": []
+  },
+  {
+   "id": "md-117156413765112642",
+   "handle": "GossiTheDog",
+   "name": "GossiTheDog",
+   "text": "Can’t wait to get my cheque from China!",
+   "url": "https://cyberplace.social/@GossiTheDog/117156413765112642",
+   "created_at": "2026-08-25T13:36:44Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "mastodon",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "迫不及待想收到來自中國的支票！",
+   "countries": []
+  },
+  {
+   "id": "md-117156164930961925",
+   "handle": "campuscodi",
+   "name": "campuscodi",
+   "text": "Spin the wheel and tell me which APT/state is this https:// r136a1.dev/2026/08/24/sleepwal ker-a-passive-backdoor-with-its-own-command-language/",
+   "url": "https://mastodon.social/@campuscodi/117156164930961925",
+   "created_at": "2026-08-25T12:33:28Z",
+   "tags": [
+    "malware",
+    "apt"
+   ],
+   "ingest_source": "mastodon",
+   "score": 1,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "r136a1.dev"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "旋轉輪子並告訴我這是什麼 APT/狀態 https://r136a1.dev/2026/08/24/sleepwal ker-a-passive-backdoor-with-its-own-command-language/",
+   "countries": []
+  },
+  {
+   "id": "md-117156030543515864",
+   "handle": "campuscodi",
+   "name": "campuscodi",
+   "text": "The vast majority of malware that integrates AI technology is at an experimental and proof-of-concept stage. A study of over 405 AI malware samples found that only 12 were detected in real-world infections. The rest were in sandboxes and VirusTotal, and appear to be tests or security research. https:// unit42.paloaltonetworks.com/ai -enabled-malware-analysis/",
+   "url": "https://mastodon.social/@campuscodi/117156030543515864",
+   "created_at": "2026-08-25T11:59:17Z",
+   "tags": [
+    "malware"
+   ],
+   "ingest_source": "mastodon",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "unit42.paloaltonetworks.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "絕大多數整合人工智慧技術的惡意軟體正處於實驗和概念驗證階段。一項針對超過 405 個 AI 惡意軟體樣本的研究發現，在現實世界的感染中僅檢測到 12 個樣本。其餘的都在沙箱和 VirusTotal 中，似乎是測試或安全研究。 https://unit42.paloaltonetworks.com/ai-enabled-malware-analysis/",
+   "countries": []
+  },
+  {
    "id": "md-117152966631095310",
    "handle": "GossiTheDog",
    "name": "GossiTheDog",
@@ -70,6 +209,7 @@
     "other"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "「復興英國」的領導人魯珀特·洛(Rupert Lowe)在社交媒體平台X上的收入肯定會與他作為國會議員的工資一樣多，因為要求大規模驅逐出境的職位帶來的收入大幅增加。根據 Lowe 在議員經濟利益登記冊中的聲明，他在 X 上的帖子每小時賺取 932 英鎊，其中詳細說明了他從該平台收到的每筆付款在 X 上花費的時間。 https://www. theguardian.com/politics/2026/aug/24/rupert-lowe-restore-britain-earn-same-on-x-as-being-mp-elon-musk",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -86,7 +226,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "「復興英國」的領導人魯珀特·洛(Rupert Lowe)在社交媒體平台X上的收入肯定會與他作為國會議員的工資一樣多，因為要求大規模驅逐出境的職位帶來的收入大幅增加。根據 Lowe 在議員經濟利益登記冊中的聲明，他在 X 上的帖子每小時賺取 932 英鎊，其中詳細說明了他從該平台收到的每筆付款在 X 上花費的時間。 https://www. theguardian.com/politics/2026/aug/24/rupert-lowe-restore-britain-earn-same-on-x-as-being-mp-elon-musk",
    "countries": []
   },
   {
@@ -5518,61 +5657,6 @@
    "countries": []
   },
   {
-   "id": "md-117082915912588664",
-   "handle": "GossiTheDog",
-   "name": "GossiTheDog",
-   "text": "I've published three detections and hunting queries for ShieldBreak. Should have no false positives, unless you use multiple EDR solutions (you can add exclusions). You can bung them in MDE as Custom Detections. https:// github.com/GossiTheDog/ThreatH unting/blob/master/AdvancedHuntingQueries/ShieldBreak.kql",
-   "url": "https://cyberplace.social/@GossiTheDog/117082915912588664",
-   "created_at": "2026-08-12T14:05:16Z",
-   "tags": [
-    "other"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "我已經發布了 ShieldBreak 的三個檢測和搜尋查詢。不應出現誤報，除非您使用多個 EDR 解決方案（可以新增排除項）。您可以將它們作為自訂檢測放入 MDE 中。 https://github.com/GossiTheDog/ThreatH unting/blob/master/AdvancedHuntingQueries/ShieldBreak.kql",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "github.com",
-     "shieldbreak.kql"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "md-117082629057300721",
-   "handle": "GossiTheDog",
-   "name": "GossiTheDog",
-   "text": "RoguePlanet was a filesystem race condition vuln that uses virtual disks and NT native file manipulation to trick quarantine process into overwriting system files. ShieldBreak user-mode callback hook to change file contents during a Defender cloud-hydration scan via cfapi (Cloud Filter API).",
-   "url": "https://cyberplace.social/@GossiTheDog/117082629057300721",
-   "created_at": "2026-08-12T12:52:19Z",
-   "tags": [
-    "other"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "RoguePlanet 是一個檔案系統競爭條件漏洞，它使用虛擬磁碟和 NT 本機檔案作業來欺騙隔離進程以覆寫系統檔案。 ShieldBreak 使用者模式回呼掛鉤，用於在 Defender 雲水合掃描期間透過 cfapi（雲端過濾器 API）變更檔案內容。",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
    "id": "2087490074774569103",
    "handle": "MonThreat",
    "name": "MonThreat",
@@ -6227,93 +6311,6 @@
     ]
    },
    "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "md-117073595409348865",
-   "handle": "campuscodi",
-   "name": "campuscodi",
-   "text": "Microsoft to end MV2 extension support in Edge by the end of the year \"To put some numbers around the progress the ecosystem has made, there are only 58 MV2-based extensions in the Edge Add-on Store with any meaningful usage.\" https:// blogs.windows.com/msedgedev/20 26/08/07/moving-the-microsoft-edge-extensions-ecosystem-forward-with-manifest-version-3/",
-   "url": "https://mastodon.social/@campuscodi/117073595409348865",
-   "created_at": "2026-08-10T22:34:57Z",
-   "tags": [
-    "other"
-   ],
-   "ingest_source": "mastodon",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "blogs.windows.com"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "text_zh": "微軟將在今年年底終止 Edge 中對 MV2 擴展的支援「從生態系統所取得的進展來看，Edge 附加商店中只有 58 個基於 MV2 的擴展具有任何有意義的用途。」https://blogs.windows.com/msedgedev/20 26/08/07/moving-the-micro-soft-did-idions-ext-308/071",
-   "countries": []
-  },
-  {
-   "id": "md-117073528886276328",
-   "handle": "campuscodi",
-   "name": "campuscodi",
-   "text": "In a new public service announcement, the FBI has warned against storing nude pictures on cloud services, email, and other online sites Duuuuh!!! https://www. ic3.gov/PSA/2026/PSA260810",
-   "url": "https://mastodon.social/@campuscodi/117073528886276328",
-   "created_at": "2026-08-10T22:18:02Z",
-   "tags": [
-    "other"
-   ],
-   "ingest_source": "mastodon",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "ic3.gov"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "https://www"
-    ]
-   },
-   "self_reply": false,
-   "text_zh": "在一份新的公共服務公告中，聯邦調查局警告不要在雲端服務、電子郵件和其他線上網站上儲存裸照！ https://www. ic3.gov/PSA/2026/PSA260810",
-   "countries": []
-  },
-  {
-   "id": "md-117073505399697509",
-   "handle": "campuscodi",
-   "name": "campuscodi",
-   "text": "Croatia detained a suspected Serbian state-sponsored hacker. He allegedly breached the Croatian Interior Ministry, the Croatian Tax Administration, and the country's automobile, pension, and health insurance databases https:// balkaninsight.com/2026/08/07/s ecrecy-surrounds-croatias-arrest-of-alleged-serbian-state-linked-hacker/",
-   "url": "https://mastodon.social/@campuscodi/117073505399697509",
-   "created_at": "2026-08-10T22:12:03Z",
-   "tags": [
-    "breach",
-    "apt"
-   ],
-   "ingest_source": "mastodon",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "balkaninsight.com"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "text_zh": "克羅埃西亞拘留了一名涉嫌受塞爾維亞國家支持的駭客。據稱，他入侵了克羅埃西亞內政部、克羅埃西亞稅務局以及該國的汽車、退休金和健康保險資料庫 https://balkaninsight.com/2026/08/07/s ecrecy-surrounds-croatias-arrest-of-alleged-serbian-state-linked-hacker/",
    "countries": []
   },
   {
