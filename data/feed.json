@@ -1,9 +1,9 @@
 {
  "schema_version": 2,
  "rules_version": "2026-08-11.1",
- "generated_at": "2026-08-24T20:54:26Z",
+ "generated_at": "2026-08-25T05:02:35Z",
  "source": "nitter",
- "new_count": 7,
+ "new_count": 8,
  "account_status": {
   "DailyDarkWeb": "error",
   "DarkWebInformer": "error",
@@ -19,18 +19,18 @@
   "TeamT5_Official": "error"
  },
  "account_failures": {
-  "DailyDarkWeb": 9,
-  "DarkWebInformer": 10,
-  "ransomwatcher": 10,
+  "DailyDarkWeb": 10,
+  "DarkWebInformer": 11,
+  "ransomwatcher": 11,
   "campuscodi": 0,
   "GossiTheDog": 0,
-  "GroupIB_TI": 11,
-  "CTI_Alerts": 11,
-  "vxunderground": 10,
-  "Gi7w0rm": 11,
-  "MonThreat": 10,
-  "twcertcc": 11,
-  "TeamT5_Official": 10
+  "GroupIB_TI": 12,
+  "CTI_Alerts": 12,
+  "vxunderground": 11,
+  "Gi7w0rm": 12,
+  "MonThreat": 11,
+  "twcertcc": 12,
+  "TeamT5_Official": 11
  },
  "account_failing_since": {
   "DailyDarkWeb": "2026-08-20T20:52:45Z",
@@ -59,6 +59,36 @@
   "TeamT5_Official": "zhtw"
  },
  "posts": [
+  {
+   "id": "md-117152966631095310",
+   "handle": "GossiTheDog",
+   "name": "GossiTheDog",
+   "text": "Rupert Lowe, the leader of Restore Britain, is on course to earn as much from the social media platform X as he does from his salary as an MP, after surging income from posts that include demands for mass deportations. Lowe has earned £932 an hour for his posts on X, according to his own declarations in the register of MPs’ financial interests, which detail how many hours he has spent on X for each payment he received from the platform. https://www. theguardian.com/politics/2026/ aug/24/rupert-lowe-restore-britain-earn-same-on-x-as-being-mp-elon-musk",
+   "url": "https://cyberplace.social/@GossiTheDog/117152966631095310",
+   "created_at": "2026-08-24T23:00:05Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "mastodon",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "theguardian.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "https://www"
+    ]
+   },
+   "self_reply": false,
+   "text_zh": "「復興英國」的領導人魯珀特·洛(Rupert Lowe)在社交媒體平台X上的收入肯定會與他作為國會議員的工資一樣多，因為要求大規模驅逐出境的職位帶來的收入大幅增加。根據 Lowe 在議員經濟利益登記冊中的聲明，他在 X 上的帖子每小時賺取 932 英鎊，其中詳細說明了他從該平台收到的每筆付款在 X 上花費的時間。 https://www. theguardian.com/politics/2026/aug/24/rupert-lowe-restore-britain-earn-same-on-x-as-being-mp-elon-musk",
+   "countries": []
+  },
   {
    "id": "md-117147113900294691",
    "handle": "GossiTheDog",
@@ -5535,35 +5565,6 @@
     "cves": [],
     "onions": [],
     "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "md-117082623896479140",
-   "handle": "GossiTheDog",
-   "name": "GossiTheDog",
-   "text": "Nightmare Eclipse has published an unpatched zero day in Microsoft Defender called ShieldBreak, gets you SYSTEM privileges from any user account They term it RoguePlanet 2 - however it operates very differently. https:// git.projectnightcrawler.dev/Ni ghtmareEclipse/ShieldBreak/src/branch/main/ShieldBreak.cpp I've tried it, it works on latest Windows 11.",
-   "url": "https://cyberplace.social/@GossiTheDog/117082623896479140",
-   "created_at": "2026-08-12T12:51:00Z",
-   "tags": [
-    "vuln"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "Nightmare Eclipse 在 Microsoft Defender 中發布了一個未修補的零日漏洞，名為 ShieldBreak，可以讓您從任何用戶帳戶獲得系統權限，他們將其稱為 RoguePlanet 2 - 但其操作方式卻截然不同。 https://git.projectnightcrawler.dev/Ni ghtmareEclipse/ShieldBreak/src/branch/main/ShieldBreak.cpp 我已經嘗試過了，它適用於最新的 Windows 11。",
-   "score": 4,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "git.projectnightcrawler.dev",
-     "shieldbreak.cpp"
-    ],
     "ips": [],
     "hashes": [],
     "urls": []
