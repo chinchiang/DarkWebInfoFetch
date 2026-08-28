@@ -1,9 +1,12 @@
 {
  "schema_version": 2,
  "rules_version": "2026-08-28.1",
- "generated_at": "2026-08-28T04:24:20Z",
+ "generated_at": "2026-08-28T16:52:06Z",
  "source": "nitter",
- "new_count": 0,
+ "new_count": 3,
+ "accounts_ok": 2,
+ "accounts_total": 12,
+ "source_health": "degraded",
  "account_status": {
   "DailyDarkWeb": "error",
   "DarkWebInformer": "error",
@@ -19,18 +22,18 @@
   "TeamT5_Official": "error"
  },
  "account_failures": {
-  "DailyDarkWeb": 15,
-  "DarkWebInformer": 16,
-  "ransomwatcher": 16,
+  "DailyDarkWeb": 16,
+  "DarkWebInformer": 17,
+  "ransomwatcher": 17,
   "campuscodi": 0,
   "GossiTheDog": 0,
-  "GroupIB_TI": 17,
-  "CTI_Alerts": 17,
-  "vxunderground": 16,
-  "Gi7w0rm": 17,
-  "MonThreat": 16,
-  "twcertcc": 17,
-  "TeamT5_Official": 16
+  "GroupIB_TI": 18,
+  "CTI_Alerts": 18,
+  "vxunderground": 17,
+  "Gi7w0rm": 18,
+  "MonThreat": 17,
+  "twcertcc": 18,
+  "TeamT5_Official": 17
  },
  "account_failing_since": {
   "DailyDarkWeb": "2026-08-20T20:52:45Z",
@@ -60,6 +63,96 @@
  },
  "posts": [
   {
+   "id": "md-117173017501839920",
+   "handle": "campuscodi",
+   "name": "campuscodi",
+   "text": "-Meta takes down accounts linked to surveillance vendors -Most investigations require cross-border data requests -New malicious Chrome and Edge extensions -New ToxNetV2 botnet, Aurora ransomware, Miraak framework, PackClient RAT -Russian disinfo op poses as a fake Israeli think tank -New Dark Caracal, TortoiseShell, and BlueDelta ops -DPRK remote workers expand beyond IT jobs -New ZBT router backdoors -PaperCut zero-day -GPUThor Rowhammer attack -Gitea bug exploited in the wild",
+   "url": "https://mastodon.social/@campuscodi/117173017501839920",
+   "created_at": "2026-08-28T11:59:17Z",
+   "tags": [
+    "ransomware",
+    "malware",
+    "vuln"
+   ],
+   "ingest_source": "mastodon",
+   "score": 6,
+   "critical": true,
+   "tier": "critical",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "-Meta 刪除了與監控供應商相關的帳戶 -大多數調查需要跨境數據請求 -新的惡意 Chrome 和 Edge 擴展 -新的 ToxNetV2 殭屍網絡、Aurora 勒索軟體、Miraak 框架、PackClient RAT -俄羅斯 disinfo 反對派冒充以色列智囊團 -新的 Dark Caracal、TortoiseShellDP 工作人員擴展-PaperCut 零日 -GPUThor Rowhammer攻擊 -Gitea bug 在野外被利用",
+   "countries": []
+  },
+  {
+   "id": "md-117173003320864745",
+   "handle": "campuscodi",
+   "name": "campuscodi",
+   "text": "-Breach at US water sector software provider -Meta settles for $17b -Egypt launches biometric verification system -Chrome 152 is out -Google adds SMS blaster protection to Android -Google rolls out ECH on Android -US launches Quantum-Readiness Task Force -White House prepares water sector cyber program -White House bans foreign equipment in US electric grid -NSA wants all the AI -Moobot source code leaks",
+   "url": "https://mastodon.social/@campuscodi/117173003320864745",
+   "created_at": "2026-08-28T11:55:41Z",
+   "tags": [
+    "breach",
+    "access"
+   ],
+   "ingest_source": "mastodon",
+   "score": 2,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "-美國水務軟體供應商的違規行為 -Meta 賠償 170 億美元 -埃及推出生物識別系統 -Chrome 152 已退出 -谷歌在 Android 上增加短信爆炸保護 -谷歌在 Android 上推出 ECH -美國啟動量子就緒工作組 -白宮準備水務部門網絡計劃 -白宮禁止美國電網中的外國設備 -NSA 想要所有人工智能代碼 -Moobot 源代碼",
+   "countries": [
+    "usa"
+   ]
+  },
+  {
+   "id": "md-117172996169548801",
+   "handle": "campuscodi",
+   "name": "campuscodi",
+   "text": "-Two TeamPCP members arrested in Australia -NSA to host TAO hacker reunion -Qilin hits US firearms agency -US seizes two more Chinese botnets -100+ tech call for action on AI-powered attacks -CISA says most cyber activity is opportunistic -Chinese hackers hit Philippine Nuclear Agency -Cyberattack disrupts Boston Scientific -Carhartt user data leaked -Bookstores disrupted in Australia -Hackers hit a UK airport company N: https:// news.risky.biz/risky-bulletin- two-teampcp-members-arrested-in-australia/ P: https:// risky.biz/RBNEWS606/",
+   "url": "https://mastodon.social/@campuscodi/117172996169548801",
+   "created_at": "2026-08-28T11:53:52Z",
+   "tags": [
+    "breach",
+    "malware",
+    "incident"
+   ],
+   "ingest_source": "mastodon",
+   "score": 6,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "- 兩名 TeamPCP 成員在澳洲被捕 - NSA 舉辦 TAO 黑客聚會 - 奇林攻擊美國槍械機構 - 美國又查獲兩個中國殭屍網絡 - 100 多家科技公司呼籲對人工智能攻擊採取行動 - CISA 表示大多數網絡活動都是機會主義的 - 中國黑客襲擊了菲律賓核機構 - 黑客攻擊公司 - 波士頓科學公司 - Carhartt 用戶襲擊公司https://news.risky.biz/risky-bulletin-two-teamcp-members-arrested-in-australia/ P: https://risky.biz/RBNEWS606/",
+   "countries": [
+    "china",
+    "usa",
+    "uk",
+    "australia"
+   ]
+  },
+  {
    "id": "md-117169191059629207",
    "handle": "campuscodi",
    "name": "campuscodi",
@@ -84,6 +177,7 @@
     ]
    },
    "self_reply": false,
+   "text_zh": "美國國家安全局正在努力獲取商業市場上可用的所有人工智慧模型 https://www. nextgov.com/artificial-intelli gence/2026/08/nsa-wants-access-all-ai-models-top-official-says/415672/",
    "countries": [
     "usa"
    ]
@@ -100,6 +194,7 @@
     "ai"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "安全研究人員發現了一個新的 Linux P2P 殭屍網絡，正在使用 LLM 來管理其 C&C 伺服器 https://www. joesecurity.org/blog/676446344 4623599134",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -114,7 +209,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "安全研究人員發現了一個新的 Linux P2P 殭屍網絡，正在使用 LLM 來管理其 C&C 伺服器 https://www. joesecurity.org/blog/676446344 4623599134",
    "countries": []
   },
   {
@@ -128,6 +222,7 @@
     "other"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "銀行和其他金融機構對網路安全的營運現實基本上一無所知，因為與其他行業相比，它們存在於近乎無限的預算泡沫中——它們處理真實事件的規模與其他地方不同，因為它們處於控制象牙塔中。他們是關於網路未來的最不明智的聲音。",
    "score": 1,
    "critical": false,
    "tier": "normal",
@@ -140,7 +235,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "銀行和其他金融機構對網路安全的營運現實基本上一無所知，因為與其他行業相比，它們存在於近乎無限的預算泡沫中——它們處理真實事件的規模與其他地方不同，因為它們處於控制象牙塔中。他們是關於網路未來的最不明智的聲音。",
    "countries": []
   },
   {
@@ -154,6 +248,7 @@
     "incident"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "许多有望从人工智能炒作中直接获得经济利益的公司正在炒作人工智能网络攻击，而这些攻击并非基于实际操作。这份名单中的每个组织都是不负责任、无知的。 https://openai.com/collective-cyberdef ense/",
    "score": 1,
    "critical": false,
    "tier": "normal",
@@ -166,7 +261,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "许多有望从人工智能炒作中直接获得经济利益的公司正在炒作人工智能网络攻击，而这些攻击并非基于实际操作。这份名单中的每个组织都是不负责任、无知的。 https://openai.com/collective-cyberdef ense/",
    "countries": []
   },
   {
@@ -180,6 +274,7 @@
     "other"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "我們需要一個乳齒像機器人，每天播放一次「我們只是普通人」的剪輯",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -192,7 +287,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "我們需要一個乳齒像機器人，每天播放一次「我們只是普通人」的剪輯",
    "countries": []
   },
   {
@@ -206,6 +300,7 @@
     "malware"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "VulnCheck 在 ZBT 路由器中發現的不是一種，而是兩種新的後門機制。他們在本月初發現了第一個。研究人員認為其「中國本土監控技術」適合中國市場 https://www. vulncheck.com/blog/zbt-darklan tern-speakingstone",
    "score": 1,
    "critical": false,
    "tier": "normal",
@@ -220,7 +315,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "VulnCheck 在 ZBT 路由器中發現的不是一種，而是兩種新的後門機制。他們在本月初發現了第一個。研究人員認為其「中國本土監控技術」適合中國市場 https://www. vulncheck.com/blog/zbt-darklan tern-speakingstone",
    "countries": [
     "china"
    ]
@@ -5715,34 +5809,6 @@
    "countries": []
   },
   {
-   "id": "md-117087219536954732",
-   "handle": "campuscodi",
-   "name": "campuscodi",
-   "text": "New White House memo instructs the NCC to establish a program through which private companies can apply for approval to carry out offensive cyber ops against cybercrime groups Memo: https://www. whitehouse.gov/presidential-ac tions/2026/08/expanding-capabilities-to-combat-transnational-cyber-enabled-crime/ Fact sheet: https://www. whitehouse.gov/fact-sheets/202 6/08/fact-sheet-president-donald-j-trump-expands-capabilities-to-combat-transnational-cyber-enabled-crime/",
-   "url": "https://mastodon.social/@campuscodi/117087219536954732",
-   "created_at": "2026-08-13T08:19:44Z",
-   "tags": [
-    "other"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "新的白宮備忘錄指示 NCC 制定一項計劃，私人公司可以透過該計劃申請批准對網路犯罪組織進行進攻性網路行動。 Whitehouse.gov/presidential-actions/2026/08/expanding-capability-to-combat-transnational-cyber-enabled-crime/ 情況說明書：https://www. Whitehouse.gov/fact-sheets/202 6/08/fact-sheet-president-donald-j-trump-expands-capability-to-combat-transnational-cyber-enabled-crime/",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "https://www"
-    ]
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
    "id": "2087727398858981726",
    "handle": "vxunderground",
    "name": "vxunderground",
@@ -5875,63 +5941,6 @@
    "self_reply": false,
    "countries": [
     "usa"
-   ]
-  },
-  {
-   "id": "md-117081959719290677",
-   "handle": "campuscodi",
-   "name": "campuscodi",
-   "text": "Me thinks that \"we're a privacy-first search engine\" and \"you have to register an account to use us\" are two very opposite things",
-   "url": "https://mastodon.social/@campuscodi/117081959719290677",
-   "created_at": "2026-08-12T10:02:06Z",
-   "tags": [
-    "other"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "我認為「我們是一個隱私第一的搜尋引擎」和「你必須註冊一個帳戶才能使用我們」是兩個非常相反的事情",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "md-117081710674488799",
-   "handle": "campuscodi",
-   "name": "campuscodi",
-   "text": "-Explosion of large DDoS attacks this year -ShinyHunters claims Metabase hacks -Kimwolf returns -Reports on Gunra and DeadLock ransomware, Abyssos RAT, CAV3RN, Aeternum, Camview toolkit -Insolent Hyena moves from hacktivism to espionage -Russian info-op aims to redivide Germany -Lazarus deploys new Windows zero-day -New Cisco zero-day -Patch Tuesday is out -GhostJacking attack -New Zoomsday vulnerability -X33fcon 2026 videos",
-   "url": "https://mastodon.social/@campuscodi/117081710674488799",
-   "created_at": "2026-08-12T08:58:46Z",
-   "tags": [
-    "ransomware",
-    "malware",
-    "vuln",
-    "ddos"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "-今年大規模 DDoS 攻擊爆發 -ShinyHunters 聲稱元數據庫遭到黑客攻擊 -Kimwolf 回歸 -Gunra 和 DeadLock 勒索軟體、Abyssos RAT、CAV3RN、Aeternum、Camview 工具包的報告 -Insolent Hyena 從黑客行動轉向間諜活動 -俄羅斯信息行動旨在重新瓜分零日分零日分銀行 -Lazarus 部署新的德國漏洞 -2 -新的 Zoomsday 漏洞 -X33fcon 2026 視頻",
-   "score": 4,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": [
-    "germany"
    ]
   },
   {
@@ -8668,9 +8677,5 @@
    "self_reply": false,
    "countries": []
   }
- ],
- "rebuilt_at": "2026-08-28T13:06:29Z",
- "accounts_ok": 2,
- "accounts_total": 12,
- "source_health": "degraded"
+ ]
 }
