@@ -1,9 +1,9 @@
 {
  "schema_version": 2,
  "rules_version": "2026-08-11.1",
- "generated_at": "2026-08-27T15:22:42Z",
+ "generated_at": "2026-08-28T04:24:20Z",
  "source": "nitter",
- "new_count": 5,
+ "new_count": 6,
  "account_status": {
   "DailyDarkWeb": "error",
   "DarkWebInformer": "error",
@@ -19,18 +19,18 @@
   "TeamT5_Official": "error"
  },
  "account_failures": {
-  "DailyDarkWeb": 14,
-  "DarkWebInformer": 15,
-  "ransomwatcher": 15,
+  "DailyDarkWeb": 15,
+  "DarkWebInformer": 16,
+  "ransomwatcher": 16,
   "campuscodi": 0,
   "GossiTheDog": 0,
-  "GroupIB_TI": 16,
-  "CTI_Alerts": 16,
-  "vxunderground": 15,
-  "Gi7w0rm": 16,
-  "MonThreat": 15,
-  "twcertcc": 16,
-  "TeamT5_Official": 15
+  "GroupIB_TI": 17,
+  "CTI_Alerts": 17,
+  "vxunderground": 16,
+  "Gi7w0rm": 17,
+  "MonThreat": 16,
+  "twcertcc": 17,
+  "TeamT5_Official": 16
  },
  "account_failing_since": {
   "DailyDarkWeb": "2026-08-20T20:52:45Z",
@@ -60,6 +60,180 @@
  },
  "posts": [
   {
+   "id": "md-117169191059629207",
+   "handle": "campuscodi",
+   "name": "campuscodi",
+   "text": "The US National Security Agency is working to gain access to all AI models available on the commercial market https://www. nextgov.com/artificial-intelli gence/2026/08/nsa-wants-access-all-ai-models-top-official-says/415672/",
+   "url": "https://mastodon.social/@campuscodi/117169191059629207",
+   "created_at": "2026-08-27T19:46:11Z",
+   "tags": [
+    "ai"
+   ],
+   "ingest_source": "mastodon",
+   "score": 1,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "nextgov.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "https://www"
+    ]
+   },
+   "self_reply": false,
+   "countries": [
+    "usa"
+   ]
+  },
+  {
+   "id": "md-117169148912039222",
+   "handle": "campuscodi",
+   "name": "campuscodi",
+   "text": "Security researchers have spotted a new Linux P2P botnet that is using an LLM to manage its C&C server https://www. joesecurity.org/blog/676446344 4623599134",
+   "url": "https://mastodon.social/@campuscodi/117169148912039222",
+   "created_at": "2026-08-27T19:35:27Z",
+   "tags": [
+    "malware",
+    "ai"
+   ],
+   "ingest_source": "mastodon",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "joesecurity.org"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "https://www"
+    ]
+   },
+   "self_reply": false,
+   "text_zh": "安全研究人員發現了一個新的 Linux P2P 殭屍網絡，正在使用 LLM 來管理其 C&C 伺服器 https://www. joesecurity.org/blog/676446344 4623599134",
+   "countries": []
+  },
+  {
+   "id": "md-117168684278443570",
+   "handle": "GossiTheDog",
+   "name": "GossiTheDog",
+   "text": "Banks and other financial institutions are largely clueless about the operational reality of cybersecurity as they exist in a bubble of near limitless budgets compared to other sectors - they don’t deal with real incidents at the same scale as elsewhere as they’re in control ivory towers. They’re the least intelligent voice to be inputting about cyber future.",
+   "url": "https://cyberplace.social/@GossiTheDog/117168684278443570",
+   "created_at": "2026-08-27T17:37:18Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "mastodon",
+   "score": 1,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "銀行和其他金融機構對網路安全的營運現實基本上一無所知，因為與其他行業相比，它們存在於近乎無限的預算泡沫中——它們處理真實事件的規模與其他地方不同，因為它們處於控制象牙塔中。他們是關於網路未來的最不明智的聲音。",
+   "countries": []
+  },
+  {
+   "id": "md-117168607032767298",
+   "handle": "GossiTheDog",
+   "name": "GossiTheDog",
+   "text": "A bunch of companies who stand to directly financially benefit from AI hype are hyping AI cyber attacks - which aren’t based on operational reality. Every organisation in this list is irresponsible, and clueless. https:// openai.com/collective-cyberdef ense/",
+   "url": "https://cyberplace.social/@GossiTheDog/117168607032767298",
+   "created_at": "2026-08-27T17:17:39Z",
+   "tags": [
+    "incident"
+   ],
+   "ingest_source": "mastodon",
+   "score": 1,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "openai.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "许多有望从人工智能炒作中直接获得经济利益的公司正在炒作人工智能网络攻击，而这些攻击并非基于实际操作。这份名单中的每个组织都是不负责任、无知的。 https://openai.com/collective-cyberdef ense/",
+   "countries": []
+  },
+  {
+   "id": "md-117168565989454053",
+   "handle": "GossiTheDog",
+   "name": "GossiTheDog",
+   "text": "We need a mastodon bot that toots the ‘we’re just normal men’ clip once a day",
+   "url": "https://cyberplace.social/@GossiTheDog/117168565989454053",
+   "created_at": "2026-08-27T17:07:13Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "mastodon",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "我們需要一個乳齒像機器人，每天播放一次「我們只是普通人」的剪輯",
+   "countries": []
+  },
+  {
+   "id": "md-117168199996132760",
+   "handle": "campuscodi",
+   "name": "campuscodi",
+   "text": "VulnCheck finds not one, but two new backdoor mechanisms in ZBT routers. They found a first earlier this month. Researchers believe its \"domestic Chinese surveillance technology\" for the Chinese market https://www. vulncheck.com/blog/zbt-darklan tern-speakingstone",
+   "url": "https://mastodon.social/@campuscodi/117168199996132760",
+   "created_at": "2026-08-27T15:34:08Z",
+   "tags": [
+    "malware"
+   ],
+   "ingest_source": "mastodon",
+   "score": 1,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "vulncheck.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "https://www"
+    ]
+   },
+   "self_reply": false,
+   "text_zh": "VulnCheck 在 ZBT 路由器中發現的不是一種，而是兩種新的後門機制。他們在本月初發現了第一個。研究人員認為其「中國本土監控技術」適合中國市場 https://www. vulncheck.com/blog/zbt-darklan tern-speakingstone",
+   "countries": [
+    "china"
+   ]
+  },
+  {
    "id": "md-117167848879958770",
    "handle": "campuscodi",
    "name": "campuscodi",
@@ -70,6 +244,7 @@
     "other"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "安全公司 Huntress 表示，北韓遠距 IT 員工已開始申請 IT 領域以外的其他遠距工作，例如銷售和行銷以及醫療專業 https://www. Huntress.com/blog/huntress-dpr k-remote-worker-investigation",
    "score": 1,
    "critical": false,
    "tier": "normal",
@@ -86,7 +261,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "安全公司 Huntress 表示，北韓遠距 IT 員工已開始申請 IT 領域以外的其他遠距工作，例如銷售和行銷以及醫療專業 https://www. Huntress.com/blog/huntress-dpr k-remote-worker-investigation",
    "countries": [
     "korea"
    ]
@@ -102,6 +276,7 @@
     "incident"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "好吧，我猜克雷布斯的故事已經洩露出去了，但兩名 TeamPCP 成員昨天在澳洲珀斯附近被捕。他們被確認為 21 歲的魯本·湯姆森（Ruben Thomson）和 23 歲的路易斯·蓋布勒（Louis Gaebler）。法新社：https://www. afp.gov.au/news-centre/media-r elease/two-wa-men-charged-following-afp-fbi-wapf-disruption-alleged-global 克雷布斯文章：https://krebsonsecurity.com/2026/08/twin-w片",
    "score": 1,
    "critical": false,
    "tier": "normal",
@@ -119,7 +294,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "好吧，我猜克雷布斯的故事已經洩露出去了，但兩名 TeamPCP 成員昨天在澳洲珀斯附近被捕。他們被確認為 21 歲的魯本·湯姆森（Ruben Thomson）和 23 歲的路易斯·蓋布勒（Louis Gaebler）。法新社：https://www. afp.gov.au/news-centre/media-r elease/two-wa-men-charged-following-afp-fbi-wapf-disruption-alleged-global 克雷布斯文章：https://krebsonsecurity.com/2026/08/twin-w片",
    "countries": [
     "australia"
    ]
@@ -5794,32 +5968,6 @@
    "countries": []
   },
   {
-   "id": "md-117084861164567831",
-   "handle": "GossiTheDog",
-   "name": "GossiTheDog",
-   "text": "These creds date from about March. One of the orgs impacted told me they’d rotated them all and it’s a nothingburger, so I looked at their responsible disclosure policy, it allows trying creds, so I tried them all. Almost every one worked. Submitted report. One of the biggest US techcos.",
-   "url": "https://cyberplace.social/@GossiTheDog/117084861164567831",
-   "created_at": "2026-08-12T22:19:58Z",
-   "tags": [
-    "other"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "這些信用的日期大約是三月。其中一個受影響的組織告訴我，他們已經輪換了所有這些，這沒什麼意義，所以我查看了他們負責任的披露政策，它允許嘗試信用，所以我嘗試了所有這些。幾乎每個人都工作了。已提交報告。美國最大的科技公司之一。",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
    "id": "2087628697582882851",
    "handle": "vxunderground",
    "name": "vxunderground",
@@ -5834,60 +5982,6 @@
    "score": 2,
    "critical": false,
    "tier": "normal",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "md-117082983921135330",
-   "handle": "GossiTheDog",
-   "name": "GossiTheDog",
-   "text": "I've confirmed the data is legit by the way, multiple victim orgs. It contains a significant volume of sensitive content at orgs - for once Hudson Rock undersold the contents. It's a massive supply chain breach due to poor AI security - not because AI is the threat, but teens can run circles around orgs obsessed with rushing out AI and poor DevOps security. Should be a wake up call.",
-   "url": "https://cyberplace.social/@GossiTheDog/117082983921135330",
-   "created_at": "2026-08-12T14:22:34Z",
-   "tags": [
-    "breach",
-    "supplychain",
-    "ai"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "順便說一句，我已經確認了多個受害者組織的數據是合法的。它包含組織中大量的敏感內容 - Hudson Rock 曾經以低價銷售過這些內容。這是由於人工智慧安全性差而造成的大規模供應鏈漏洞 - 不是因為人工智慧是威脅，而是青少年可以在痴迷於淘汰人工智慧和糟糕的 DevOps 安全性的組織周圍轉圈。應該是一個警鐘。",
-   "score": 6,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "md-117082934696297430",
-   "handle": "GossiTheDog",
-   "name": "GossiTheDog",
-   "text": "IR teams, gooooooooooo",
-   "url": "https://cyberplace.social/@GossiTheDog/117082934696297430",
-   "created_at": "2026-08-12T14:10:03Z",
-   "tags": [
-    "other"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "IR 團隊，gooooooooooo",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
    "iocs": {
     "cves": [],
     "onions": [],
@@ -6016,66 +6110,6 @@
    ]
   },
   {
-   "id": "md-117081705969907452",
-   "handle": "campuscodi",
-   "name": "campuscodi",
-   "text": "-Federal agency hires DPRK remote worker -FTC wants to be AI thought police -NIST seeks AI adoption feedback for CVE -US Water Cyber Shield Act -UK removes Chinese cams from Navy drones -Thailand to \"consider\" better security after hack -Romance scammers arrested in Hong Kong -FBI advises against storing nudes online -Banned Chrome extensions return -Serbian state-hacker arrested in Croatia -The Com member gets years in prison -UzCERT warns of mass RDP attacks",
-   "url": "https://mastodon.social/@campuscodi/117081705969907452",
-   "created_at": "2026-08-12T08:57:34Z",
-   "tags": [
-    "fraud"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "-聯邦機構僱用朝鮮遠程工作者 -FTC 希望成為人工智能思想警察 -NIST 尋求針對 CVE 的人工智能採用反饋 -美國水網絡盾法案 -英國從海軍無人機上移除中國攝像頭 -泰國“考慮”黑客入侵後更好的安全 -在香港被捕的浪漫詐騙犯 -FBI 建議不要在網上存儲裸照——CERTz 的國家 評價返回 -ComzComz 。",
-   "score": 1,
-   "critical": false,
-   "tier": "normal",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": [
-    "china",
-    "hongkong",
-    "usa",
-    "uk"
-   ]
-  },
-  {
-   "id": "md-117081688487379081",
-   "handle": "campuscodi",
-   "name": "campuscodi",
-   "text": "-Russian hackers jump on the fake job interview train -Portuguese to face trial for developing WormGPT -AI assistant hacks gym website -OpenAI releases cyber models for blue teams -Flight turns off WiFi after hack, blames it on DEFCON hacker -CEVA breach impacts shipping across Europe -UAE thwarts cyber campaigns -Hackers breach Poland's MyDr healthcare platform -LexisNexis hit by Metabase hack -Mozilla leaks PGP key N: https:// news.risky.biz/risky-bulletin- russian-hackers-adopt-the-fake-job-interview-tactics/ P: https:// risky.biz/RBNEWS599/",
-   "url": "https://mastodon.social/@campuscodi/117081688487379081",
-   "created_at": "2026-08-12T08:53:07Z",
-   "tags": [
-    "breach"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "-俄羅斯駭客跳上假求職面試列車 -葡萄牙人因開發 WormGPT 而面臨審判 -AI 助理黑客攻擊健身房網站 -OpenAI 為藍隊發佈網絡模型 -Flight 在遭到黑客攻擊後關閉了 WiFi，並將其歸咎於 DEFCON 黑客 -CEVA 漏洞影響了整個歐洲的運輸 -阿聯酋挫敗了網絡活動 - 黑客攻擊鑰匙 N：https:// news.risky.biz/risky-bulletin- Russian-hackers-adopt-the-fake-job-interview-tropics/ P: https://risky.biz/RBNEWS599/",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "news.risky.biz",
-     "risky.biz"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
    "id": "2087314261974327675",
    "handle": "vxunderground",
    "name": "vxunderground",
@@ -6120,35 +6154,6 @@
     "cves": [],
     "onions": [],
     "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "md-117078626759285750",
-   "handle": "campuscodi",
-   "name": "campuscodi",
-   "text": "Cisco has patched a zero-day in its ASA, FMC, and FTD firewalls that was exploited in the wild to crash its security appliances: https:// sec.cloudapps.cisco.com/securi ty/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-dos-dzv4mQFF Microsoft patched a Windows zero-day abused by Lazarus: https:// research.checkpoint.com/2026/s hattering-the-dream-when-a-job-offer-becomes-a-zero-day-attack/",
-   "url": "https://mastodon.social/@campuscodi/117078626759285750",
-   "created_at": "2026-08-11T19:54:29Z",
-   "tags": [
-    "vuln"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "思科已在其 ASA、FMC 和 FTD 防火牆中修補了一個被廣泛利用導致其安全設備崩潰的零日漏洞：https://sec.cloudapps.cisco.com/securi ty/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-dos-dzv4mQhttpshttps Research.checkpoint.com/2026/s 當工作機會變成零時差攻擊時夢想成真/",
-   "score": 6,
-   "critical": true,
-   "tier": "critical",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "sec.cloudapps.cisco.com",
-     "research.checkpoint.com"
-    ],
     "ips": [],
     "hashes": [],
     "urls": []
