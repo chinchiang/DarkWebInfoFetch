@@ -150,6 +150,10 @@ Push 與 Pull Request 會由 `Validate DARKWATCH` workflow 自動執行同一組
 1. **(建議 / Recommended)** 在 repo 的 *Settings → Secrets and variables →
    Actions* 新增 `X_BEARER_TOKEN`(X API v2 Bearer Token),可直接抓 X 帳號。
    沒有 token 時抓取各來源自家的 RSS/Atom(見上方「抓取來源」)。
+   注意:**免費方案的 token 沒有用** —— 本 repo 目前設定的 token 每次執行都在
+   使用者查詢階段收到 `HTTP 402 Payment Required`,然後退回自家 feed
+   (2026-08-28 實測)。要走 X API 需要 Basic 方案以上。九個來源中只有三個
+   還是 X 帳號,所以這條路徑能補的內容也有限。
 2. **啟用排程 / Enable the schedule**:GitHub 的排程 workflow 只在
    **預設分支(main)** 上執行 —— 將本分支合併到 `main` 後,
    `fetch.yml` 會於每日約 05:00 與 13:00(UTC+8)自動執行
