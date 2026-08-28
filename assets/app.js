@@ -245,6 +245,9 @@ const I18N = {
     updated: "最後更新", source: "資料來源", cadence: "每日 05:00 / 13:00 自動抓取",
     postsUnit: "則情資", newPosts: "本次新增",
     staleNotice: hours => `⚠ 資料已 ${hours} 小時未更新(正常為每日兩次)—— 抓取排程可能中斷,請以原始來源為準。`,
+    sourcesLabel: "來源回報",
+    degradedNotice: (ok, total) => `⚠ 只有 ${ok}/${total} 個追蹤來源回報成功 —— 本頁顯示的是這少數帳號的貼文,不是完整情資,上方「新增」數也只反映它們。缺漏的來源不會有任何提示,請勿把本頁的「沒有相關情資」當作結論。`,
+    downNotice: total => `🔴 ${total} 個追蹤來源全部抓取失敗 —— 以下完全是歷史資料,沒有任何新情資。請以原始來源為準。`,
     sampleNotice: "目前顯示為示範資料 — 首次排程抓取完成後,將自動替換為各帳號的即時貼文。",
     searchPlaceholder: "搜尋全部貼文:關鍵字、帳號、CVE…",
     catLabel: "分類", tagLabel: "主題",
@@ -292,6 +295,9 @@ const I18N = {
     updated: "Updated", source: "Source", cadence: "Auto-fetch 05:00 & 13:00",
     postsUnit: "posts", newPosts: "new this update",
     staleNotice: hours => `⚠ Data has not refreshed for ${hours}h (normally twice daily) — the fetch pipeline may be down; verify against the original sources.`,
+    sourcesLabel: "Sources",
+    degradedNotice: (ok, total) => `⚠ Only ${ok}/${total} tracked sources reported successfully — this page shows posts from those few accounts, not the full picture, and the "new" count above reflects only them. The missing sources fail silently, so do not read "nothing here" as an answer.`,
+    downNotice: total => `🔴 All ${total} tracked sources failed to fetch — everything below is historical data with nothing new. Verify against the original sources.`,
     sampleNotice: "Showing sample data — it will be replaced with live posts after the first scheduled fetch completes.",
     searchPlaceholder: "Search all posts: keywords, accounts, CVEs…",
     catLabel: "Category", tagLabel: "Topic",
@@ -822,7 +828,36 @@ function renderMeta() {
     staleBanner.hidden = ageHours <= 26;
     if (ageHours > 26) staleBanner.textContent = L.staleNotice(ageHours);
   }
+  renderSourceHealth(L, d);
   $("sample-banner").hidden = d.source !== "sample";
+}
+
+/* The stale banner above only catches a pipeline that stopped running. The
+   worse case is a run that succeeds while most accounts fail: generated_at is
+   fresh, new_count is positive from the survivors, and the page looks healthy
+   while showing a fraction of the feed. The threshold itself is Python's --
+   source_health comes from the fetcher so the two implementations cannot drift
+   apart the way the scoring rules did. */
+function renderSourceHealth(L, d) {
+  const total = d.accounts_total;
+  const ok = d.accounts_ok;
+  const known = typeof ok === "number" && typeof total === "number" && total > 0;
+  const pill = $("sources-pill");
+  if (pill) {
+    pill.hidden = !known;
+    if (known) {
+      $("sources-ok").textContent = `${ok}/${total}`;
+      pill.className = "meta-pill" + (d.source_health === "ok" ? " pill-mint" : " pill-red");
+    }
+  }
+  const banner = $("degraded-banner");
+  if (!banner) return;
+  const degraded = known && (d.source_health === "down" || d.source_health === "degraded");
+  banner.hidden = !degraded;
+  if (degraded) {
+    banner.textContent = d.source_health === "down"
+      ? L.downNotice(total) : L.degradedNotice(ok, total);
+  }
 }
 
 function renderAll() {

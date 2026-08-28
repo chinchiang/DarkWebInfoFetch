@@ -68,6 +68,15 @@ assets/style.css, app.js      兩頁共用的樣式與程式
 - **來源健康監控 / Source health**:每次抓取後會檢查各帳號連續失敗次數。達到
   WARN(≥5)或 ALERT(≥10)門檻時,自動建立或更新一張固定標題的 GitHub Issue
   (`DARK//WATCH — Source health status`),方便維護者及時處理失效來源。
+- **降級可見 / Degradation is visible to the reader**:抓取只要有一個帳號成功,
+  `generated_at` 就會更新、「本次新增」也會是正數,網站看起來完全健康 —— 即使
+  12 個來源只剩 2 個在供稿。因此 `fetch_feed.py` 會寫入 `accounts_ok`、
+  `accounts_total` 與 `source_health`(`ok` / `degraded`(回報數低於半數)/
+  `down` / `unknown`),前端據此顯示「來源回報 2/12」計數與紅色降級橫幅。
+  門檻(`DEGRADED_BELOW_RATIO`)刻意放在 Python 而非瀏覽器,以便被測試涵蓋、
+  不會像評分規則那樣兩邊漂移;`validate_data.py` 也會驗證這三個欄位與
+  `account_status` 一致。原有的 26 小時橫幅仍然保留,它擋的是另一種故障:
+  排程完全沒跑。
 
 ## 評鑑閉環 / Evaluation loop
 

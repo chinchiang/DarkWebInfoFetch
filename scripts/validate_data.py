@@ -10,9 +10,9 @@ from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 
-from fetch_feed import (COUNTRY_RULES, RULES_VERSION, TAG_RULES, is_critical,
-                        is_indicator_domain, junk_reason, post_key,
-                        tier_for_score)
+from fetch_feed import (COUNTRY_RULES, RULES_VERSION, TAG_RULES, count_ok,
+                        is_critical, is_indicator_domain, junk_reason,
+                        post_key, source_health, tier_for_score)
 
 ROOT = Path(__file__).resolve().parent.parent
 errors = []
@@ -38,6 +38,20 @@ if feed.get("rules_version") != RULES_VERSION:
     fail("feed rules_version differs from fetcher")
 if not posts:
     fail("feed has no posts")
+
+# The reader-facing degradation banner is driven entirely by these fields,
+# so a feed that omits or contradicts them silently reports full health.
+accounts_ok = feed.get("accounts_ok")
+accounts_total = feed.get("accounts_total")
+if not isinstance(accounts_ok, int) or not isinstance(accounts_total, int):
+    fail("feed must carry integer accounts_ok and accounts_total")
+elif not 0 <= accounts_ok <= accounts_total:
+    fail(f"feed accounts_ok {accounts_ok} outside 0..{accounts_total}")
+elif accounts_ok != count_ok(feed.get("account_status")):
+    fail("feed accounts_ok disagrees with account_status")
+elif feed.get("source_health") != source_health(accounts_ok, accounts_total):
+    fail(f"feed source_health {feed.get('source_health')!r} is not what the "
+         f"threshold gives for {accounts_ok}/{accounts_total}")
 
 allowed_tags = {name for name, _ in TAG_RULES} | {"other"}
 allowed_countries = set(COUNTRY_RULES)

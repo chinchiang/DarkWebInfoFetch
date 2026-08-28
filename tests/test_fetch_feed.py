@@ -319,6 +319,34 @@ class StalenessAlertTests(unittest.TestCase):
         self.assertEqual(unhealthy, [])
 
 
+class SourceHealthTests(unittest.TestCase):
+    """A run that reaches 2 of 12 accounts still writes a fresh generated_at
+    and still reports a positive new_count, so the only honest signal that
+    the page is showing a handful of sources is an explicit one."""
+
+    def test_partial_reporting_is_degraded(self):
+        self.assertEqual(feed.source_health(2, 12), "degraded")
+
+    def test_total_failure_is_down(self):
+        self.assertEqual(feed.source_health(0, 12), "down")
+
+    def test_healthy_majority_is_ok(self):
+        self.assertEqual(feed.source_health(10, 12), "ok")
+
+    def test_exactly_half_is_ok(self):
+        # Documented boundary: the banner fires below half, not at half, so a
+        # 6/12 run does not shout at the reader over an ordinary mirror outage.
+        self.assertEqual(feed.source_health(6, 12), "ok")
+
+    def test_no_accounts_configured_is_unknown(self):
+        self.assertEqual(feed.source_health(0, 0), "unknown")
+
+    def test_count_ok_accepts_the_status_dialect_and_missing_data(self):
+        self.assertEqual(feed.count_ok(
+            {"a": "ok", "b": "ok_mastodon", "c": "error", "d": "not_found"}), 2)
+        self.assertEqual(feed.count_ok(None), 0)
+
+
 class EvaluationPredictionTests(unittest.TestCase):
     """The evaluator must grade the rules production actually runs.
 

@@ -800,6 +800,34 @@ def rate(part, total):
     return round(part / total, 4) if total else 0
 
 
+# Fewer than half the accounts reporting means the page is showing a
+# handful of sources, not the feed. The threshold lives here rather than
+# in the browser so it is covered by tests and cannot drift from the
+# fetcher the way the scoring rules did.
+DEGRADED_BELOW_RATIO = 0.5
+
+
+def source_health(accounts_ok, accounts_total):
+    """Reader-facing health level: 'ok', 'degraded', 'down' or 'unknown'.
+
+    This cannot be derived from the rest of the payload. A run that
+    reached 2 of 12 accounts still writes a fresh generated_at and still
+    reports a positive new_count from the two that worked, so both of the
+    signals a reader would naturally trust say everything is fine.
+    """
+    if not accounts_total:
+        return "unknown"
+    if accounts_ok == 0:
+        return "down"
+    if accounts_ok < accounts_total * DEGRADED_BELOW_RATIO:
+        return "degraded"
+    return "ok"
+
+
+def count_ok(status):
+    return sum(1 for s in (status or {}).values() if str(s).startswith("ok"))
+
+
 def build_metrics(feed, fetched=0, kind="fetch", dropped=None):
     posts = [p for p in feed.get("posts", []) if not p.get("sample")]
     total = len(posts)
@@ -808,8 +836,7 @@ def build_metrics(feed, fetched=0, kind="fetch", dropped=None):
     alerts = {country: sum(1 for p in posts if country in p.get("countries", []))
               for country in COUNTRY_RULES}
     accounts_total = len(ACCOUNTS)
-    accounts_ok = sum(1 for s in feed.get("account_status", {}).values()
-                      if str(s).startswith("ok"))
+    accounts_ok = count_ok(feed.get("account_status"))
     other = sum(1 for p in posts if p.get("tags") == ["other"])
     translated = sum(1 for p in posts if p.get("text_zh"))
     with_iocs = sum(1 for p in posts if any(p.get("iocs", {}).values()))
@@ -948,12 +975,16 @@ def run_fetch():
             log(f"[health] {handle} has been failing for {days} days "
                 f"({failures[handle]} runs) — consider removing")
 
+    accounts_ok = count_ok(status)
     feed = {
         "schema_version": SCHEMA_VERSION,
         "rules_version": RULES_VERSION,
         "generated_at": iso(datetime.now(timezone.utc)),
         "source": source if new_posts else f"{source}_stale",
         "new_count": fresh_count,
+        "accounts_ok": accounts_ok,
+        "accounts_total": len(ACCOUNTS),
+        "source_health": source_health(accounts_ok, len(ACCOUNTS)),
         "account_status": status,
         "account_failures": failures,
         "account_failing_since": failing_since,
@@ -961,13 +992,12 @@ def run_fetch():
         "posts": posts,
     }
     write_feed(feed)
-    ok = sum(1 for s in status.values() if s.startswith("ok"))
     metrics = build_metrics(feed, fetched=len(new_posts), dropped=dropped)
     append_metrics(metrics)
     log(f"[metrics] critical={metrics['critical']} high={metrics['high']} "
         f"noise={metrics['noise']} other_tag={metrics['other_tag']} taiwan={metrics['taiwan_alerts']}")
     log(f"[fetch] done: {len(new_posts)} fetched, {fresh_count} new, {len(posts)} total, "
-        f"{ok}/{len(ACCOUNTS)} accounts ok")
+        f"{accounts_ok}/{len(ACCOUNTS)} accounts ok (health={feed['source_health']})")
 
 
 def run_rebuild():
@@ -976,12 +1006,18 @@ def run_rebuild():
     if not existing.get("posts"):
         raise SystemExit("data/feed.json has no posts to rebuild")
     posts, dropped = prepare_posts(existing.get("posts", []), [], translate=False)
+    # Recomputed rather than carried over, so a rebuild backfills the health
+    # fields onto a feed.json written before they existed.
+    accounts_ok = count_ok(existing.get("account_status"))
     feed = dict(existing)
     feed.update({
         "schema_version": SCHEMA_VERSION,
         "rules_version": RULES_VERSION,
         "rebuilt_at": iso(datetime.now(timezone.utc)),
         "new_count": 0,
+        "accounts_ok": accounts_ok,
+        "accounts_total": len(ACCOUNTS),
+        "source_health": source_health(accounts_ok, len(ACCOUNTS)),
         "categories": {a["handle"]: a["category"] for a in ACCOUNTS},
         "posts": posts,
     })
