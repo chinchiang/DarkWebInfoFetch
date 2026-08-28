@@ -56,6 +56,13 @@ assets/style.css, app.js      兩頁共用的樣式與程式
 - **分析師功能 / Analyst workflow**:CRITICAL/HIGH/一般/噪音四種資料層級;
   主頁 Top 5、CVE/.onion/domain/IP/hash 自動擷取與一鍵複製、收藏、
   目前篩選結果 CSV 匯出、每 60 則分批渲染、亮/暗色模式與 RSS 訂閱。
+- **觀測值而非 IOC / Observables, not IOCs**:自動擷取的值一律標示為
+  「觀測值 / Observables」而非 IOC,因為它並未經過任何驗證。domain 另外
+  排除來源自身網站、資安與主流媒體、廠商研究、政府與 `.gov`/`.gob` 網域
+  以及平台短網址,並改為白名單式 TLD 檢查(擋掉 `x.php`、`260818.pdf`
+  這類非網域字串)。實測 303 則貼文由 156 筆降為 22 筆,留下的幾乎都是
+  受害者網域或攻擊者基礎設施;被排除的連結仍完整保留在 `iocs.urls`
+  與貼文原文中。使用前請自行查證,勿直接匯入封鎖清單。
 - **安全呈現 / Safe rendering**:所有外部貼文先做 HTML escaping,外部連結僅允許
   HTTP(S),並以 Content Security Policy、`noopener` 與嚴格 referrer policy 限縮瀏覽器風險。
 - **來源健康監控 / Source health**:每次抓取後會檢查各帳號連續失敗次數。達到
@@ -65,7 +72,7 @@ assets/style.css, app.js      兩頁共用的樣式與程式
 ## 評鑑閉環 / Evaluation loop
 
 1. **自動指標**:每次抓取將來源成功率、新增數、CRITICAL/HIGH/噪音率、
-   「其他」標籤率、翻譯率、IOC 覆蓋、十國警示量與清理原因寫入
+   「其他」標籤率、翻譯率、觀測值覆蓋率、十國警示量與清理原因寫入
    `data/metrics.jsonl`;`metrics.html` 顯示趨勢與帳號連續失敗數。
 2. **人工 ground truth**:每月 1 日 workflow 以固定 seed 隨機抽 30 則到
    `data/evaluation-sample.json`。人工填入 `should_show`、`should_pin`、

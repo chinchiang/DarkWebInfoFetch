@@ -372,7 +372,11 @@ html[data-theme="dark"] .topbar{background:rgba(20,16,34,.88)}
 .card-text{margin:0 0 .6rem;font-size:.9rem;overflow-wrap:anywhere}
 .card-text a{color:var(--blue);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--blue) 45%,var(--surface))}
 .card-foot{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
-.ioc-row{display:flex;flex-wrap:wrap;gap:.32rem;margin:-.1rem 0 .65rem}
+.ioc-row{display:flex;flex-wrap:wrap;gap:.32rem;margin:-.1rem 0 .65rem;align-items:center}
+.ioc-label{
+  font-family:var(--mono);font-size:.56rem;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--muted);border-bottom:1px dotted var(--muted);cursor:help;
+}
 .ioc-chip{
   max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   color:var(--mint);background:color-mix(in srgb,var(--mint) 10%,var(--surface));

@@ -8,6 +8,9 @@ import random
 from datetime import datetime, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fetch_feed as rules  # noqa: E402  -- scoring rules live in the fetcher
+
 ROOT = Path(__file__).resolve().parent.parent
 FEED_FILE = ROOT / "data" / "feed.json"
 SAMPLE_FILE = ROOT / "data" / "evaluation-sample.json"
@@ -165,15 +168,17 @@ def merge_corpus(sample):
     return corpus
 
 
-def predict_now(text):
+def predict_now(text, handle=""):
     """Predictions are recomputed from the rules as they stand today, so a
     rule change is graded immediately instead of a month later."""
-    sys.path.insert(0, str(ROOT / "scripts"))
-    import fetch_feed as rules
     score_value = rules.score_post(text)
     critical = rules.is_critical(text)
     tier = rules.tier_for_score(score_value, critical)
-    countries = rules.classify_countries(text, score_value)
+    # The handle is not optional context: classify_countries holds
+    # Chinese-language sources to a stricter score threshold, so dropping
+    # it graded twcertcc and TeamT5 posts under the loose rule and
+    # reported a country-alert recall production never achieved.
+    countries = rules.classify_countries(text, score_value, handle)
     return {
         "show": tier != "noise",
         "pin": tier == "critical",
@@ -184,7 +189,8 @@ def predict_now(text):
 
 def score_corpus():
     corpus = load_json(CORPUS_FILE, {"items": []})
-    items = [{"human": r.get("human", {}), "prediction": predict_now(r.get("text") or "")}
+    items = [{"human": r.get("human", {}),
+              "prediction": predict_now(r.get("text") or "", r.get("handle") or "")}
              for r in corpus.get("items", [])]
     if not items:
         return None

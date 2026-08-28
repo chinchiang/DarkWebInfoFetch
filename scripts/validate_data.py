@@ -11,7 +11,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 from fetch_feed import (COUNTRY_RULES, RULES_VERSION, TAG_RULES, is_critical,
-                        junk_reason, post_key, tier_for_score)
+                        is_indicator_domain, junk_reason, post_key,
+                        tier_for_score)
 
 ROOT = Path(__file__).resolve().parent.parent
 errors = []
@@ -69,6 +70,14 @@ for index, post in enumerate(posts):
     iocs = post.get("iocs")
     if not isinstance(iocs, dict) or not all(isinstance(v, list) for v in iocs.values()):
         fail(f"{label}: invalid IOC structure")
+    else:
+        # The observables are offered for copy-paste, so the exclusion list
+        # has to be an enforced guarantee rather than a fetch-time courtesy:
+        # a stale feed.json would otherwise keep serving darkwebinformer.com
+        # and 260818.pdf as domains long after the rules dropped them.
+        for domain in iocs.get("domains", []):
+            if not is_indicator_domain(domain):
+                fail(f"{label}: non-indicator domain published as observable ({domain})")
     url = post.get("url", "")
     if urllib.parse.urlsplit(url).scheme not in {"http", "https"}:
         fail(f"{label}: unsafe or missing source URL")

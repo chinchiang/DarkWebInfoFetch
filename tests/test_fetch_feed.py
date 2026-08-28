@@ -164,6 +164,40 @@ class IocTests(unittest.TestCase):
     def test_filename_is_not_a_domain(self):
         self.assertNotIn("clients.jsonl", feed.extract_iocs("See clients.jsonl")['domains'])
 
+    def test_unknown_suffixes_are_not_published_as_domains(self):
+        """A blocklist of extensions kept missing new ones -- 260818.pdf,
+        x.php, linux.git and cve-2026-66804.kql all shipped as domains."""
+        text = "report 260818.pdf via x.php, see linux.git and cve-2026-66804.kql"
+        domains = feed.extract_iocs(text)["domains"]
+        self.assertEqual(domains, [])
+
+    def test_reporting_infrastructure_is_not_an_indicator(self):
+        """The extractor's top hits were the sources' own sites and the
+        outlets they cite; blocklisting those breaks the analyst's tooling."""
+        for domain in ("darkwebinformer.com", "news.risky.biz", "tas.teamt5.org",
+                       "www.bleepingcomputer.com", "youtu.be", "forms.gle",
+                       "www.justice.gov", "hacienda.gob.mx", "dfat.gov.au",
+                       "unit42.paloaltonetworks.com"):
+            with self.subTest(domain=domain):
+                self.assertFalse(feed.is_indicator_domain(domain))
+
+    def test_genuine_indicators_survive_the_exclusions(self):
+        """Over-exclusion is its own failure mode: these are adversary
+        infrastructure and named victims from the same month of posts."""
+        for domain in ("xforums.st", "biteblob.com", "lumma-labs.com",
+                       "track-wanted.live", "anonfilesnew.com", "bc.monster",
+                       "zstore.site", "status.alationcloud.com", "zigzag.kr",
+                       "garage724.ir", "evil.example"):
+            with self.subTest(domain=domain):
+                self.assertTrue(feed.is_indicator_domain(domain))
+
+    def test_source_urls_are_still_retained_verbatim(self):
+        """Excluding a domain must not lose the link -- it only stops
+        claiming the domain is an indicator."""
+        iocs = feed.extract_iocs("via https://darkwebinformer.com/some-post")
+        self.assertEqual(iocs["domains"], [])
+        self.assertIn("https://darkwebinformer.com/some-post", iocs["urls"])
+
 
 class HostileUpstreamTests(unittest.TestCase):
     """A tracked account or mirror is untrusted input, not a trusted peer."""
@@ -283,6 +317,35 @@ class StalenessAlertTests(unittest.TestCase):
         self.assertTrue(alert)
         self.assertIn("not updated for", body)
         self.assertEqual(unhealthy, [])
+
+
+class EvaluationPredictionTests(unittest.TestCase):
+    """The evaluator must grade the rules production actually runs.
+
+    Regression: predict_now() called classify_countries() without the
+    handle, so Chinese-language sources were graded under the loose score
+    threshold instead of the stricter one, and the corpus reported a
+    country-alert recall the live feed never achieved.
+    """
+
+    def setUp(self):
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "scripts"))
+        import evaluate_sample
+        self.evaluator = evaluate_sample
+
+    def test_prediction_matches_production_for_chinese_sources(self):
+        text = "台灣 security event"
+        self.assertNotIn("taiwan", feed.classify_countries(text, 1, "twcertcc"))
+        self.assertFalse(self.evaluator.predict_now(text, "twcertcc")["taiwan_alert"])
+
+    def test_handle_still_lets_qualifying_posts_alert(self):
+        text = "台灣 breach event"
+        self.assertIn("taiwan", feed.classify_countries(text, 2, "twcertcc"))
+        self.assertTrue(self.evaluator.predict_now(text, "twcertcc")["taiwan_alert"])
+
+    def test_english_sources_keep_the_looser_threshold(self):
+        text = "台灣 security event"
+        self.assertTrue(self.evaluator.predict_now(text, "DarkWebInformer")["taiwan_alert"])
 
 
 if __name__ == "__main__":

@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data" / "feed.json"
 METRICS_FILE = ROOT / "data" / "metrics.jsonl"
 RSS_FILE = ROOT / "feed.xml"
-RULES_VERSION = "2026-08-11.1"
+RULES_VERSION = "2026-08-28.1"
 SCHEMA_VERSION = 2
 
 # Dark-web-focused roster only. category: core = 高度推薦(暗網專門),
@@ -185,11 +185,122 @@ ONION_RX = re.compile(r"\b(?:[a-z2-7]{16}|[a-z2-7]{56})\.onion\b", re.I)
 DOMAIN_RX = re.compile(r"(?<![@\w-])(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\b", re.I)
 IPV4_RX = re.compile(r"(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?![\w.])")
 HASH_RX = re.compile(r"\b(?:[a-f0-9]{64}|[a-f0-9]{40}|[a-f0-9]{32})\b", re.I)
+
+# The mirrors and platforms this feed is fetched through.
 SOURCE_DOMAINS = {
     "x.com", "twitter.com", "t.co", "nitter.net", "nitter.poast.org",
     "nitter.privacyredirect.com", "nitter.space", "lightbrd.com",
     "mastodon.social", "cyberplace.social",
 }
+
+# Reporting infrastructure is not an indicator. Over one month of live
+# posts the most frequent "domains" this extractor produced were the
+# tracked accounts' own sites (darkwebinformer.com 20, threatmon.io 9,
+# teamt5.org 10), the outlets they cite (risky.biz 11, theguardian.com)
+# and the platforms they link through (github.com 4, forms.gle 4,
+# youtu.be 2, justice.gov 4). Pasting those into a blocklist would break
+# the analyst's own tooling, so they are not published as observables.
+# Nothing is hidden: every one still appears verbatim in `urls` and in
+# the post text -- it is only un-labelled as an indicator.
+TRACKED_SOURCE_DOMAINS = {
+    "darkwebinformer.com", "dailydarkweb.net", "threatmon.io", "teamt5.org",
+    "twcert.org.tw", "group-ib.com", "vx-underground.org", "risky.biz",
+    "r136a1.dev", "kktix.cc", "peatix.com", "opensanctions.org",
+    "malwaresourcecode.com",
+}
+# Law enforcement and public-sector research the accounts link to. The
+# .gov/.gob rule below misses these because they sit on ordinary ccTLDs.
+GOVERNMENT_DOMAINS = {
+    "bka.de", "ega.ee", "europa.eu", "operation-endgame.com", "politie.nl",
+}
+NEWS_DOMAINS = {
+    "404media.co", "apnews.com", "arstechnica.com", "bbc.com", "bbc.co.uk",
+    "bleepingcomputer.com", "bloomberg.com", "cnn.com", "computerweekly.com",
+    "csoonline.com", "cybernews.com", "cyberscoop.com", "darkreading.com",
+    "databreaches.net", "defensescoop.com", "ft.com", "forbes.com",
+    "hackread.com", "helpnetsecurity.com", "infosecurity-magazine.com",
+    "krebsonsecurity.com", "nextgov.com", "npr.org", "nrk.no", "nytimes.com",
+    "politico.com", "reuters.com", "scmp.com", "securityaffairs.com",
+    "securityweek.com", "techcrunch.com", "telegraph.co.uk", "theguardian.com",
+    "thehackernews.com", "theregister.com", "therecord.media", "theverge.com",
+    "washingtonpost.com", "wired.com", "zdnet.com",
+}
+VENDOR_DOMAINS = {
+    "abnormal.ai", "abuse.ch", "adobe.com", "akamai.com", "anthropic.com",
+    "any.run", "apple.com", "atlassian.com", "bitdefender.com", "censys.io",
+    "checkpoint.com", "cisco.com", "cloudflare.com", "crowdstrike.com",
+    "cyble.com", "darktrace.com", "domaintools.com", "dragos.com", "eset.com",
+    "flashpoint.io", "fortinet.com", "google.com", "greynoise.io", "hunt.io",
+    "huntress.com", "hybrid-analysis.com", "ibm.com", "intel471.com",
+    "joesecurity.org", "kaspersky.com", "malwarebytes.com", "mandiant.com",
+    "microsoft.com", "openai.com", "paloaltonetworks.com", "proofpoint.com",
+    "qualys.com", "rapid7.com", "recordedfuture.com", "redcanary.com",
+    "redhat.com", "reliaquest.com", "resecurity.com", "securelist.com",
+    "sentinelone.com", "shodan.io", "silentpush.com", "snyk.io",
+    "socradar.io", "sophos.com", "team-cymru.com", "tenable.com",
+    "trendmicro.com", "urlscan.io", "validin.com", "virustotal.com",
+    "vmware.com", "vulncheck.com", "watchtowr.com", "welivesecurity.com",
+    "wiz.io", "zscaler.com",
+}
+# Standards bodies and package registries. In a supply-chain post the
+# malicious package name is the indicator; the registry hosting it is not.
+REGISTRY_DOMAINS = {
+    "cve.org", "crates.io", "first.org", "maven.org", "mitre.org",
+    "npmjs.com", "nuget.org", "owasp.org", "packagist.org", "pypi.org",
+    "rubygems.org", "sans.org",
+}
+PLATFORM_DOMAINS = {
+    "archive.org", "archive.ph", "bit.ly", "blogspot.com", "bsky.app",
+    "buff.ly", "dlvr.it", "forms.gle", "github.com", "gitlab.com",
+    "ift.tt", "infosec.exchange", "ioc.exchange", "kernel.org",
+    "linkedin.com", "lnkd.in", "medium.com", "mstdn.social", "ow.ly",
+    "pse.is", "reddit.com", "substack.com", "t.me", "techhub.social",
+    "telegram.me", "tinyurl.com", "wordpress.com", "youtu.be", "youtube.com",
+}
+SERVICE_DOMAINS = {
+    "proton.me", "protonvpn.com", "signal.org", "stripe.com", "tails.net",
+    "torproject.org",
+}
+NON_INDICATOR_DOMAINS = (SOURCE_DOMAINS | TRACKED_SOURCE_DOMAINS | NEWS_DOMAINS
+                         | VENDOR_DOMAINS | PLATFORM_DOMAINS | SERVICE_DOMAINS
+                         | GOVERNMENT_DOMAINS | REGISTRY_DOMAINS)
+# This list needs periodic review: it is a list of the outlets the tracked
+# accounts happen to cite, and they cite new ones every week. Two fetches
+# after it was written, nextgov.com, joesecurity.org, vulncheck.com and
+# openai.com had already slipped through. Re-run the domain census over
+# data/feed.json when adding or removing an account.
+
+# Government and military sites appear here as advisories, press releases
+# and named victims, never as indicators, and there are too many national
+# patterns to enumerate one by one: justice.gov, dfat.gov.au,
+# hacienda.gob.mx, gjj.beijing.gov.cn and gob.ar all showed up in a month.
+GOV_DOMAIN_RX = re.compile(r"(?:^|\.)(?:gov|mil)$|(?:^|\.)(?:gov|gob|go|govt)\.[a-z]{2}$", re.I)
+
+# DOMAIN_RX cannot tell "evil.example" from "260818.pdf", "x.php" or
+# "linux.git" -- all are label + dot + letters, and all three shipped as
+# DOMAIN observables. NON_DOMAIN_SUFFIXES blocklisted file extensions and
+# kept missing new ones, so the test is inverted: a suffix must be a known
+# TLD to be published. Every two-letter suffix is a ccTLD by definition,
+# so only gTLDs need listing, and an unrecognised gTLD is dropped rather
+# than published as an indicator -- the link still survives in `urls`.
+# Deliberately absent despite being real gTLDs: .zip and .mov, because in
+# a malware corpus "payload.zip" vastly outnumbers zip-domain phishing;
+# and vanity suffixes like .security, which only ever showed up when a
+# mirror mangled a URL into "https:// a.security/blog".
+GTLDS = frozenset("""
+    com org net int edu gov mil arpa example
+    info biz name pro mobi asia cat jobs travel aero coop museum post tel
+    app dev page run cloud tech site online store shop live life world
+    today news media agency digital network systems solutions services
+    email exchange social chat wiki blog team group global center space
+    website host hosting domains software computer
+    xyz top icu vip fun fyi one monster cyou buzz sbs cfd quest bond lol
+    rest fit review country stream download racing win bid loan men party
+    click link work works autos homes
+    capital finance money fund market trade bank insurance
+""".split())
+# Extensions that survive the TLD test because they collide with a ccTLD
+# (.md Moldova, .py Paraguay) or are two letters by coincidence.
 NON_DOMAIN_SUFFIXES = {"csv", "html", "js", "json", "jsonl", "log", "md", "py", "txt", "xml", "yaml", "yml"}
 
 
@@ -206,6 +317,19 @@ def _unique(values, limit=12):
     return result
 
 
+def is_indicator_domain(domain):
+    """False for reporting infrastructure and for strings that only look
+    like domains. Subdomains count: www.justice.gov and news.risky.biz
+    never matched their parents under the old exact-match test."""
+    suffix = domain.rsplit(".", 1)[-1]
+    if suffix in NON_DOMAIN_SUFFIXES or not (len(suffix) == 2 or suffix in GTLDS):
+        return False
+    if GOV_DOMAIN_RX.search(domain):
+        return False
+    return not any(domain == known or domain.endswith("." + known)
+                   for known in NON_INDICATOR_DOMAINS)
+
+
 def extract_iocs(text):
     """Extract copy-ready observables without treating them as verified IOCs."""
     text = text or ""
@@ -215,8 +339,7 @@ def extract_iocs(text):
     domains = []
     for match in DOMAIN_RX.finditer(text):
         domain = match.group(0).lower().rstrip(".")
-        if (domain.endswith(".onion") or domain in SOURCE_DOMAINS or
-                domain.rsplit(".", 1)[-1] in NON_DOMAIN_SUFFIXES):
+        if domain.endswith(".onion") or not is_indicator_domain(domain):
             continue
         domains.append(domain)
     ips = []

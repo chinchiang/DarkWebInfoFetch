@@ -254,7 +254,9 @@ const I18N = {
     priorityBadge: "⚡ 高優先", criticalBadge: "🔴 極重要",
     top5Title: "今日優先情資 Top 5", top5Note: "依 CRITICAL／HIGH、分數與時間排序;所有內容仍須回到原始來源查證。",
     favorite: "收藏", unfavorite: "取消收藏", favoritesOnly: "只看收藏", exportCsv: "匯出目前結果 CSV",
-    reportError: "回報誤判", copyIoc: "複製 IOC", copied: "已複製", loadMore: "載入更多", showing: "目前顯示",
+    reportError: "回報誤判", copyIoc: "複製", copied: "已複製", loadMore: "載入更多", showing: "目前顯示",
+    iocLabel: "觀測值",
+    iocNote: "自動擷取、未經驗證的觀測值,可能包含新聞與來源網站;請先查證,勿直接匯入封鎖清單。",
     themeDark: "深色模式", themeLight: "亮色模式", metricsNav: "評鑑趨勢", rssNav: "RSS 訂閱",
     noiseChip: "一般貼文(非資安)",
     accounts: "追蹤帳號",
@@ -299,7 +301,9 @@ const I18N = {
     priorityBadge: "⚡ PRIORITY", criticalBadge: "🔴 CRITICAL",
     top5Title: "Today's Top 5 priority intel", top5Note: "Ranked by CRITICAL/HIGH, score and time. Verify every claim against its original source.",
     favorite: "Save", unfavorite: "Unsave", favoritesOnly: "Saved only", exportCsv: "Export current results CSV",
-    reportError: "Report misclassification", copyIoc: "Copy IOC", copied: "Copied", loadMore: "Load more", showing: "Showing",
+    reportError: "Report misclassification", copyIoc: "Copy", copied: "Copied", loadMore: "Load more", showing: "Showing",
+    iocLabel: "Observables",
+    iocNote: "Auto-extracted, unverified observables. May include news and source sites — verify before use, do not import into a blocklist as-is.",
     themeDark: "Dark mode", themeLight: "Light mode", metricsNav: "Evaluation trends", rssNav: "RSS feed",
     noiseChip: "Non-security posts",
     accounts: "Tracked accounts",
@@ -716,9 +720,14 @@ function iocButtons(p, L) {
     for (const value of (p.iocs && p.iocs[type]) || []) values.push({ type, value });
   }
   if (!values.length) return "";
-  return `<div class="ioc-row" aria-label="IOC">${values.slice(0, 10).map(item =>
-    `<button class="ioc-chip" data-copy-ioc="${escapeHtml(item.value)}" title="${escapeHtml(L.copyIoc)}">` +
-    `<small>${labels[item.type]}</small>${escapeHtml(item.value)}</button>`).join("")}</div>`;
+  /* Calling these "IOC" claims a verification step that never happened:
+     they are regex hits on a third party's prose, so the row is labelled
+     as unverified observables and carries the caveat in its tooltip. */
+  return `<div class="ioc-row" aria-label="${escapeHtml(L.iocLabel)}">` +
+    `<span class="ioc-label" title="${escapeHtml(L.iocNote)}">${escapeHtml(L.iocLabel)}</span>` +
+    values.slice(0, 10).map(item =>
+      `<button class="ioc-chip" data-copy-ioc="${escapeHtml(item.value)}" title="${escapeHtml(L.copyIoc)}">` +
+      `<small>${labels[item.type]}</small>${escapeHtml(item.value)}</button>`).join("") + `</div>`;
 }
 
 function renderFeed() {
@@ -956,7 +965,7 @@ function csvCell(value) {
   return `"${text.replace(/"/g, '""')}"`;
 }
 function exportCsv() {
-  const headers = ["id", "handle", "created_at", "tier", "score", "tags", "countries", "iocs", "text", "text_zh", "url"];
+  const headers = ["id", "handle", "created_at", "tier", "score", "tags", "countries", "observables", "text", "text_zh", "url"];
   const rows = visiblePosts().map(p => [
     favoriteKey(p), p.handle, p.created_at, p.tier || tierForScore(postScore(p)), postScore(p),
     (p.tags || []).join("|"), (p.countries || []).join("|"), Object.values(p.iocs || {}).flat().join("|"),
