@@ -448,13 +448,15 @@ footer .foot-line .dot-blue{color:var(--blue)}
 .metric-hero{padding-bottom:.7rem}.metric-hero h1{font-family:var(--display);font-size:clamp(1.8rem,4vw,3rem);margin:.15rem 0 .45rem}
 .metric-hero>p:not(.eyebrow){color:var(--muted);max-width:74ch;margin:.3rem 0}
 .metric-meta{font-family:var(--mono);font-size:.72rem}
-.metric-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.65rem}
+.metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem}
 .metric-card,.metric-panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm)}
 .metric-card{padding:.9rem}.metric-card span{display:block;font-size:.7rem;color:var(--muted)}
 .metric-card strong{display:block;font-family:var(--display);font-size:1.55rem;margin-top:.2rem;color:var(--purple)}
 .metric-panel{padding:1rem}.metric-split{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .trend-legend{display:flex;gap:1rem;flex-wrap:wrap;font-family:var(--mono);font-size:.68rem;color:var(--muted);margin-bottom:.55rem}
-.trend-legend span{display:flex;gap:.35rem;align-items:center}.trend-legend i{width:9px;height:9px;border-radius:50%;background:var(--legend)}
+.trend-legend span,.trend-legend button{display:flex;gap:.35rem;align-items:center}.trend-legend i{width:9px;height:9px;border-radius:50%;background:var(--legend)}
+.trend-legend button{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}.trend-legend button[aria-pressed=false]{opacity:.45}.trend-legend button[aria-pressed=false] i{background:var(--line)}
+.drop-total{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
 .trend-chart{min-height:250px;display:grid;place-items:center;color:var(--muted);overflow-x:auto}
 .trend-chart svg{display:block;width:100%;min-width:620px;height:auto}.trend-chart line{stroke:var(--line);stroke-width:1}.trend-chart text{fill:var(--muted);font:11px var(--mono)}
 .trend-series polyline{fill:none;stroke:var(--series);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.trend-series circle{fill:var(--surface);stroke:var(--series);stroke-width:2}

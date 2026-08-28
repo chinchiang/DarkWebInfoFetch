@@ -24,3 +24,5 @@ jobs:
           python scripts/validate_data.py
           node --check assets/app.js
           node --check assets/metrics.js
+          node --check assets/label.js
+          node tests/test_metrics_dashboard.mjs

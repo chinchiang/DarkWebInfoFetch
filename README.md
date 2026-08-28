@@ -52,7 +52,7 @@ data/evaluation-sample.json   每月 30 則人工 ground-truth 樣本
 feed.xml                      CRITICAL/HIGH RSS 2.0 輸出
 index.html                    主頁:最近 7 天的新貼文 + 國別警示列
 archive.html                  歷史頁:7 天以前的貼文
-metrics.html                  評鑑趨勢、來源健康與人工抽樣進度
+metrics.html                  評鑑趨勢、資料品質、清理原因、來源健康與人工抽樣進度
 assets/style.css, app.js      兩頁共用的樣式與程式
 ```
 
@@ -121,7 +121,17 @@ assets/style.css, app.js      兩頁共用的樣式與程式
 
 1. **自動指標**:每次抓取將來源成功率、新增數、CRITICAL/HIGH/噪音率、
    「其他」標籤率、翻譯率、觀測值覆蓋率、十國警示量與清理原因寫入
-   `data/metrics.jsonl`;`metrics.html` 顯示趨勢與帳號連續失敗數。
+   `data/metrics.jsonl`,並**全部顯示在 `metrics.html`** 上:八張比例卡、
+   六條趨勢線(點圖例可隱藏單條,六條同時顯示會太擠)、十國警示量、
+   本次清理原因(哪一條規則丟掉了多少則)、帳號連續失敗數,以及每次執行的
+   原始數字。收集了卻沒人看得到的指標,跟沒有收集是一樣的 —— 這是與
+   「降級可見」相同的問題,只是對象從讀者換成維護者。
+   目前這面板指出兩個待處理的問題:**其他標籤率 45%**(主題分類器對近半數
+   貼文分不出主題)與**噪音率 37%**。
+   `metrics.js` 的渲染由 `tests/test_metrics_dashboard.mjs` 用 DOM stub 實測
+   (不裝任何套件),`tests/test_fetch_feed.py` 另外驗證 Python 產生的每個
+   清理原因與國別在 `metrics.js` 都有中英文標籤 —— 這類漂移不會讓程式壞掉,
+   只會把 `stale_pinned`、`hongkong` 這種原始鍵值直接印給讀者看。
 2. **人工 ground truth**:每月 1 日 workflow 以固定 seed 隨機抽 30 則到
    `data/evaluation-sample.json`。人工填入 `should_show`、`should_pin`、
    `should_taiwan_alert` 後執行:
@@ -141,6 +151,8 @@ python -m unittest discover -s tests -v
 python scripts/validate_data.py
 node --check assets/app.js
 node --check assets/metrics.js
+node --check assets/label.js
+node tests/test_metrics_dashboard.mjs
 ```
 
 Push 與 Pull Request 會由 `Validate DARKWATCH` workflow 自動執行同一組檢查。

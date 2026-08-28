@@ -11,28 +11,75 @@ const state = {
   lang: pref("dw-lang") === "en" ? "en" : "zh",
   theme: pref("dw-theme") === "dark" ? "dark" : "light",
   metrics: [], feed: {}, evaluation: {},
+  /* series the reader has switched off in the legend. Nothing starts hidden:
+     a metric that is collected every run and shown to nobody is the failure
+     this dashboard exists to prevent. */
+  hidden: new Set(),
+};
+
+const COUNTRY_KEYS = ["taiwan", "japan", "korea", "china", "hongkong",
+                      "singapore", "usa", "uk", "germany", "australia"];
+const FLAGS = {
+  taiwan: "🇹🇼", japan: "🇯🇵", korea: "🇰🇷", china: "🇨🇳", hongkong: "🇭🇰",
+  singapore: "🇸🇬", usa: "🇺🇸", uk: "🇬🇧", germany: "🇩🇪", australia: "🇦🇺",
 };
 
 const TEXT = {
   zh: {
-    title: "評鑑與資料品質趨勢", subtitle: "把成功率、分級分布、噪音、標籤覆蓋、警示量與人工 ground truth 放在同一個可稽核閉環。",
-    back: "返回情資流", dark: "◐ 深色", light: "☀ 亮色", trend: "自動指標趨勢", trendNote: "比例以每次執行當下的保留資料為分母;規則版本變更會保留在紀錄中。",
+    title: "評鑑與資料品質趨勢", subtitle: "把成功率、分級分布、噪音、標籤覆蓋、觀測值覆蓋、翻譯率、警示量、清理原因與人工 ground truth 放在同一個可稽核閉環。",
+    back: "返回情資流", dark: "◐ 深色", light: "☀ 亮色", trend: "自動指標趨勢", trendNote: "比例以每次執行當下的保留資料為分母;規則版本變更會保留在紀錄中。點圖例可隱藏或顯示單一條線。",
     health: "來源帳號健康", human: "每月人工抽樣", history: "最近執行紀錄", noData: "尚無足夠資料。",
-    cards: ["來源成功率", "CRITICAL 比例", "HIGH 比例", "噪音率", "其他標籤率", "台灣警示"],
-    series: { success: "成功率", critical: "CRITICAL", noise: "噪音", other: "其他標籤" },
+    countries: "十國警示量(最近一次執行)",
+    countryNote: "情資流的警示列一次只看一個國別,這裡是十國全貌。",
+    dropped: "本次清理掉什麼", noDrops: "本次沒有任何貼文被清理。",
+    droppedNote: "這些貼文在套用每帳號額度之前就被移除,不會出現在網站上。",
+    dropTotal: n => `共移除 ${n} 則`,
+    cards: {
+      success: "來源成功率", critical: "CRITICAL 比例", high: "HIGH 比例", noise: "噪音率",
+      other: "其他標籤率", ioc: "觀測值覆蓋率", translation: "翻譯率", taiwan: "台灣警示",
+    },
+    series: { success: "成功率", critical: "CRITICAL", noise: "噪音", other: "其他標籤", ioc: "觀測值", translation: "翻譯" },
+    countryNames: {
+      taiwan: "台灣", japan: "日本", korea: "韓國", china: "中國", hongkong: "香港",
+      singapore: "新加坡", usa: "美國", uk: "英國", germany: "德國", australia: "澳洲",
+    },
+    reasons: {
+      empty: "內容空白", media_stub: "只有媒體、沒有文字", short_stub: "過短殘句",
+      external_reply: "對他人討論串的回覆", stale_pinned: "過期的置頂貼文",
+      stale_history: "超過 120 天", account_cap: "超出每來源 40 則上限",
+      thread_cap: "超出自家討論串 8 則上限", total_cap: "超出總量上限",
+    },
     ok: "正常", fail: "失敗", consecutive: "連續失敗", labeled: "已標註", coverage: "覆蓋率", pending: "待人工標註",
     tasks: { visibility: "顯示/隱藏", priority: "CRITICAL 置頂", taiwan_alert: "台灣警示" },
-    cols: ["時間", "類型", "版本", "成功", "新增", "總量", "CRITICAL", "HIGH", "噪音", "台灣警示"],
+    cols: ["時間", "類型", "版本", "成功", "抓取", "新增", "總量", "CRITICAL", "HIGH", "噪音", "觀測值", "翻譯", "串內回覆", "台灣警示"],
   },
   en: {
-    title: "Evaluation & data-quality trends", subtitle: "A traceable loop covering source success, tier distribution, noise, tag coverage, alert volume and human ground truth.",
-    back: "Back to feed", dark: "◐ Dark", light: "☀ Light", trend: "Automated metric trends", trendNote: "Each rate uses the retained dataset for that run. Rule-version changes remain visible in history.",
+    title: "Evaluation & data-quality trends", subtitle: "A traceable loop covering source success, tier distribution, noise, tag coverage, observable coverage, translation, alert volume, what was discarded and human ground truth.",
+    back: "Back to feed", dark: "◐ Dark", light: "☀ Light", trend: "Automated metric trends", trendNote: "Each rate uses the retained dataset for that run. Rule-version changes remain visible in history. Click a legend entry to hide or show that line.",
     health: "Source account health", human: "Monthly human sample", history: "Recent run history", noData: "Not enough data yet.",
-    cards: ["Source success", "CRITICAL rate", "HIGH rate", "Noise rate", "Other-tag rate", "Taiwan alerts"],
-    series: { success: "Success", critical: "CRITICAL", noise: "Noise", other: "Other tag" },
+    countries: "Country alert volume (latest run)",
+    countryNote: "The feed's alert bar watches one country at a time; this is all ten.",
+    dropped: "What the latest run discarded", noDrops: "Nothing was dropped in this run.",
+    droppedNote: "These posts were removed before per-source caps were applied and never reach the site.",
+    dropTotal: n => `${n} posts removed`,
+    cards: {
+      success: "Source success", critical: "CRITICAL rate", high: "HIGH rate", noise: "Noise rate",
+      other: "Other-tag rate", ioc: "Observable coverage", translation: "Translated", taiwan: "Taiwan alerts",
+    },
+    series: { success: "Success", critical: "CRITICAL", noise: "Noise", other: "Other tag", ioc: "Observables", translation: "Translated" },
+    countryNames: {
+      taiwan: "Taiwan", japan: "Japan", korea: "Korea", china: "China", hongkong: "Hong Kong",
+      singapore: "Singapore", usa: "USA", uk: "UK", germany: "Germany", australia: "Australia",
+    },
+    reasons: {
+      empty: "Empty text", media_stub: "Media only, no text", short_stub: "Too short to be intel",
+      external_reply: "Reply to someone else's thread", stale_pinned: "Stale pinned post",
+      stale_history: "Older than 120 days", account_cap: "Over the 40-per-source cap",
+      thread_cap: "Over the 8-per-thread cap", total_cap: "Over the corpus cap",
+    },
     ok: "Healthy", fail: "Failed", consecutive: "consecutive failures", labeled: "Labeled", coverage: "Coverage", pending: "Awaiting human labels",
     tasks: { visibility: "Show/hide", priority: "CRITICAL pinning", taiwan_alert: "Taiwan alert" },
-    cols: ["Time", "Kind", "Rules", "Success", "New", "Total", "CRITICAL", "HIGH", "Noise", "Taiwan"],
+    cols: ["Time", "Kind", "Rules", "Success", "Fetched", "New", "Total", "CRITICAL", "HIGH", "Noise", "Observables", "Translated", "Thread replies", "Taiwan"],
   },
 };
 const t = () => TEXT[state.lang];
@@ -42,29 +89,46 @@ function metricRate(m, field, countField) {
   return m.total ? (Number(m[countField]) || 0) / m.total : 0;
 }
 
+const successRate = m => typeof m.success_rate === "number"
+  ? m.success_rate : (m.accounts_ok || 0) / (m.accounts_total || 1);
+
+/* Keyed rather than two positional arrays: the old shape formatted the first
+   five entries as percentages by index, so adding a card silently printed a
+   raw count as "N%". */
+const CARD_SPECS = [
+  { key: "success", value: successRate },
+  { key: "critical", value: m => metricRate(m, "critical_rate", "critical") },
+  { key: "high", value: m => metricRate(m, "high_rate", "high") },
+  { key: "noise", value: m => metricRate(m, "noise_rate", "noise") },
+  { key: "other", value: m => metricRate(m, "other_tag_rate", "other_tag") },
+  { key: "ioc", value: m => metricRate(m, "ioc_rate", "ioc_posts") },
+  { key: "translation", value: m => metricRate(m, "translation_rate", "translated") },
+  { key: "taiwan", raw: m => m.taiwan_alerts ?? "—" },
+];
+
 function renderCards() {
   const latest = state.metrics.at(-1) || {};
-  const values = [
-    typeof latest.success_rate === "number" ? latest.success_rate : (latest.accounts_ok || 0) / (latest.accounts_total || 1),
-    metricRate(latest, "critical_rate", "critical"), metricRate(latest, "high_rate", "high"),
-    metricRate(latest, "noise_rate", "noise"), metricRate(latest, "other_tag_rate", "other_tag"),
-    latest.taiwan_alerts ?? "—",
-  ];
-  $("metric-cards").innerHTML = t().cards.map((label, i) =>
-    `<article class="metric-card"><span>${esc(label)}</span><strong>${i < 5 ? pct(values[i]) : esc(values[i])}</strong></article>`
+  $("metric-cards").innerHTML = CARD_SPECS.map(spec =>
+    `<article class="metric-card"><span>${esc(t().cards[spec.key])}</span>` +
+    `<strong>${spec.raw ? esc(spec.raw(latest)) : pct(spec.value(latest))}</strong></article>`
   ).join("");
 }
 
+const SERIES = [
+  { key: "success", color: "#0aa6bd", value: successRate },
+  { key: "critical", color: "#e8264f", value: m => metricRate(m, "critical_rate", "critical") },
+  { key: "noise", color: "#8b30f0", value: m => metricRate(m, "noise_rate", "noise") },
+  { key: "other", color: "#e06400", value: m => metricRate(m, "other_tag_rate", "other_tag") },
+  { key: "ioc", color: "#1f9d55", value: m => metricRate(m, "ioc_rate", "ioc_posts") },
+  { key: "translation", color: "#c026a3", value: m => metricRate(m, "translation_rate", "translated") },
+];
+
 function renderChart() {
   const rows = state.metrics.slice(-30);
-  const series = [
-    { key: "success", color: "#0aa6bd", value: m => typeof m.success_rate === "number" ? m.success_rate : (m.accounts_ok || 0) / (m.accounts_total || 1) },
-    { key: "critical", color: "#e8264f", value: m => metricRate(m, "critical_rate", "critical") },
-    { key: "noise", color: "#8b30f0", value: m => metricRate(m, "noise_rate", "noise") },
-    { key: "other", color: "#e06400", value: m => metricRate(m, "other_tag_rate", "other_tag") },
-  ];
-  $("trend-legend").innerHTML = series.map(s =>
-    `<span><i style="--legend:${s.color}"></i>${esc(t().series[s.key])}</span>`).join("");
+  const series = SERIES.filter(s => !state.hidden.has(s.key));
+  $("trend-legend").innerHTML = SERIES.map(s =>
+    `<button type="button" data-series="${esc(s.key)}" style="--legend:${s.color}"` +
+    ` aria-pressed="${!state.hidden.has(s.key)}"><i></i>${esc(t().series[s.key])}</button>`).join("");
   if (!rows.length) { $("trend-chart").textContent = t().noData; return; }
   const width = 900, height = 280, left = 46, right = 18, top = 18, bottom = 34;
   const x = i => left + (rows.length === 1 ? 0 : i * (width - left - right) / (rows.length - 1));
@@ -110,12 +174,43 @@ function renderHuman() {
   $("human-eval").innerHTML = html;
 }
 
+/* The feed's alert bar shows one country at a time, so nine of the ten counts
+   the fetcher records were being written every run and read by nobody. */
+function renderCountries() {
+  const counts = (state.metrics.at(-1) || {}).country_alerts;
+  const box = $("country-alerts");
+  if (!counts) { box.innerHTML = `<p>${esc(t().noData)}</p>`; return; }
+  box.innerHTML = `<div class="task-grid">` + COUNTRY_KEYS.map(key =>
+    `<div><span>${esc(FLAGS[key])} ${esc(t().countryNames[key])}</span>` +
+    `<b>${esc(counts[key] ?? 0)}</b></div>`).join("") + `</div>`;
+}
+
+/* Why the corpus looks the way it does. Without this, a cap quietly throwing
+   away a few hundred posts per run is indistinguishable from sources having
+   published nothing. */
+function renderDropped() {
+  const dropped = (state.metrics.at(-1) || {}).dropped;
+  const box = $("dropped-list");
+  const entries = Object.entries(dropped || {}).filter(([, n]) => Number(n) > 0)
+    .sort((a, b) => b[1] - a[1]);
+  if (!entries.length) {
+    box.innerHTML = `<p>${esc(dropped ? t().noDrops : t().noData)}</p>`;
+    return;
+  }
+  const total = entries.reduce((sum, [, n]) => sum + Number(n), 0);
+  box.innerHTML = `<p class="drop-total">${esc(t().dropTotal(total))}</p>` +
+    `<div class="task-grid">` + entries.map(([reason, n]) =>
+      `<div><span>${esc(t().reasons[reason] || reason)}</span><b>${esc(n)}</b></div>`
+    ).join("") + `</div>`;
+}
+
 function renderTable() {
   const head = `<thead><tr>${t().cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead>`;
   const body = state.metrics.slice(-20).reverse().map(m => `<tr>` + [
     m.at?.replace("T", " ").slice(0, 16), m.kind || "fetch", m.rules_version || "legacy",
-    `${m.accounts_ok || 0}/${m.accounts_total || 0}`, m.new ?? 0, m.total ?? 0,
-    m.critical ?? 0, m.high ?? m.priority ?? 0, m.noise ?? 0, m.taiwan_alerts ?? "—",
+    `${m.accounts_ok || 0}/${m.accounts_total || 0}`, m.fetched ?? "—", m.new ?? 0, m.total ?? 0,
+    m.critical ?? 0, m.high ?? m.priority ?? 0, m.noise ?? 0,
+    m.ioc_posts ?? "—", m.translated ?? "—", m.thread_replies ?? "—", m.taiwan_alerts ?? "—",
   ].map(v => `<td>${esc(v)}</td>`).join("") + `</tr>`).join("");
   $("metric-table").innerHTML = head + `<tbody>${body}</tbody>`;
 }
@@ -127,12 +222,15 @@ function render() {
   $("metric-title").textContent = L.title; $("metric-subtitle").textContent = L.subtitle;
   $("back-link").textContent = L.back; $("trend-title").textContent = L.trend; $("trend-note").textContent = L.trendNote;
   $("health-title").textContent = L.health; $("human-title").textContent = L.human; $("history-title").textContent = L.history;
+  $("country-title").textContent = L.countries; $("country-note").textContent = L.countryNote;
+  $("dropped-title").textContent = L.dropped; $("dropped-note").textContent = L.droppedNote;
   $("metric-theme").textContent = state.theme === "dark" ? L.light : L.dark;
   $("metric-zh").setAttribute("aria-pressed", String(state.lang === "zh"));
   $("metric-en").setAttribute("aria-pressed", String(state.lang === "en"));
   const latest = state.metrics.at(-1);
   $("metric-meta").textContent = latest ? `${latest.at} · rules ${latest.rules_version || "legacy"}` : L.noData;
-  renderCards(); renderChart(); renderHealth(); renderHuman(); renderTable();
+  renderCards(); renderChart(); renderHealth(); renderHuman();
+  renderCountries(); renderDropped(); renderTable();
 }
 
 async function load() {
@@ -151,6 +249,14 @@ async function load() {
 
 $("metric-zh").addEventListener("click", () => { state.lang = "zh"; save("dw-lang", "zh"); render(); });
 $("metric-en").addEventListener("click", () => { state.lang = "en"; save("dw-lang", "en"); render(); });
+/* delegated: the legend is rebuilt on every render */
+$("trend-legend").addEventListener("click", event => {
+  const button = event.target.closest("button[data-series]");
+  if (!button) return;
+  const key = button.dataset.series;
+  if (state.hidden.has(key)) state.hidden.delete(key); else state.hidden.add(key);
+  renderChart();
+});
 $("metric-theme").addEventListener("click", () => {
   state.theme = state.theme === "dark" ? "light" : "dark"; save("dw-theme", state.theme); render();
 });

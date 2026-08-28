@@ -1,4 +1,5 @@
 import pathlib
+import re
 import sys
 import tempfile
 import unittest
@@ -537,6 +538,66 @@ class EvaluationPredictionTests(unittest.TestCase):
     def test_english_sources_keep_the_looser_threshold(self):
         text = "台灣 security event"
         self.assertTrue(self.evaluator.predict_now(text, "DarkWebInformer")["taiwan_alert"])
+
+
+class DashboardLabelTests(unittest.TestCase):
+    """The fetcher decides what the dashboard has to name.
+
+    Both halves of this repo have drifted apart before -- the scoring rules
+    did, and the degradation threshold nearly did. Here the failure would be
+    quiet: Python starts emitting a new drop reason or watches a new country,
+    and metrics.html prints the raw key (`stale_pinned`, `hongkong`) at a
+    reader. Nothing crashes, so nobody notices.
+    """
+
+    ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+    @classmethod
+    def setUpClass(cls):
+        cls.js = (cls.ROOT / "assets" / "metrics.js").read_text(encoding="utf-8")
+        cls.py = (cls.ROOT / "scripts" / "fetch_feed.py").read_text(encoding="utf-8")
+
+    @staticmethod
+    def js_object_keys(source, opener):
+        """Keys of every `opener` object literal in the file, one set each."""
+        found = []
+        for part in source.split(opener)[1:]:
+            found.append(set(re.findall(r"(\w+):", part.split("}", 1)[0])))
+        return found
+
+    def drop_reasons(self):
+        junk = self.py.split("def junk_reason")[1].split("\ndef ")[0]
+        reasons = set(re.findall(r'return "(\w+)"', junk))
+        reasons |= set(re.findall(r'dropped\["(\w+)"\]', self.py))
+        # If this ever comes back empty the test would pass by vacuously
+        # checking nothing, which is worse than failing.
+        self.assertGreaterEqual(len(reasons), 8, reasons)
+        return reasons
+
+    def test_every_drop_reason_has_a_label_in_both_languages(self):
+        maps = self.js_object_keys(self.js, "reasons: {")
+        self.assertEqual(len(maps), 2, "expected a zh and an en reasons map")
+        for reason in sorted(self.drop_reasons()):
+            for index, keys in enumerate(maps):
+                with self.subTest(reason=reason, map=index):
+                    self.assertIn(reason, keys)
+
+    def test_every_watched_country_has_a_name_and_a_flag(self):
+        names = self.js_object_keys(self.js, "countryNames: {")
+        flags = self.js_object_keys(self.js, "const FLAGS = {")
+        self.assertEqual(len(names), 2, "expected a zh and an en countryNames map")
+        self.assertEqual(len(flags), 1)
+        for country in feed.COUNTRY_RULES:
+            for keys in names + flags:
+                with self.subTest(country=country):
+                    self.assertIn(country, keys)
+
+    def test_the_dashboard_lists_the_countries_the_fetcher_scores(self):
+        """COUNTRY_KEYS drives the rendering order, so a country present in
+        the labels but missing from that list still would not be shown."""
+        listed = re.search(r"const COUNTRY_KEYS = \[(.*?)\];", self.js, re.S).group(1)
+        listed = set(re.findall(r'"(\w+)"', listed))
+        self.assertEqual(listed, set(feed.COUNTRY_RULES))
 
 
 if __name__ == "__main__":
