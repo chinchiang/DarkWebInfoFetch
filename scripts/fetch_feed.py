@@ -730,11 +730,21 @@ def parse_iso(value):
         return None
 
 
+def _site_url():
+    """Determine the deployment URL from GITHUB_REPOSITORY (set by Actions)
+    so forks serve correct RSS links without editing."""
+    repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
+    if repo and "/" in repo:
+        owner, repo_name = repo.split("/", 1)
+        return f"https://{owner}.github.io/{repo_name}/"
+    return "https://chinchiang.github.io/DarkWebInfoFetch/"
+
+
 def write_rss(feed):
     rss = ET.Element("rss", {"version": "2.0"})
     channel = ET.SubElement(rss, "channel")
     ET.SubElement(channel, "title").text = "DARK//WATCH — High-priority threat intelligence"
-    ET.SubElement(channel, "link").text = "https://chinchiang.github.io/DarkWebInfoFetch/"
+    ET.SubElement(channel, "link").text = _site_url()
     ET.SubElement(channel, "description").text = (
         "CRITICAL and HIGH public threat-intelligence posts curated by DARK//WATCH. "
         "Verify against the original source before operational use."
@@ -752,7 +762,7 @@ def write_rss(feed):
         link = post.get("url") or ""
         ET.SubElement(item, "link").text = (
             link if link.startswith(("http://", "https://"))
-            else "https://chinchiang.github.io/DarkWebInfoFetch/")
+            else _site_url())
         ET.SubElement(item, "guid", {"isPermaLink": "false"}).text = post_key(post)
         ET.SubElement(item, "description").text = clean_text(post.get("text"))
         created = parse_iso(post.get("created_at"))

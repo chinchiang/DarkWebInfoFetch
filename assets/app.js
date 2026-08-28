@@ -124,27 +124,40 @@ const TAGS = {
    stores `score` in feed.json — this is the client-side fallback */
 const SIGNAL_RULES = [
   [3, /\bcve-\d{4}-\d+|\biocs?\b|ransom|data (leak|breach)|victim|\.onion\b|zero.?day|\b0.?day\b|勒索|外洩|洩漏|竊取|受害者|暗網|零時差|資料庫.{0,6}(販售|出售|外流)/i],
-  [2, /exploit|malware|stealer|botnet|breach|leak(ed|s|age)?\b|dark ?web|darknet|threat actor|credential|infostealer|compromis|defac|drain(ed|ing)?\b|crypto.{0,15}(theft|stolen|heist)|for sale|selling access|intrusion|data (sold|dump)|漏洞|惡意程式|惡意軟體|駭侵|入侵|攻擊|木馬|挖礦|殭屍網路|後門|竊密/i],
+  [2, /exploit|malware|stealer|botnet|breach|leak(ed|s|age)?\b|dark ?web|darknet|threat actor|credential|infostealer|compromis|defac|drain(ed|ing)?\b|crypto\w*.{0,30}(theft|stolen|heist)|for sale|selling access|intrusion|data (sold|dump)|persistence|indicators? of compromise|actively exploited|funds .{0,20}stolen|may have been stolen|漏洞|惡意程式|惡意軟體|駭侵|入侵|攻擊|木馬|挖礦|殭屍網路|後門|竊密/i],
   [1, /vulnerab|phishing|hack(ed|er|ing)|securit|infosec|\bapt\b|threat intel|patch(es|ed)?\b|backdoor|\btor\b|osint|\bddos\b|c2\b|attack|breached|forum post|underground|資安|修補|更新程式|釣魚|威脅|風險|通報|警訊|防護/i]
 ];
 const CRITICAL_RULES = [
   /claims?\s+\d+\s+victims?|added\s+to\s+(the\s+)?(leak|victim)|listed\s+on\s+.{0,25}leak site/i,
   /(database|records?|accounts?|credentials?)\s+(allegedly\s+)?(for sale|on sale|being sold|leaked|exposed)/i,
   /\b\d{2,3}(\.\d+)?\s*(m|million|gb|tb)\b.{0,40}(records?|users?|customers?|rows|data)/i,
+  /\b\d{1,4}(\.\d+)?\s*(k|thousand|million|billion|gigabytes?|terabytes?)\b.{0,40}(records?|users?|customers?|rows|data|files?|databases?)/i,
+  /(dump(ed|ing)?|exfiltrat\w*)\s+(over\s+)?\d[\d,.]*\s*(gb|tb|gigabytes?|terabytes?)/i,
+  /(offering|selling|sells?|claims?)\s+(persistent\s+|admin\w*\s+|initial\s+)?access\s+to/i,
   /(資料庫|個資|筆資料|帳號).{0,12}(外洩|洩漏|販售|出售|外流)/i,
+  /(actively (being )?exploited|exploited in the wild|under active (attack|exploitation))/i,
   /(?:聲稱|宣稱).{0,30}(?:受害者|外洩|洩漏|販售|出售)/i,
   /\d+(?:\.\d+)?\s*(?:萬|億|百萬|千萬)\s*(?:筆|名|個)?.{0,20}(?:資料|紀錄|記錄|帳號|用戶|客戶).{0,20}(?:外洩|洩漏|販售|出售|外流)/i
 ];
 /* vendor marketing mimics intel vocabulary but never reports an
    incident, so it must not reach the CRITICAL tier */
-const MARKETING_RX = /#threatvision|our (platform|solution|report)|learn more|register now|webinar|summit|book a demo|contact us|actionable intelligence|visibility, context|stay (informed|secured)|訂閱|報名|研討會|白皮書|立即報名|歡迎參加|高峰會|講座|工作坊|感謝(蒞臨|參觀)|活動現場|攤位|展位|會議報名|報名連結|早鳥優惠|\bcfp\b|call for papers|submit now|register start|registration (?:for .{0,40})?(?:is )?(?:open|opens|now)|event registration|participation fee|countdown|don't miss|join .{0,30}session|meet teamt5|exhibiting|visit (us|our booth)|we're curious|our latest (podcast|blog)|thank you|see you at|hear from the front lines/i;
+function scoreableText(text) {
+  return String(text ?? "").replace(/https?:\/\/\S+/g, " ").replace(/@\w+/g, " ");
+}
+const MARKETING_RX = /#threatvision|our (platform|solution|report)|learn more|register now|webinar|summit|book a demo|contact us|actionable intelligence|visibility, context|stay (informed|secured)|訂閱|報名|研討會|白皮書|立即報名|歡迎參加|高峰會|講座|工作坊|感謝(蒞臨|參觀)|活動現場|攤位|展位|會議報名|報名連結|早鳥優惠|\bcfp\b|call for papers|submit now|register start|registration (?:for .{0,40})?(?:is )?(?:open|opens|now)|event registration|participation fee|countdown|don't miss|join .{0,30}session|meet teamt5|exhibiting|visit (us|our booth)|we're curious|our latest (podcast|blog)|thank you|see you at|hear from the front lines|grab your spot|live session|upcoming (live |web)?session|save your seat|our (latest|new) (podcast|episode|report)|listen (now|here)|read more at/i;
 function postScore(p) {
   if (typeof p.score === "number") return p.score;
   if (p._score == null) {
     const t = p.text || "";
-    let s = SIGNAL_RULES.reduce((acc, r) => acc + (r[1].test(t) ? r[0] : 0), 0);
-    // marketing prose is dense in security words but reports nothing
-    if (MARKETING_RX.test(t)) s = Math.min(s, 2);
+    const st = scoreableText(t);
+    let s = SIGNAL_RULES.reduce((acc, r) => acc + (r[1].test(st) ? r[0] : 0), 0);
+    if (MARKETING_RX.test(t)) {
+      if (!CRITICAL_RULES.some(r => r.test(t)) && !SIGNAL_RULES[0][1].test(t)) {
+        s = 0;
+      } else {
+        s = Math.min(s, 2);
+      }
+    }
     p._score = s;
   }
   return p._score;
@@ -662,7 +675,17 @@ function renderAccounts() {
   $("account-list").innerHTML = html;
 }
 
+function repoInfo() {
+  const host = location.hostname;
+  const parts = location.pathname.replace(/\/$/, "").split("/").filter(Boolean);
+  if (host.endsWith("github.io") && parts.length > 0) {
+    return { owner: host.split(".")[0], repo: parts[0] };
+  }
+  return { owner: "chinchiang", repo: "DarkWebInfoFetch" };
+}
+
 function reportUrl(p) {
+  const { owner, repo } = repoInfo();
   const key = favoriteKey(p);
   const title = `Misclassification report: ${key}`;
   const body = [
@@ -679,7 +702,7 @@ function reportUrl(p) {
     "",
     "### Reason",
   ].join("\n");
-  return `https://github.com/chinchiang/DarkWebInfoFetch/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+  return `https://github.com/${owner}/${repo}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
 }
 
 function tierForScore(score) {

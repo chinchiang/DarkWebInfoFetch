@@ -39,9 +39,13 @@ ALERT_THRESHOLD = 10
 # cannot see, because it reads the very file that stopped updating.
 STALE_AFTER_HOURS = 26
 
-# GitHub identity
-OWNER = "chinchiang"
-REPO = "DarkWebInfoFetch"
+# GitHub identity — resolve from GITHUB_REPOSITORY env (set by Actions) so
+# forks work without editing; falls back to the canonical repo for local runs.
+_GITHUB_REPOSITORY = os.environ.get("GITHUB_REPOSITORY", "").strip()
+if _GITHUB_REPOSITORY and "/" in _GITHUB_REPOSITORY:
+    OWNER, REPO = _GITHUB_REPOSITORY.split("/", 1)
+else:
+    OWNER, REPO = "chinchiang", "DarkWebInfoFetch"
 ISSUE_TITLE = "DARK//WATCH — Source health status"
 API_BASE = f"https://api.github.com/repos/{OWNER}/{REPO}"
 
