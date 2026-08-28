@@ -201,14 +201,24 @@ def build_report(feed: dict) -> tuple[str, list[tuple[str, int, str]], bool]:
         "- Failures are counted across scheduled runs (normally 2×/day).",
         f"- **WARN** (≥ {WARN_THRESHOLD}) ≈ 2–3 days of continuous failure.",
         f"- **ALERT** (≥ {ALERT_THRESHOLD}) ≈ 5 days — consider temporary removal or investigation.",
-        "- Common causes: Nitter mirror outages, X rate limits, account suspension, or network issues on the runner.",
-        "- Historical posts are retained even when an account is failing.",
+        "- Common causes: the publisher moved or retired its feed, a TLS/DNS failure on the runner,"
+        " rate limiting, or the site serving an HTML error page instead of XML.",
+        "- `stale_feed` is not an outage: the feed parsed fine, but its newest item is already past"
+        " the retention window, so nothing it publishes can reach the page. That source has stopped"
+        " publishing, and the fix is retirement, not a retry.",
+        "- Historical posts are retained even when a source is failing.",
         "",
         "### Suggested actions",
         "",
-        "1. Check the account on X / its Mastodon mirror (if any).",
-        "2. Verify current Nitter instances are reachable.",
-        "3. If the account is permanently gone, remove it from `ACCOUNTS` in `scripts/fetch_feed.py`.",
+        "1. Open the feed URLs listed for that source in `ACCOUNTS` (`scripts/fetch_feed.py`)"
+        " in a browser, and check whether the publisher still offers a feed at all.",
+        "2. If it moved, update that source's `feeds` list — sources are tried in order,"
+        " so a replacement can be added ahead of the old URL.",
+        "3. If the publisher has stopped offering a feed, move the entry from `ACCOUNTS` to"
+        " `RETIRED_ACCOUNTS` with a `reason`. Do not delete it: retired handles stay in"
+        " `ALL_ACCOUNTS`, which is what keeps their already-collected posts on the site until"
+        " they age out, and drops them from `accounts_total` so a permanently dead source"
+        " cannot hold `source_health` at degraded for ever.",
         "4. After fixing, the next successful fetch will reset the failure counter to 0.",
         "",
         "---",

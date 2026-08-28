@@ -4,90 +4,115 @@
 const MODE = document.body.dataset.mode || "recent";
 const WEEK_MS = 7 * 86400 * 1000;
 
-/* ================= account metadata (bilingual) ================= */
+/* ================= account metadata (bilingual) =================
+   Mirrors the roster in scripts/fetch_feed.py. `profile` is where a reader
+   checks the source by hand — it is not always x.com, because several
+   sources are now read from a site or Mastodon feed instead. `retired: true`
+   means the source no longer contributes: its posts are still here until the
+   120-day window expires, but it is not fetched and does not count toward
+   the source-health total. */
 const ACCOUNT_META = {
-  DailyDarkWeb: {
-    name: "Daily Dark Web", category: "core",
-    desc: {
-      zh: "專門追蹤暗網資料外洩、勒索軟體攻擊與資料販售,更新頻繁,入門首選。",
-      en: "Tracks dark web data leaks, ransomware attacks and data sales. Frequent updates — a top starting point."
-    }
-  },
   DarkWebInformer: {
-    name: "Dark Web Informer", category: "core",
+    name: "Dark Web Informer", category: "core", profile: "https://x.com/DarkWebInformer",
     desc: {
       zh: "提供暗網與明網威脅情資:勒索軟體、資料外洩、暗網市場動態與 IOC。",
       en: "Dark & clear web threat intel: ransomware, breaches, dark web market activity and IOCs."
     }
   },
-  ransomwatcher: {
-    name: "RansomWatcher", category: "core",
+  DailyDarkWeb: {
+    name: "Daily Dark Web", category: "core", profile: "https://x.com/DailyDarkWeb",
     desc: {
-      zh: "勒索軟體洩密網站自動監控機器人:受害者名單一更新立即發布,純情資流。",
-      en: "Automated ransomware leak-site monitor: posts the moment victim lists update. Pure intel feed."
+      zh: "專門追蹤暗網資料外洩、勒索軟體攻擊與資料販售,更新頻繁,入門首選。",
+      en: "Tracks dark web data leaks, ransomware attacks and data sales. Frequent updates — a top starting point."
+    }
+  },
+  ransomwarelive: {
+    name: "Ransomware.live", category: "core", profile: "https://www.ransomware.live/",
+    desc: {
+      zh: "自動監控勒索軟體洩密網站,受害者一上架就發布,純情資流。",
+      en: "Automated ransomware leak-site monitor: publishes each victim as it is listed. Pure intel feed."
+    }
+  },
+  ransomlook: {
+    name: "RansomLook", category: "core", profile: "https://www.ransomlook.io/",
+    desc: {
+      zh: "追蹤勒索軟體集團洩密站與地下論壇貼文,以受害者與集團為索引。",
+      en: "Tracks ransomware leak sites and underground forum posts, indexed by victim and group."
     }
   },
   campuscodi: {
-    name: "Catalin Cimpanu", category: "strong",
+    name: "Catalin Cimpanu", category: "strong", profile: "https://x.com/campuscodi",
     desc: {
       zh: "資深資安記者,報導暗網洩漏、勒索軟體與重大資安事件。",
       en: "Veteran security journalist covering dark web leaks, ransomware and major incidents."
     }
   },
   GossiTheDog: {
-    name: "Kevin Beaumont", category: "strong",
+    name: "Kevin Beaumont", category: "strong", profile: "https://cyberplace.social/@GossiTheDog",
     desc: {
       zh: "威脅情資專家,常分享早期警告、勒索軟體與地下趨勢。",
       en: "Threat intel expert; early warnings, ransomware and underground trends."
     }
   },
   GroupIB_TI: {
-    name: "Group-IB TI", category: "strong",
+    name: "Group-IB TI", category: "strong", profile: "https://www.group-ib.com/blog/",
     desc: {
       zh: "Group-IB 官方威脅情報,集團級暗網與網路犯罪追蹤。",
       en: "Group-IB threat intelligence; corporate-grade dark web and cybercrime tracking."
     }
   },
-  CTI_Alerts: {
-    name: "CTI Alerts", category: "strong",
-    desc: {
-      zh: "持續監控 IOC 與攻擊者 TTP 的威脅情報警示。",
-      en: "Continuous threat-intel alerts monitoring IOCs and attacker TTPs."
-    }
-  },
-  vxunderground: {
-    name: "vx-underground", category: "extra",
-    desc: {
-      zh: "惡意軟體研究社群,分享惡意軟體、資料洩漏與地下論壇動態。",
-      en: "Malware research collective; malware, data leaks and underground forum activity."
-    }
-  },
   Gi7w0rm: {
-    name: "Gi7w0rm", category: "extra",
+    name: "Gi7w0rm", category: "extra", profile: "https://infosec.exchange/@Gi7w0rm",
     desc: {
       zh: "獨立研究員,分享惡意軟體、資料洩漏與地下論壇情資。",
       en: "Independent researcher; malware, data leaks and underground forum findings."
     }
   },
-  MonThreat: {
-    name: "ThreatMon", category: "extra",
+  twcertcc: {
+    name: "TWCERT/CC", category: "zhtw", profile: "https://www.twcert.org.tw/",
     desc: {
-      zh: "ThreatMon 官方帳號,中東與全球威脅情資,涵蓋暗網情報追蹤。",
-      en: "ThreatMon — Middle East & global threat intelligence, including dark web tracking."
+      zh: "台灣電腦網路危機處理暨協調中心,中文漏洞通報(TVN)與資安警訊。",
+      en: "Taiwan's national CERT: Chinese-language vulnerability notes (TVN) and security alerts."
     }
   },
-  twcertcc: {
-    name: "TWCERT/CC", category: "zhtw",
+  vxunderground: {
+    name: "vx-underground", category: "extra", retired: true,
+    profile: "https://x.com/vxunderground",
     desc: {
-      zh: "台灣電腦網路危機處理暨協調中心官方帳號,中文資安警訊、漏洞通報與外洩情資。",
-      en: "Taiwan's national CERT: Chinese-language security alerts, vulnerability advisories and breach intel."
+      zh: "惡意軟體研究社群。僅在 X 與 Telegram 發布,沒有可讀取的 feed,已停止收錄。",
+      en: "Malware research collective. Posts only to X and Telegram, with no readable feed — no longer ingested."
+    }
+  },
+  MonThreat: {
+    name: "ThreatMon", category: "extra", retired: true,
+    profile: "https://x.com/MonThreat",
+    desc: {
+      zh: "ThreatMon 官方帳號。僅在 X 發布,沒有可讀取的 feed,已停止收錄。",
+      en: "ThreatMon. Posts only to X, with no readable feed — no longer ingested."
     }
   },
   TeamT5_Official: {
-    name: "TeamT5 杜浦數位安全", category: "zhtw",
+    name: "TeamT5 杜浦數位安全", category: "zhtw", retired: true,
+    profile: "https://teamt5.org/tw/",
     desc: {
-      zh: "台灣威脅情資公司,專精 APT 與地下活動研究,亞太區威脅研究領先團隊。",
-      en: "Taiwan threat-intel firm specializing in APT and underground research; a leading APAC team."
+      zh: "台灣威脅情資公司,專精 APT 研究。官網未提供 RSS,已停止收錄。",
+      en: "Taiwan threat-intel firm specializing in APT research. Its site publishes no RSS — no longer ingested."
+    }
+  },
+  ransomwatcher: {
+    name: "RansomWatcher", category: "core", retired: true,
+    profile: "https://x.com/ransomwatcher",
+    desc: {
+      zh: "從未成功取得任何貼文,找不到對應的 feed,已由 Ransomware.live 與 RansomLook 取代。",
+      en: "Never yielded a single post and no feed could be found; replaced by Ransomware.live and RansomLook."
+    }
+  },
+  CTI_Alerts: {
+    name: "CTI Alerts", category: "strong", retired: true,
+    profile: "https://x.com/CTI_Alerts",
+    desc: {
+      zh: "從未成功取得任何貼文,找不到對應的 feed,已停止收錄。",
+      en: "Never yielded a single post and no feed could be found — no longer ingested."
     }
   }
 };
@@ -252,6 +277,7 @@ const I18N = {
     searchPlaceholder: "搜尋全部貼文:關鍵字、帳號、CVE…",
     catLabel: "分類", tagLabel: "主題",
     catAll: "全部", catCore: "高度推薦", catStrong: "強力推薦", catExtra: "補充推薦", catZh: "中文情資",
+    catRetired: "已停止收錄",
     tagNames: { ransomware: "勒索軟體", breach: "資料外洩", market: "暗網市場", malware: "惡意軟體", vuln: "漏洞/利用", darkweb: "Onion/Tor", phishing: "網路釣魚", apt: "APT", ddos: "DDoS", credential: "帳密", access: "初始存取", crypto: "加密資產", incident: "資安事件", supplychain: "供應鏈", ai: "AI 安全", fraud: "詐騙", other: "其他" },
     sortLabel: "排序", sortPriority: "🔴 CRITICAL 置頂", sortLatest: "最新",
     priorityBadge: "⚡ 高優先", criticalBadge: "🔴 極重要",
@@ -280,7 +306,7 @@ const I18N = {
     showOrig: "看原文", showTrans: "看譯文",
     empty: "沒有符合條件的情資 — 請調整過濾條件。",
     emptyArchive: "還沒有 7 天以前的歷史貼文。",
-    sources: { sample: "示範資料", x_api: "X API v2", nitter: "Nitter RSS", x_api_stale: "X API(快取)", nitter_stale: "Nitter RSS(快取)" },
+    sources: { sample: "示範資料", x_api: "X API v2", feeds: "來源自家 RSS", "x_api+feeds": "X API + 來源 RSS", nitter: "Nitter RSS", x_api_stale: "X API(快取)", feeds_stale: "來源 RSS(快取)", "x_api+feeds_stale": "X API + 來源 RSS(快取)", nitter_stale: "Nitter RSS(快取)" },
     ago: { now: "剛剛", m: n => `${n} 分鐘前`, h: n => `${n} 小時前`, d: n => `${n} 天前` },
     footCadence: "GitHub Actions 每日 05:00 / 13:00(UTC+8)自動抓取",
     footSource: "資料來自各帳號公開貼文,著作權屬原作者",
@@ -302,6 +328,7 @@ const I18N = {
     searchPlaceholder: "Search all posts: keywords, accounts, CVEs…",
     catLabel: "Category", tagLabel: "Topic",
     catAll: "All", catCore: "Top picks", catStrong: "Strong", catExtra: "Extra", catZh: "Chinese",
+    catRetired: "retired",
     tagNames: { ransomware: "Ransomware", breach: "Data breach", market: "Dark market", malware: "Malware", vuln: "Vuln/Exploit", darkweb: "Onion/Tor", phishing: "Phishing", apt: "APT", ddos: "DDoS", credential: "Credentials", access: "Initial access", crypto: "Crypto theft", incident: "Incident", supplychain: "Supply chain", ai: "AI security", fraud: "Fraud", other: "Other" },
     sortLabel: "Sort", sortPriority: "🔴 CRITICAL first", sortLatest: "Latest",
     priorityBadge: "⚡ PRIORITY", criticalBadge: "🔴 CRITICAL",
@@ -330,7 +357,7 @@ const I18N = {
     showOrig: "Original", showTrans: "Translation",
     empty: "No intel matches the current filters — try adjusting them.",
     emptyArchive: "No posts older than 7 days yet.",
-    sources: { sample: "Sample data", x_api: "X API v2", nitter: "Nitter RSS", x_api_stale: "X API (cached)", nitter_stale: "Nitter RSS (cached)" },
+    sources: { sample: "Sample data", x_api: "X API v2", feeds: "Publisher RSS", "x_api+feeds": "X API + publisher RSS", nitter: "Nitter RSS", x_api_stale: "X API (cached)", feeds_stale: "Publisher RSS (cached)", "x_api+feeds_stale": "X API + publisher RSS (cached)", nitter_stale: "Nitter RSS (cached)" },
     ago: { now: "just now", m: n => `${n}m ago`, h: n => `${n}h ago`, d: n => `${n}d ago` },
     footCadence: "auto-fetched by GitHub Actions daily at 05:00 & 13:00 (UTC+8)",
     footSource: "content belongs to the original authors",
@@ -665,18 +692,23 @@ function renderAccounts() {
   const L = t();
   const catNames = { core: L.catCore, strong: L.catStrong, extra: L.catExtra, zhtw: L.catZh };
   let html = "";
+  const retired = new Set(state.data.retired || []);
   for (const [handle, meta] of Object.entries(ACCOUNT_META)) {
     const color = CATEGORIES[meta.category].color;
     const status = (state.data.account_status || {})[handle] || "unknown";
     const failures = (state.data.account_failures || {})[handle] || 0;
     const healthy = status.startsWith("ok");
-    html += `<button class="account" data-account="${handle}" style="--acc:${color}"` +
+    /* a retired source is not a failing one: painting it red for ever is how
+       a health indicator gets learned as decoration and stops being read */
+    const off = meta.retired || retired.has(handle);
+    const dot = off ? "off" : (healthy ? "ok" : "fail");
+    html += `<button class="account${off ? " account-off" : ""}" data-account="${handle}" style="--acc:${color}"` +
       ` aria-pressed="${state.account === handle}">` +
       `<span class="acc-head">` +
         `<span class="ava" aria-hidden="true">${escapeHtml(handle[0].toUpperCase())}</span>` +
         `<span class="handle">@${handle}</span>` +
-        `<span class="cat">${escapeHtml(catNames[meta.category])}</span>` +
-        `<span class="health ${healthy ? "ok" : "fail"}" title="${escapeHtml(status)} · ${failures}">●</span>` +
+        `<span class="cat">${escapeHtml(off ? L.catRetired : catNames[meta.category])}</span>` +
+        `<span class="health ${dot}" title="${escapeHtml(off ? L.catRetired : status + " · " + failures)}">●</span>` +
       `</span>` +
       `<div class="desc">${escapeHtml(meta.desc[state.lang])}</div>` +
       `<div class="count">${escapeHtml(L.postsCount(counts[handle] || 0))}</div>` +
@@ -794,7 +826,9 @@ function renderFeed() {
       `<a class="card-action report" href="${escapeHtml(reportUrl(p))}" target="_blank" rel="noopener noreferrer">${escapeHtml(L.reportError)}</a>`;
     return `<article class="card${watched ? " card-watch" : ""}" data-post-key="${escapeHtml(favKey)}" style="--tagc:${tagColor};--acc:${accColor}">` +
       `<div class="card-head">` +
-        `<a class="handle" href="https://x.com/${encodeURIComponent(p.handle || "")}" target="_blank" rel="noopener noreferrer">@${escapeHtml(p.handle)}</a>` +
+        /* not every source is an X account any more, so the profile link
+           comes from the roster instead of being assumed to be x.com */
+        `<a class="handle" href="${escapeHtml(safeUrl((meta && meta.profile) || `https://x.com/${encodeURIComponent(p.handle || "")}`))}" target="_blank" rel="noopener noreferrer">@${escapeHtml(p.handle)}</a>` +
         `<span class="name">${escapeHtml(p.name || (meta ? meta.name : ""))}</span>` + prio +
         `<time datetime="${escapeHtml(p.created_at || "")}" title="${escapeHtml(fmtUtc(p.created_at))}">${escapeHtml(timeAgo(p.created_at))}</time>` +
       `</div>` +

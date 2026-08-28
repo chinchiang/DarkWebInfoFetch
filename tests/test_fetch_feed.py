@@ -4,6 +4,7 @@ import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
+from email.utils import format_datetime
 
 from scripts import fetch_feed as feed
 
@@ -205,15 +206,24 @@ class HostileUpstreamTests(unittest.TestCase):
     def test_doctype_is_refused(self):
         bomb = (b'<?xml version="1.0"?><!DOCTYPE lolz [<!ENTITY lol "lol">]>'
                 b'<rss><channel><item><title>&lol;</title>'
-                b'<link>https://x.com/a/status/1</link></item></channel></rss>')
+                b'<link>https://example.test/a/1</link></item></channel></rss>')
         with self.assertRaises(ValueError):
-            feed.parse_rss(bomb, "acct")
+            feed.parse_feed(bomb, "acct")
 
     def test_ordinary_rss_still_parses(self):
         ok = (b'<rss><channel><item><title>ransomware victim database leaked</title>'
-              b'<link>https://x.com/a/status/9</link>'
+              b'<link>https://example.test/a/9</link>'
               b'<pubDate>Mon, 10 Aug 2026 00:00:00 GMT</pubDate></item></channel></rss>')
-        self.assertEqual(len(feed.parse_rss(ok, "acct")), 1)
+        self.assertEqual(len(feed.parse_feed(ok, "acct")), 1)
+
+    def test_indented_document_is_not_treated_as_broken(self):
+        """A feed indented under the declaration is legal over HTTP and
+        illegal as XML; one live mirror does it, and the parse error was
+        indistinguishable from a dead source."""
+        ok = (b'  <?xml version="1.0" encoding="UTF-8"?>\n'
+              b'  <rss><channel><item><title>ransomware victim data leaked</title>'
+              b'<link>https://example.test/a/9</link></item></channel></rss>')
+        self.assertEqual(len(feed.parse_feed(ok, "acct")), 1)
 
     def test_control_characters_are_stripped(self):
         self.assertEqual(feed.clean_text("a\x0bb\x08c"), "a b c")
@@ -261,7 +271,7 @@ class LabelledSampleRegressions(unittest.TestCase):
 
 
 class MirrorFailureIsolationTests(unittest.TestCase):
-    """A bad mirror must cost that mirror, never the whole run.
+    """A bad feed must cost that feed, never the whole run.
 
     Regression: the DOCTYPE guard raised a bare ValueError, which the
     fetch loop did not catch, so a mirror serving an HTML error page
@@ -269,27 +279,167 @@ class MirrorFailureIsolationTests(unittest.TestCase):
     """
 
     HTML_ERROR = b"<!DOCTYPE html>\n<html><body>502 Bad Gateway</body></html>"
-    GOOD_RSS = (b"<rss><channel><item><title>ransomware victim database leaked</title>"
-                b"<link>https://x.com/a/status/1</link>"
-                b"<pubDate>Fri, 14 Aug 2026 00:00:00 GMT</pubDate></item></channel></rss>")
+    EMPTY_RSS = b"<rss><channel><title>nothing here</title></channel></rss>"
+
+    @staticmethod
+    def _rss(days_old):
+        """Dates are relative to now on purpose: a hardcoded pubDate makes the
+        fixture silently cross the retention window one day and start
+        exercising the opposite branch."""
+        stamp = format_datetime(datetime.now(timezone.utc) - timedelta(days=days_old))
+        return ("<rss><channel><item><title>ransomware victim database leaked</title>"
+                "<link>https://example.test/a/1</link>"
+                f"<pubDate>{stamp}</pubDate></item></channel></rss>").encode()
+
+    @property
+    def GOOD_RSS(self):
+        return self._rss(1)
+
+    ACCOUNT = {"handle": "acct", "category": "core", "profile": "https://example.test/",
+               "feeds": [("site", "https://broken.test/rss"),
+                         ("site", "https://working.test/rss")]}
+
+    def _fetch(self, responder, account=None):
+        original = (feed.http_get, feed.ACCOUNTS)
+        feed.http_get = responder
+        feed.ACCOUNTS = [account or self.ACCOUNT]
+        try:
+            return feed.fetch_via_feeds()
+        finally:
+            feed.http_get, feed.ACCOUNTS = original
 
     def test_html_error_page_is_a_recoverable_rejection(self):
         with self.assertRaises(feed.UpstreamRejected):
-            feed.parse_rss(self.HTML_ERROR, "acct")
+            feed.parse_feed(self.HTML_ERROR, "acct")
 
-    def test_fetch_falls_through_to_the_next_mirror(self):
-        original = (feed.http_get, feed.ACCOUNTS, feed.MASTODON_FEEDS)
+    def test_fetch_falls_through_to_the_next_feed(self):
         def fake_get(url, headers=None, timeout=25):
-            return 200, (self.HTML_ERROR if "nitter.net" in url else self.GOOD_RSS)
-        feed.http_get = fake_get
-        feed.ACCOUNTS = [{"handle": "acct", "category": "core"}]
-        feed.MASTODON_FEEDS = {}
-        try:
-            posts, status = feed.fetch_via_nitter()
-        finally:
-            feed.http_get, feed.ACCOUNTS, feed.MASTODON_FEEDS = original
+            return 200, (self.HTML_ERROR if "broken.test" in url else self.GOOD_RSS)
+        posts, status = self._fetch(fake_get)
         self.assertEqual(status["acct"], "ok")
         self.assertEqual(len(posts), 1)
+
+    def test_a_reachable_but_silent_feed_is_not_reported_as_ok(self):
+        """"empty" and "error" are different diagnoses, and a source that
+        counts as ok while contributing nothing is how the page came to
+        claim full health on two live accounts."""
+        posts, status = self._fetch(lambda url, headers=None, timeout=25:
+                                    (200, self.EMPTY_RSS))
+        self.assertEqual(status["acct"], "empty")
+        self.assertEqual(feed.count_ok(status), 0)
+        self.assertEqual(posts, [])
+
+    def test_a_feed_whose_newest_item_is_past_retention_is_not_ok(self):
+        """dailydarkweb.net answers 200 with well-formed items it last
+        published in April 2026. Every one is dropped by the retention
+        window, so the source contributes nothing while reporting ok --
+        which is exactly the false health signal P0-2 set out to remove."""
+        stale = self._rss(feed.MAX_POST_AGE_DAYS + 5)
+        posts, status = self._fetch(lambda url, headers=None, timeout=25: (200, stale))
+        self.assertEqual(status["acct"], "stale_feed")
+        self.assertEqual(feed.count_ok(status), 0)
+        self.assertEqual(posts, [])
+
+    def test_every_feed_failing_leaves_the_account_in_error(self):
+        def always_broken(url, headers=None, timeout=25):
+            raise TimeoutError("upstream is gone")
+        posts, status = self._fetch(always_broken)
+        self.assertEqual(status["acct"], "error")
+        self.assertEqual(posts, [])
+
+
+class RosterTests(unittest.TestCase):
+    """The roster is the one part of this repo that rots without any code
+    changing, so what can be checked mechanically is checked here."""
+
+    def test_every_source_declares_a_feed_it_can_be_read_from(self):
+        for account in feed.ACCOUNTS:
+            with self.subTest(handle=account["handle"]):
+                self.assertTrue(account["feeds"], "a source with no feed is not a source")
+                for kind, url in account["feeds"]:
+                    self.assertIn(kind, {"site", "mastodon"})
+                    self.assertTrue(url.startswith("https://"))
+                self.assertTrue(account["profile"].startswith("https://"))
+                self.assertIn(account["category"], {"core", "strong", "extra", "zhtw"})
+
+    def test_retired_sources_are_not_also_live(self):
+        live = {a["handle"] for a in feed.ACCOUNTS}
+        self.assertEqual(live & feed.RETIRED_HANDLES, set())
+
+    def test_retired_sources_keep_a_category_for_their_retained_posts(self):
+        # TeamT5's posts stay on the stricter zhtw country threshold.
+        for account in feed.RETIRED_ACCOUNTS:
+            with self.subTest(handle=account["handle"]):
+                self.assertEqual(feed.ACCOUNT_CATEGORY.get(account["handle"]),
+                                 account["category"])
+        self.assertEqual(feed.ACCOUNT_CATEGORY.get("TeamT5_Official"), "zhtw")
+
+    def test_every_source_is_covered_by_exactly_one_fetch_path(self):
+        """A source that is not an X account cannot be fetched from the X API,
+        and the day a token is configured it would sit at not_found for ever
+        unless the feed path still runs for it."""
+        by_path = [a["handle"] for a in feed.x_accounts()] + \
+                  [a["handle"] for a in feed.feed_only_accounts()]
+        self.assertCountEqual(by_path, [a["handle"] for a in feed.ACCOUNTS])
+        # Only three sources are still X accounts, which is the whole reason
+        # the split exists; changing this list should be a deliberate act.
+        self.assertCountEqual([a["handle"] for a in feed.x_accounts()],
+                              ["DarkWebInformer", "DailyDarkWeb", "campuscodi"])
+
+    def test_our_own_feed_hosts_are_not_published_as_observables(self):
+        """The extractor would otherwise offer the site's own plumbing as
+        an indicator every time a source cites itself."""
+        import urllib.parse
+        for account in feed.ACCOUNTS:
+            for _, url in account["feeds"]:
+                host = urllib.parse.urlsplit(url).hostname
+                with self.subTest(host=host):
+                    self.assertFalse(feed.is_indicator_domain(host))
+
+
+class FeedParsingTests(unittest.TestCase):
+    MASTODON = (b'<rss><channel><item>'
+                b'<title>truncated copy of the body...</title>'
+                b'<description>&lt;p&gt;ransomware victim database leaked&lt;/p&gt;</description>'
+                b'<link>https://infosec.exchange/@a/114600000000000001</link>'
+                b'<pubDate>Fri, 14 Aug 2026 00:00:00 GMT</pubDate>'
+                b'</item></channel></rss>')
+    SITE = (b'<rss><channel><item>'
+            b'<title>Roomer Travel account data shared on a forum</title>'
+            b'<description>Read the full analysis on our blog, subscribe now</description>'
+            b'<link>https://example.test/roomer-travel/</link>'
+            b'<guid>https://example.test/?p=1234</guid>'
+            b'<pubDate>Fri, 14 Aug 2026 00:00:00 GMT</pubDate>'
+            b'</item></channel></rss>')
+
+    def test_mastodon_posts_come_from_the_body_not_the_truncated_title(self):
+        post = feed.parse_feed(self.MASTODON, "a", "mastodon")[0]
+        self.assertEqual(post["text"], "ransomware victim database leaked")
+        self.assertEqual(post["id"], "md-114600000000000001")
+        self.assertEqual(post["ingest_source"], "mastodon")
+
+    def test_site_posts_come_from_the_headline_not_the_sales_summary(self):
+        post = feed.parse_feed(self.SITE, "a", "site")[0]
+        self.assertEqual(post["text"], "Roomer Travel account data shared on a forum")
+        self.assertNotIn("subscribe", post["text"])
+        # guid is RSS's stable identifier; merge() dedupes on it
+        self.assertEqual(post["id"], "https://example.test/?p=1234")
+        self.assertEqual(post["url"], "https://example.test/roomer-travel/")
+
+    def test_a_missing_guid_falls_back_to_the_link(self):
+        no_guid = self.SITE.replace(b"<guid>https://example.test/?p=1234</guid>", b"")
+        self.assertEqual(feed.parse_feed(no_guid, "a", "site")[0]["id"],
+                         "https://example.test/roomer-travel/")
+
+    def test_atom_entries_are_read_too(self):
+        atom = (b'<feed xmlns="http://www.w3.org/2005/Atom"><entry>'
+                b'<title>ransomware victim database leaked</title>'
+                b'<link href="https://example.test/x"/>'
+                b'<updated>2026-08-14T00:00:00Z</updated>'
+                b'</entry></feed>')
+        post = feed.parse_feed(atom, "a", "site")[0]
+        self.assertEqual(post["url"], "https://example.test/x")
+        self.assertEqual(post["created_at"], "2026-08-14T00:00:00Z")
 
 
 class StalenessAlertTests(unittest.TestCase):
@@ -342,9 +492,22 @@ class SourceHealthTests(unittest.TestCase):
         self.assertEqual(feed.source_health(0, 0), "unknown")
 
     def test_count_ok_accepts_the_status_dialect_and_missing_data(self):
-        self.assertEqual(feed.count_ok(
-            {"a": "ok", "b": "ok_mastodon", "c": "error", "d": "not_found"}), 2)
-        self.assertEqual(feed.count_ok(None), 0)
+        original = feed.ACCOUNTS
+        feed.ACCOUNTS = [{"handle": h, "category": "core"} for h in "abcd"]
+        try:
+            self.assertEqual(feed.count_ok(
+                {"a": "ok", "b": "ok_mastodon", "c": "error", "d": "not_found"}), 2)
+            self.assertEqual(feed.count_ok(None), 0)
+        finally:
+            feed.ACCOUNTS = original
+
+    def test_retired_handles_are_not_counted_as_working_sources(self):
+        """A rebuild reads an account_status written before a source was
+        retired; counting those would put accounts_ok above accounts_total."""
+        stale_status = {a["handle"]: "ok" for a in feed.RETIRED_ACCOUNTS}
+        self.assertEqual(feed.count_ok(stale_status), 0)
+        stale_status[feed.ACCOUNTS[0]["handle"]] = "ok"
+        self.assertEqual(feed.count_ok(stale_status), 1)
 
 
 class EvaluationPredictionTests(unittest.TestCase):

@@ -1,26 +1,51 @@
 # DARK//WATCH — 暗網威脅情資監控 / Dark Web Threat Intel Feed
 
-每日約 05:00 與 13:00(台北時間,UTC+8)自動從 X(Twitter)上精選的
-暗網/資安威脅情資帳號抓取最新貼文,並以中/英雙語互動網站呈現。
+每日約 05:00 與 13:00(台北時間,UTC+8)自動從精選的暗網/資安威脅情資
+來源抓取最新貼文,並以中/英雙語互動網站呈現。
 Automatically fetches the latest posts from curated dark-web threat-intel
-accounts on X twice daily around 05:00 and 13:00 Taipei time (UTC+8), and
+sources twice daily around 05:00 and 13:00 Taipei time (UTC+8), and
 presents them on an interactive bilingual (繁中/EN) website.
 
-## 追蹤帳號 / Tracked accounts(12,以暗網為主 dark-web-focused)
+## 追蹤來源 / Tracked sources(9,以暗網為主 dark-web-focused)
 
-| 分類 Category | 帳號 Accounts |
+抓取對象是**來源自家發布的 RSS/Atom**,不再是 X 帳號的第三方鏡像
+(原因見下方「抓取來源」)。`handle` 沿用原本的帳號名以保留歷史資料的
+連續性,但每一列的「查證連結」才是讀者應該點過去核對的地方。
+
+| 分類 Category | 來源 Source | Feed |
+|---|---|---|
+| 高度推薦(暗網專門)Top picks | @DarkWebInformer | `darkwebinformer.com/rss/` + `infosec.exchange/@DarkWebInformer.rss` |
+| | @DailyDarkWeb | `dailydarkweb.net/feed/` |
+| | Ransomware.live(`ransomwarelive`) | `ransomware.live/rss.xml` |
+| | RansomLook(`ransomlook`) | `ransomlook.io/rss.xml` |
+| 強力推薦 Strong | @campuscodi | `news.risky.biz/rss/` + `mastodon.social/@campuscodi.rss` |
+| | @GossiTheDog | `cyberplace.social/@GossiTheDog.rss` |
+| | Group-IB(`GroupIB_TI`) | `group-ib.com/blog/rss.xml` |
+| 補充推薦 Extra | @Gi7w0rm | `infosec.exchange/@Gi7w0rm.rss` |
+| 中文情資 Chinese | TWCERT/CC(`twcertcc`) | `twcert.org.tw/tw/rss-132-1.xml` |
+
+已停止收錄 / Retired(`RETIRED_ACCOUNTS`):已抓到的貼文仍會顯示到自然過期
+(120 天),但不再抓取、也不列入 `accounts_total`,以免永久失效的來源長期
+把 `source_health` 壓在降級狀態、讓橫幅變成裝飾。
+
+| 來源 Source | 停止原因 Reason |
 |---|---|
-| 高度推薦(暗網專門)Top picks | @DailyDarkWeb, @DarkWebInformer, @ransomwatcher |
-| 強力推薦(暗網/地下威脅情報)Strong | @campuscodi, @GossiTheDog, @GroupIB_TI, @CTI_Alerts |
-| 補充推薦 Extra | @vxunderground, @Gi7w0rm, @MonThreat |
-| 中文情資 Chinese | @twcertcc, @TeamT5_Official |
+| @vxunderground | 只在 X 與 Telegram 發布;infosec.exchange 鏡像 2022 年即停更 |
+| @MonThreat | 只在 X 發布,無任何 feed |
+| @TeamT5_Official | teamt5.org 未提供 feed |
+| @ransomwatcher | 從未產出任何一則貼文,該帳號與相近帳號都查不到 feed |
+| @CTI_Alerts | 同上 |
+
+`@ransomwatcher` 承諾的內容(勒索軟體外洩站的受害者公告)由
+**Ransomware.live** 與 **RansomLook** 取代 —— 這兩個來源提供同樣的資料,
+而且以 RSS 發布。這是一項編輯決定,不只是設定修正。
 
 ## 架構 / How it works
 
 ```
 .github/workflows/fetch.yml   GitHub Actions cron(每日 04:23 / 12:30 UTC+8 觸發,
                               預留 GitHub 排程延遲,約 05:00 / 13:00 完成更新)
-scripts/fetch_feed.py         抓取貼文 → data/feed.json(X API v2 或 Nitter RSS)
+scripts/fetch_feed.py         抓取貼文 → data/feed.json(X API v2 或來源自家 RSS)
 data/feed.json                情資資料(自動 commit 更新)
 data/metrics.jsonl            每次執行的成功率/分級/噪音/警示/覆蓋率趨勢
 data/evaluation-sample.json   每月 30 則人工 ground-truth 樣本
@@ -32,9 +57,18 @@ assets/style.css, app.js      兩頁共用的樣式與程式
 ```
 
 - **抓取來源 / Data source**:設定了 `X_BEARER_TOKEN` secret 時使用官方
-  X API v2(需 Basic 方案以上);否則退回公開 Nitter RSS 鏡像。
-  @GossiTheDog 與 @campuscodi 在 Nitter 全數失敗時,改抓其 Mastodon
-  公開 RSS(兩位作者會同步發文)。全部失敗時保留既有資料。
+  X API v2(需 Basic 方案以上);否則抓取**來源自家的 RSS/Atom**。
+  每個來源可以列多個 feed,依序嘗試,第一個有貼文的就採用;
+  全部失敗時保留既有資料。
+  原本的做法是透過公開 Nitter 鏡像抓 X 帳號,但**Nitter 生態已經死亡** ——
+  2026-08-28 實測設定內與已知存活的鏡像站全部回 410 / 403 / 429 / 418 或
+  NXDOMAIN。九個來源在 2026 年 8 月中同時斷供、另外三個從頭到尾沒抓到過
+  任何東西,並不是暫時中斷。改抓來源自家的 feed 之後不再有中間人,
+  代價是只能拿到作者自己有發布 feed 的內容。
+  Mastodon feed(`kind="mastodon"`)取 `<description>` 當貼文內容,因為
+  Mastodon 會在 `<title>` 放一份被截斷的內文;網站 feed(`kind="site"`)
+  取 `<title>`,因為文章的 `<description>` 是為了誘導點擊而寫的摘要,
+  分數會像情資、內容卻不是。
 - **資料合併 / Merge**:新舊貼文依「帳號 + ID」去重,每帳號保留最近 40 則;
   自家討論串最多 8 則,避免吃滿帳號額度;超過 120 天、外部討論串回覆、
   空殼短文及 60 天以上置頂貼文會在套用額度前移除。
@@ -70,9 +104,14 @@ assets/style.css, app.js      兩頁共用的樣式與程式
   (`DARK//WATCH — Source health status`),方便維護者及時處理失效來源。
 - **降級可見 / Degradation is visible to the reader**:抓取只要有一個帳號成功,
   `generated_at` 就會更新、「本次新增」也會是正數,網站看起來完全健康 —— 即使
-  12 個來源只剩 2 個在供稿。因此 `fetch_feed.py` 會寫入 `accounts_ok`、
-  `accounts_total` 與 `source_health`(`ok` / `degraded`(回報數低於半數)/
-  `down` / `unknown`),前端據此顯示「來源回報 2/12」計數與紅色降級橫幅。
+  12 個來源只剩 2 個在供稿(這正是 Nitter 死亡後的實際狀況)。因此
+  `fetch_feed.py` 會寫入 `accounts_ok`、`accounts_total` 與 `source_health`
+  (`ok` / `degraded`(回報數低於半數)/ `down` / `unknown`),
+  前端據此顯示「來源回報 7/9」計數與紅色降級橫幅。
+  另外,一個 feed 可以回 200、格式完全正確,而最新一則已經超過 120 天保留
+  期限 —— 那些貼文全部會被清理掉,來源實際貢獻為零,卻仍算「成功」。
+  這種情況記為 `stale_feed` 而不是 `ok`(門檻直接沿用保留期限,不是另訂一個
+  判斷),目前 `@DailyDarkWeb` 就是如此:網站自 2026-04-27 起未再更新。
   門檻(`DEGRADED_BELOW_RATIO`)刻意放在 Python 而非瀏覽器,以便被測試涵蓋、
   不會像評分規則那樣兩邊漂移;`validate_data.py` 也會驗證這三個欄位與
   `account_status` 一致。原有的 26 小時橫幅仍然保留,它擋的是另一種故障:
@@ -109,8 +148,8 @@ Push 與 Pull Request 會由 `Validate DARKWATCH` workflow 自動執行同一組
 ## 設定 / Setup
 
 1. **(建議 / Recommended)** 在 repo 的 *Settings → Secrets and variables →
-   Actions* 新增 `X_BEARER_TOKEN`(X API v2 Bearer Token),抓取更穩定。
-   沒有 token 時會使用 Nitter RSS 鏡像(可用性視鏡像站而定)。
+   Actions* 新增 `X_BEARER_TOKEN`(X API v2 Bearer Token),可直接抓 X 帳號。
+   沒有 token 時抓取各來源自家的 RSS/Atom(見上方「抓取來源」)。
 2. **啟用排程 / Enable the schedule**:GitHub 的排程 workflow 只在
    **預設分支(main)** 上執行 —— 將本分支合併到 `main` 後,
    `fetch.yml` 會於每日約 05:00 與 13:00(UTC+8)自動執行

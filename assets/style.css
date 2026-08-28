@@ -334,6 +334,11 @@ html[data-theme="dark"] .topbar{background:rgba(20,16,34,.88)}
 .account .health{margin-left:.1rem;font-size:.58rem;color:var(--muted)}
 .account .health.ok{color:var(--mint)}
 .account .health.fail{color:var(--red)}
+/* retired, not failing: a permanent red dot is how an indicator becomes
+   decoration and stops being read */
+.account .health.off{color:var(--line)}
+.account-off{opacity:.62}
+.account-off:hover{opacity:1}
 .account .desc{font-size:.78rem;color:var(--muted);margin-top:.45rem;line-height:1.55}
 .account .count{font-family:var(--mono);font-size:.7rem;color:var(--muted);margin-top:.35rem;font-variant-numeric:tabular-nums}
 

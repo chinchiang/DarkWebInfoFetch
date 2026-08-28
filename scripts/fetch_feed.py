@@ -35,37 +35,89 @@ RSS_FILE = ROOT / "feed.xml"
 RULES_VERSION = "2026-08-28.1"
 SCHEMA_VERSION = 2
 
-# Dark-web-focused roster only. category: core = 高度推薦(暗網專門),
+# Dark-web-focused roster. category: core = 高度推薦(暗網專門),
 # strong = 強力推薦(暗網/地下威脅情報), extra = 補充推薦, zhtw = 中文情資
+#
+# Every source is now read from a feed its author publishes. The roster used
+# to be X handles scraped through Nitter, and that is how the site ended up
+# serving two working sources out of twelve: as of 2026-08-28 every public
+# Nitter instance answers 410, 403 or NXDOMAIN, so nine sources stopped dead
+# in mid-August and three had never worked at all. Feeds are tried in order
+# and the first one that yields posts wins, so a self-hosted site can fall
+# back to the author's Mastodon account.
+#
+# "kind" decides where the post text comes from: "site" uses the headline,
+# "mastodon" uses the body (Mastodon repeats a truncated body in <title>).
+# "profile" is where a reader goes to check the source by hand; it is not
+# necessarily where the posts came from.
 ACCOUNTS = [
-    {"handle": "DailyDarkWeb", "category": "core"},
-    {"handle": "DarkWebInformer", "category": "core"},
-    {"handle": "ransomwatcher", "category": "core"},
-    {"handle": "campuscodi", "category": "strong"},
-    {"handle": "GossiTheDog", "category": "strong"},
-    {"handle": "GroupIB_TI", "category": "strong"},
-    {"handle": "CTI_Alerts", "category": "strong"},
-    {"handle": "vxunderground", "category": "extra"},
-    {"handle": "Gi7w0rm", "category": "extra"},
-    {"handle": "MonThreat", "category": "extra"},
-    {"handle": "twcertcc", "category": "zhtw"},
-    {"handle": "TeamT5_Official", "category": "zhtw"},
+    {"handle": "DarkWebInformer", "category": "core",
+     "profile": "https://x.com/DarkWebInformer",
+     "feeds": [("site", "https://darkwebinformer.com/rss/"),
+               ("mastodon", "https://infosec.exchange/@DarkWebInformer.rss")]},
+    {"handle": "DailyDarkWeb", "category": "core",
+     "profile": "https://x.com/DailyDarkWeb",
+     "feeds": [("site", "https://dailydarkweb.net/feed/")]},
+    # Replaces @ransomwatcher, which never produced a post: both of these
+    # publish the same thing it promised -- ransomware leak-site victim
+    # postings -- and they publish it as RSS.
+    {"handle": "ransomwarelive", "category": "core",
+     "profile": "https://www.ransomware.live/",
+     "feeds": [("site", "https://www.ransomware.live/rss.xml")]},
+    {"handle": "ransomlook", "category": "core",
+     "profile": "https://www.ransomlook.io/",
+     "feeds": [("site", "https://www.ransomlook.io/rss.xml")]},
+    {"handle": "campuscodi", "category": "strong",
+     "profile": "https://x.com/campuscodi",
+     "feeds": [("site", "https://news.risky.biz/rss/"),
+               ("mastodon", "https://mastodon.social/@campuscodi.rss")]},
+    {"handle": "GossiTheDog", "category": "strong",
+     "profile": "https://cyberplace.social/@GossiTheDog",
+     "feeds": [("mastodon", "https://cyberplace.social/@GossiTheDog.rss")]},
+    {"handle": "GroupIB_TI", "category": "strong",
+     "profile": "https://www.group-ib.com/blog/",
+     "feeds": [("site", "https://www.group-ib.com/blog/rss.xml")]},
+    {"handle": "Gi7w0rm", "category": "extra",
+     "profile": "https://infosec.exchange/@Gi7w0rm",
+     "feeds": [("mastodon", "https://infosec.exchange/@Gi7w0rm.rss")]},
+    {"handle": "twcertcc", "category": "zhtw",
+     "profile": "https://www.twcert.org.tw/",
+     "feeds": [("site", "https://www.twcert.org.tw/tw/rss-132-1.xml")]},
 ]
 
-NITTER_INSTANCES = [
-    "https://nitter.net",
-    "https://nitter.poast.org",
-    "https://nitter.privacyredirect.com",
-    "https://nitter.space",
-    "https://lightbrd.com",
+# Kept for their history only. Posts already collected stay visible until the
+# 120-day window expires, but these handles do not count toward
+# accounts_total: a permanently dead source dragging source_health down for
+# ever would only teach the reader to ignore the degradation banner.
+RETIRED_ACCOUNTS = [
+    {"handle": "vxunderground", "category": "extra",
+     "reason": "X and Telegram only; the infosec.exchange mirror stopped in 2022"},
+    {"handle": "MonThreat", "category": "extra", "reason": "X only, no feed"},
+    {"handle": "TeamT5_Official", "category": "zhtw",
+     "reason": "teamt5.org publishes no feed"},
+    {"handle": "ransomwatcher", "category": "core",
+     "reason": "never produced a post; no feed under this or any nearby handle"},
+    {"handle": "CTI_Alerts", "category": "strong",
+     "reason": "never produced a post; no feed under this or any nearby handle"},
 ]
+RETIRED_HANDLES = {a["handle"] for a in RETIRED_ACCOUNTS}
+ALL_ACCOUNTS = ACCOUNTS + RETIRED_ACCOUNTS
 
-# Mastodon mirrors, used only when every Nitter instance fails for an
-# account. These authors cross-post the same threat intel there.
-MASTODON_FEEDS = {
-    "GossiTheDog": "https://cyberplace.social/@GossiTheDog.rss",
-    "campuscodi": "https://mastodon.social/@campuscodi.rss",
-}
+
+def x_accounts():
+    """The subset the X API can actually answer for.
+
+    Four sources in the roster are not X accounts -- two are leak-site
+    trackers, one is a Mastodon author, one is a CERT -- so asking the API
+    for them returns not_found no matter what the token is. Splitting the
+    roster here is what lets both paths run in the same fetch instead of the
+    feed-only sources going dark the day a token is configured.
+    """
+    return [a for a in ACCOUNTS if a["profile"].startswith("https://x.com/")]
+
+
+def feed_only_accounts():
+    return [a for a in ACCOUNTS if not a["profile"].startswith("https://x.com/")]
 
 TAG_RULES = [
     ("ransomware", re.compile(r"ransom|勒索", re.I)),
@@ -190,7 +242,7 @@ HASH_RX = re.compile(r"\b(?:[a-f0-9]{64}|[a-f0-9]{40}|[a-f0-9]{32})\b", re.I)
 SOURCE_DOMAINS = {
     "x.com", "twitter.com", "t.co", "nitter.net", "nitter.poast.org",
     "nitter.privacyredirect.com", "nitter.space", "lightbrd.com",
-    "mastodon.social", "cyberplace.social",
+    "mastodon.social", "cyberplace.social", "infosec.exchange",
 }
 
 # Reporting infrastructure is not an indicator. Over one month of live
@@ -206,7 +258,7 @@ TRACKED_SOURCE_DOMAINS = {
     "darkwebinformer.com", "dailydarkweb.net", "threatmon.io", "teamt5.org",
     "twcert.org.tw", "group-ib.com", "vx-underground.org", "risky.biz",
     "r136a1.dev", "kktix.cc", "peatix.com", "opensanctions.org",
-    "malwaresourcecode.com",
+    "malwaresourcecode.com", "ransomware.live", "ransomlook.io",
 }
 # Law enforcement and public-sector research the accounts link to. The
 # .gov/.gob rule below misses these because they sit on ordinary ccTLDs.
@@ -376,7 +428,10 @@ COUNTRY_RULES = {
     "germany": [re.compile(p, re.I) for p in ["🇩🇪", "germany?|german", "德國"]],
     "australia": [re.compile(p, re.I) for p in ["🇦🇺", "australian?", "澳洲|澳大利亞"]],
 }
-ACCOUNT_CATEGORY = {a["handle"]: a["category"] for a in ACCOUNTS}
+# Retired handles are included: their posts are still scored and rendered, so
+# dropping them here would quietly move TeamT5's retained posts off the
+# stricter zhtw country threshold.
+ACCOUNT_CATEGORY = {a["handle"]: a["category"] for a in ALL_ACCOUNTS}
 
 
 def classify_countries(text, score, handle=""):
@@ -481,6 +536,11 @@ DOCTYPE_RX = re.compile(rb"<!DOCTYPE", re.I)
 
 
 def parse_xml(xml_bytes):
+    # Leading whitespace before the declaration is legal over HTTP and
+    # illegal in XML; at least one live mirror indents its whole document,
+    # and the resulting "text declaration not at start of entity" looked
+    # exactly like a broken feed.
+    xml_bytes = xml_bytes.strip()
     # An HTML error page from a mirror starts with <!DOCTYPE html>, and a
     # hostile feed could use a DOCTYPE for entity expansion. Both are
     # simply "not a usable feed", so they are skipped alike.
@@ -505,7 +565,8 @@ def fetch_via_x_api(token):
     headers = {"Authorization": f"Bearer {token}"}
     posts, status = [], {}
 
-    usernames = ",".join(a["handle"] for a in ACCOUNTS)
+    roster = x_accounts()
+    usernames = ",".join(a["handle"] for a in roster)
     url = ("https://api.x.com/2/users/by?usernames="
            f"{urllib.parse.quote(usernames)}&user.fields=name")
     try:
@@ -513,9 +574,9 @@ def fetch_via_x_api(token):
         users = {u["username"].lower(): u for u in json.loads(body).get("data", [])}
     except (urllib.error.URLError, urllib.error.HTTPError, json.JSONDecodeError, TimeoutError, OSError) as exc:
         log(f"[x-api] user lookup failed: {exc}")
-        return [], {a["handle"]: "error" for a in ACCOUNTS}
+        return [], {a["handle"]: "error" for a in roster}
 
-    for account in ACCOUNTS:
+    for account in roster:
         handle = account["handle"]
         user = users.get(handle.lower())
         if not user:
@@ -558,102 +619,127 @@ def fetch_via_x_api(token):
     return posts, status
 
 
-# ------------------------------------------------------------- Nitter RSS
-
-def parse_rss(xml_bytes, handle):
-    posts = []
-    root = parse_xml(xml_bytes)
-    for item in root.iter("item"):
-        link = (item.findtext("link") or "").strip()
-        title = unescape((item.findtext("title") or "").strip())
-        pub = (item.findtext("pubDate") or "").strip()
-        match = re.search(r"/status/(\d+)", link)
-        if not match or not title:
-            continue
-        # Skip retweets surfaced by Nitter ("RT by @user: ...")
-        if title.startswith("RT by"):
-            continue
-        try:
-            created = iso(parsedate_to_datetime(pub))
-        except (TypeError, ValueError):
-            created = ""
-        tweet_id = match.group(1)
-        posts.append({
-            "id": tweet_id,
-            "handle": handle,
-            "name": handle,
-            "text": clean_text(title),
-            "url": f"https://x.com/{handle}/status/{tweet_id}",
-            "created_at": created,
-            "tags": classify(title),
-            "ingest_source": "nitter",
-        })
-    return posts
-
+# --------------------------------------------------------- publisher feeds
 
 HTML_TAG = re.compile(r"<[^>]+>")
+ATOM = "{http://www.w3.org/2005/Atom}"
 
 
-def parse_mastodon_rss(xml_bytes, handle):
+def strip_html(markup):
+    return re.sub(r"\s+", " ", HTML_TAG.sub(" ", markup)).strip()
+
+
+def first_text(item, *paths):
+    for path in paths:
+        value = item.findtext(path)
+        if value and value.strip():
+            return value
+    return ""
+
+
+def item_link(item):
+    link = first_text(item, "link", ATOM + "id").strip()
+    if link.startswith("http"):
+        return link
+    element = item.find(ATOM + "link")
+    return (element.get("href") or "").strip() if element is not None else ""
+
+
+def parse_feed(xml_bytes, handle, kind="site"):
+    """One parser for every source, because they all publish plain RSS.
+
+    kind "mastodon" takes the post from <description>, because Mastodon
+    repeats a truncated copy of the body in <title>. kind "site" takes the
+    headline, because an article's <description> is a summary written to sell
+    the click -- it scores like the article without being the intel.
+    """
     posts = []
     root = parse_xml(xml_bytes)
-    for item in root.iter("item"):
-        link = (item.findtext("link") or "").strip()
-        desc = unescape(item.findtext("description") or "")
-        text = re.sub(r"\s+", " ", HTML_TAG.sub(" ", desc)).strip()
-        pub = (item.findtext("pubDate") or "").strip()
+    items = list(root.iter("item")) or list(root.iter(ATOM + "entry"))
+    for item in items:
+        link = item_link(item)
+        raw = (strip_html(unescape(first_text(item, "description", ATOM + "summary")))
+               if kind == "mastodon"
+               else unescape(first_text(item, "title", ATOM + "title")).strip())
+        text = clean_text(raw)
         if not link or not text:
             continue
         try:
-            created = iso(parsedate_to_datetime(pub))
+            created = iso(parsedate_to_datetime(first_text(item, "pubDate")))
         except (TypeError, ValueError):
-            created = ""
-        match = re.search(r"/(\d+)/?$", link)
+            created = first_text(item, ATOM + "updated", ATOM + "published").strip()
+        # RSS guid is defined as a stable per-item identifier, which is
+        # exactly what merge() needs; the link is the only honest fallback.
+        identity = first_text(item, "guid").strip() or link
+        if kind == "mastodon":
+            digits = re.search(r"/(\d+)/?$", link)
+            identity = f"md-{digits.group(1)}" if digits else link
         posts.append({
-            "id": f"md-{match.group(1)}" if match else link,
+            "id": identity,
             "handle": handle,
             "name": handle,
-            "text": clean_text(text),
+            "text": text,
             "url": link,
             "created_at": created,
             "tags": classify(text),
-            "ingest_source": "mastodon",
+            "ingest_source": kind,
         })
     return posts
 
 
-def fetch_via_nitter():
+def fetch_via_feeds(accounts=None):
+    """Returns (posts, status_by_handle). One dead feed costs that feed only.
+
+    Regression this shape exists for: the DOCTYPE guard used to raise a bare
+    ValueError that the loop did not catch, so a single mirror serving an
+    HTML error page aborted every scheduled run for three days.
+    """
     posts, status = [], {}
-    for account in ACCOUNTS:
+    for account in accounts if accounts is not None else ACCOUNTS:
         handle = account["handle"]
         status[handle] = "error"
-        for instance in NITTER_INSTANCES:
+        for kind, url in account["feeds"]:
             try:
-                code, body = http_get(f"{instance}/{handle}/rss")
-                if code != 200 or not body.lstrip().startswith(b"<"):
+                code, body = http_get(url)
+                if code != 200 or not body.strip().startswith(b"<"):
+                    status[handle] = f"http_{code}"
                     continue
-                account_posts = parse_rss(body, handle)
-                if account_posts:
-                    posts.extend(account_posts)
-                    status[handle] = "ok"
-                    break
-            except (urllib.error.URLError, urllib.error.HTTPError, ET.ParseError,
-                    UpstreamRejected, TimeoutError, OSError):
+                account_posts = parse_feed(body, handle, kind)
+            except urllib.error.HTTPError as exc:
+                status[handle] = f"http_{exc.code}"
                 continue
-            except Exception as exc:  # never let one mirror abort the run
-                log(f"[nitter] {handle} via {instance}: unexpected {type(exc).__name__}: {exc}")
+            except (urllib.error.URLError, ET.ParseError, UpstreamRejected,
+                    TimeoutError, OSError) as exc:
+                log(f"[feed] {handle} via {url}: {type(exc).__name__}: {exc}")
                 continue
-        if status[handle] != "ok" and handle in MASTODON_FEEDS:
-            try:
-                code, body = http_get(MASTODON_FEEDS[handle])
-                if code == 200 and body.lstrip().startswith(b"<"):
-                    account_posts = parse_mastodon_rss(body, handle)
-                    if account_posts:
-                        posts.extend(account_posts)
-                        status[handle] = "ok_mastodon"
-            except (urllib.error.URLError, urllib.error.HTTPError, ET.ParseError,
-                    UpstreamRejected, TimeoutError, OSError):
-                pass
+            except Exception as exc:  # never let one feed abort the run
+                log(f"[feed] {handle} via {url}: unexpected {type(exc).__name__}: {exc}")
+                continue
+            if account_posts:
+                # A feed can answer 200 with a well-formed body whose newest
+                # item is already past the retention window -- dailydarkweb.net
+                # went quiet in April 2026 and still serves its old items.
+                # prepare_posts drops all of them, so the source contributes
+                # nothing, and calling it "ok" is how accounts_ok comes to
+                # include a publisher that stopped months ago. The threshold is
+                # not a new judgement call: it is the same retention window,
+                # which is exactly the line between "can reach the page" and
+                # "cannot".
+                newest = max((p["created_at"] for p in account_posts
+                              if p.get("created_at")), default="")
+                cutoff = iso(datetime.now(timezone.utc)
+                             - timedelta(days=MAX_POST_AGE_DAYS))
+                if newest and newest < cutoff:
+                    log(f"[feed] {handle} via {url}: newest item {newest[:10]} is "
+                        f"older than the {MAX_POST_AGE_DAYS}-day window")
+                    status[handle] = "stale_feed"
+                    continue
+                posts.extend(account_posts)
+                status[handle] = "ok" if kind == "site" else f"ok_{kind}"
+                break
+            # Reachable but publishing nothing is its own diagnosis: the feed
+            # is fine and the author has gone quiet.
+            status[handle] = "empty"
         time.sleep(1)
     return posts, status
 
@@ -784,7 +870,9 @@ def derive_post(post, include_countries=False):
 
 def prepare_posts(existing_posts, new_posts, translate=True, now=None):
     posts = merge(existing_posts, new_posts)
-    known = {a["handle"] for a in ACCOUNTS}
+    # Retired handles are kept so that removing a dead source does not also
+    # delete the intel it already contributed; those posts age out normally.
+    known = {a["handle"] for a in ALL_ACCOUNTS}
     posts = [p for p in posts if p.get("handle") in known or p.get("sample")]
     posts, dropped = clean_and_cap(posts, now)
     for post in posts:
@@ -825,7 +913,16 @@ def source_health(accounts_ok, accounts_total):
 
 
 def count_ok(status):
-    return sum(1 for s in (status or {}).values() if str(s).startswith("ok"))
+    """Working sources in the current roster.
+
+    Handles outside it are ignored on purpose: a rebuild reads an
+    account_status written before a source was retired, and counting those
+    would report more working sources than the roster has -- accounts_ok
+    would exceed accounts_total and the health level would be a fiction.
+    """
+    live = {a["handle"] for a in ACCOUNTS}
+    return sum(1 for handle, state in (status or {}).items()
+               if handle in live and str(state).startswith("ok"))
 
 
 def build_metrics(feed, fetched=0, kind="fetch", dropped=None):
@@ -935,13 +1032,21 @@ def run_fetch():
         new_posts, status = fetch_via_x_api(token)
         source = "x_api"
         if not new_posts:
-            log("[fetch] X API returned nothing, falling back to Nitter RSS")
-            new_posts, status = fetch_via_nitter()
-            source = "nitter"
+            log("[fetch] X API returned nothing, falling back to publisher feeds")
+            new_posts, status = fetch_via_feeds()
+            source = "feeds"
+        else:
+            # The API cannot answer for the sources that are not X accounts,
+            # so they are read from their feeds in the same run. Without this
+            # they would sit at not_found for ever the day a token is added.
+            feed_posts, feed_status = fetch_via_feeds(feed_only_accounts())
+            new_posts += feed_posts
+            status.update(feed_status)
+            source = "x_api+feeds"
     else:
-        log("[fetch] X_BEARER_TOKEN not set, using Nitter RSS")
-        new_posts, status = fetch_via_nitter()
-        source = "nitter"
+        log("[fetch] X_BEARER_TOKEN not set, using publisher feeds")
+        new_posts, status = fetch_via_feeds()
+        source = "feeds"
 
     existing = load_existing()
     existing_ids = {post_key(p) for p in existing.get("posts", []) if not p.get("sample")}
@@ -988,7 +1093,8 @@ def run_fetch():
         "account_status": status,
         "account_failures": failures,
         "account_failing_since": failing_since,
-        "categories": {a["handle"]: a["category"] for a in ACCOUNTS},
+        "categories": {a["handle"]: a["category"] for a in ALL_ACCOUNTS},
+        "retired": sorted(RETIRED_HANDLES),
         "posts": posts,
     }
     write_feed(feed)
@@ -1018,7 +1124,8 @@ def run_rebuild():
         "accounts_ok": accounts_ok,
         "accounts_total": len(ACCOUNTS),
         "source_health": source_health(accounts_ok, len(ACCOUNTS)),
-        "categories": {a["handle"]: a["category"] for a in ACCOUNTS},
+        "categories": {a["handle"]: a["category"] for a in ALL_ACCOUNTS},
+        "retired": sorted(RETIRED_HANDLES),
         "posts": posts,
     })
     write_feed(feed)
