@@ -171,13 +171,17 @@ def merge_corpus(sample):
 def predict_now(text, handle=""):
     """Predictions are recomputed from the rules as they stand today, so a
     rule change is graded immediately instead of a month later."""
-    score_value = rules.score_post(text)
+    # The handle is not optional context in any of these three calls, and
+    # every one of them was wrong at some point for the same reason -- the
+    # evaluator was updated a commit later than the rules:
+    #   score_post          applies SOURCE_FLOOR, so without it the two
+    #                       leak-site trackers graded as score 0 / hidden
+    #                       while production showed them at 3.
+    #   classify_countries  holds Chinese-language sources to a stricter
+    #                       score threshold, and reads SOURCE_COUNTRY.
+    score_value = rules.score_post(text, handle)
     critical = rules.is_critical(text)
     tier = rules.tier_for_score(score_value, critical)
-    # The handle is not optional context: classify_countries holds
-    # Chinese-language sources to a stricter score threshold, so dropping
-    # it graded twcertcc and TeamT5 posts under the loose rule and
-    # reported a country-alert recall production never achieved.
     countries = rules.classify_countries(text, score_value, handle)
     return {
         "show": tier != "noise",
@@ -212,7 +216,11 @@ def score():
         "schema_version": 1,
         "period": sample.get("period"),
         "scored_at": now_iso(),
-        "rules_version": sample.get("rules_version"),
+        # Two different versions, and conflating them mislabels every score on
+        # the trend page: the sample was drawn under one set of rules, but
+        # predict_now deliberately grades against the rules as they stand now.
+        "rules_version": rules.RULES_VERSION,
+        "sampled_under_rules_version": sample.get("rules_version"),
         "sample_size": len(items),
         "labeled": full_labels,
         "coverage": round(full_labels / len(items), 4) if items else 0,

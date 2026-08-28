@@ -133,6 +133,68 @@ class CountryTests(unittest.TestCase):
             with self.subTest(country=country):
                 self.assertIn(country, feed.classify_countries(f"{flag} victim breach", 3))
 
+    def test_a_national_certs_advisory_feed_carries_its_own_country(self):
+        """Real TWCERT/CC advisories. Each names a Taiwanese vendor and nothing
+        else -- no 台灣, no city, no company on the watch list -- so all 20 in
+        the corpus scored 2, cleared the stricter zhtw threshold, and still
+        produced no Taiwan alert. The country is knowable from the feed."""
+        for text in ["綠色運算｜NUMail - OS Command Injection",
+                     "網韻資訊｜NewSiteServer (NSS) 新式校園網站系統 - Missing Authentication",
+                     "逐鹿數位｜HCM - SQL Injection",
+                     "英華達｜全家寶 Cloud - Insecure Direct Object Reference",
+                     "技嘉科技｜Gigabyte Control Center  - Improper Access Control"]:
+            with self.subTest(text=text):
+                self.assertNotIn("taiwan", feed.classify_countries(text, 2, "DarkWebInformer"),
+                                 "nothing in the words of this advisory names Taiwan")
+                self.assertIn("taiwan", feed.classify_countries(text, 2, "twcertcc"))
+
+    def test_the_source_country_still_obeys_the_score_gate(self):
+        """The alert bar is the loudest element on the site; a CERT's event
+        announcements must not light it. score_post zeroes promo copy, which
+        is what keeps the source rule from becoming decoration."""
+        promo = "【活動報名】TWCERT/CC 資安研討會,歡迎參加,立即報名"
+        self.assertEqual(feed.score_post(promo, "twcertcc"), 0)
+        self.assertEqual(feed.classify_countries(promo, 0, "twcertcc"), [])
+
+    def test_the_source_country_does_not_leak_to_other_handles(self):
+        advisory = "鎧應科技｜CAYIN CMS-WS/CMS-SE - Missing Authentication"
+        self.assertEqual(feed.classify_countries(advisory, 3, "GossiTheDog"), [])
+
+    def test_the_source_country_is_unioned_with_the_text_not_substituted(self):
+        """An advisory that does name another country reports both, in
+        COUNTRY_RULES order regardless of which one came from the source."""
+        text = "技嘉科技｜Gigabyte Control Center - Improper Access Control 中國製元件"
+        self.assertEqual(feed.classify_countries(text, 2, "twcertcc"), ["taiwan", "china"])
+
+    def test_every_source_country_is_one_the_site_can_render(self):
+        """A typo here would invent a country with no flag and no label."""
+        self.assertTrue(feed.SOURCE_COUNTRY, "the roster no longer declares any country")
+        for handle, country in feed.SOURCE_COUNTRY.items():
+            with self.subTest(handle=handle):
+                self.assertIn(country, feed.COUNTRY_RULES)
+
+    def test_ordinary_words_containing_a_city_name_do_not_alert(self):
+        """平台中 is "in the platform" and 舞台南 is "south of the stage".
+        This is how the corpus's only Taiwan alert before the source rule
+        came to be a leak of Panamanian car-dealership CRM records."""
+        self.assertNotIn("taiwan", feed.classify_countries(
+            "该行为者声称公司的 CRM 系统已整合到一个通用平台中", 3, "DailyDarkWeb"))
+        self.assertNotIn("taiwan", feed.classify_countries("後台中的管理介面", 3, "DailyDarkWeb"))
+        for real in ["台中市政府遭攻擊", "臺中榮總", "受害者位於台中", "臺南", "新竹科學園區"]:
+            with self.subTest(text=real):
+                self.assertIn("taiwan", feed.classify_countries(real, 3, "DailyDarkWeb"))
+
+    def test_country_comes_from_the_original_text_not_the_translation(self):
+        """text_zh is machine-translated *from* text, so it cannot name a
+        country the original does not -- over the whole corpus it added
+        exactly one country match and that match was wrong. Asserted with a
+        translation that contradicts its own source so the property is tested
+        rather than the single artefact that revealed it."""
+        post = {"handle": "DailyDarkWeb", "created_at": "2026-08-20T00:00:00Z",
+                "text": "Panama automotive CRM data allegedly leaked, 5.8 million records",
+                "text_zh": "巴拿馬汽車 CRM 資料外洩,約 580 萬筆,台灣台北"}
+        self.assertEqual(feed.derive_post(post, include_countries=True)["countries"], [])
+
 
 class QualityTests(unittest.TestCase):
     NOW = datetime(2026, 8, 10, tzinfo=timezone.utc)
@@ -538,6 +600,43 @@ class EvaluationPredictionTests(unittest.TestCase):
     def test_english_sources_keep_the_looser_threshold(self):
         text = "台灣 security event"
         self.assertTrue(self.evaluator.predict_now(text, "DarkWebInformer")["taiwan_alert"])
+
+    def test_the_evaluator_applies_the_source_score_floor(self):
+        """Same failure as the docstring above, one function call over: the
+        floor lives in score_post, so calling it without the handle graded
+        every leak-site row as hidden noise while the site showed it as HIGH."""
+        text = "Alter Consultores Legales By qilin"
+        self.assertEqual(feed.score_post(text, "ransomlook"), 3)
+        predicted = self.evaluator.predict_now(text, "ransomlook")
+        self.assertEqual(predicted["score"], 3)
+        self.assertTrue(predicted["show"])
+        self.assertEqual(self.evaluator.predict_now(text, "GossiTheDog")["score"], 0)
+
+    def test_the_evaluator_applies_the_source_country(self):
+        text = "綠色運算｜NUMail - OS Command Injection"
+        self.assertTrue(self.evaluator.predict_now(text, "twcertcc")["taiwan_alert"])
+        self.assertFalse(self.evaluator.predict_now(text, "DarkWebInformer")["taiwan_alert"])
+
+    def test_results_are_labelled_with_the_rules_that_graded_them(self):
+        """The sample carries the rules version it was drawn under, but
+        predict_now grades against the rules as they stand now, so reporting
+        the sample's version put today's precision on the trend page under a
+        rules version from three weeks earlier."""
+        import json, tempfile, unittest.mock
+        sample = {"schema_version": 1, "period": "2026-08", "rules_version": "1999-01-01.1",
+                  "items": [{"post_key": "GossiTheDog:1", "handle": "GossiTheDog",
+                             "text": "Victim data leaked, 5M records",
+                             "human": {"should_show": True, "should_pin": False,
+                                       "should_taiwan_alert": False}}]}
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = pathlib.Path(tmp)
+            (tmp / "sample.json").write_text(json.dumps(sample), encoding="utf-8")
+            with unittest.mock.patch.object(self.evaluator, "SAMPLE_FILE", tmp / "sample.json"), \
+                 unittest.mock.patch.object(self.evaluator, "CORPUS_FILE", tmp / "corpus.json"), \
+                 unittest.mock.patch.object(self.evaluator, "RESULT_FILE", tmp / "results.json"):
+                results = self.evaluator.score()
+        self.assertEqual(results["rules_version"], feed.RULES_VERSION)
+        self.assertEqual(results["sampled_under_rules_version"], "1999-01-01.1")
 
 
 class ClassificationCoverageTests(unittest.TestCase):

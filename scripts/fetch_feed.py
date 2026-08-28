@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data" / "feed.json"
 METRICS_FILE = ROOT / "data" / "metrics.jsonl"
 RSS_FILE = ROOT / "feed.xml"
-RULES_VERSION = "2026-08-29.1"
+RULES_VERSION = "2026-08-29.2"
 SCHEMA_VERSION = 2
 
 # Dark-web-focused roster. category: core = 高度推薦(暗網專門),
@@ -51,9 +51,9 @@ SCHEMA_VERSION = 2
 # "profile" is where a reader goes to check the source by hand; it is not
 # necessarily where the posts came from.
 #
-# "topics"/"floor" exist for machine-generated single-purpose feeds, where
-# what a post means comes from the source rather than from its words. See
-# SOURCE_TOPICS below.
+# "topics"/"floor"/"country" exist for machine-generated single-purpose feeds,
+# where what a post means comes from the source rather than from its words. See
+# SOURCE_TOPICS and SOURCE_COUNTRY below.
 ACCOUNTS = [
     {"handle": "DarkWebInformer", "category": "core",
      "profile": "https://x.com/DarkWebInformer",
@@ -88,6 +88,7 @@ ACCOUNTS = [
      "feeds": [("mastodon", "https://infosec.exchange/@Gi7w0rm.rss")]},
     {"handle": "twcertcc", "category": "zhtw",
      "profile": "https://www.twcert.org.tw/",
+     "country": "taiwan",
      "feeds": [("site", "https://www.twcert.org.tw/tw/rss-132-1.xml")]},
 ]
 
@@ -554,7 +555,11 @@ STRIP_URL_RX = re.compile(r"https?://\S+", re.I)
 COUNTRY_RULES = {
     "taiwan": [re.compile(p, re.I) for p in [
         "🇹🇼", r"taiwan(?:ese)?", "台灣|臺灣|台湾", r"\btsmc\b", "中華民國", "formosa",
-        "taipei|kaohsiung|taichung|tainan|hsinchu", "台北|臺北|高雄|台中|臺中|台南|臺南|新竹",
+        "taipei|kaohsiung|taichung|tainan|hsinchu",
+        # 台中/台北/台南 are substrings of ordinary words -- 平台中 ("in the
+        # platform"), 舞台南 -- so the city names are matched only when the
+        # preceding character cannot be forming a compound with 台.
+        "(?<![平舞陽櫃電月看天站後前吧露])[台臺][北中南]|高雄|新竹",
         r"foxconn|mediatek|\basus\b|\bacer\b", "鴻海|聯發科|台積電|華碩|宏碁",
     ]],
     "japan": [re.compile(p, re.I) for p in ["🇯🇵", "japan(?:ese)?", "日本", "tokyo"]],
@@ -572,14 +577,40 @@ COUNTRY_RULES = {
 # stricter zhtw country threshold.
 ACCOUNT_CATEGORY = {a["handle"]: a["category"] for a in ALL_ACCOUNTS}
 
+# A national CERT's advisory feed implies its own country the same way a
+# leak-site tracker implies its topic. Every item in TWCERT/CC's TVN feed is
+# one unpatched flaw in one Taiwanese vendor's product, and the vendor is the
+# whole post: 綠色運算｜NUMail, 網韻資訊｜NewSiteServer, 逐鹿數位｜HCM. None of
+# them appear in the Taiwan name list, next month's twenty will be twenty other
+# companies, and the advisories never contain the word 台灣 -- so all 20 scored
+# 2, passed the zhtw threshold, and still produced no Taiwan alert. The country
+# is knowable from the feed even though it is absent from the text.
+#
+# The score gate still applies, which is what keeps this from turning the alert
+# bar into decoration: promo copy scores 0 at score_post and never reaches here.
+# The cost is that a non-advisory item in this category would be claimed for
+# Taiwan; as with SOURCE_FLOOR this is only sound for a feed that publishes one
+# kind of row, and the fix if that changes is the roster, not a text rule.
+SOURCE_COUNTRY = {a["handle"]: a["country"] for a in ALL_ACCOUNTS if a.get("country")}
+assert set(SOURCE_COUNTRY.values()) <= set(COUNTRY_RULES), "unknown country in roster"
+
 
 def classify_countries(text, score, handle=""):
-    """Match country only when the post also carries a threat signal."""
+    """Match country only when the post also carries a threat signal.
+
+    A source's implied country is unioned in rather than used as a fallback, so
+    a TWCERT advisory about a Chinese-made component still reports both. Output
+    stays in COUNTRY_RULES order so it does not depend on where a match came
+    from.
+    """
     threshold = 2 if ACCOUNT_CATEGORY.get(handle) == "zhtw" else 1
     if score < threshold:
         return []
     body = STRIP_URL_RX.sub(" ", text or "")
-    return [name for name, rules in COUNTRY_RULES.items() if any(rx.search(body) for rx in rules)]
+    found = {name for name, rules in COUNTRY_RULES.items() if any(rx.search(body) for rx in rules)}
+    if handle in SOURCE_COUNTRY:
+        found.add(SOURCE_COUNTRY[handle])
+    return [name for name in COUNTRY_RULES if name in found]
 
 
 # Fetch-time junk filters: thread replies to other accounts, empty media
@@ -1011,8 +1042,12 @@ def derive_post(post, include_countries=False):
     post["iocs"] = extract_iocs(text)
     post["self_reply"] = is_self_reply(post)
     if include_countries:
-        bilingual = text + " " + (post.get("text_zh") or "")
-        post["countries"] = classify_countries(bilingual, score, post.get("handle", ""))
+        # Original text only. text_zh is machine-translated *from* text, so it
+        # cannot name a country the original does not -- measured over the whole
+        # corpus it added exactly one match and that one was wrong: "整合到一個
+        # 通用平台中" put a Panamanian CRM leak under 台中. Chinese-language
+        # sources are unaffected because their original text is the Chinese one.
+        post["countries"] = classify_countries(text, score, handle)
     return post
 
 
