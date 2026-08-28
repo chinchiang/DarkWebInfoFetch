@@ -1,67 +1,1001 @@
 {
  "schema_version": 2,
  "rules_version": "2026-08-28.1",
- "generated_at": "2026-08-28T16:52:06Z",
- "source": "nitter",
- "new_count": 3,
- "accounts_ok": 2,
- "accounts_total": 12,
- "source_health": "degraded",
+ "generated_at": "2026-08-28T22:24:42Z",
+ "source": "feeds",
+ "new_count": 645,
+ "accounts_ok": 7,
+ "accounts_total": 9,
+ "source_health": "ok",
  "account_status": {
-  "DailyDarkWeb": "error",
-  "DarkWebInformer": "error",
-  "ransomwatcher": "error",
-  "campuscodi": "ok_mastodon",
+  "DarkWebInformer": "ok",
+  "DailyDarkWeb": "stale_feed",
+  "ransomwarelive": "ok",
+  "ransomlook": "ok",
+  "campuscodi": "ok",
   "GossiTheDog": "ok_mastodon",
-  "GroupIB_TI": "error",
-  "CTI_Alerts": "error",
-  "vxunderground": "error",
-  "Gi7w0rm": "error",
-  "MonThreat": "error",
-  "twcertcc": "error",
-  "TeamT5_Official": "error"
+  "GroupIB_TI": "ok",
+  "Gi7w0rm": "ok_mastodon",
+  "twcertcc": "error"
  },
  "account_failures": {
-  "DailyDarkWeb": 16,
-  "DarkWebInformer": 17,
-  "ransomwatcher": 17,
+  "DarkWebInformer": 0,
+  "DailyDarkWeb": 17,
+  "ransomwarelive": 0,
+  "ransomlook": 0,
   "campuscodi": 0,
   "GossiTheDog": 0,
-  "GroupIB_TI": 18,
-  "CTI_Alerts": 18,
-  "vxunderground": 17,
-  "Gi7w0rm": 18,
-  "MonThreat": 17,
-  "twcertcc": 18,
-  "TeamT5_Official": 17
+  "GroupIB_TI": 0,
+  "Gi7w0rm": 0,
+  "twcertcc": 19
  },
  "account_failing_since": {
   "DailyDarkWeb": "2026-08-20T20:52:45Z",
-  "DarkWebInformer": "2026-08-20T05:02:28Z",
-  "ransomwatcher": "2026-08-20T05:02:28Z",
-  "GroupIB_TI": "2026-08-19T20:52:09Z",
-  "CTI_Alerts": "2026-08-19T20:52:09Z",
-  "vxunderground": "2026-08-20T05:02:28Z",
-  "Gi7w0rm": "2026-08-19T20:52:09Z",
-  "MonThreat": "2026-08-20T05:02:28Z",
-  "twcertcc": "2026-08-19T20:52:09Z",
-  "TeamT5_Official": "2026-08-20T05:02:28Z"
+  "twcertcc": "2026-08-19T20:52:09Z"
  },
  "categories": {
-  "DailyDarkWeb": "core",
   "DarkWebInformer": "core",
-  "ransomwatcher": "core",
+  "DailyDarkWeb": "core",
+  "ransomwarelive": "core",
+  "ransomlook": "core",
   "campuscodi": "strong",
   "GossiTheDog": "strong",
   "GroupIB_TI": "strong",
-  "CTI_Alerts": "strong",
-  "vxunderground": "extra",
   "Gi7w0rm": "extra",
-  "MonThreat": "extra",
   "twcertcc": "zhtw",
-  "TeamT5_Official": "zhtw"
+  "vxunderground": "extra",
+  "MonThreat": "extra",
+  "TeamT5_Official": "zhtw",
+  "ransomwatcher": "core",
+  "CTI_Alerts": "strong"
  },
+ "retired": [
+  "CTI_Alerts",
+  "MonThreat",
+  "TeamT5_Official",
+  "ransomwatcher",
+  "vxunderground"
+ ],
  "posts": [
+  {
+   "id": "a74a1914c2e8ba5980d30ced2b42c80588a72b45393cc838a9327fbed5c157df",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "Alter Consultores Legales By qilin",
+   "url": "https://www.ransomlook.io//group/qilin",
+   "created_at": "2026-08-28T23:30:49Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "00a0bc313501f0d4a4d299c2c7715c16fc76e274b1f6fe452816422c4ac16a03",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "H.W. Lochner By payoutsking",
+   "url": "https://www.ransomlook.io//group/payoutsking",
+   "created_at": "2026-08-28T23:30:47Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/qilin?91cd5d49390da7ebcfc8c7c30b8c723c",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Qilin has just published a new victim : Alter Consultores Legales",
+   "url": "https://www.ransomware.live/id/QWx0ZXIgQ29uc3VsdG9yZXMgTGVnYWxlc0BxaWxpbg==",
+   "created_at": "2026-08-28T20:58:46Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "6e9878aa03308d8e1619c2f99fe1274506d75571860fdb915c457d13a058acc5",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "corematerials.com By chaos",
+   "url": "https://www.ransomlook.io//group/chaos",
+   "created_at": "2026-08-28T20:33:11Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "corematerials.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "022a9d4ea3f26af61f24e908af2380d96cf41f327eb5fa62cbb578a0baefd9ff",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "macallister.com By chaos",
+   "url": "https://www.ransomlook.io//group/chaos",
+   "created_at": "2026-08-28T20:33:10Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "macallister.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "835a64984a49ed1aa6b03e69deb3ad7e66374eed0f31e7e44b757b4cfe0b9e18",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "Newton County School System By qilin",
+   "url": "https://www.ransomlook.io//group/qilin",
+   "created_at": "2026-08-28T19:34:50Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/chaos?2cf398470fec8a30fdd6a46707fefd0f",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Chaos has just published a new victim : corematerials.com",
+   "url": "https://www.ransomware.live/id/Y29yZW1hdGVyaWFscy5jb21AY2hhb3M=",
+   "created_at": "2026-08-28T17:54:47Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "corematerials.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/chaos?6937dc6d75788c61201e6b00b3048f63",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Chaos has just published a new victim : macallister.com",
+   "url": "https://www.ransomware.live/id/bWFjYWxsaXN0ZXIuY29tQGNoYW9z",
+   "created_at": "2026-08-28T17:54:13Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "macallister.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/qilin?c7e4e8bd1d71e81532076cb079058d0f",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Qilin has just published a new victim : Newton County School System",
+   "url": "https://www.ransomware.live/id/TmV3dG9uIENvdW50eSBTY2hvb2wgU3lzdGVtQHFpbGlu",
+   "created_at": "2026-08-28T17:31:28Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "b4fbdda79b1809bfd180cd57353dc389f53925051fcd19421777c07a32485a3d",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "Berlin, Germany By rhysida",
+   "url": "https://www.ransomlook.io//group/rhysida",
+   "created_at": "2026-08-28T17:30:58Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "e7704d858e86c4423f24b4e865fde295fceaabdbe5a0dc23f5ded492ac3ea560",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "Valley Health Team By rhysida",
+   "url": "https://www.ransomlook.io//group/rhysida",
+   "created_at": "2026-08-28T17:30:57Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "c116618fb6e3bbb7b9068a217fc0c55917f11ed2b4d903225a21ec135a698a4c",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "Alumax By akira",
+   "url": "https://www.ransomlook.io//group/akira",
+   "created_at": "2026-08-28T17:30:14Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "6a91bc02c03c50000188b374",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "A 500 Dollar Phishing Panel Built to Relay Card Details and One Time Codes",
+   "url": "https://darkwebinformer.com/a-500-dollar-phishing-panel-built-to-relay-card-details-and-one-time-codes/",
+   "created_at": "2026-08-28T16:50:25Z",
+   "tags": [
+    "phishing"
+   ],
+   "ingest_source": "site",
+   "score": 1,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "6a91b8d1c03c50000188b360",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "ToxC2 Sells a Cross Platform Agent That Runs Its Command Channel Over Tox",
+   "url": "https://darkwebinformer.com/toxc2-sells-a-cross-platform-agent-that-runs-its-command-channel-over-tox/",
+   "created_at": "2026-08-28T16:38:15Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 1,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "53c0f1a32606c6573e3bce86eeb757aa2730f1277458651acc3c06d0e9e8816a",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "ProCare By money message",
+   "url": "https://www.ransomlook.io//group/money%20message",
+   "created_at": "2026-08-28T16:33:08Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "d4c35cf5b15a551fed9508cf2d73a4ca3e55b2767339e3d3155a10c9980f47d9",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "FE CREDIT By black x",
+   "url": "https://www.ransomlook.io//group/black%20x",
+   "created_at": "2026-08-28T16:32:33Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "dd7f7badce44f9f8090cb68006b1125db6c26bdd440f39586a64c7c985be6a6d",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "i-one By black x",
+   "url": "https://www.ransomlook.io//group/black%20x",
+   "created_at": "2026-08-28T16:32:32Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "b15e9019ea2254d1767d8b0b30af68ee1c962763e09dcbc795ec0a8df7aa153b",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "BEPeterson By akira",
+   "url": "https://www.ransomlook.io//group/akira",
+   "created_at": "2026-08-28T16:32:30Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "e382aebc7c6738482e83f553fb8d65db41b77c5727e46b9f98457d8864b33cbb",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "JRT Mechanical By akira",
+   "url": "https://www.ransomlook.io//group/akira",
+   "created_at": "2026-08-28T16:32:29Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/rhysida?f742cd21f3a83376e8a0369c0eb9e157",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Rhysida has just published a new victim : Valley Health Team",
+   "url": "https://www.ransomware.live/id/VmFsbGV5IEhlYWx0aCBUZWFtQHJoeXNpZGE=",
+   "created_at": "2026-08-28T15:34:19Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/global?5a08aadb7c75a0f2fd9cbcd5e236f134",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Global has just published a new victim : Vigilia",
+   "url": "https://www.ransomware.live/id/VmlnaWxpYUBnbG9iYWw=",
+   "created_at": "2026-08-28T15:02:48Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/global?523f3c71b1cedc5f4fc54a6b90fa0049",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Global has just published a new victim : Hangzhou Qihan Biotech Co., Ltd.",
+   "url": "https://www.ransomware.live/id/SGFuZ3pob3UgUWloYW4gQmlvdGVjaCBDby4sIEx0ZC5AZ2xvYmFs",
+   "created_at": "2026-08-28T15:02:27Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/global?7ea1457c8343f3680b9bfff10c9f05f5",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Global has just published a new victim : Shanghai Tunnel Engineering Co Ltd",
+   "url": "https://www.ransomware.live/id/U2hhbmdoYWkgVHVubmVsIEVuZ2luZWVyaW5nIENvIEx0ZEBnbG9iYWw=",
+   "created_at": "2026-08-28T15:02:07Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": [
+    "china"
+   ]
+  },
+  {
+   "id": "https://www.ransomware.live/group/global?52963e16e3be14482d2a7e9836de6175",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Global has just published a new victim : Atcomm",
+   "url": "https://www.ransomware.live/id/QXRjb21tQGdsb2JhbA==",
+   "created_at": "2026-08-28T15:01:47Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/akira?ffbce5e61d726686b1dacf2c49cda5e5",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Akira has just published a new victim : Alumax",
+   "url": "https://www.ransomware.live/id/QWx1bWF4QGFraXJh",
+   "created_at": "2026-08-28T14:52:03Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "fa082f400ec567050dca28e7c527e4a101c3312196ccda7c7619ba0418c29bc1",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "DigiGround By qilin",
+   "url": "https://www.ransomlook.io//group/qilin",
+   "created_at": "2026-08-28T14:43:42Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "da8309a3b537b5f7fdfb6759fba1414238ea0b15a4a0f8696c247cf24fa385e5",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "Tramigo By qilin",
+   "url": "https://www.ransomlook.io//group/qilin",
+   "created_at": "2026-08-28T14:43:41Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "446fb628051ae9737ddb79e42fb2a29b0641b20ffdf8ffe1f1990c3cc5f2d31d",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "Cosmocolor SA de CV By qilin",
+   "url": "https://www.ransomlook.io//group/qilin",
+   "created_at": "2026-08-28T14:43:40Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/rhysida?4c8f1d9726913cbbaf94960e8baf10eb",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Rhysida has just published a new victim : Berlin, Germany",
+   "url": "https://www.ransomware.live/id/QmVybGluLCBHZXJtYW55QHJoeXNpZGE=",
+   "created_at": "2026-08-28T14:29:34Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": [
+    "germany"
+   ]
+  },
+  {
+   "id": "https://www.ransomware.live/group/akira?c26033932cc35c85693fe7dc63423a70",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Akira has just published a new victim : BEPeterson",
+   "url": "https://www.ransomware.live/id/QkVQZXRlcnNvbkBha2lyYQ==",
+   "created_at": "2026-08-28T14:22:11Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/akira?dee782f0115397feadd7025bfdaccdc8",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Akira has just published a new victim : JRT Mechanical",
+   "url": "https://www.ransomware.live/id/SlJUIE1lY2hhbmljYWxAYWtpcmE=",
+   "created_at": "2026-08-28T14:21:51Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "d58fd0c5f8da34677cb5f876494e0baacc7e867f26f02a4f7d6085e2bf629593",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "amzur.com By unsafe",
+   "url": "https://www.ransomlook.io//group/unsafe",
+   "created_at": "2026-08-28T13:43:31Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "amzur.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/moneymessage?1fbbe111d36ac11d967f270a786a562e",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Moneymessage has just published a new victim : ProCare",
+   "url": "https://www.ransomware.live/id/UHJvQ2FyZUBtb25leW1lc3NhZ2U=",
+   "created_at": "2026-08-28T13:28:58Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/qilin?8f8c59334c42b9e4c7e8d0d14e6251ec",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Qilin has just published a new victim : DigiGround",
+   "url": "https://www.ransomware.live/id/RGlnaUdyb3VuZEBxaWxpbg==",
+   "created_at": "2026-08-28T13:07:02Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/qilin?bcf77e4edf437347447774e1191123b2",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Qilin has just published a new victim : Tramigo",
+   "url": "https://www.ransomware.live/id/VHJhbWlnb0BxaWxpbg==",
+   "created_at": "2026-08-28T13:06:25Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/qilin?4fa4c5b90c1546693e55582b33fc2c36",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Qilin has just published a new victim : Cosmocolor SA de CV",
+   "url": "https://www.ransomware.live/id/Q29zbW9jb2xvciBTQSBkZSBDVkBxaWxpbg==",
+   "created_at": "2026-08-28T13:05:48Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/emperador?78c4e91c16221d5296efea52a7b9f32f",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Emperador has just published a new victim : Hanwha Renewables",
+   "url": "https://www.ransomware.live/id/SGFud2hhIFJlbmV3YWJsZXNAZW1wZXJhZG9y",
+   "created_at": "2026-08-28T12:20:44Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
   {
    "id": "md-117173017501839920",
    "handle": "campuscodi",
@@ -153,6 +1087,591 @@
    ]
   },
   {
+   "id": "e74ea94ca01dbd781dbc119260b2dee027bd9a182a1d04676d5a28dccffe5eb4",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "Hanwha Renewables By emperador",
+   "url": "https://www.ransomlook.io//group/emperador",
+   "created_at": "2026-08-28T11:48:00Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "e122da906ba8d0af3bff0447b9a30e6c1e9ca41c509000ce0d8dc6019e743ce2",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "Infinnium By qilin",
+   "url": "https://www.ransomlook.io//group/qilin",
+   "created_at": "2026-08-28T11:42:49Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "22c0f7dd6f1cfa8dad8fba79ab189e99896d2cfda84c0054051f38566ce862e5",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "Whitehouse By qilin",
+   "url": "https://www.ransomlook.io//group/qilin",
+   "created_at": "2026-08-28T11:42:48Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/unsafe?4196db8f9892be2dc12408099d04f59a",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Unsafe has just published a new victim : amzur.com",
+   "url": "https://www.ransomware.live/id/YW16dXIuY29tQHVuc2FmZQ==",
+   "created_at": "2026-08-28T11:36:16Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "amzur.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/Panzer?1fec97edbcf1a9151deb57d988056876",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Panzer has just published a new victim : Directorate-General for Education",
+   "url": "https://www.ransomware.live/id/RGlyZWN0b3JhdGUtR2VuZXJhbCBmb3IgRWR1Y2F0aW9uQFBhbnplcg==",
+   "created_at": "2026-08-28T11:22:27Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/qilin?97940392eee5078c4d3be336d2237c7b",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Qilin has just published a new victim : Infinnium",
+   "url": "https://www.ransomware.live/id/SW5maW5uaXVtQHFpbGlu",
+   "created_at": "2026-08-28T09:59:21Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/qilin?0d69ab6f176d3380002b3fbe7cf7d7f9",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Qilin has just published a new victim : Whitehouse",
+   "url": "https://www.ransomware.live/id/V2hpdGVob3VzZUBxaWxpbg==",
+   "created_at": "2026-08-28T09:58:41Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/ShadowByt3$?ebe08a0a3fdee2ffc31d1cf889ad1266",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Shadowbyt3$ has just published a new victim : Bayview Real Estate WARNING",
+   "url": "https://www.ransomware.live/id/QmF5dmlldyBSZWFsIEVzdGF0ZSBXQVJOSU5HQFNoYWRvd0J5dDMk",
+   "created_at": "2026-08-28T06:52:38Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "e5330e558994ceaca79ad432b36dd223c517bc55620463b9bfb21a7eb1098c04",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "Caduceus Medical Group By anubis",
+   "url": "https://www.ransomlook.io//group/anubis",
+   "created_at": "2026-08-28T05:21:36Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "6a90ae91d170470001632d27",
+   "handle": "campuscodi",
+   "name": "campuscodi",
+   "text": "Risky Bulletin: Two TeamPCP members arrested in Australia",
+   "url": "https://news.risky.biz/risky-bulletin-two-teampcp-members-arrested-in-australia/",
+   "created_at": "2026-08-28T04:40:09Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/lockbit5?d5f14e79efc7d37ee28a2163aa1ff788",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Lockbit5 has just published a new victim : tnmed.org",
+   "url": "https://www.ransomware.live/id/dG5tZWQub3JnQGxvY2tiaXQ1",
+   "created_at": "2026-08-28T03:58:18Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "tnmed.org"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/anubis?61ab474fb2c511d1f7ed128fc8bed60c",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Anubis has just published a new victim : Caduceus Medical Group",
+   "url": "https://www.ransomware.live/id/Q2FkdWNldXMgTWVkaWNhbCBHcm91cEBhbnViaXM=",
+   "created_at": "2026-08-28T03:53:42Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "cba38b836d7c15135a0646ea35238881fda0352ae58f6fd17d6a2b9d2d198a0e",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "Ne...n M... By leakeddata",
+   "url": "https://www.ransomlook.io//group/leakeddata",
+   "created_at": "2026-08-27T22:30:34Z",
+   "tags": [
+    "breach"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "5c7d4a7cd560b5c4b6a84615bdf661ba1a54a9cabe9bbdf7fd143b194a79cab6",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "ETNA Software By eclipse",
+   "url": "https://www.ransomlook.io//group/eclipse",
+   "created_at": "2026-08-27T22:30:28Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "b857d0ec32310e28994e9f47b34094921b07022cc9a3e7d3631de5277d0aeac8",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "singleton.com By chaos",
+   "url": "https://www.ransomlook.io//group/chaos",
+   "created_at": "2026-08-27T22:30:22Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "singleton.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "493f2c95993b3d20ce1440e41237b3e74dbc73529fdc0c27712772d572158e50",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "tnmed.org By lockbit5",
+   "url": "https://www.ransomlook.io//group/lockbit5",
+   "created_at": "2026-08-27T21:28:56Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "tnmed.org"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/Eclipse?f6f63b729b2d179393ec3780495e6a7e",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Eclipse has just published a new victim : ETNA Software",
+   "url": "https://www.ransomware.live/id/RVROQSBTb2Z0d2FyZUBFY2xpcHNl",
+   "created_at": "2026-08-27T20:51:43Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/chaos?f3f09e9ee981dca6e78681c49a07eb43",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Chaos has just published a new victim : singleton.com",
+   "url": "https://www.ransomware.live/id/c2luZ2xldG9uLmNvbUBjaGFvcw==",
+   "created_at": "2026-08-27T20:26:06Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "singleton.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/SilentRansomGroup?59564cdc48956d74106e3fceb99da294",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Silentransomgroup has just published a new victim : Ne...n M...",
+   "url": "https://www.ransomware.live/id/TmUuLi5uIE0uLi5AU2lsZW50UmFuc29tR3JvdXA=",
+   "created_at": "2026-08-27T20:23:32Z",
+   "tags": [
+    "ransomware"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "f4a159d90513618ef78e4adeb9b0d06223760a75b443d8d5b9e912dd4e341343",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "Kling Automaten By qilin",
+   "url": "https://www.ransomlook.io//group/qilin",
+   "created_at": "2026-08-27T20:23:32Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "153a1529afe549f3952106fad8707aaae7868b23760ac4374c4c8a07b3f8c529",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "Dotlines By qilin",
+   "url": "https://www.ransomlook.io//group/qilin",
+   "created_at": "2026-08-27T20:23:31Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "8588a6f70f4e1b0cf6af2862ff2e15f0ee02f477fbe92bac5af90cdcf7647575",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "Globalport Terminals By qilin",
+   "url": "https://www.ransomlook.io//group/qilin",
+   "created_at": "2026-08-27T20:23:30Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "632d29b9e453dac76d4b82fdeb87e675ead748371059decc0d61579ff2b35aa0",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "BENCIVIL By inc ransom",
+   "url": "https://www.ransomlook.io//group/inc%20ransom",
+   "created_at": "2026-08-27T20:22:58Z",
+   "tags": [
+    "ransomware"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
    "id": "md-117169191059629207",
    "handle": "campuscodi",
    "name": "campuscodi",
@@ -212,6 +1731,362 @@
    "countries": []
   },
   {
+   "id": "https://www.ransomware.live/group/qilin?b70a77b526ce7a3380e9766ef7b98b52",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Qilin has just published a new victim : Globalport Terminals",
+   "url": "https://www.ransomware.live/id/R2xvYmFscG9ydCBUZXJtaW5hbHNAcWlsaW4=",
+   "created_at": "2026-08-27T18:31:56Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "eb00e018496e4f02c8a2141b29349e83530557e6c1ad5f80bebecd5ca79def4a",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "fpmanagement.nl By lockbit5",
+   "url": "https://www.ransomlook.io//group/lockbit5",
+   "created_at": "2026-08-27T18:31:39Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "fpmanagement.nl"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "6a908108c03c50000188b283",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "Roomer Travel Account Data on More Than 200,000 Users Shared on a Forum",
+   "url": "https://darkwebinformer.com/roomer-travel-account-data-on-more-than-200-000-users-shared-on-a-forum/",
+   "created_at": "2026-08-27T18:27:01Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/Storm?8f44d248f7b25db790ad4c2df388237d",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Storm has just published a new victim : Agrimac",
+   "url": "https://www.ransomware.live/id/QWdyaW1hY0BTdG9ybQ==",
+   "created_at": "2026-08-27T18:26:29Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/Storm?a5a3877ec8b23a2f1199273671f79fcc",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Storm has just published a new victim : Sprachakademie Rhein-Ruhr",
+   "url": "https://www.ransomware.live/id/U3ByYWNoYWthZGVtaWUgUmhlaW4tUnVockBTdG9ybQ==",
+   "created_at": "2026-08-27T18:26:07Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/Storm?43456b8e7650bb6671ed375bc51622aa",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Storm has just published a new victim : Otto Sieve GmbH",
+   "url": "https://www.ransomware.live/id/T3R0byBTaWV2ZSBHbWJIQFN0b3Jt",
+   "created_at": "2026-08-27T18:25:44Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/Storm?41258914ec9fb4b3ca5a6e442082a578",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Storm has just published a new victim : ITD Informations technologie",
+   "url": "https://www.ransomware.live/id/SVREIEluZm9ybWF0aW9ucyB0ZWNobm9sb2dpZUBTdG9ybQ==",
+   "created_at": "2026-08-27T18:25:20Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/Storm?d488c95351ca929d05208784c3cb56cb",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Storm has just published a new victim : Our Hospice Of South Central Indiana",
+   "url": "https://www.ransomware.live/id/T3VyIEhvc3BpY2UgT2YgU291dGggQ2VudHJhbCBJbmRpYW5hQFN0b3Jt",
+   "created_at": "2026-08-27T18:24:57Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/Storm?2b9b1757f4abf8eb352e213322017483",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Storm has just published a new victim : National Salvage",
+   "url": "https://www.ransomware.live/id/TmF0aW9uYWwgU2FsdmFnZUBTdG9ybQ==",
+   "created_at": "2026-08-27T18:24:34Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/payoutsking?ca6cfee28307dd3e73851597e7816b7d",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Payoutsking has just published a new victim : W****s",
+   "url": "https://www.ransomware.live/id/VyoqKipzQHBheW91dHNraW5n",
+   "created_at": "2026-08-27T18:19:49Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "6a907e6cc03c50000188b26e",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "Journaux.fr Delivery Records Shared Alongside an Unpatched Credit Flaw",
+   "url": "https://darkwebinformer.com/journaux-fr-delivery-records-shared-alongside-an-unpatched-credit-flaw/",
+   "created_at": "2026-08-27T18:15:38Z",
+   "tags": [
+    "vuln"
+   ],
+   "ingest_source": "site",
+   "score": 1,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "journaux.fr"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/thegentlemen?1f6890762b70232874fa0a941febc2bf",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Thegentlemen has just published a new victim : Zion Construction",
+   "url": "https://www.ransomware.live/id/WmlvbiBDb25zdHJ1Y3Rpb25AdGhlZ2VudGxlbWVu",
+   "created_at": "2026-08-27T17:59:22Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/incransom?dd8dd1e8fd1db9e882144567e075c5f7",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Incransom has just published a new victim : BENCIVIL",
+   "url": "https://www.ransomware.live/id/QkVOQ0lWSUxAaW5jcmFuc29t",
+   "created_at": "2026-08-27T17:55:30Z",
+   "tags": [
+    "ransomware"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/lockbit5?da5ea4c1eebd6c7559350c281964256a",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Lockbit5 has just published a new victim : fpmanagement.nl",
+   "url": "https://www.ransomware.live/id/ZnBtYW5hZ2VtZW50Lm5sQGxvY2tiaXQ1",
+   "created_at": "2026-08-27T17:53:43Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "fpmanagement.nl"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
    "id": "md-117168684278443570",
    "handle": "GossiTheDog",
    "name": "GossiTheDog",
@@ -226,6 +2101,31 @@
    "score": 1,
    "critical": false,
    "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/SilentRansomGroup?4305965ce63a9b40ba6b747657707789",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Silentransomgroup has just published a new victim : G... T...",
+   "url": "https://www.ransomware.live/id/Ry4uLiBULi4uQFNpbGVudFJhbnNvbUdyb3Vw",
+   "created_at": "2026-08-27T17:22:29Z",
+   "tags": [
+    "ransomware"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
    "iocs": {
     "cves": [],
     "onions": [],
@@ -290,6 +2190,131 @@
    "countries": []
   },
   {
+   "id": "6773a4d5fc86c6078c9f929f9bf68fe614c3c4b2f8156aac3972984c3b036315",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "Rohloff Group By inc ransom",
+   "url": "https://www.ransomlook.io//group/inc%20ransom",
+   "created_at": "2026-08-27T16:22:37Z",
+   "tags": [
+    "ransomware"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "6812d7b53550c61f72ec81e1ef4fb9bc866e280b28fa2cef34f9b6320e32d74b",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "Cetylite By akira",
+   "url": "https://www.ransomlook.io//group/akira",
+   "created_at": "2026-08-27T16:22:26Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "297910d03c84a0e15f102c3333f96b7b961880ba621acb55f5cc6e91346d5f82",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "CGP MEP By akira",
+   "url": "https://www.ransomlook.io//group/akira",
+   "created_at": "2026-08-27T16:22:25Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "924d1e8a41f65ae921e7585099fce75f46766f0f32a51a0089acc04a03985599",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "Seabrook Island By akira",
+   "url": "https://www.ransomlook.io//group/akira",
+   "created_at": "2026-08-27T16:22:24Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "26fdc602538d1023cc1724578d350eb368191986053a0df2730d102a20c212a8",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "◉ data breach in these 3 sites founded by Kelvin Mun. By meowciety403",
+   "url": "https://www.ransomlook.io//group/meowciety403",
+   "created_at": "2026-08-27T15:54:43Z",
+   "tags": [
+    "breach"
+   ],
+   "ingest_source": "site",
+   "score": 5,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
    "id": "md-117168199996132760",
    "handle": "campuscodi",
    "name": "campuscodi",
@@ -318,6 +2343,134 @@
    "countries": [
     "china"
    ]
+  },
+  {
+   "id": "ce8df5896501487bdefd63780d72906a02826f748bcf385b3410387a29185e7a",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "GPS Grothkopp und Partner By qilin",
+   "url": "https://www.ransomlook.io//group/qilin",
+   "created_at": "2026-08-27T15:33:09Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "9c8e494620482872e1b00a64b3fe5dd7356bdcd7b5eca63968172764d0685da4",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "Ruby Seven Studios By inc ransom",
+   "url": "https://www.ransomlook.io//group/inc%20ransom",
+   "created_at": "2026-08-27T15:32:38Z",
+   "tags": [
+    "ransomware"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "7d1d01edd4fde240a7dfb5a0bdaa9f415473f730191cb6c073a2f4b98f6ab64f",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "Ipro.com(revealdata.com) customer DB + full database backup By emperador",
+   "url": "https://www.ransomlook.io//group/emperador",
+   "created_at": "2026-08-27T14:53:00Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "ipro.com",
+     "revealdata.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "a19ef8c68c1d9d7bf8941f729858b19c47cc25c4a819b2b2415e14c01644a0a0",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "Providence Investments By qilin",
+   "url": "https://www.ransomlook.io//group/qilin",
+   "created_at": "2026-08-27T14:31:49Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "9a92d251507835f28e2bd25951a5f826a2e58347cb29ca8c0fbd157da96ed909",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "LGG Advisors By qilin",
+   "url": "https://www.ransomlook.io//group/qilin",
+   "created_at": "2026-08-27T14:31:48Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
   },
   {
    "id": "md-117167848879958770",
@@ -378,6 +2531,133 @@
    "countries": [
     "australia"
    ]
+  },
+  {
+   "id": "6a8f9b990651f70001e56cdc",
+   "handle": "campuscodi",
+   "name": "campuscodi",
+   "text": "China's AI-Enabled APT Operations Are Getting Interesting",
+   "url": "https://news.risky.biz/chinas-ai-enabled-apt-operations-are-getting-interesting/",
+   "created_at": "2026-08-27T05:05:37Z",
+   "tags": [
+    "apt"
+   ],
+   "ingest_source": "site",
+   "score": 1,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": [
+    "china"
+   ]
+  },
+  {
+   "id": "https://www.group-ib.com/blog/one-adversary-two-outcomes-0027-proof/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "One Adversary, Two Outcomes: The 0.027% Proof",
+   "url": "https://www.group-ib.com/blog/one-adversary-two-outcomes-0027-proof/",
+   "created_at": "2026-08-27T03:17:09Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "6a8f2fd85a17e700018d8133",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "77 Diamonds Customer File Offered With Home Addresses and Appointment Budgets",
+   "url": "https://darkwebinformer.com/77-diamonds-customer-file-offered-with-home-addresses-and-appointment-budgets/",
+   "created_at": "2026-08-26T18:27:56Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "6a8f2be45a17e700018d8110",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "Fanlore Wiki Accounts Circulating After OTW's Self Reported Breach",
+   "url": "https://darkwebinformer.com/fanlore-wiki-accounts-circulating-after-otws-self-reported-breach/",
+   "created_at": "2026-08-26T18:11:06Z",
+   "tags": [
+    "breach"
+   ],
+   "ingest_source": "site",
+   "score": 2,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "6a8f23895a17e700018d80db",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "Comptoir de Location Data Published as the Fourteenth Leak From One Platform",
+   "url": "https://darkwebinformer.com/comptoir-de-location-data-published-as-the-fourteenth-leak-from-one-platform/",
+   "created_at": "2026-08-26T17:35:03Z",
+   "tags": [
+    "breach"
+   ],
+   "ingest_source": "site",
+   "score": 2,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
   },
   {
    "id": "md-117162488130855887",
@@ -502,6 +2782,31 @@
    ]
   },
   {
+   "id": "6a8e05357541a00001fe4a11",
+   "handle": "campuscodi",
+   "name": "campuscodi",
+   "text": "Risky Bulletin: Russia starts blocking DoH and DoT",
+   "url": "https://news.risky.biz/risky-bulletin-russia-starts-blocking-doh-and-dot/",
+   "created_at": "2026-08-26T03:07:27Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
    "id": "md-117158770007131213",
    "handle": "GossiTheDog",
    "name": "GossiTheDog",
@@ -580,6 +2885,131 @@
    "countries": []
   },
   {
+   "id": "https://www.group-ib.com/blog/tortoiseshell-apt-toolset-infrastructure/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "Tortoiseshell: New Toolset and Operational Infrastructure Exposed",
+   "url": "https://www.group-ib.com/blog/tortoiseshell-apt-toolset-infrastructure/",
+   "created_at": "2026-08-25T22:55:09Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "6a8dde8e4973550001ee7e35",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "MyNewTerm Applicant Data on 142,653 Users Offered as a One Time Sale",
+   "url": "https://darkwebinformer.com/mynewterm-applicant-data-on-142-653-users-offered-as-a-one-time-sale/",
+   "created_at": "2026-08-25T18:29:55Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "6a8dd7a34973550001ee7e21",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "A French GDPR Compliance Provider's Client Records Shared on a Forum",
+   "url": "https://darkwebinformer.com/a-french-gdpr-compliance-providers-client-records-shared-on-a-forum/",
+   "created_at": "2026-08-25T17:59:34Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "6a8dc9294973550001ee7e0d",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "Docurba User Tables Shared, Exposing French Planning Officials and Admin Flags",
+   "url": "https://darkwebinformer.com/docurba-user-tables-shared-exposing-french-planning-officials-and-admin-flags/",
+   "created_at": "2026-08-25T16:57:43Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "6a8dbd414973550001ee7df7",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "JCE Records on 7.1 Million Dominicans Advertised With 5.76 Million ID Photographs",
+   "url": "https://darkwebinformer.com/jce-records-on-7-1-million-dominicans-advertised-with-5-76-million-id-photographs/",
+   "created_at": "2026-08-25T16:07:38Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
    "id": "md-117156986625918765",
    "handle": "GossiTheDog",
    "name": "GossiTheDog",
@@ -591,6 +3021,31 @@
    ],
    "ingest_source": "mastodon",
    "text_zh": "凱文發現乳齒象 DM 的工作原理",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "6a8db3dd4973550001ee7dd8",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "Agence Vauban Client Accounts and Property Files Shared Free on a Forum",
+   "url": "https://darkwebinformer.com/agence-vauban-client-accounts-and-property-files-shared-free-on-a-forum/",
+   "created_at": "2026-08-25T15:27:12Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -629,6 +3084,31 @@
     "urls": [
      "https://www"
     ]
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "6a8daf5e4973550001ee7dc4",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "Electoral Roll Data on 13.7 Million Chileans Advertised as a Complete Database",
+   "url": "https://darkwebinformer.com/electoral-roll-data-on-13-7-million-chileans-advertised-as-a-complete-database/",
+   "created_at": "2026-08-25T15:07:36Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": true,
+   "tier": "critical",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
    },
    "self_reply": false,
    "countries": []
@@ -713,6 +3193,31 @@
    "countries": []
   },
   {
+   "id": "https://www.group-ib.com/blog/balonx-sistema-mexico-phaas-es/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "Balonx Sistema: El Rostro Detrás del PhaaS que Impacta la Banca Mexicana",
+   "url": "https://www.group-ib.com/blog/balonx-sistema-mexico-phaas-es/",
+   "created_at": "2026-08-25T06:29:10Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
    "id": "md-117152966631095310",
    "handle": "GossiTheDog",
    "name": "GossiTheDog",
@@ -736,6 +3241,81 @@
     "urls": [
      "https://www"
     ]
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "6a8c7f4268d93c0001fb588d",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "Groupe Bernard Data Published Free as the Thirteenth Leak From One Platform",
+   "url": "https://darkwebinformer.com/groupe-bernard-data-published-free-as-the-thirteenth-leak-from-one-platform/",
+   "created_at": "2026-08-24T17:30:21Z",
+   "tags": [
+    "breach"
+   ],
+   "ingest_source": "site",
+   "score": 2,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "6a8c72bc68d93c0001fb5878",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "YouFid Loyalty Profiles on 1.9 Million French Customers Offered for 1,000 Euros",
+   "url": "https://darkwebinformer.com/youfid-loyalty-profiles-on-1-9-million-french-customers-offered-for-1-000-euros/",
+   "created_at": "2026-08-24T16:36:47Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": true,
+   "tier": "critical",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "6a8b556d87a12e0001caea48",
+   "handle": "campuscodi",
+   "name": "campuscodi",
+   "text": "Risky Bulletin: Expired cards can be used for new transactions",
+   "url": "https://news.risky.biz/risky-bulletin-expired-cards-can-be-used-for-new-transactions/",
+   "created_at": "2026-08-24T04:40:16Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
    },
    "self_reply": false,
    "countries": []
@@ -1097,6 +3677,31 @@
    ]
   },
   {
+   "id": "6a876e5f87a12e0001ca80a3",
+   "handle": "campuscodi",
+   "name": "campuscodi",
+   "text": "Risky Bulletin: Academics find source code overlaps between Geedge and China's Great Firewall",
+   "url": "https://news.risky.biz/risky-bulletin-academics-find-source-code-overlaps-between-geedge-and-chinas-great-firewall/",
+   "created_at": "2026-08-21T02:55:41Z",
+   "tags": [
+    "access"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
    "id": "md-117129213344668390",
    "handle": "GossiTheDog",
    "name": "GossiTheDog",
@@ -1359,6 +3964,31 @@
     "urls": [
      "https://www"
     ]
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "6a867cae8f370b0001bb7aa4",
+   "handle": "campuscodi",
+   "name": "campuscodi",
+   "text": "Srsly Risky Biz: Trump's Private Hacker Memo Is the Right Idea",
+   "url": "https://news.risky.biz/srsly-risky-biz-trumps-private-hacker-memo-is-the-right-idea/",
+   "created_at": "2026-08-20T05:29:13Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 1,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
    },
    "self_reply": false,
    "countries": []
@@ -1656,6 +4286,31 @@
    "countries": [
     "usa"
    ]
+  },
+  {
+   "id": "https://www.group-ib.com/blog/one-adversary-fraud-network/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "One Adversary: Fraud Is a Network, Not a Payment",
+   "url": "https://www.group-ib.com/blog/one-adversary-fraud-network/",
+   "created_at": "2026-08-19T23:05:38Z",
+   "tags": [
+    "fraud"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
   },
   {
    "id": "2090190208683889012",
@@ -2996,6 +5651,31 @@
    "countries": []
   },
   {
+   "id": "6a84cbfb720d2e0001a86942",
+   "handle": "campuscodi",
+   "name": "campuscodi",
+   "text": "Risky Bulletin: Slovakia finds Russian backdoor in traffic speed cameras",
+   "url": "https://news.risky.biz/risky-bulletin-slovakia-finds-russian-backdoor-in-traffic-speed-cameras/",
+   "created_at": "2026-08-19T04:52:14Z",
+   "tags": [
+    "malware"
+   ],
+   "ingest_source": "site",
+   "score": 1,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
    "id": "2089875271822315742",
    "handle": "DailyDarkWeb",
    "name": "DailyDarkWeb",
@@ -3048,6 +5728,31 @@
    },
    "self_reply": false,
    "text_zh": "> 「如何從我的電腦中刪除此病毒？」為什麼要刪除它？",
+   "countries": []
+  },
+  {
+   "id": "https://www.group-ib.com/blog/balonx-sistema-mexico-phaas/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "Balonx Sistema: The Face Behind the PhaaS Affecting Mexican Banking",
+   "url": "https://www.group-ib.com/blog/balonx-sistema-mexico-phaas/",
+   "created_at": "2026-08-18T23:28:09Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
    "countries": []
   },
   {
@@ -3306,118 +6011,6 @@
    "countries": []
   },
   {
-   "id": "2089801833996755429",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "🚨 Never assume that \"checking a box\" will remove your image's metadata for you on upload. Use something like ExifCleaner: https://github.com/szTheory/exifcleaner. Windows, Mac, and Linux versions available.",
-   "url": "https://x.com/DarkWebInformer/status/2089801833996755429",
-   "created_at": "2026-08-18T19:49:18Z",
-   "tags": [
-    "other"
-   ],
-   "ingest_source": "nitter",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "https://github.com/szTheory/exifcleaner"
-    ]
-   },
-   "self_reply": false,
-   "text_zh": "🚨 切勿認為「選取核取方塊」會在上傳時刪除影像的元資料。使用 ExifCleaner 之類的東西：https://github.com/szTheory/exifcleaner。提供 Windows、Mac 和 Linux 版本。",
-   "countries": []
-  },
-  {
-   "id": "2089798570597855397",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "🚨🇲🇾🇬🇧 Access to Malaysian investment holding and UK telecommunications companies advertised for sale on a cybercrime forum ⠀ A forum seller is advertising two separate corporate access listings, one targeting a Malaysian investment holding company and another involving VPN access to a UK telecommunications company. ⠀ The Malaysian listing claims: ⠀ • Verified credentials • Company revenue exceeding $10 billion • Asking price of $500 • Escrow-only transaction ⠀ The UK telecommunications listing claims: ⠀ • VPN access • Verified credentials • Company revenue exceeding $20 billion • Asking price of $1,000 • Escrow-only transaction ⠀ The claims and the authenticity, availability and scope of the advertised corporate access have not been independently verified. ⠀ 💥 No delays. No guessing. No redactions. Get the intel threat actors see, the moment they post it. http://darkwebinformer.com/pricing",
-   "url": "https://x.com/DarkWebInformer/status/2089798570597855397",
-   "created_at": "2026-08-18T19:36:20Z",
-   "tags": [
-    "market",
-    "darkweb",
-    "credential"
-   ],
-   "ingest_source": "nitter",
-   "score": 2,
-   "critical": false,
-   "tier": "normal",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "http://darkwebinformer.com/pricing"
-    ]
-   },
-   "self_reply": false,
-   "text_zh": "🚨🇲🇾🇬🇧 訪問網路犯罪論壇上廣告出售的馬來西亞投資控股和英國電信公司 ⠀ 一名論壇賣家正在宣傳兩個獨立的公司訪問列表，一個針對馬來西亞投資控股公司，另一個涉及對英國電信公司的 VPN 訪問。 ⠀ 馬來西亞上市聲稱： ⠀ • 經驗證的憑證 • 公司收入超過 100 億美元 • 要價 500 美元 • 僅託管交易 ⠀ 英國電信上市聲稱： ⠀ • VPN 訪問 • 已驗證憑證 • 公司收入超過 200 億美元 • 要價 1,000 美元 • 僅 1,000 美元該聲明以及所宣傳的公司訪問的真實性、可用性和範圍尚未經過獨立驗證。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
-   "countries": [
-    "uk"
-   ]
-  },
-  {
-   "id": "2089797695472914868",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "For companies looking to purchase API access to Dark Web Informer: I will NEVER provide my personal information, identification, home address, proof of residence, personal banking documents, or any other information that would identify me to satisfy your invoicing or accounting requirements. There are no exceptions. NONE! If your company cannot process a purchase without obtaining my private information, then you simply cannot purchase the service and this has always been stated on the API Details page. My privacy is NOT negotiable.",
-   "url": "https://x.com/DarkWebInformer/status/2089797695472914868",
-   "created_at": "2026-08-18T19:32:51Z",
-   "tags": [
-    "darkweb"
-   ],
-   "ingest_source": "nitter",
-   "score": 2,
-   "critical": false,
-   "tier": "normal",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "text_zh": "對於希望購買 Dark Web Informer API 存取權限的公司：我絕不會提供我的個人資訊、身分證明、家庭住址、居住證明、個人銀行文件或任何其他可以識別我身分的信息，以滿足您的發票或會計要求。沒有例外。沒有任何！如果您的公司在沒有獲取我的私人資訊的情況下無法處理購買，那麼您根本無法購買該服務，並且這一點始終在 API 詳細資訊頁面上說明。我的隱私權不容談判。",
-   "countries": []
-  },
-  {
-   "id": "2089793254363423081",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "R to @DarkWebInformer: RIP",
-   "url": "https://x.com/DarkWebInformer/status/2089793254363423081",
-   "created_at": "2026-08-18T19:15:12Z",
-   "tags": [
-    "darkweb"
-   ],
-   "ingest_source": "nitter",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": true,
-   "text_zh": "R 至 @DarkWebInformer：安息吧",
-   "countries": []
-  },
-  {
    "id": "2089786008342560983",
    "handle": "DailyDarkWeb",
    "name": "DailyDarkWeb",
@@ -3472,58 +6065,6 @@
    },
    "self_reply": false,
    "text_zh": "🐧 Linux Kernel 7.2 正式發布 Linux 7.2 已經正式發布，現在是 Linux 核心的最新主線版本。 * Linux Kernel Archives 將 Linux 7.2 列為當前主線核心 * 官方發布日期為 2026 年 8 月 16 日 * Linux 7.2 繼承了 7.1 核心系列，而 Linux 7.1.8 目前仍被列為穩定版本 * 新核心可透過官方 http://kernelinus.org 基礎設施和上游執行的主線使用 Lux 核心式7.2 代表了修復開始之前的另一個開發里程碑後續穩定的 7.2.x 版本 ⚠️ 分析師註釋：Linux 核心版本的安全影響遠遠超出了傳統的 Linux 桌面和伺服器。核心支撐著現代雲端基礎設施、容器、嵌入式系統和其他關鍵技術的很大一部分。組織應根據硬體相容性、安全要求和操作穩定性來評估新核心版本，而不是將立即生產升級視為自動。資料來源：Linux 核心組織 https://www.kernel.org/ 官方 Linus Torvalds Linux Git 儲存庫：https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/ #DDW #Linux #LinuxKernel #OpenSource",
-   "countries": []
-  },
-  {
-   "id": "2089784704274669812",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "The about page from the CyberLeek website. Hope you have good OpSec bro. Rockstar Games doesn't fuck around.😅",
-   "url": "https://x.com/DarkWebInformer/status/2089784704274669812",
-   "created_at": "2026-08-18T18:41:14Z",
-   "tags": [
-    "other"
-   ],
-   "ingest_source": "nitter",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "text_zh": "Cyber​​Leek 網站的「關於」頁面。希望你有好的 OpSec 兄弟。 Rockstar Games 不亂搞。 😅",
-   "countries": []
-  },
-  {
-   "id": "2089782888996749717",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "R to @DarkWebInformer: solana:ApZuxdpzMrbEYTGEzeY9afh5pj9d6qPRJCTgQYiipbKg 👀",
-   "url": "https://x.com/DarkWebInformer/status/2089782888996749717",
-   "created_at": "2026-08-18T18:34:01Z",
-   "tags": [
-    "darkweb"
-   ],
-   "ingest_source": "nitter",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": true,
-   "text_zh": "R 至 @DarkWebInformer：solana:ApZuxdpzMrbEYTGEzeY9afh5pj9d6qPRJCTgQYiipbKg 👀",
    "countries": []
   },
   {
@@ -3588,94 +6129,6 @@
    },
    "self_reply": false,
    "text_zh": "🇦🇪 阿聯酋：大學網站據稱遭到破壞，資料庫和原始碼被洩露 一名威脅行為者聲稱已經入侵了 http://tahoor.ae，該網站在地下論壇帖子中被描述為隸屬於賈瓦哈拉爾尼赫魯科技大學的大學網站。根據威脅行為者的說法： * 據稱提取了該網站的數據庫和源代碼 * 據報道，暴露的文件包括 XLSX、CSV、PDF、SQL 和源代碼文件 * 壓縮存檔約為 128 MB * 據報道，提取的數據約為 361 MB * 該材料正在免費分發 * 行為者聲稱入侵發生在 2026 年 2026 年未驗證的行為者。目前還沒有對所謂的洩漏或洩漏文件的真實性和來源進行獨立確認。還有一個值得注意的歸因問題：攻擊者將目標標記為阿聯酋，同時提到了印度賈瓦哈拉爾尼赫魯理工大學。因此，在將事件直接歸因於 JNTU 之前，應獨立核實受影響網站與大學之間的確切關係。 #DDW #DarkWeb #UAE #India #Education #DataLeak #Cyber​​Security #ThreatIntelligence",
-   "countries": []
-  },
-  {
-   "id": "2089780551934693534",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "Alleged Grand Theft Auto 6 video has leaked.",
-   "url": "https://x.com/DarkWebInformer/status/2089780551934693534",
-   "created_at": "2026-08-18T18:24:44Z",
-   "tags": [
-    "breach"
-   ],
-   "ingest_source": "nitter",
-   "score": 2,
-   "critical": false,
-   "tier": "normal",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "text_zh": "涉嫌《俠盜獵車手 6》的影片已洩露。",
-   "countries": []
-  },
-  {
-   "id": "2089779657310879767",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "🚨🇰🇷 Full administrative access to thousands of NVR devices advertised for sale on a cybercrime forum ⠀ A forum seller is advertising access to network video recorder (NVR) devices from multiple vendors, with the majority of the systems described as South Korean. ⠀ The listing claims: ⠀ • Access to 2,980 of 3,943 tested NVR devices • Claimed success rate of 75.6% • Account credentials • Root-level access • Devices from multiple vendors • Approximately 130,000 dedicated public IP addresses referenced in the listing ⠀ The access is being offered for $120,000, with interested buyers directed to contact the seller privately through Telegram. ⠀ The claims and the authenticity, availability and scope of the advertised NVR access have not been independently verified. ⠀ 💥 No delays. No guessing. No redactions. Get the intel threat actors see, the moment they post it. http://darkwebinformer.com/pricing",
-   "url": "https://x.com/DarkWebInformer/status/2089779657310879767",
-   "created_at": "2026-08-18T18:21:11Z",
-   "tags": [
-    "market",
-    "darkweb",
-    "credential"
-   ],
-   "ingest_source": "nitter",
-   "score": 2,
-   "critical": false,
-   "tier": "normal",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "http://darkwebinformer.com/pricing"
-    ]
-   },
-   "self_reply": false,
-   "text_zh": "🚨🇰🇷 對網路犯罪論壇上宣傳銷售的數千台 NVR 設備進行完全管理訪問 ⠀ 一名論壇賣家正在宣傳對多個供應商的網絡錄影機 (NVR) 設備的訪問權限，其中大多數系統被描述為韓國的。 。 Telegram 私下聯絡賣家。 ⠀ 聲明以及所宣傳的 NVR 訪問的真實性、可用性和範圍尚未經過獨立驗證。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
-   "countries": [
-    "korea"
-   ]
-  },
-  {
-   "id": "2089777379732320571",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "🚨🇫🇷 Taveau allegedly breached, 21.2 GB of data leaked on a cybercrime forum ⠀ A forum actor claims to have leaked data allegedly belonging to Taveau, a French company specializing in the sale and distribution of new and used agricultural machinery. The release is labeled \"BlgCloud Leak #10\" and is described as part of a wider series of leaks. ⠀ The alleged leak reportedly contains 21.2 GB of data across 107,125 files. ⠀ The exposed data shown in the samples includes: ⠀ • Customer and CRM records • Names and contact information • Email addresses • Phone numbers • Physical addresses • Postal codes and locality information • Geographic coordinates • Company and account information • Customer and supplier references • Billing and invoicing fields • Internal user and account identifiers • Commercial document metadata • PDF documents and attachments • File names, hashes and storage paths • Internal database and application records ⠀ The thread includes CRM and document samples from the alleged dataset. ⠀ The listing also teases another French company as the next intended release in the same leak series. ⠀ The claims and the authenticity, source and scope of the allegedly exposed data have not been independently verified. ⠀ 💥 No delays. No guessing. No redactions. Get the intel threat actors see, the moment they post it. http://darkwebinformer.com/pricing",
-   "url": "https://x.com/DarkWebInformer/status/2089777379732320571",
-   "created_at": "2026-08-18T18:12:08Z",
-   "tags": [
-    "breach",
-    "darkweb",
-    "access"
-   ],
-   "ingest_source": "nitter",
-   "score": 6,
-   "critical": true,
-   "tier": "critical",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "http://darkwebinformer.com/pricing"
-    ]
-   },
-   "self_reply": false,
-   "text_zh": "🚨🇫🇷 Taveau 涉嫌洩露，網路犯罪論壇上洩露了 21.2 GB 數據 ⠀ 一名論壇演員聲稱洩露了據稱屬於 Taveau 的數據，Taveau 是一家專門從事新舊農業機械銷售和分銷的法國公司。該版本被標記為“BlgCloud Leak #10”，並被描述為更廣泛的洩漏系列的一部分。據報道，涉嫌外洩的資料包含 107,125 個檔案中的 21.2 GB 資料。 ⠀ 樣本中顯示的暴露資料包括： ⠀ • 客戶和 CRM 記錄 • 姓名和聯絡資訊 • 電子郵件地址 • 電話號碼 • 實體地址 • 郵遞區號和位置資訊 • 地理座標 • 公司和帳戶資訊 • 客戶和供應商參考資訊 • 計費和發票資料該線程包括來自所謂資料集的 CRM 和文件樣本。 ⠀ 該清單還戲弄另一家法國公司作為同一洩漏系列中的下一個預期版本。 ⠀ 聲明以及據稱洩漏資料的真實性、來源和範圍尚未得到獨立驗證。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 http://darkwebinformer.com/pricing",
    "countries": []
   },
   {
@@ -4191,61 +6644,6 @@
    "countries": []
   },
   {
-   "id": "2089502554354749465",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "‼️🇩🇪 xpl0itrs announces BMW Group for $1.2K",
-   "url": "https://x.com/DarkWebInformer/status/2089502554354749465",
-   "created_at": "2026-08-18T00:00:04Z",
-   "tags": [
-    "other"
-   ],
-   "ingest_source": "nitter",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "text_zh": "️🇩🇪 xpl0itrs 宣布寶馬集團售價 12000 美元",
-   "countries": []
-  },
-  {
-   "id": "2089495866948071897",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "🚨 Placebo : An internet chat community with a strong emphasis on Freedom of Speech. Dark Web: http://placebordtyjrxo3mmlfg5i4mwsotzguplvblb6b775gs2x7lnftfrid[.]onion Dread Announcement: https://dreadytofatroptsdj6io7l3xptbet6onoyno2yv7jicoxknyazubrad[.]onion/post/6bc511a93be8bd7a5f6c",
-   "url": "https://x.com/DarkWebInformer/status/2089495866948071897",
-   "created_at": "2026-08-17T23:33:30Z",
-   "tags": [
-    "darkweb"
-   ],
-   "ingest_source": "nitter",
-   "score": 2,
-   "critical": false,
-   "tier": "normal",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "http://placebordtyjrxo3mmlfg5i4mwsotzguplvblb6b775gs2x7lnftfrid[.]onion",
-     "https://dreadytofatroptsdj6io7l3xptbet6onoyno2yv7jicoxknyazubrad[.]onion/post/6bc511a93be8bd7a5f6c"
-    ]
-   },
-   "self_reply": false,
-   "text_zh": "🚨 Placebo：一個非常強調言論自由的網路聊天社群。暗網：http://placebordtyjrxo3mmlfg5i4mwsotzguplvblb6b775gs2x7lnftfrid[.]onion 可怕公告：https://dreadytofatroptsdj6io7l3xptdanoyno2yv7jicoxknyazubrad[61/postf",
-   "countries": []
-  },
-  {
    "id": "md-117113049533357401",
    "handle": "GossiTheDog",
    "name": "GossiTheDog",
@@ -4275,36 +6673,6 @@
    "countries": []
   },
   {
-   "id": "2089462087160381603",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "‼️🇫🇷 French Ministry of Education Allegedly Breached, With Staff Directories and Student Monitoring Records Offered for Sale https://darkwebinformer.com/french-ministry-of-education-allegedly-breached-with-staff-directories-and-student-monitoring-records-offered-for-sale/ X: ZeroBytesG",
-   "url": "https://x.com/DarkWebInformer/status/2089462087160381603",
-   "created_at": "2026-08-17T21:19:16Z",
-   "tags": [
-    "breach",
-    "market",
-    "darkweb"
-   ],
-   "ingest_source": "nitter",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "https://darkwebinformer.com/french-ministry-of-education-allegedly-breached-with-staff-directories-and-student-monitoring-records-offered-for-sale/"
-    ]
-   },
-   "self_reply": false,
-   "text_zh": "️🇫🇷法國教育部涉嫌違規，員工名錄和學生監控記錄可供出售 https://darkwebinformer.com/french-ministry-of-education-allegedly-breached-with-staff-directories-and-student-monitoring-records-offered-for-sale/monitoring-for-sale-monitoring-for Zerotes",
-   "countries": []
-  },
-  {
    "id": "md-117112933587195997",
    "handle": "GossiTheDog",
    "name": "GossiTheDog",
@@ -4331,35 +6699,6 @@
    "countries": []
   },
   {
-   "id": "2089454792779166155",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "‼️🇧🇴 Bolivian Departmental Government Allegedly Breached, Exposing Food Handler Medical Records and ID Photographs https://darkwebinformer.com/bolivian-departmental-government-allegedly-breached-exposing-food-handler-medical-records-and-id-photographs/",
-   "url": "https://x.com/DarkWebInformer/status/2089454792779166155",
-   "created_at": "2026-08-17T20:50:17Z",
-   "tags": [
-    "breach",
-    "darkweb"
-   ],
-   "ingest_source": "nitter",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "https://darkwebinformer.com/bolivian-departmental-government-allegedly-breached-exposing-food-handler-medical-records-and-id-photographs/"
-    ]
-   },
-   "self_reply": false,
-   "text_zh": "️🇧🇴玻利維亞部門政府涉嫌違規，曝光食品處理者醫療記錄和身份證照片 https://darkwebinformer.com/bolivian-departmental-government-allegedly-breached-exusing-food-handler-medical-records-and-id-photographs/",
-   "countries": []
-  },
-  {
    "id": "md-117112809035537254",
    "handle": "GossiTheDog",
    "name": "GossiTheDog",
@@ -4381,60 +6720,6 @@
     "ips": [],
     "hashes": [],
     "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "2089452445881512358",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "An actor finally gets it. 👏 monero:native",
-   "url": "https://x.com/DarkWebInformer/status/2089452445881512358",
-   "created_at": "2026-08-17T20:40:57Z",
-   "tags": [
-    "other"
-   ],
-   "ingest_source": "nitter",
-   "text_zh": "演員終於明白了。 👏 門羅幣：原生",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "2089449724487110727",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "This is why I stopped listening to people about claims... if I don't post it someone else will and then people come at me for not posting it. Lul https://www.bleepingcomputer.com/news/security/hacker-claims-36-million-azure-account-records-stolen-from-major-companies/",
-   "url": "https://x.com/DarkWebInformer/status/2089449724487110727",
-   "created_at": "2026-08-17T20:30:09Z",
-   "tags": [
-    "breach"
-   ],
-   "ingest_source": "nitter",
-   "text_zh": "這就是為什麼我不再聽人們談論索賠......如果我不發布它，其他人就會這樣做，然後人們會因為我不發布它而指責我。 Lul https://www.bleepingcomputer.com/news/security/hacker-claims-36-million-azure-account-records-stolen-from-major-companies/",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "https://www.bleepingcomputer.com/news/security/hacker-claims-36-million-azure-account-records-stolen-from-major-companies/"
-    ]
    },
    "self_reply": false,
    "countries": []
@@ -4585,38 +6870,6 @@
    },
    "self_reply": false,
    "countries": []
-  },
-  {
-   "id": "md-117111041695550496",
-   "handle": "campuscodi",
-   "name": "campuscodi",
-   "text": "-EU publishes its upcoming cybersecurity standards -Hackers breach France's tax agency -Hackers breach Kazakhstan's eGov portal -GeoServer zero-day exploited hours after disclosure -Exploit unlocks old AMD CPUs with one instruction -DDoS attacks on Threema -Harmony Protocol hacked again -Ukraine claims Wildberries cyberattack -US government to reveal NIT usage -Taiwan cuts mobile internet to simulate cyberattack N: https:// news.risky.biz/risky-bulletin- the-eu-publishes-its-upcoming-cybersecurity-standards/ P: https:// risky.biz/RBNEWS601/",
-   "url": "https://mastodon.social/@campuscodi/117111041695550496",
-   "created_at": "2026-08-17T13:18:02Z",
-   "tags": [
-    "breach",
-    "vuln",
-    "ddos",
-    "incident"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "-歐盟發布即將推出的網路安全標準 -駭客攻破法國稅務機構 -駭客攻破哈薩克電子政府入口網站 -GeoServer 零日漏洞在披露後數小時內被利用 -利用一條指令解鎖舊 AMD CPU -對 Threema 的 DDoS 攻擊 -Harmony 協議再次遭到黑客攻擊 - 美國聲稱 Wildberry 網絡攻擊 -美國政府披露 NIT 使用情況 - 台灣政府切斷監視 -https - https news.risky.biz/risky-bulletin- the-eu-publishes-its-upcoming-cybersecurity-standards/ P: https://risky.biz/RBNEWS601/",
-   "score": 6,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": [
-    "taiwan",
-    "usa"
-   ]
   },
   {
    "id": "2089176615196442915",
@@ -5131,64 +7384,6 @@
    "countries": []
   },
   {
-   "id": "md-117093004453637434",
-   "handle": "campuscodi",
-   "name": "campuscodi",
-   "text": "-New Armored Likho activity in Russia -APT36 has new malware -Jewelbug co-hosts e-crime and APT infrastructure -Academics hack a Boeing -New VMware bug exploited in the wild -New Plug and Pwn attack -New ShieldBreak Windows zero-day -New Zapscape and CopyEscape vulnerability -New WindRelay and Octagon Android malware, JWR phishing kit, Lucid Stealer -Akira abuses Safe Mode -Rapid7 lays off 300 -DEFCON 2026 videos",
-   "url": "https://mastodon.social/@campuscodi/117093004453637434",
-   "created_at": "2026-08-14T08:50:55Z",
-   "tags": [
-    "malware",
-    "vuln",
-    "phishing",
-    "apt"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "-俄羅斯新的 Armored Likho 活動 -APT36 出現新的惡意軟體 -Jewelbug 共同託管電子犯罪和 APT 基礎設施 -學者破解波音飛機 -新的 VMware 漏洞在野外被利用 -新的 Plug and Pwn 攻擊 -新的 ShieldBreak Windows 零日漏洞 -新的 Zapscape 和 Copy2 Stealer -Akira 濫用安全模式 -Rapid7裁員 300 人 -DEFCON 2026 視頻",
-   "score": 6,
-   "critical": true,
-   "tier": "critical",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "md-117092989801864152",
-   "handle": "campuscodi",
-   "name": "campuscodi",
-   "text": "-Russia to test AI models for \"traditional values\" -Montenegro arrests 50 for high-tech crime -Ukraine disrupts 94 call centers -Spain arrests AI face-swapping scammer -Apple sends new mercenary spyware alerts -78k TeamPCP stolen creds leak online -737 malicious Chrome extensions spotted -Vuln-scan campaign poses as AI crawlers -Deadbugz campaign tries to poison AI tools -More AI tools found on hacking forums -Deno runtime sees increased abuse -Crypter ecosystem has 24 sellers -Evooo1Bot botnet",
-   "url": "https://mastodon.social/@campuscodi/117092989801864152",
-   "created_at": "2026-08-14T08:47:12Z",
-   "tags": [
-    "breach",
-    "malware",
-    "ai",
-    "fraud"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "-俄羅斯將測試人工智慧模型的「傳統價值」 -黑山以高科技犯罪逮捕了 50 人 -烏克蘭擾亂了 94 個呼叫中心 -西班牙逮捕了人工智能換臉詐騙者 -蘋果發送新的僱傭間諜軟體警報 -78k TeamPCP 被盜信用信息在線洩露 -發現 737 個惡意 Chrome 擴展 -Vuln 冒充人工智能活動嗎-Crypter 生態系統有 24 個賣家 -Evooo1Bot 殭屍網絡",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
    "id": "md-117092987896425321",
    "handle": "GossiTheDog",
    "name": "GossiTheDog",
@@ -5215,66 +7410,6 @@
    },
    "self_reply": false,
    "countries": []
-  },
-  {
-   "id": "md-117092976467577989",
-   "handle": "campuscodi",
-   "name": "campuscodi",
-   "text": "-Bybit sues North Korea over hack -Ravencoin rolls back blockchain after hack -Clop lists 43 new victims -CBP workers abused their access to spy on girlfriends, colleagues -Twitch to use live streams to train its AI -Brave adds anti-GPU fingerprinting protection -Chrome blocks 7b notifications/day -WhatsApp deploys local Scam Alert feature -Signal Automatic Key Verification -Brazil orders Discord to suspend live streaming feature -US ends beneficial ownership rule",
-   "url": "https://mastodon.social/@campuscodi/117092976467577989",
-   "created_at": "2026-08-14T08:43:48Z",
-   "tags": [
-    "fraud"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "-Bybit 起訴北韓駭客攻擊 -Ravencoin 在駭客攻擊後回滾區塊鏈 -Clop 列出了 43 名新受害者 -CBP 工作人員濫用其權限來監視女友、同事 -Twitch 使用直播來訓練其人工智能 -Brave 增加了反 GPU 指紋識別保護 -Chrome 每天封鎖 7bord 條通知通知-美國終止受益所有權規則",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": [
-    "korea",
-    "usa"
-   ]
-  },
-  {
-   "id": "md-117092957215147455",
-   "handle": "campuscodi",
-   "name": "campuscodi",
-   "text": "-Remote exploitation drops cryptominers on macOS devices -White House lets private companies carry out offensive cyber ops -AI hacking campaign breached Taiwan's government -Kenya orders internet cafes to store logs -Colombia's Ministry of Justice hit by ransomware -Ransomware hits Guatemala Supreme Court -Romania restores land registry after cyberattack -ICO reprimands ACRO over breaches -Uber Freight and RingCentral had breaches N: https:// news.risky.biz/risky-bulletin- white-house-lets-private-companies-carry-out-offensive-cyber-ops/ P: https:// news.risky.biz/risky-bulletin- white-house-lets-private-companies-carry-out-offensive-cyber-ops/",
-   "url": "https://mastodon.social/@campuscodi/117092957215147455",
-   "created_at": "2026-08-14T08:38:54Z",
-   "tags": [
-    "ransomware",
-    "breach",
-    "vuln",
-    "incident"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "- 遠端利用導致 macOS 設備上的加密礦工 - 白宮允許私營公司進行進攻性網路行動 - 人工智慧駭客活動侵犯了台灣政府 - 肯亞命令網咖儲存日誌 - 哥倫比亞司法部遭受勒索軟體攻擊 - 勒索軟體襲擊危地馬拉最高法院 - 羅馬尼亞在網路攻擊後恢復土地登記 - ICO 因違規行為譴責 ACRO - Freight 和 httpsCentral ICO news.risky.biz/risky-bulletin-white-house-lets-private-companies-carry-out-offense-cyber-ops/ P：https://news.risky.biz/risky-bulletin-white-house-lets-private-companies-carry.",
-   "score": 6,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": [
-    "taiwan"
-   ]
   },
   {
    "id": "md-117092897454199191",
@@ -5451,61 +7586,6 @@
    "score": 0,
    "critical": false,
    "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "md-117089856077799114",
-   "handle": "campuscodi",
-   "name": "campuscodi",
-   "text": "Spain arrests man who used AI face-swapping to obtain digital-signing certificates for other people and businesses https://www. interior.gob.es/opencms/en/det ail-pages/article/La-Policia-Nacional-detiene-a-un-ciberdelincuente-que-utilizaba-una-tecnica-pionera-mediante-IA-para-obtener-certificados-de-firma-electronica/",
-   "url": "https://mastodon.social/@campuscodi/117089856077799114",
-   "created_at": "2026-08-13T19:30:15Z",
-   "tags": [
-    "other"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "西班牙逮捕了一名利用人工智慧換臉為其他人和企業獲取數位簽名證書的男子 https://www. Interior.gob.es/opencms/en/det ail-pages/article/國家政策拘留了透過人工智慧使用先鋒技術獲取電子簽名證書的網路犯罪分子/",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "https://www"
-    ]
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "md-117089755126336789",
-   "handle": "campuscodi",
-   "name": "campuscodi",
-   "text": "II'm getting so lazy at posting on social media... but Clop listed 40+ companies on its leak site, likely from the Windchill exploitation Some large corps listed like Shell, Philips, and GE",
-   "url": "https://mastodon.social/@campuscodi/117089755126336789",
-   "created_at": "2026-08-13T19:04:34Z",
-   "tags": [
-    "breach",
-    "vuln"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "我已經懶得在社交媒體上發布了……但 Clop 在其洩密網站上列出了 40 多家公司，很可能來自 Windchill 的利用 列出了一些大型公司，如殼牌、飛利浦和通用電氣",
-   "score": 2,
-   "critical": false,
-   "tier": "normal",
    "iocs": {
     "cves": [],
     "onions": [],
@@ -5861,6 +7941,31 @@
    "countries": []
   },
   {
+   "id": "https://www.group-ib.com/blog/15-minute-problem/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "One Adversary: The Fifteen-Minute Problem",
+   "url": "https://www.group-ib.com/blog/15-minute-problem/",
+   "created_at": "2026-08-12T23:26:47Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
    "id": "2087628697582882851",
    "handle": "vxunderground",
    "name": "vxunderground",
@@ -5984,6 +8089,32 @@
    "score": 0,
    "critical": false,
    "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.group-ib.com/blog/windrelay-nfc-spynote-rat-combo-fraud/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "Gone with the WindRelay: A New Malware Combo Behind a Growing Fraud Scheme",
+   "url": "https://www.group-ib.com/blog/windrelay-nfc-spynote-rat-combo-fraud/",
+   "created_at": "2026-08-11T22:58:23Z",
+   "tags": [
+    "malware",
+    "fraud"
+   ],
+   "ingest_source": "site",
+   "score": 2,
+   "critical": false,
+   "tier": "normal",
    "iocs": {
     "cves": [],
     "onions": [],
@@ -6423,6 +8554,31 @@
    "countries": []
   },
   {
+   "id": "https://www.group-ib.com/blog/scalable-bridges-ciaops-library/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "Building Scalable Bridges Between Systems Using The Latest Release of Our Ciaops Library",
+   "url": "https://www.group-ib.com/blog/scalable-bridges-ciaops-library/",
+   "created_at": "2026-08-06T23:04:48Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
    "id": "2085265914304380988",
    "handle": "MonThreat",
    "name": "MonThreat",
@@ -6707,6 +8863,31 @@
    "score": 3,
    "critical": true,
    "tier": "critical",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.group-ib.com/blog/moment-nobody-sees/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "One Adversary: The Moment Nobody Sees",
+   "url": "https://www.group-ib.com/blog/moment-nobody-sees/",
+   "created_at": "2026-08-04T23:19:42Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
    "iocs": {
     "cves": [],
     "onions": [],
@@ -7207,6 +9388,56 @@
    "countries": []
   },
   {
+   "id": "https://www.group-ib.com/blog/mssp-fraud-as-a-service/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "MSSPs: Your SOC Already Detects Fraud. Missed Opportunity Is Selling It As a Service.",
+   "url": "https://www.group-ib.com/blog/mssp-fraud-as-a-service/",
+   "created_at": "2026-07-29T23:40:01Z",
+   "tags": [
+    "fraud"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.group-ib.com/blog/xmrig-covert-linux-pam-abuse/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "XMRig Covert Ops: The Cryptomining Campaign That Abuses Trusted Access and Deploys Forensic Smokescreens",
+   "url": "https://www.group-ib.com/blog/xmrig-covert-linux-pam-abuse/",
+   "created_at": "2026-07-29T23:11:41Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
    "id": "2082525071122284983",
    "handle": "MonThreat",
    "name": "MonThreat",
@@ -7260,6 +9491,31 @@
     "urls": [
      "https://teamt5.org/en/posts/when-ai-starts-executing-commands-how-can-enterprises-gain-visibility-into-endpoint-behavior/"
     ]
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.group-ib.com/blog/bec-protection/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "No Room For Compromise: How Business Email Protection Predicts BEC Before It Starts",
+   "url": "https://www.group-ib.com/blog/bec-protection/",
+   "created_at": "2026-07-27T01:32:25Z",
+   "tags": [
+    "incident"
+   ],
+   "ingest_source": "site",
+   "score": 2,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
    },
    "self_reply": false,
    "countries": []
@@ -7355,6 +9611,56 @@
     "hongkong",
     "usa"
    ]
+  },
+  {
+   "id": "https://www.group-ib.com/blog/ransomware-2026-rules/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "Ransomware in 2026: Same Business, New Rules",
+   "url": "https://www.group-ib.com/blog/ransomware-2026-rules/",
+   "created_at": "2026-07-23T06:28:54Z",
+   "tags": [
+    "ransomware"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.group-ib.com/blog/jadeprox-china-nexus-triback-loader/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "JadeProx: Tracing a China-nexus Operation Through an OPSEC Mistake",
+   "url": "https://www.group-ib.com/blog/jadeprox-china-nexus-triback-loader/",
+   "created_at": "2026-07-23T00:30:24Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
   },
   {
    "id": "2079889387693768716",
@@ -7573,6 +9879,31 @@
    "countries": []
   },
   {
+   "id": "https://www.group-ib.com/blog/threat-intelligence-connected-layer/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "Risks, Vulnerabilities And Response: Threat Intelligence is Quietly Becoming The Connected Layer in Security",
+   "url": "https://www.group-ib.com/blog/threat-intelligence-connected-layer/",
+   "created_at": "2026-07-20T02:58:51Z",
+   "tags": [
+    "vuln"
+   ],
+   "ingest_source": "site",
+   "score": 1,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
    "id": "2079008396192239781",
    "handle": "TeamT5_Official",
    "name": "TeamT5_Official",
@@ -7596,6 +9927,31 @@
     "urls": [
      "https://youtu.be/OpTpn7MZjpA"
     ]
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.group-ib.com/blog/hollowgraph-microsoft-365/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "HOLLOWGRAPH: Turning Microsoft 365 Calendars into Covert Command-and-Control Channels",
+   "url": "https://www.group-ib.com/blog/hollowgraph-microsoft-365/",
+   "created_at": "2026-07-19T23:00:33Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
    },
    "self_reply": false,
    "countries": []
@@ -7717,6 +10073,31 @@
    "countries": []
   },
   {
+   "id": "https://www.group-ib.com/blog/clicklock-stealer-macos-malware/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "ClickLock Stealer: Paste Once, Lose Everything",
+   "url": "https://www.group-ib.com/blog/clicklock-stealer-macos-malware/",
+   "created_at": "2026-07-15T23:00:36Z",
+   "tags": [
+    "malware"
+   ],
+   "ingest_source": "site",
+   "score": 2,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
    "id": "2076970709830565897",
    "handle": "Gi7w0rm",
    "name": "Gi7w0rm",
@@ -7826,6 +10207,56 @@
    "countries": []
   },
   {
+   "id": "https://www.group-ib.com/blog/fake-concert-ticket-scam-celine-dion/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "The Scam Will Go On: Beware of Fake Offers for Celine Dion Concert Tickets",
+   "url": "https://www.group-ib.com/blog/fake-concert-ticket-scam-celine-dion/",
+   "created_at": "2026-07-14T00:18:41Z",
+   "tags": [
+    "fraud"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.group-ib.com/blog/compromised-card-tokenization/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "Inside the Matching Engine: How Distributed Tokenization Identifies Compromised Cards Without Exposing Them",
+   "url": "https://www.group-ib.com/blog/compromised-card-tokenization/",
+   "created_at": "2026-07-12T23:48:51Z",
+   "tags": [
+    "incident"
+   ],
+   "ingest_source": "site",
+   "score": 2,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
    "id": "2075115593519563251",
    "handle": "GroupIB_TI",
    "name": "GroupIB_TI",
@@ -7908,6 +10339,31 @@
    "countries": []
   },
   {
+   "id": "https://www.group-ib.com/blog/redhook-android-rat-upgraded/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "RedHook Returns with a Dangerous Upgrade",
+   "url": "https://www.group-ib.com/blog/redhook-android-rat-upgraded/",
+   "created_at": "2026-07-08T23:01:53Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
    "id": "2074412416558055823",
    "handle": "GroupIB_TI",
    "name": "GroupIB_TI",
@@ -7959,6 +10415,31 @@
     "urls": [
      "https://pse.is/93ph34"
     ]
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.group-ib.com/blog/connecting-scattered-spider/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "Connecting Scattered Spider: Defining A Cybercrime Collective Through Shared TTPs",
+   "url": "https://www.group-ib.com/blog/connecting-scattered-spider/",
+   "created_at": "2026-07-07T00:26:29Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
    },
    "self_reply": false,
    "countries": []
@@ -8046,6 +10527,31 @@
    "countries": []
   },
   {
+   "id": "https://www.group-ib.com/blog/balkans-fake-traffic-fines-phishing/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "Phishing in the Balkans: Fake Traffic Fines, Real Losses",
+   "url": "https://www.group-ib.com/blog/balkans-fake-traffic-fines-phishing/",
+   "created_at": "2026-07-01T00:35:54Z",
+   "tags": [
+    "phishing"
+   ],
+   "ingest_source": "site",
+   "score": 1,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
    "id": "2071398245314773021",
    "handle": "TeamT5_Official",
    "name": "TeamT5_Official",
@@ -8113,6 +10619,31 @@
    "score": 3,
    "critical": false,
    "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.group-ib.com/blog/millenium-rat-maas/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "Millenium: A RAT Rewritten, A Threat Multiplied",
+   "url": "https://www.group-ib.com/blog/millenium-rat-maas/",
+   "created_at": "2026-06-25T01:30:31Z",
+   "tags": [
+    "malware"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
    "iocs": {
     "cves": [],
     "onions": [],
@@ -8240,6 +10771,81 @@
    "countries": []
   },
   {
+   "id": "https://www.group-ib.com/blog/cyber-retainer-signals/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "Brace Before The Impact: 7 Signals Your Organization Needs A Cybersecurity Services Retainer",
+   "url": "https://www.group-ib.com/blog/cyber-retainer-signals/",
+   "created_at": "2026-06-22T23:26:43Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 1,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.group-ib.com/blog/cybersecurity-priorities-ecommerce/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "10 Cybersecurity Priorities for E-Commerce Teams This Year",
+   "url": "https://www.group-ib.com/blog/cybersecurity-priorities-ecommerce/",
+   "created_at": "2026-06-22T17:16:43Z",
+   "tags": [
+    "access"
+   ],
+   "ingest_source": "site",
+   "score": 1,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.group-ib.com/blog/incident-response-questions/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "8 Questions to Ask Before Choosing an Incident Response Retainer",
+   "url": "https://www.group-ib.com/blog/incident-response-questions/",
+   "created_at": "2026-06-22T11:20:52Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
    "id": "2068861533556187612",
    "handle": "TeamT5_Official",
    "name": "TeamT5_Official",
@@ -8315,6 +10921,33 @@
     "ips": [],
     "hashes": [],
     "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "md-116771087469186569",
+   "handle": "Gi7w0rm",
+   "name": "Gi7w0rm",
+   "text": "New season of # OperationEndgame just dropped. This time, they targeted # SocGholish . 106 servers and domains taken down, 14.971 websites remediated. Of course, they released a movie like video for it again. Press release: https://www. politie.nl/en/news/2026/juni/1 8/11-international-law-enforcement-initiate-hunt-on-malware-group-socgholish.html # OpEndgame # SocGholish",
+   "url": "https://infosec.exchange/@Gi7w0rm/116771087469186569",
+   "created_at": "2026-06-18T12:23:12Z",
+   "tags": [
+    "malware"
+   ],
+   "ingest_source": "mastodon",
+   "score": 2,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "https://www"
+    ]
    },
    "self_reply": false,
    "countries": []
@@ -8594,34 +11227,6 @@
    "countries": []
   },
   {
-   "id": "2064614121539289411",
-   "handle": "GroupIB_TI",
-   "name": "GroupIB_TI",
-   "text": "#SilabRAT is a newly emerging Malware-as-a-Service (#MaaS) platform developed by the threat actor \"o1oo1\" and advertised on underground forums since late 2025. Sold for $5,000 per month, the Remote Access Trojan (#RAT) combines credential theft, session hijacking, HVNC access, Chrome App-Bound Encryption bypasses using COM elevation, and cryptocurrency-focused tooling into a single platform built for financially motivated cybercrime.",
-   "url": "https://x.com/GroupIB_TI/status/2064614121539289411",
-   "created_at": "2026-06-10T07:42:19Z",
-   "tags": [
-    "market",
-    "malware",
-    "credential",
-    "crypto"
-   ],
-   "text_zh": "#SilabRAT 是一個新興的惡意軟體即服務 (#MaaS) 平台，由威脅行為者「o1oo1」開發，自 2025 年底以來在地下論壇上做廣告。遠端存取木馬 (#RAT) 每月售價 5,000 美元，將憑證盜竊、會話劫持、HVNC 存取、使用 COM 提升的 Chrome 應用程式綁定加密繞過以及以加密貨幣為中心的工具整合到一個為出於經濟動機的網路犯罪。",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
    "id": "2064168936451752436",
    "handle": "TeamT5_Official",
    "name": "TeamT5_Official",
@@ -8673,6 +11278,31 @@
     "urls": [
      "https://forms.gle/XNBiYUPMTsg7L3Gp7"
     ]
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "md-116596459136581538",
+   "handle": "Gi7w0rm",
+   "name": "Gi7w0rm",
+   "text": "On January 13th 2026, SilentPush released an article about a # MageCart campaign. Curious, I submitted a @ThinkstCanary CreditCard Token. 4 days ago, it triggered for the first time. Dwelltime: 4 months! Carddata Testing done via @amazon prime and a US based charity. # magecart # ccfraud # webskimming",
+   "url": "https://infosec.exchange/@Gi7w0rm/116596459136581538",
+   "created_at": "2026-05-18T16:12:55Z",
+   "tags": [
+    "fraud"
+   ],
+   "ingest_source": "mastodon",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
    },
    "self_reply": false,
    "countries": []
