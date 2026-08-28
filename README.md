@@ -87,6 +87,26 @@ assets/style.css, app.js      兩頁共用的樣式與程式
   權重;行銷、活動與報名文案的分數最高為 2。CRITICAL 不由高分直接觸發,
   必須命中受害者聲明、資料販售或大量記錄外洩等具體事件句式,且行銷文
   一律排除。例行 Patch Tuesday 可維持可見,但不會被置頂。
+- **主題分類 / Topic tagging**:17 個主題標籤(含 `lawenforcement` 執法行動 ——
+  逮捕、起訴、查扣、制裁與 takedown 原本沒有任何分類可以落腳)。分類規則只
+  存在 Python;`app.js` 只有顏色與中英文標籤對照表,`validate_data.py` 的
+  合法標籤集也是從 `TAG_RULES` 推導,因此不會兩邊漂移。
+  詞彙以「來源實際怎麼寫」為準而非教科書用語:TWCERT/CC 的每一則公告都寫成
+  「廠商｜產品 - Missing Authentication」,通篇沒有 `vulnerability`、`exploit`
+  或「漏洞」,所以具名的弱點類別(SQL Injection、XSS、Arbitrary File Upload、
+  IDOR、Improper Access Control…)一律納入且權重為 2 —— 與中文的「漏洞」同級,
+  因為寫得出弱點類別代表這是一則公告,而不是在談論漏洞這件事。
+- **來源即主題 / When the source is the topic**:機器產生的單一用途 feed 帶著
+  `topics` 與 `floor` 兩個欄位。兩個勒索軟體外洩站追蹤器對同一個事件的寫法
+  不同 —— `ransomware.live` 寫 "Qilin has just published a new victim : X"
+  (命中 `victim`,權重 3,進 HIGH),`ransomlook.io` 寫 "X By qilin"
+  (什麼都沒命中,0 分,標成 `other`,以噪音被隱藏)。結果是同一批受害者公告
+  一邊 40/40 全部可見、另一邊 36/40 全部看不到。受害者與幫派名稱就是貼文的
+  全部內容,下週又是另一組名字,沒有任何詞彙修正救得回來;可知的是那個
+  feed 的每一列都是勒索軟體幫派公布受害者。分數下限訂為 3,是因為同一個事件
+  寫成散文時本來就是 3 —— 這是讓兩個追蹤器一致,不是新增一套判斷。
+  代價是那兩個 feed 若發布網站公告會被當成受害者貼文計分;這僅限於「每一列
+  都是同一種事件」的 feed,不是通用機制。
 - **分析師功能 / Analyst workflow**:CRITICAL/HIGH/一般/噪音四種資料層級;
   主頁 Top 5、CVE/.onion/domain/IP/hash 自動擷取與一鍵複製、收藏、
   目前篩選結果 CSV 匯出、每 60 則分批渲染、亮/暗色模式與 RSS 訂閱。
@@ -126,12 +146,34 @@ assets/style.css, app.js      兩頁共用的樣式與程式
    本次清理原因(哪一條規則丟掉了多少則)、帳號連續失敗數,以及每次執行的
    原始數字。收集了卻沒人看得到的指標,跟沒有收集是一樣的 —— 這是與
    「降級可見」相同的問題,只是對象從讀者換成維護者。
-   目前這面板指出兩個待處理的問題:**其他標籤率 45%**(主題分類器對近半數
-   貼文分不出主題)與**噪音率 37%**。
+   這面板上線後立刻指出兩個問題:其他標籤率 45%、噪音率 37%。追下去發現
+   45% 不是一個問題,而且底下藏著更嚴重的一個:195 則未分類的貼文裡有 **131 則
+   分數為 0**,也就是被當成噪音、預設不顯示給讀者 —— 其中包括 TWCERT/CC 全部
+   20 則針對台灣廠商的弱點公告、DarkWebInformer 關於數十萬人個資在論壇流通的
+   標題,以及 RansomLook 的受害者公告。**「其他標籤率」只是症狀,真正的病是
+   真情資被藏起來。**修正後(規則版本 `2026-08-29.1`):
+
+   | 指標 | 修正前 | 修正後 |
+   |---|---|---|
+   | 其他標籤率 | 45.4% | **19.3%** |
+   | 噪音率(預設隱藏) | 37.4% | **21.9%** |
+   | CRITICAL | 45 | 45(未動) |
+   | HIGH | 127 | 176 |
+
+   CRITICAL 規則刻意沒有改動,而且沒有任何一則貼文被降級。
+   剩下的 19% 是**應該**留在「其他」的:GTA 5 通關心得、Anno 1503 遊戲配樂、
+   Mastodon 玩笑、Group-IB 的行銷系列標題、只有一條連結的自我回覆。把這些也
+   標起來只會讓指標變成謊言、讓網站變差,所以 `tests/test_fetch_feed.py` 用
+   真實貼文明確斷言它們必須維持 `other` 且維持噪音。這個比率該讀成「約五分之
+   一」,不是「還有 19% 沒修好」。
    `metrics.js` 的渲染由 `tests/test_metrics_dashboard.mjs` 用 DOM stub 實測
    (不裝任何套件),`tests/test_fetch_feed.py` 另外驗證 Python 產生的每個
-   清理原因與國別在 `metrics.js` 都有中英文標籤 —— 這類漂移不會讓程式壞掉,
-   只會把 `stale_pinned`、`hongkong` 這種原始鍵值直接印給讀者看。
+   清理原因、國別與主題標籤在前端都有中英文標籤 —— 這類漂移不會讓程式壞掉,
+   只會把 `stale_pinned`、`hongkong` 這種原始鍵值直接印給讀者看,或讓一個
+   新標籤在篩選列裡靜靜地不存在。
+   分類規則本身由 `ClassificationCoverageTests` 涵蓋:每一條斷言用的都是
+   `data/feed.json` 裡的真實貼文,兩個方向都測 —— 該分類的必須分類、
+   該留在「其他」的必須留下。
 2. **人工 ground truth**:每月 1 日 workflow 以固定 seed 隨機抽 30 則到
    `data/evaluation-sample.json`。人工填入 `should_show`、`should_pin`、
    `should_taiwan_alert` 後執行:

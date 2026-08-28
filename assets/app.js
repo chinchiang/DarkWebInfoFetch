@@ -142,6 +142,7 @@ const TAGS = {
   supplychain:{ color: "var(--orange)",  chip: "chip-orange" },
   ai:         { color: "var(--purple)",  chip: "chip-purple" },
   fraud:      { color: "var(--magenta)", chip: "chip-magenta" },
+  lawenforcement: { color: "var(--blue)", chip: "chip-blue" },
   other:      { color: "var(--muted)",   chip: "chip-plain" }
 };
 
@@ -278,7 +279,7 @@ const I18N = {
     catLabel: "分類", tagLabel: "主題",
     catAll: "全部", catCore: "高度推薦", catStrong: "強力推薦", catExtra: "補充推薦", catZh: "中文情資",
     catRetired: "已停止收錄",
-    tagNames: { ransomware: "勒索軟體", breach: "資料外洩", market: "暗網市場", malware: "惡意軟體", vuln: "漏洞/利用", darkweb: "Onion/Tor", phishing: "網路釣魚", apt: "APT", ddos: "DDoS", credential: "帳密", access: "初始存取", crypto: "加密資產", incident: "資安事件", supplychain: "供應鏈", ai: "AI 安全", fraud: "詐騙", other: "其他" },
+    tagNames: { ransomware: "勒索軟體", breach: "資料外洩", market: "暗網市場", malware: "惡意軟體", vuln: "漏洞/利用", darkweb: "Onion/Tor", phishing: "網路釣魚", apt: "APT", ddos: "DDoS", credential: "帳密", access: "初始存取", crypto: "加密資產", incident: "資安事件", supplychain: "供應鏈", ai: "AI 安全", fraud: "詐騙", lawenforcement: "執法行動", other: "其他" },
     sortLabel: "排序", sortPriority: "🔴 CRITICAL 置頂", sortLatest: "最新",
     priorityBadge: "⚡ 高優先", criticalBadge: "🔴 極重要",
     top5Title: "今日優先情資 Top 5", top5Note: "依 CRITICAL／HIGH、分數與時間排序;所有內容仍須回到原始來源查證。",
@@ -329,7 +330,7 @@ const I18N = {
     catLabel: "Category", tagLabel: "Topic",
     catAll: "All", catCore: "Top picks", catStrong: "Strong", catExtra: "Extra", catZh: "Chinese",
     catRetired: "retired",
-    tagNames: { ransomware: "Ransomware", breach: "Data breach", market: "Dark market", malware: "Malware", vuln: "Vuln/Exploit", darkweb: "Onion/Tor", phishing: "Phishing", apt: "APT", ddos: "DDoS", credential: "Credentials", access: "Initial access", crypto: "Crypto theft", incident: "Incident", supplychain: "Supply chain", ai: "AI security", fraud: "Fraud", other: "Other" },
+    tagNames: { ransomware: "Ransomware", breach: "Data breach", market: "Dark market", malware: "Malware", vuln: "Vuln/Exploit", darkweb: "Onion/Tor", phishing: "Phishing", apt: "APT", ddos: "DDoS", credential: "Credentials", access: "Initial access", crypto: "Crypto theft", incident: "Incident", supplychain: "Supply chain", ai: "AI security", fraud: "Fraud", lawenforcement: "Law enforcement", other: "Other" },
     sortLabel: "Sort", sortPriority: "🔴 CRITICAL first", sortLatest: "Latest",
     priorityBadge: "⚡ PRIORITY", criticalBadge: "🔴 CRITICAL",
     top5Title: "Today's Top 5 priority intel", top5Note: "Ranked by CRITICAL/HIGH, score and time. Verify every claim against its original source.",

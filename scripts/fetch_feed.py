@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data" / "feed.json"
 METRICS_FILE = ROOT / "data" / "metrics.jsonl"
 RSS_FILE = ROOT / "feed.xml"
-RULES_VERSION = "2026-08-28.1"
+RULES_VERSION = "2026-08-29.1"
 SCHEMA_VERSION = 2
 
 # Dark-web-focused roster. category: core = 高度推薦(暗網專門),
@@ -50,6 +50,10 @@ SCHEMA_VERSION = 2
 # "mastodon" uses the body (Mastodon repeats a truncated body in <title>).
 # "profile" is where a reader goes to check the source by hand; it is not
 # necessarily where the posts came from.
+#
+# "topics"/"floor" exist for machine-generated single-purpose feeds, where
+# what a post means comes from the source rather than from its words. See
+# SOURCE_TOPICS below.
 ACCOUNTS = [
     {"handle": "DarkWebInformer", "category": "core",
      "profile": "https://x.com/DarkWebInformer",
@@ -63,9 +67,11 @@ ACCOUNTS = [
     # postings -- and they publish it as RSS.
     {"handle": "ransomwarelive", "category": "core",
      "profile": "https://www.ransomware.live/",
+     "topics": ["ransomware", "breach"], "floor": 3,
      "feeds": [("site", "https://www.ransomware.live/rss.xml")]},
     {"handle": "ransomlook", "category": "core",
      "profile": "https://www.ransomlook.io/",
+     "topics": ["ransomware", "breach"], "floor": 3,
      "feeds": [("site", "https://www.ransomlook.io/rss.xml")]},
     {"handle": "campuscodi", "category": "strong",
      "profile": "https://x.com/campuscodi",
@@ -119,39 +125,169 @@ def x_accounts():
 def feed_only_accounts():
     return [a for a in ACCOUNTS if not a["profile"].startswith("https://x.com/")]
 
+
+# Some feeds are machine-generated and publish exactly one kind of event, so
+# what a post means comes from the source, not from its words. Both ransomware
+# leak-site trackers emit one line per victim publication, and the two phrase
+# the same event differently:
+#
+#   ransomware.live  "Qilin has just published a new victim : Alter Consultores"
+#   ransomlook.io    "Alter Consultores Legales By qilin"
+#
+# The first hits "victim" at weight 3 and lands in HIGH. The second matches no
+# keyword at all, so it scored 0, was tagged "other" and was hidden from the
+# site as noise -- 36 of ransomlook's 40 posts, against 0 of 40 for the tracker
+# reporting the same events. No vocabulary fix reaches "Alter Consultores
+# Legales By qilin"; the victim and gang names are the whole post, and next
+# week they are different names. What is knowable is the feed: every item in
+# it is a ransomware gang publishing a victim.
+#
+# So these two sources carry their topics and a score floor as roster data.
+# The floor is 3 because that is what the identical event already scores when
+# it arrives worded as prose -- it makes the two trackers agree rather than
+# introducing a new judgement. The cost is that a site announcement in one of
+# those feeds would be scored as a victim posting; that is the right trade
+# against hiding nine in ten real victim disclosures, but it is why this stays
+# limited to feeds that publish one kind of row and is not a general mechanism.
+SOURCE_TOPICS = {a["handle"]: a["topics"] for a in ALL_ACCOUNTS if a.get("topics")}
+SOURCE_FLOOR = {a["handle"]: a["floor"] for a in ALL_ACCOUNTS if a.get("floor")}
+
+# Shared by the tag rule and the signal rule below. Written once because the
+# first version of this had the charging vocabulary in the tag only, so
+# "US charges 17 members of the Mabna Institute" came out tagged
+# lawenforcement with a score of 0 -- labelled and still hidden, which is the
+# worst of both.
+LAW_ENFORCEMENT_SRC = (
+    r"arrest(ed|s)?\b|indict(ed|ment)?|charge[sd]?\s+(\d+|with|against)|"
+    r"extradit|takedown|taken down|dismantl|seiz(ed|ure|ing)|sanction(ed|s)\b|"
+    r"law enforcement|europol|interpol|\bnca\b|justice department|\bdoj\b|"
+    r"operation \w+ (took|seized|targeted)|"
+    r"逮捕|起訴|查扣|扣押|制裁|引渡|執法(單位|機關)|搜索票")
+
 TAG_RULES = [
     ("ransomware", re.compile(r"ransom|勒索", re.I)),
-    ("breach", re.compile(r"breach|leak|stolen|exfiltrat|\bdump\b|database.{0,20}(sale|sold|expos)|外洩|洩漏|個資|竊取", re.I)),
-    ("market", re.compile(r"darknet market|dark ?web market|underground (market|forum)|for sale|selling access|marketplace|地下論壇|販售|出售", re.I)),
-    ("malware", re.compile(r"malware|stealer|botnet|trojan|\brat\b|loader|backdoor|infostealer|spyware|惡意程式|惡意軟體|木馬|殭屍網路|後門|間諜軟體", re.I)),
-    ("vuln", re.compile(r"\bcve-\d|vulnerab|exploit|0.?day|zero.?day|\bpoc\b|patch(es|ed)?\b|漏洞|零時差|修補", re.I)),
+    # "stole" as well as "stolen": a leak-site listing reads "they've stole
+    # 73gb of data", which the past participle alone did not reach.
+    ("breach", re.compile(r"breach|leak|stol(e|en)\b|exfiltrat|\bdump\b|database.{0,20}(sale|sold|expos)|"
+                          # "Customer File Offered", "Applicant Data on 142,653 Users
+                          # Shared on a Forum" -- DarkWebInformer's whole headline
+                          # format, which said "breach" without any of the words above
+                          r"(customer|client|user|employee|applicant|patient|student|citizen|account|staff)s?\s+"
+                          r"(data|records?|files?|tables?|accounts?|information|documents?)\b|"
+                          r"\b(data|records?|databases?|files?|tables?|documents?|profiles?)\b.{0,40}"
+                          r"\b(shared|offered|advertised|circulating|up for sale)\b|"
+                          r"\bexposing\b.{0,50}(data|records?|users?|customers?|credentials?|officials?|flags?)|"
+                          r"外洩|洩漏|個資|竊取", re.I)),
+    ("market", re.compile(r"darknet market|dark ?web market|underground (market|forum)|for sale|selling access|marketplace|"
+                          # a dataset "Shared on a Forum" or "as a One Time Sale" is
+                          # a market listing however politely it is worded
+                          r"\b(shared|offered|advertised|posted|sold|available)\s+(for\s+)?"
+                          r"(free\b|on\s+(a\s+)?(forum|marketplace|market|telegram))|"
+                          # a price is the least ambiguous market signal there is
+                          r"\b(offered|advertised|sold|selling|sells|priced|available)\s+(for|at)\s+"
+                          r"(?:[$€£]\s?\d|\d[\d,.]*\s*(?:euros?|usd|dollars?|btc|xmr|bitcoin|eth)\b)|"
+                          r"one[- ]time sale|地下論壇|販售|出售", re.I)),
+    ("malware", re.compile(r"malware|stealer|botnet|trojan|\brat\b|loader|backdoor|infostealer|spyware|"
+                           # "ToxC2" has no word boundary before the c2, so the
+                           # framework's own name missed; the phrase does not.
+                           r"command[- ]and[- ]control|command channel|\bc2\b|\bc&c\b|"
+                           r"惡意程式|惡意軟體|木馬|殭屍網路|後門|間諜軟體", re.I)),
+    # The generic words below ("vulnerab", "exploit", "patch") appear in
+    # commentary about vulnerabilities. The named flaw classes that follow only
+    # appear in actual advisories -- and they are how TWCERT/CC writes every one
+    # of its entries ("鎧應科技｜CAYIN CMS - Missing Authentication"), so all of
+    # them were untagged and hidden as noise on a Taiwan-focused dashboard.
+    ("vuln", re.compile(r"\bcve-\d|vulnerab|exploit|0.?day|zero.?day|\bpoc\b|patch(es|ed)?\b|"
+                        r"(sql|command|code|template|ldap|xpath)\s+injection|"
+                        r"cross.site (scripting|request forgery)|\bxss\b|\bcsrf\b|\bssrf\b|\bxxe\b|"
+                        r"(path|directory)\s+traversal|arbitrary (file|code|command)|"
+                        r"privilege escalation|(authentication|authorization)\s+bypass|"
+                        r"(missing|improper|insecure|broken)\s+"
+                        r"(authentication|authorization|access control|permission)|"
+                        r"insecure direct object reference|\bidor\b|"
+                        r"(insecure )?deserialization|buffer overflow|out.of.bounds|use.after.free|"
+                        r"hard.?coded (credential|password|key)|information disclosure|open redirect|"
+                        r"漏洞|零時差|修補|注入|跨站(腳本|指令碼|請求偽造)|路徑(穿越|遍歷)|"
+                        r"任意檔案|權限提升|驗證繞過|緩衝區溢位|資訊洩漏", re.I)),
     ("darkweb", re.compile(r"\.onion\b|onion (service|site|link|domain)s?|tor (hidden|network|browser)|hidden service|dark ?web|darknet|暗網|深網", re.I)),
-    ("phishing", re.compile(r"phish|smishing|vishing|credential harvest|fake login|釣魚|網路釣魚|簡訊釣魚|語音釣魚|偽造登入", re.I)),
-    ("apt", re.compile(r"\bapt(?:-?\d+)?\b|advanced persistent|nation[- ]state|state[- ]sponsored|進階持續性威脅|國家級|國家支持|駭客組織", re.I)),
+    # PhaaS contains neither "phish" nor "as a service" spelled out; it is
+    # standard vendor-research shorthand and was matching nothing.
+    ("phishing", re.compile(r"phish|smishing|vishing|credential harvest|fake login|\bphaas\b|"
+                            r"釣魚|網路釣魚|簡訊釣魚|語音釣魚|偽造登入", re.I)),
+    ("apt", re.compile(r"\bapt(?:-?\d+)?\b|advanced persistent|nation[- ]state|state[- ]sponsored|"
+                       # "China-nexus operation", "shared TTPs" -- how threat-intel
+                       # research names a state-aligned actor without saying "APT"
+                       r"\bttps?\b|tactics,? techniques|[a-z]+-nexus\b|state[- ](linked|aligned|backed)|"
+                       r"進階持續性威脅|國家級|國家支持|駭客組織", re.I)),
     ("ddos", re.compile(r"\bddos\b|distributed denial|denial.of.service|booter|stresser|分散式阻斷服務|阻斷服務", re.I)),
     ("credential", re.compile(r"credential|password|login data|combo list|account(s)?.{0,20}(sale|sold|leak)|帳密|帳號密碼|密碼|登入資料", re.I)),
     ("access", re.compile(r"initial access|selling access|access broker|rce\b|remote code execution|intrusion|初始存取|遠端(程式碼|代碼)執行|入侵", re.I)),
-    ("crypto", re.compile(r"wallet|cryptocurrency|crypto.{0,20}(theft|stolen|heist)|drain(ed|ing)?\b|加密貨幣|虛擬貨幣|錢包", re.I)),
+    ("crypto", re.compile(r"wallet|cryptocurrency|crypto.{0,20}(theft|stolen|heist)|drain(ed|ing)?\b|"
+                          r"crypto ?(mining|jacking)|coinminer|\bxmrig\b|挖礦|"
+                          r"加密貨幣|虛擬貨幣|錢包", re.I)),
     ("incident", re.compile(r"cyber ?attack|security incident|compromis|hacked|data wiper|disrupt(ed|ion)|unauthorized access|資安事件|遭駭|未授權存取|入侵|攻擊", re.I)),
     ("supplychain", re.compile(r"supply chain|dependency confusion|malicious package|\bnpm\b|\bpypi\b|software package|供應鏈|惡意套件", re.I)),
     ("ai", re.compile(r"AI security|artificial intelligence|\bLLM\b|language model|AI model|AI agent|model.{0,20}sandbox|人工智慧|大型語言模型|語言模型", re.I)),
     ("fraud", re.compile(r"scam|carding|fraud|money mule|romance scheme|investment scheme|詐騙|洗錢|人頭帳戶|投資騙局", re.I)),
+    # Arrests, takedowns, indictments and sanctions were a category the tag set
+    # simply did not have, so Operation Endgame server seizures and the charging
+    # of a state-contracted actor both came out as "other" and scored 0.
+    ("lawenforcement", re.compile(LAW_ENFORCEMENT_SRC, re.I)),
 ]
+TAG_ORDER = [tag for tag, _ in TAG_RULES]
 
 # Security-signal scoring: 0 = no security relevance (hidden by default
 # on the site), >=3 = high-priority intel (badged and sorted first).
 SIGNAL_RULES = [
     (3, re.compile(r"\bcve-\d{4}-\d+|\biocs?\b|ransom|data (leak|breach)|victim|\.onion\b|zero.?day|\b0.?day\b|"
+                   # A named organisation's customer/user data being offered is a
+                   # breach disclosure, whether or not the word "breach" is used.
+                   # Without this, "Applicant Data on 142,653 Users Offered as a One
+                   # Time Sale" scored 0 and was hidden from the site as noise.
+                   r"\b(customer|client|user|employee|applicant|patient|student|citizen|staff|account)s?\s+"
+                   r"(data|records?|files?|tables?|accounts?|information|documents?|profiles?)\b.{0,60}"
+                   r"\b(shared|offered|advertised|sold|for sale|leaked|exposed|dumped)\b|"
+                   r"\b(shared|offered|advertised|sold|posted)\s+(for\s+)?"
+                   r"(free\b|on\s+(a\s+)?(forum|marketplace|telegram))|"
+                   # a dataset with a price on it is a sale, not a rumour
+                   r"\b(offered|advertised|sold|selling|sells|priced)\s+(for|at)\s+"
+                   r"(?:[$€£]\s?\d|\d[\d,.]*\s*(?:euros?|usd|dollars?|btc|xmr|bitcoin|eth)\b)|"
                    r"勒索|外洩|洩漏|竊取|受害者|暗網|零時差|資料庫.{0,6}(販售|出售|外流)", re.I)),
     (2, re.compile(r"exploit|malware|stealer|botnet|breach|leak(ed|s|age)?\b|dark ?web|darknet|threat actor|"
                    r"credential|infostealer|compromis|defac|drain(ed|ing)?\b|"
                    r"crypto\w*.{0,30}(theft|stolen|heist)|for sale|selling access|intrusion|data (sold|dump)|"
                    r"persistence|indicators? of compromise|actively exploited|"
                    r"funds .{0,20}stolen|may have been stolen|"
-                   r"漏洞|惡意程式|惡意軟體|駭侵|入侵|攻擊|木馬|挖礦|殭屍網路|後門|竊密", re.I)),
+                   # A named flaw class means an actual advisory rather than
+                   # commentary, so it sits above the generic "vulnerab" at 1.
+                   # The Chinese 漏洞 has always been weighted here; this is the
+                   # same specificity in English.
+                   r"(sql|command|code|template)\s+injection|cross.site (scripting|request forgery)|"
+                   r"\bxss\b|\bcsrf\b|\bssrf\b|(path|directory)\s+traversal|arbitrary (file|code|command)|"
+                   r"privilege escalation|(authentication|authorization)\s+bypass|"
+                   r"(missing|improper|insecure|broken)\s+(authentication|authorization|access control)|"
+                   r"insecure direct object reference|\bidor\b|deserialization|buffer overflow|"
+                   # crimeware sold as a service, and mining/C2 infrastructure
+                   r"\bphaas\b|\braas\b|\bmaas\b|crypto ?(mining|jacking)|coinminer|\bxmrig\b|"
+                   r"command[- ]and[- ]control|"
+                   # generic "records advertised" without a named data subject:
+                   # real, but weaker than the level-3 pattern above
+                   r"\b(data|records?|databases?|files?|tables?|profiles?)\b.{0,40}"
+                   r"\b(shared|offered|advertised|circulating)\b|"
+                   r"漏洞|惡意程式|惡意軟體|駭侵|入侵|攻擊|木馬|挖礦|殭屍網路|後門|竊密|"
+                   r"注入|跨站(腳本|指令碼|請求偽造)|任意檔案|權限提升|驗證繞過|緩衝區溢位", re.I)),
     (1, re.compile(r"vulnerab|phishing|hack(ed|er|ing)|securit|infosec|\bapt\b|threat intel|patch(es|ed)?\b|"
                    r"backdoor|\btor\b|osint|\bddos\b|c2\b|attack|breached|forum post|underground|"
-                   r"資安|修補|更新程式|釣魚|威脅|風險|通報|警訊|防護", re.I)),
+                   # Takedowns, arrests and sanctions are reporting on the threat
+                   # actor rather than the threat, and were scoring nothing.
+                   + LAW_ENFORCEMENT_SRC + r"|cybercrime|"
+                   # threat-intel shorthand that carries the whole meaning of a
+                   # vendor research headline
+                   # "missing authentication" is deliberately absent: the named
+                   # flaw classes all score 2 above, and listing one of them here
+                   # too would rank it above SQL injection for no reason.
+                   r"\bttps?\b|\bopsec\b|[a-z]+-nexus\b|information disclosure|"
+                   r"資安|修補|更新程式|釣魚|威脅|風險|通報|警訊|防護|逮捕|起訴|查扣|制裁|資訊洩漏", re.I)),
 ]
 
 # Posts that read as a victim disclosure or a data sale are the highest
@@ -207,7 +343,7 @@ def scoreable_text(text):
     return URL_RX.sub(" ", MENTION_RX.sub(" ", text or ""))
 
 
-def score_post(text):
+def score_post(text, handle=""):
     """Signal strength 0-6. Marketing prose is capped so it stays
     visible but never outranks real reporting."""
     text = scoreable_text(text)
@@ -218,7 +354,10 @@ def score_post(text):
         if not any(rx.search(text) for rx in CRITICAL_RULES) and not SIGNAL_RULES[0][1].search(text):
             return 0
         score = min(score, 2)
-    return score
+    # A leak-site tracker's rows are victim disclosures whatever words they
+    # happen to contain; the floor is applied after the marketing cap because
+    # these feeds are machine-generated and have no marketing copy to cap.
+    return max(score, SOURCE_FLOOR.get(handle, 0))
 
 
 def tier_for_score(score, critical=False):
@@ -549,9 +688,17 @@ def parse_xml(xml_bytes):
     return ET.fromstring(xml_bytes)
 
 
-def classify(text):
-    tags = [tag for tag, rx in TAG_RULES if rx.search(text)]
-    return tags or ["other"]
+def classify(text, handle=""):
+    """Topic tags for a post, never empty.
+
+    A source's implied topics are unioned in rather than used as a fallback:
+    a ransomlook row that does name a CVE should carry both. Output stays in
+    TAG_RULES order so the leading tag -- the one the site colours a card by --
+    does not depend on whether the tag came from the text or the source.
+    """
+    tags = {tag for tag, rx in TAG_RULES if rx.search(text)}
+    tags |= set(SOURCE_TOPICS.get(handle, ()))
+    return [tag for tag in TAG_ORDER if tag in tags] or ["other"]
 
 
 def iso(dt):
@@ -610,7 +757,7 @@ def fetch_via_x_api(token):
                 "text": clean_text(text),
                 "url": f"https://x.com/{handle}/status/{tweet['id']}",
                 "created_at": tweet.get("created_at", ""),
-                "tags": classify(text),
+                "tags": classify(text, handle),
                 "ingest_source": "x_api",
             })
         status[handle] = "ok"
@@ -681,7 +828,7 @@ def parse_feed(xml_bytes, handle, kind="site"):
             "text": text,
             "url": link,
             "created_at": created,
-            "tags": classify(text),
+            "tags": classify(text, handle),
             "ingest_source": kind,
         })
     return posts
@@ -851,12 +998,13 @@ def clean_and_cap(posts, now=None):
 
 
 def derive_post(post, include_countries=False):
+    handle = post.get("handle", "")
     if post.get("sample"):
-        post.setdefault("score", score_post(post.get("text", "")))
+        post.setdefault("score", score_post(post.get("text", ""), handle))
     text = post.get("text", "")
-    score = score_post(text)
+    score = score_post(text, handle)
     critical = is_critical(text)
-    post["tags"] = classify(text)
+    post["tags"] = classify(text, handle)
     post["score"] = score
     post["critical"] = critical
     post["tier"] = tier_for_score(score, critical)

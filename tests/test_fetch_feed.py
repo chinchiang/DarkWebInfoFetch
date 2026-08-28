@@ -540,6 +540,185 @@ class EvaluationPredictionTests(unittest.TestCase):
         self.assertTrue(self.evaluator.predict_now(text, "DarkWebInformer")["taiwan_alert"])
 
 
+class ClassificationCoverageTests(unittest.TestCase):
+    """Every string here is a real post text taken from data/feed.json while
+    45% of the corpus was coming out tagged "other" -- and 131 of those 195
+    posts were scoring 0, which on this site means hidden from the reader.
+    The tag metric was the visible symptom; the buried intel was the bug.
+    """
+
+    def tags(self, text, handle=""):
+        return feed.classify(text, handle)
+
+    def tier(self, text, handle=""):
+        return feed.tier_for_score(feed.score_post(text, handle),
+                                   feed.is_critical(text))
+
+    # -- structural: the source is the topic ---------------------------------
+
+    def test_the_two_leak_trackers_agree_on_the_same_victim_event(self):
+        """ransomware.live and ransomlook.io publish the same leak-site
+        postings in different words. One was 40/40 HIGH, the other 36/40
+        hidden as noise."""
+        prose = "Qilin has just published a new victim : Alter Consultores Legales"
+        terse = "Alter Consultores Legales By qilin"
+        self.assertEqual(self.tier(prose, "ransomwarelive"),
+                         self.tier(terse, "ransomlook"))
+        self.assertNotEqual(self.tier(terse, "ransomlook"), "noise")
+        for handle, text in (("ransomwarelive", prose), ("ransomlook", terse)):
+            with self.subTest(handle=handle):
+                self.assertIn("ransomware", self.tags(text, handle))
+
+    def test_source_topics_do_not_leak_to_other_handles(self):
+        """The floor and the implied topics are properties of two specific
+        machine-generated feeds, not of the words in them."""
+        terse = "Alter Consultores Legales By qilin"
+        self.assertEqual(self.tags(terse, "GossiTheDog"), ["other"])
+        self.assertEqual(feed.score_post(terse, "GossiTheDog"), 0)
+        self.assertEqual(feed.score_post(terse), 0)
+
+    def test_source_topics_are_unioned_with_what_the_text_says(self):
+        text = "Acme Corp By akira, exploiting CVE-2026-1234"
+        tags = self.tags(text, "ransomlook")
+        self.assertIn("ransomware", tags)
+        self.assertIn("vuln", tags)
+        # TAG_RULES order, so the leading tag (which colours the card) does
+        # not depend on whether a tag came from the text or the source
+        self.assertEqual(tags, [t for t in feed.TAG_ORDER if t in set(tags)])
+
+    def test_the_floor_never_lowers_a_score(self):
+        text = "Qilin published a new victim, 300 GB of customer records for sale"
+        self.assertGreaterEqual(feed.score_post(text, "ransomlook"),
+                                feed.score_post(text))
+
+    # -- vocabulary the rules simply did not have ---------------------------
+
+    def test_twcert_advisories_name_a_flaw_class_not_the_word_vulnerability(self):
+        """TWCERT/CC writes every advisory this way. None of them matched
+        `vulnerab|exploit|漏洞`, so all 20 were untagged and 14 were noise --
+        on a dashboard whose whole point is Taiwanese threat intel."""
+        for text in [
+            "綠色運算｜NUMail - OS Command Injection",
+            "鎧應科技｜CAYIN CMS-WS/CMS-SE - Missing Authentication",
+            "Hepta Platforms｜Heptabase - Stored Cross-Site Scripting",
+            "美麗島安全科技｜4MOSAn 管理中心 - Arbitrary File Read",
+            "威茗國際｜旅行社管理系統 - SQL Injection",
+            "英華達｜全家寶 Cloud - Insecure Direct Object Reference",
+            "技嘉科技｜Gigabyte Control Center - Improper Access Control",
+        ]:
+            with self.subTest(text=text):
+                self.assertIn("vuln", self.tags(text, "twcertcc"))
+                self.assertNotEqual(self.tier(text, "twcertcc"), "noise")
+
+    def test_named_flaw_classes_rank_alike(self):
+        """A missing-authentication advisory is not more urgent than a SQL
+        injection advisory; listing one class in two weight tiers made it so."""
+        scores = {c: feed.score_post(f"Vendor｜Product - {c}") for c in
+                  ("SQL Injection", "Missing Authentication", "Arbitrary File Upload",
+                   "Stored Cross-Site Scripting", "Improper Access Control")}
+        self.assertEqual(len(set(scores.values())), 1, scores)
+
+    def test_data_offered_on_a_forum_is_a_breach_not_chatter(self):
+        """DarkWebInformer's entire headline style. "Shared on a Forum" and
+        "Offered" are how a data sale is worded when nobody writes "leak"."""
+        for text in [
+            "Roomer Travel Account Data on More Than 200,000 Users Shared on a Forum",
+            "77 Diamonds Customer File Offered With Home Addresses and Appointment Budgets",
+            "MyNewTerm Applicant Data on 142,653 Users Offered as a One Time Sale",
+            "A French GDPR Compliance Provider's Client Records Shared on a Forum",
+            "Docurba User Tables Shared, Exposing French Planning Officials and Admin Flags",
+            "JCE Records on 7.1 Million Dominicans Advertised With 5.76 Million ID Photographs",
+            "Agence Vauban Client Accounts and Property Files Shared Free on a Forum",
+            "YouFid Loyalty Profiles on 1.9 Million French Customers Offered for 1,000 Euros",
+        ]:
+            with self.subTest(text=text):
+                self.assertIn("breach", self.tags(text, "DarkWebInformer"))
+                self.assertNotEqual(self.tier(text, "DarkWebInformer"), "noise")
+
+    def test_a_price_makes_it_a_market_listing(self):
+        text = "Loyalty profiles on 1.9 million customers offered for 1,000 Euros"
+        self.assertIn("market", self.tags(text))
+        self.assertNotIn("market", self.tags("Support is available for 30 days"))
+
+    def test_stole_as_well_as_stolen(self):
+        text = "TeamPCP lists Alation on their portal, saying they've stole 73gb of data."
+        self.assertIn("breach", self.tags(text, "GossiTheDog"))
+
+    def test_law_enforcement_action_is_its_own_category(self):
+        """Arrests, takedowns and sanctions were a category the tag set did
+        not have, so they came out as "other" with a score of 0."""
+        for text in [
+            "Risky Bulletin: Two TeamPCP members arrested in Australia",
+            "US charges 17 members of the Mabna Institute, an Iranian cyber contractor",
+            "New season of #OperationEndgame just dropped. 106 servers and domains taken down",
+            "Stark Industries Solutions is under financial sanctions in France and Belgium",
+        ]:
+            with self.subTest(text=text):
+                self.assertIn("lawenforcement", self.tags(text, "campuscodi"))
+                self.assertNotEqual(self.tier(text, "campuscodi"), "noise")
+
+    def test_research_shorthand_carries_the_headline(self):
+        cases = {
+            "Balonx Sistema: The Face Behind the PhaaS Affecting Mexican Banking": "phishing",
+            "XMRig Covert Ops: The Cryptomining Campaign That Abuses Trusted Access": "crypto",
+            "HOLLOWGRAPH: Turning Microsoft 365 Calendars into Covert "
+            "Command-and-Control Channels": "malware",
+            "Connecting Scattered Spider: A Cybercrime Collective Through Shared TTPs": "apt",
+            "JadeProx: Tracing a China-nexus Operation Through an OPSEC Mistake": "apt",
+            "ToxC2 Sells a Cross Platform Agent That Runs Its Command Channel Over Tox": "malware",
+        }
+        for text, tag in cases.items():
+            with self.subTest(text=text[:40]):
+                self.assertIn(tag, self.tags(text, "GroupIB_TI"))
+                self.assertNotEqual(self.tier(text, "GroupIB_TI"), "noise")
+
+    # -- the half of "other" that is supposed to stay there -----------------
+
+    def test_off_topic_chatter_stays_untagged_and_hidden(self):
+        """The point is not to drive other_tag to zero. These are real posts
+        from the same corpus, and tagging them to move a number would make
+        the metric a lie and the site worse. This test is the reason the rate
+        should be read as "about a fifth", not "still 19% broken"."""
+        for text in [
+            "kevin discovers how mastodon DMs work",
+            "It's taken me 13 years but I finally finished GTA 5. My original save from 2013",
+            "One of the first games i played on my own PC was Anno 1503. Just put on a "
+            "playlist of the ingame soundtracks on YouTube during work.",
+            "We need a mastodon bot that toots the 'we're just normal men' clip once a day",
+            "Can't wait to get my cheque from China!",
+            "The one and only time somebody asked me for a selfie",
+            "I regret to inform you Elon Musk has made a 6 minute AI video of himself",
+            "Somehow Twitter returned",
+            "My mastodon server is a UK sausage fest. We need more women and furries.",
+        ]:
+            with self.subTest(text=text[:40]):
+                self.assertEqual(self.tags(text, "GossiTheDog"), ["other"])
+                self.assertEqual(self.tier(text, "GossiTheDog"), "noise")
+
+    def test_vendor_marketing_is_still_not_intel(self):
+        for text in [
+            "One Adversary, Two Outcomes: The 0.027% Proof",
+            "8 Questions to Ask Before Choosing an Incident Response Retainer",
+            "Building Scalable Bridges Between Systems Using The Latest Release of "
+            "Our Ciaops Library",
+        ]:
+            with self.subTest(text=text[:40]):
+                self.assertEqual(self.tier(text, "GroupIB_TI"), "noise")
+
+    def test_an_outage_is_not_a_data_leak(self):
+        """The looser "<data noun> ... shared/offered" pattern must not fire
+        on ordinary prose that happens to contain both halves."""
+        text = ("Two days ago there was an outage of Alation Cloud Service "
+                "listed on their status page.")
+        self.assertNotIn("breach", self.tags(text, "GossiTheDog"))
+
+    def test_ai_video_is_not_ai_security(self):
+        self.assertNotIn("ai", self.tags("Musk made a 6 minute AI video of himself"))
+
+    def test_https_does_not_look_like_ttps(self):
+        self.assertNotIn("apt", self.tags("Some background reading: https://example.org/x"))
+
+
 class DashboardLabelTests(unittest.TestCase):
     """The fetcher decides what the dashboard has to name.
 
@@ -556,13 +735,32 @@ class DashboardLabelTests(unittest.TestCase):
     def setUpClass(cls):
         cls.js = (cls.ROOT / "assets" / "metrics.js").read_text(encoding="utf-8")
         cls.py = (cls.ROOT / "scripts" / "fetch_feed.py").read_text(encoding="utf-8")
+        cls.app = (cls.ROOT / "assets" / "app.js").read_text(encoding="utf-8")
 
     @staticmethod
     def js_object_keys(source, opener):
-        """Keys of every `opener` object literal in the file, one set each."""
+        """Keys of every `opener` object literal in the file, one set each.
+
+        Depth-aware, because TAGS maps each tag to a nested `{color, chip}`:
+        stopping at the first `}` reported the *inner* object's keys, and a
+        test asserting `"ransomware" in {"color", "chip"}` fails for reasons
+        that have nothing to do with the tag set.
+        """
         found = []
         for part in source.split(opener)[1:]:
-            found.append(set(re.findall(r"(\w+):", part.split("}", 1)[0])))
+            depth, keys, buf = 1, set(), []
+            for char in part:
+                if char == "{":
+                    depth += 1
+                elif char == "}":
+                    depth -= 1
+                    if depth == 0:
+                        break
+                if depth == 1:
+                    buf.append(char)
+            for key in re.findall(r"(\w+)\s*:", "".join(buf)):
+                keys.add(key)
+            found.append(keys)
         return found
 
     def drop_reasons(self):
@@ -591,6 +789,22 @@ class DashboardLabelTests(unittest.TestCase):
             for keys in names + flags:
                 with self.subTest(country=country):
                     self.assertIn(country, keys)
+
+    def test_every_topic_tag_is_nameable_and_filterable_on_the_site(self):
+        """A tag Python emits but app.js does not know is not a crash: the
+        filter bar iterates its own TAGS map, so the chip simply never
+        appears, and a card that carries the tag prints the raw key in the
+        "other" colour. Adding `lawenforcement` needed three edits in two
+        files, which is exactly the kind of thing that gets done twice."""
+        names = self.js_object_keys(self.app, "tagNames: {")
+        colours = self.js_object_keys(self.app, "const TAGS = {")
+        self.assertEqual(len(names), 2, "expected a zh and an en tagNames map")
+        self.assertEqual(len(colours), 1)
+        self.assertGreaterEqual(len(feed.TAG_RULES), 16, "tag set looks truncated")
+        for tag in [name for name, _ in feed.TAG_RULES] + ["other"]:
+            for keys in names + colours:
+                with self.subTest(tag=tag):
+                    self.assertIn(tag, keys)
 
     def test_the_dashboard_lists_the_countries_the_fetcher_scores(self):
         """COUNTRY_KEYS drives the rendering order, so a country present in
