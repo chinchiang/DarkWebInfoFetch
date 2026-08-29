@@ -32,6 +32,7 @@ function loadDashboard(lang) {
   });
   const metrics = fs.readFileSync(path.join(ROOT, "data/metrics.jsonl"), "utf8");
   const feed = fs.readFileSync(path.join(ROOT, "data/feed.json"), "utf8");
+  const evaluation = fs.readFileSync(path.join(ROOT, "data/evaluation-results.json"), "utf8");
 
   global.document = {
     documentElement: { dataset: {}, lang: "" },
@@ -44,7 +45,10 @@ function loadDashboard(lang) {
   global.fetch = async url => ({
     ok: true,
     text: async () => (url.includes("metrics") ? metrics : feed),
-    json: async () => (url.includes("feed.json") ? JSON.parse(feed) : {}),
+    /* The stub used to answer {} for every JSON fetch, which meant the human
+       ground-truth panel was never actually rendered by any test. */
+    json: async () => (url.includes("feed.json") ? JSON.parse(feed)
+      : url.includes("evaluation-results") ? JSON.parse(evaluation) : {}),
   });
 
   new Function(fs.readFileSync(path.join(ROOT, "assets/metrics.js"), "utf8"))();
@@ -87,8 +91,20 @@ for (const lang of ["zh", "en"]) {
   check(label("six trend series are plotted"),
     (page.html("trend-chart").match(/trend-series/g) || []).length === 6);
 
+  /* The 30-post sample reported the Taiwan alert as null for a whole month;
+     the census that fixed it lives in the corpus block, so the page has to
+     render both scopes and the rare-class row has to carry real numbers. */
+  const human = page.html("human-eval");
+  check(label("the human panel shows both the sample and the corpus"),
+    (human.match(/task-scope/g) || []).length === 2, text(human));
+  check(label("both scopes report a labelled count"),
+    (human.match(/<em>/g) || []).length === 6, text(human));
+  const corpusScope = human.split("task-scope").pop();
+  check(label("the corpus reports a Taiwan precision, not an em dash"),
+    !/P —|R —/.test(corpusScope), text(corpusScope));
+
   for (const id of ["metric-cards", "country-alerts", "dropped-list", "metric-table",
-                    "trend-legend", "country-title", "dropped-title"]) {
+                    "trend-legend", "country-title", "dropped-title", "human-eval"]) {
     const el = page.els.get(id);
     check(label(`${id} has no undefined or NaN`),
       !/undefined|NaN/.test((el?.innerHTML ?? "") + (el?.textContent ?? "")));

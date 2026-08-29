@@ -16,6 +16,7 @@ FEED_FILE = ROOT / "data" / "feed.json"
 SAMPLE_FILE = ROOT / "data" / "evaluation-sample.json"
 RESULT_FILE = ROOT / "data" / "evaluation-results.json"
 CORPUS_FILE = ROOT / "data" / "evaluation-corpus.json"
+WORKSHEET_FILE = ROOT / "data" / "labelling-worksheet.json"
 
 
 def now_iso():
@@ -34,13 +35,38 @@ def load_json(path, default=None):
 # at ~0.3% of the feed, 90% of 30-post samples contain zero positives, so
 # alert precision/recall would never be computable. Sample each decision
 # stratum instead, and record the weights so estimates stay interpretable.
+#
+# taiwan_alert is its own stratum, ahead of country_alert, because grouping the
+# two was enough to make the metric permanently null. Taiwan is 20 of the 78
+# posts carrying any country, so six draws from a shared country stratum yield
+# 1.5 Taiwan posts on average -- the 2026-08 sample drew zero and reported
+# precision/recall as null over 30 items that were all true negatives. Watched
+# countries other than the alert country cannot answer the alert question.
 STRATA = [
+    ("taiwan_alert", lambda p: "taiwan" in (p.get("countries") or [])),
     ("critical", lambda p: p.get("tier") == "critical"),
     ("country_alert", lambda p: bool(p.get("countries"))),
     ("high", lambda p: p.get("tier") == "high"),
     ("noise", lambda p: p.get("tier") == "noise"),
     ("normal", lambda p: p.get("tier") == "normal"),
 ]
+
+# Written down before any labelling, and shared by the sample and the blind
+# worksheet so the two can never state different standards. "Taiwan-related"
+# was the vague one: TeamT5 publishing research about a Russian gang is a
+# Taiwanese company in the post without being a Taiwanese victim.
+LABEL_RUBRIC = {
+    "should_show": "true if the post belongs in the analyst feed; false if it should be hidden as noise",
+    "should_pin": "true only if the post deserves CRITICAL pinning",
+    "should_taiwan_alert": (
+        "true only when a Taiwanese organisation, product or person is the "
+        "affected party or named subject of a concrete security event: a named "
+        "Taiwanese victim, a leak or sale of a Taiwanese entity's data, an "
+        "unpatched flaw in a product built by a Taiwanese vendor, or a campaign "
+        "stated to target Taiwan. false when Taiwan appears only as one country "
+        "in a list, as geopolitical background, or as the home of the *reporting* "
+        "vendor rather than the victim; false for event and marketing copy."),
+}
 
 
 def stratified_sample(posts, sample_size, rng):
@@ -83,14 +109,13 @@ def generate(period=None, force=False, sample_size=30):
         "period": period,
         "generated_at": now_iso(),
         "rules_version": feed.get("rules_version", "legacy"),
-        "sample_method": "deterministic stratified sample (critical/country_alert/high/noise/normal)",
+        # Derived from STRATA rather than written out, because the hand-written
+        # copy still listed five strata after taiwan_alert became the sixth.
+        "sample_method": "deterministic stratified sample ("
+                         + "/".join(name for name, _ in STRATA) + ")",
         "population_size": len(posts),
         "sample_size": len(selected),
-        "label_instructions": {
-            "should_show": "true if the post belongs in the analyst feed; false if it should be hidden as noise",
-            "should_pin": "true only if the post deserves CRITICAL pinning",
-            "should_taiwan_alert": "true only if this post is a real Taiwan-related threat event",
-        },
+        "label_instructions": LABEL_RUBRIC,
         "items": [],
     }
     for post in selected:
@@ -118,6 +143,105 @@ def generate(period=None, force=False, sample_size=30):
     SAMPLE_FILE.write_text(json.dumps(sample, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Generated {len(selected)}-post sample for {period}.")
     return sample
+
+
+def post_key_of(post):
+    return f"{post.get('handle', '').lower()}:{post.get('id', '')}"
+
+
+def worksheet(cover_all=False):
+    """Emit a labelling worksheet that deliberately withholds the predictions.
+
+    Whoever labels this repo's samples is, so far, also the person who wrote
+    the rules, so a worksheet showing tier/score/countries would collect
+    agreement rather than judgement. This file carries the post and nothing
+    else; apply_labels() puts the answers back where the scorer can find them.
+
+    --all covers every post instead of the sample: recall for a rare class
+    cannot be estimated from 30 posts, but the whole feed is 430, so the
+    Taiwan question can simply be counted instead.
+    """
+    feed = load_json(FEED_FILE)
+    posts = [p for p in feed.get("posts", []) if not p.get("sample")]
+    if cover_all:
+        chosen, scope = posts, "all posts in data/feed.json"
+    else:
+        wanted = {item["post_key"] for item in load_json(SAMPLE_FILE).get("items", [])}
+        chosen = [p for p in posts if post_key_of(p) in wanted]
+        scope = "the current monthly sample"
+    sheet = {
+        "schema_version": 1,
+        "generated_at": now_iso(),
+        "scope": scope,
+        "protocol": [
+            "The labeller sees handle, date and post text only.",
+            "No tier, score, country or prediction appears in this file, by design.",
+            "Leave a field null to skip that question for that post.",
+        ],
+        "label_instructions": LABEL_RUBRIC,
+        "items": [{"post_key": post_key_of(p), "handle": p.get("handle"),
+                   "created_at": p.get("created_at"), "text": p.get("text"),
+                   "url": p.get("url"),
+                   "labels": {"should_show": None, "should_pin": None,
+                              "should_taiwan_alert": None, "notes": ""}}
+                  for p in chosen],
+    }
+    WORKSHEET_FILE.write_text(json.dumps(sheet, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Wrote blind worksheet for {len(chosen)} posts ({scope}).")
+    return sheet
+
+
+def labelled_fields(labels):
+    return {f: labels[f] for f in ("should_show", "should_pin", "should_taiwan_alert")
+            if isinstance(labels.get(f), bool)}
+
+
+def apply_labels(labelled_by="unspecified"):
+    """Merge worksheet answers into the sample and the permanent corpus.
+
+    Only fields that were actually answered are copied, so a worksheet that
+    covers one question over the whole feed does not blank out the other two
+    on posts the monthly sample already had fully labelled. labelled_by and
+    labelled_via therefore describe the most recent pass over a post, not every
+    label on it.
+    """
+    sheet = load_json(WORKSHEET_FILE)
+    items = [i for i in sheet.get("items", []) if labelled_fields(i.get("labels", {}))]
+    if not items:
+        raise SystemExit("worksheet has no answered labels")
+    sample = load_json(SAMPLE_FILE)
+    by_key = {i["post_key"]: i for i in sample.get("items", [])}
+    corpus = load_json(CORPUS_FILE, {"schema_version": 1, "items": []})
+    corpus_by_key = {r["post_key"]: r for r in corpus.get("items", [])}
+    in_sample = 0
+    for item in items:
+        answers = labelled_fields(item["labels"])
+        notes = item["labels"].get("notes") or ""
+        target = by_key.get(item["post_key"])
+        if target is not None:
+            target.setdefault("human", {}).update(answers)
+            if notes:
+                target["human"]["notes"] = notes
+            in_sample += 1
+        record = corpus_by_key.setdefault(item["post_key"], {
+            "post_key": item["post_key"], "handle": item.get("handle"),
+            "text": item.get("text"), "first_seen_period": sample.get("period"),
+        })
+        record.setdefault("human", {}).update(answers)
+        if notes:
+            record["human"]["notes"] = notes
+        record["labelled_by"] = labelled_by
+        record["labelled_via"] = sheet.get("scope")
+    if sample.get("items"):
+        sample["labeled_by"] = labelled_by
+        SAMPLE_FILE.write_text(json.dumps(sample, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    corpus["items"] = sorted(corpus_by_key.values(), key=lambda r: r["post_key"])
+    corpus["updated_at"] = now_iso()
+    corpus["size"] = len(corpus["items"])
+    CORPUS_FILE.write_text(json.dumps(corpus, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Applied {len(items)} labelled posts ({in_sample} of them in the sample); "
+          f"corpus is now {corpus['size']}.")
+    return corpus
 
 
 def task_metrics(items, human_field, prediction_field):
@@ -158,7 +282,12 @@ def merge_corpus(sample):
             "post_key": item["post_key"], "handle": item.get("handle"),
             "text": item.get("text"), "first_seen_period": sample.get("period"),
         })
-        record["human"] = human
+        # Merged field by field, not assigned: a census worksheet can answer one
+        # question over the whole feed while the monthly sample answers three on
+        # 30 posts, and assigning the sample's dict here would blank the census
+        # answer on exactly those 30.
+        record.setdefault("human", {}).update(
+            {f: v for f, v in human.items() if v is not None and v != ""})
         record["stratum"] = item.get("stratum")
         record["labelled_period"] = sample.get("period")
     corpus["items"] = sorted(by_key.values(), key=lambda r: r["post_key"])
@@ -241,13 +370,24 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--generate", action="store_true")
     parser.add_argument("--score", action="store_true")
+    parser.add_argument("--worksheet", action="store_true",
+                        help="write a blind labelling worksheet (no predictions)")
+    parser.add_argument("--all", action="store_true",
+                        help="with --worksheet: cover every post, not just the sample")
+    parser.add_argument("--apply-labels", action="store_true",
+                        help="merge worksheet answers into the sample and corpus")
+    parser.add_argument("--labelled-by", default="unspecified")
     parser.add_argument("--period")
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args()
-    if not args.generate and not args.score:
-        parser.error("select --generate and/or --score")
+    if not (args.generate or args.score or args.worksheet or args.apply_labels):
+        parser.error("select --generate, --worksheet, --apply-labels and/or --score")
     if args.generate:
         generate(args.period, args.force)
+    if args.worksheet:
+        worksheet(cover_all=args.all)
+    if args.apply_labels:
+        apply_labels(args.labelled_by)
     if args.score:
         score()
 

@@ -1,8 +1,11 @@
+import json
 import pathlib
+import random
 import re
 import sys
 import tempfile
 import unittest
+import unittest.mock
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
@@ -639,6 +642,132 @@ class EvaluationPredictionTests(unittest.TestCase):
         self.assertEqual(results["sampled_under_rules_version"], "1999-01-01.1")
 
 
+class LabellingLoopTests(unittest.TestCase):
+    """The human loop is only worth running if it can measure the rare class.
+
+    Regression: the 2026-08 sample drew 30 posts and every one of them was a
+    true negative for the Taiwan alert, so precision and recall were reported
+    as null -- the one metric the roster change existed to move was the one
+    metric the loop had never once produced a number for.
+    """
+
+    def setUp(self):
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "scripts"))
+        import evaluate_sample
+        self.evaluator = evaluate_sample
+
+    @staticmethod
+    def _post(n, **kw):
+        post = {"id": str(n), "handle": "DarkWebInformer", "text": f"post {n}",
+                "created_at": "2026-08-01T00:00:00Z", "url": "https://example.com/",
+                "tier": "normal", "score": 1, "countries": []}
+        post.update(kw)
+        return post
+
+    def test_taiwan_alert_is_sampled_separately_from_the_other_countries(self):
+        """Taiwan is 20 of the 78 country-carrying posts, so six draws from a
+        shared country stratum average 1.5 Taiwan posts and routinely draw
+        none. A stratum the metric depends on cannot be left to chance."""
+        posts = [self._post(n, countries=["usa"], tier="high") for n in range(60)]
+        posts += [self._post(900 + n, countries=["taiwan"], tier="normal") for n in range(3)]
+        picked = self.evaluator.stratified_sample(posts, 30, random.Random(0))
+        taiwan = [p for p in picked if "taiwan" in p["countries"]]
+        self.assertTrue(taiwan, "stratified sample drew no Taiwan post")
+        self.assertEqual(self.evaluator.stratum_of(taiwan[0]), "taiwan_alert")
+
+    def test_a_critical_taiwan_post_is_counted_as_taiwan_first(self):
+        """Order matters: put critical first and every Taiwan alert that also
+        happens to be critical leaves the Taiwan stratum empty again."""
+        self.assertEqual(
+            self.evaluator.stratum_of(self._post(1, tier="critical", countries=["taiwan"])),
+            "taiwan_alert")
+
+    def test_the_worksheet_withholds_every_prediction(self):
+        """The labeller is currently also the person who wrote the rules, so a
+        worksheet showing tier/score/countries collects agreement, not
+        judgement."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = pathlib.Path(tmp)
+            (tmp / "feed.json").write_text(json.dumps({"posts": [
+                self._post(1, tier="critical", score=9, countries=["taiwan"])]}), encoding="utf-8")
+            with unittest.mock.patch.object(self.evaluator, "FEED_FILE", tmp / "feed.json"), \
+                 unittest.mock.patch.object(self.evaluator, "WORKSHEET_FILE", tmp / "ws.json"):
+                sheet = self.evaluator.worksheet(cover_all=True)
+        item = sheet["items"][0]
+        for leak in ("tier", "score", "countries", "prediction", "stratum"):
+            self.assertNotIn(leak, item)
+        self.assertEqual(item["text"], "post 1")
+        self.assertEqual(sheet["label_instructions"], self.evaluator.LABEL_RUBRIC)
+
+    def test_the_sample_and_the_worksheet_state_the_same_rubric(self):
+        """Two copies of the standard is two standards; the sample's labels and
+        the census labels are pooled into one corpus metric."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = pathlib.Path(tmp)
+            (tmp / "feed.json").write_text(json.dumps({"posts": [self._post(1)]}), encoding="utf-8")
+            with unittest.mock.patch.object(self.evaluator, "FEED_FILE", tmp / "feed.json"), \
+                 unittest.mock.patch.object(self.evaluator, "SAMPLE_FILE", tmp / "sample.json"):
+                sample = self.evaluator.generate(period="2026-08", force=True)
+        self.assertEqual(sample["label_instructions"], self.evaluator.LABEL_RUBRIC)
+
+    def test_applying_labels_does_not_blank_the_unanswered_questions(self):
+        """The census answers one question over 430 posts. Copying its nulls
+        over the sample would destroy show/pin labels that cost real effort."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = pathlib.Path(tmp)
+            (tmp / "ws.json").write_text(json.dumps({"scope": "all posts", "items": [
+                {"post_key": "darkwebinformer:1", "handle": "DarkWebInformer", "text": "post 1",
+                 "labels": {"should_show": None, "should_pin": None,
+                            "should_taiwan_alert": True, "notes": ""}}]}), encoding="utf-8")
+            (tmp / "sample.json").write_text(json.dumps({"period": "2026-08", "items": [
+                {"post_key": "darkwebinformer:1", "handle": "DarkWebInformer", "text": "post 1",
+                 "human": {"should_show": True, "should_pin": False,
+                           "should_taiwan_alert": None}}]}), encoding="utf-8")
+            with unittest.mock.patch.object(self.evaluator, "WORKSHEET_FILE", tmp / "ws.json"), \
+                 unittest.mock.patch.object(self.evaluator, "SAMPLE_FILE", tmp / "sample.json"), \
+                 unittest.mock.patch.object(self.evaluator, "CORPUS_FILE", tmp / "corpus.json"):
+                self.evaluator.apply_labels("test")
+                sample = json.loads((tmp / "sample.json").read_text(encoding="utf-8"))
+                corpus = json.loads((tmp / "corpus.json").read_text(encoding="utf-8"))
+        human = sample["items"][0]["human"]
+        self.assertEqual((human["should_show"], human["should_pin"]), (True, False))
+        self.assertTrue(human["should_taiwan_alert"])
+        # apply_labels copies what the worksheet answered and nothing else; the
+        # sample's own show/pin reach the corpus through merge_corpus at --score.
+        self.assertTrue(corpus["items"][0]["human"]["should_taiwan_alert"])
+        self.assertNotIn("should_show", corpus["items"][0]["human"])
+
+    def test_merging_the_sample_does_not_blank_the_census_answer(self):
+        """merge_corpus assigned the sample's human dict wholesale, so scoring
+        right after a census wiped should_taiwan_alert off exactly the 30 posts
+        the sample also covered -- the metric erasing itself on write."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = pathlib.Path(tmp)
+            (tmp / "corpus.json").write_text(json.dumps({"schema_version": 1, "items": [
+                {"post_key": "darkwebinformer:1", "handle": "DarkWebInformer", "text": "post 1",
+                 "human": {"should_taiwan_alert": True}}]}), encoding="utf-8")
+            with unittest.mock.patch.object(self.evaluator, "CORPUS_FILE", tmp / "corpus.json"):
+                corpus = self.evaluator.merge_corpus({"period": "2026-08", "items": [
+                    {"post_key": "darkwebinformer:1", "handle": "DarkWebInformer",
+                     "text": "post 1", "human": {"should_show": True, "should_pin": False,
+                                                 "should_taiwan_alert": None}}]})
+        self.assertTrue(corpus["items"][0]["human"]["should_taiwan_alert"])
+        self.assertTrue(corpus["items"][0]["human"]["should_show"])
+
+    def test_the_taiwan_alert_metric_is_no_longer_null(self):
+        """A guard on the shipped ground truth: the census is what turns recall
+        for a rare class from an estimate into a count, and a redraw that
+        silently loses it would put the metric back to null without failing
+        anything else."""
+        corpus = json.loads((pathlib.Path(__file__).resolve().parent.parent
+                             / "data" / "evaluation-corpus.json").read_text(encoding="utf-8"))
+        answered = [r for r in corpus["items"]
+                    if isinstance(r.get("human", {}).get("should_taiwan_alert"), bool)]
+        positives = [r for r in answered if r["human"]["should_taiwan_alert"]]
+        self.assertGreater(len(answered), 400, "the Taiwan question is no longer a census")
+        self.assertTrue(positives, "no labelled Taiwan alert left; precision/recall go null")
+
+
 class ClassificationCoverageTests(unittest.TestCase):
     """Every string here is a real post text taken from data/feed.json while
     45% of the corpus was coming out tagged "other" -- and 131 of those 195
@@ -835,6 +964,7 @@ class DashboardLabelTests(unittest.TestCase):
         cls.js = (cls.ROOT / "assets" / "metrics.js").read_text(encoding="utf-8")
         cls.py = (cls.ROOT / "scripts" / "fetch_feed.py").read_text(encoding="utf-8")
         cls.app = (cls.ROOT / "assets" / "app.js").read_text(encoding="utf-8")
+        cls.label = (cls.ROOT / "assets" / "label.js").read_text(encoding="utf-8")
 
     @staticmethod
     def js_object_keys(source, opener):
@@ -878,6 +1008,31 @@ class DashboardLabelTests(unittest.TestCase):
             for index, keys in enumerate(maps):
                 with self.subTest(reason=reason, map=index):
                     self.assertIn(reason, keys)
+
+    def test_every_sampling_stratum_has_a_label_in_the_workbench(self):
+        """Adding taiwan_alert to STRATA silently made label.html print the raw
+        key as the stratum of every Taiwan post -- the same quiet drift as a
+        drop reason, on the page whose whole job is human labelling."""
+        sys.path.insert(0, str(self.ROOT / "scripts"))
+        import evaluate_sample
+        maps = self.js_object_keys(self.label, "strata: {")
+        self.assertEqual(len(maps), 2, "expected a zh and an en strata map")
+        for name, _predicate in evaluate_sample.STRATA:
+            for index, keys in enumerate(maps):
+                with self.subTest(stratum=name, map=index):
+                    self.assertIn(name, keys)
+
+    def test_the_workbench_does_not_prime_the_labeller(self):
+        """The prediction and the tier used to sit beside the buttons before the
+        question was answered, so the workbench collected agreement. The blind
+        CLI worksheet exists for the same reason; both paths must agree."""
+        meta = self.label.split("const meta =")[1].split(";")[0]
+        self.assertIn("answered(item.post_key)", meta,
+                      "the card header no longer gates the tier on being answered")
+        self.assertIn("created_at", meta, "the unanswered header should show the date")
+        pred = self.label.split('class="label-pred"')[1].split("</span>")[0]
+        self.assertIn('typeof value === "boolean"', pred,
+                      "the prediction is rendered before the question is answered")
 
     def test_every_watched_country_has_a_name_and_a_flag(self):
         names = self.js_object_keys(self.js, "countryNames: {")

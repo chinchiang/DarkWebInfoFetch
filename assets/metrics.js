@@ -50,6 +50,9 @@ const TEXT = {
       thread_cap: "超出自家討論串 8 則上限", total_cap: "超出總量上限",
     },
     ok: "正常", fail: "失敗", consecutive: "連續失敗", labeled: "已標註", coverage: "覆蓋率", pending: "待人工標註",
+    sampleScope: "本月樣本", corpusScope: "累積語料庫",
+    corpusNote: n => `${n} 則已標註貼文;台灣警示為全站普查而非抽樣估計`,
+    labeledCount: n => `${n} 則已標註`,
     tasks: { visibility: "顯示/隱藏", priority: "CRITICAL 置頂", taiwan_alert: "台灣警示" },
     cols: ["時間", "類型", "版本", "成功", "抓取", "新增", "總量", "CRITICAL", "HIGH", "噪音", "觀測值", "翻譯", "串內回覆", "台灣警示"],
   },
@@ -78,6 +81,9 @@ const TEXT = {
       thread_cap: "Over the 8-per-thread cap", total_cap: "Over the corpus cap",
     },
     ok: "Healthy", fail: "Failed", consecutive: "consecutive failures", labeled: "Labeled", coverage: "Coverage", pending: "Awaiting human labels",
+    sampleScope: "This month's sample", corpusScope: "Cumulative corpus",
+    corpusNote: n => `${n} labelled posts; the Taiwan alert is a census of the feed, not an estimate`,
+    labeledCount: n => `${n} labelled`,
     tasks: { visibility: "Show/hide", priority: "CRITICAL pinning", taiwan_alert: "Taiwan alert" },
     cols: ["Time", "Kind", "Rules", "Success", "Fetched", "New", "Total", "CRITICAL", "HIGH", "Noise", "Observables", "Translated", "Thread replies", "Taiwan"],
   },
@@ -166,12 +172,25 @@ function renderHuman() {
   let html = `<div class="human-summary"><strong>${esc(result.period || "—")}</strong>` +
     `<span>${esc(t().labeled)} ${labeled}/${size}</span><span>${esc(t().coverage)} ${pct(size ? labeled / size : 0)}</span></div>`;
   if (!labeled) html += `<p class="pending-note">${esc(t().pending)}</p>`;
-  html += `<div class="task-grid">${Object.entries(t().tasks).map(([key, label]) => {
-    const task = (result.tasks || {})[key] || {};
-    return `<div><span>${esc(label)}</span><b>P ${task.precision == null ? "—" : pct(task.precision)}</b>` +
-      `<b>R ${task.recall == null ? "—" : pct(task.recall)}</b></div>`;
-  }).join("")}</div>`;
+  html += taskGrid(result.tasks, t().sampleScope);
+  /* The 30-post sample cannot measure a rare class: a whole month of labels
+     reported the Taiwan alert as null. The corpus block is where the census
+     lives, and it was being written to disk and shown to nobody. */
+  if (result.corpus) {
+    html += taskGrid(result.corpus, t().corpusScope);
+    html += `<p class="pending-note">${esc(t().corpusNote(result.corpus.corpus_size || 0))}</p>`;
+  }
   $("human-eval").innerHTML = html;
+}
+
+function taskGrid(tasks, scope) {
+  return `<h3 class="task-scope">${esc(scope)}</h3><div class="task-grid">` +
+    Object.entries(t().tasks).map(([key, label]) => {
+      const task = (tasks || {})[key] || {};
+      return `<div><span>${esc(label)}</span><b>P ${task.precision == null ? "—" : pct(task.precision)}</b>` +
+        `<b>R ${task.recall == null ? "—" : pct(task.recall)}</b>` +
+        `<em>${esc(t().labeledCount(task.labeled || 0))}</em></div>`;
+    }).join("") + `</div>`;
 }
 
 /* The feed's alert bar shows one country at a time, so nine of the ten counts

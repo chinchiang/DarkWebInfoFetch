@@ -49,6 +49,8 @@ scripts/fetch_feed.py         抓取貼文 → data/feed.json(X API v2 或來源
 data/feed.json                情資資料(自動 commit 更新)
 data/metrics.jsonl            每次執行的成功率/分級/噪音/警示/覆蓋率趨勢
 data/evaluation-sample.json   每月 30 則人工 ground-truth 樣本
+data/labelling-worksheet.json 盲標工作表(只有貼文,不含任何預測)
+data/evaluation-corpus.json   累積語料庫:歷次標註合併後的永久 ground truth
 feed.xml                      CRITICAL/HIGH RSS 2.0 輸出
 index.html                    主頁:最近 7 天的新貼文 + 國別警示列
 archive.html                  歷史頁:7 天以前的貼文
@@ -193,7 +195,7 @@ assets/style.css, app.js      兩頁共用的樣式與程式
    分類規則本身由 `ClassificationCoverageTests` 涵蓋:每一條斷言用的都是
    `data/feed.json` 裡的真實貼文,兩個方向都測 —— 該分類的必須分類、
    該留在「其他」的必須留下。
-2. **人工 ground truth**:每月 1 日 workflow 以固定 seed 隨機抽 30 則到
+2. **人工 ground truth**:每月 1 日 workflow 以固定 seed 分層抽 30 則到
    `data/evaluation-sample.json`。人工填入 `should_show`、`should_pin`、
    `should_taiwan_alert` 後執行:
 
@@ -202,6 +204,58 @@ assets/style.css, app.js      兩頁共用的樣式與程式
    ```
 
    系統會將三項 precision/recall 寫到 `data/evaluation-results.json` 並顯示於趨勢頁。
+   **稀有類別抽不到就等於沒量**:台灣警示這一項,`precision`/`recall` 整整一個月
+   都是 `null` —— 30 則樣本全部是真陰性。原因是抽樣而不是規則:台灣只佔 78 則
+   帶國別貼文裡的 20 則,六個名額從共用的 `country_alert` 分層抽,期望值是 1.5 則,
+   抽到 0 則是常態。因此 `taiwan_alert` 獨立成一個分層,而且排在 `critical` 前面
+   (排後面的話,同時是 CRITICAL 的台灣警示會被歸走,分層又空了)。
+   `precision` 修好了,`recall` 沒有 —— 30 則樣本估不出稀有類別的召回率。
+   但整個 feed 只有 430 則、共 176k 字元,所以台灣這一題**直接普查**,不估計:
+
+   ```bash
+   python scripts/evaluate_sample.py --worksheet --all       # 產生盲標工作表
+   python scripts/evaluate_sample.py --apply-labels --labelled-by "..." --score
+   ```
+
+   **標註要盲**,因為到目前為止標註的人就是寫規則的人 —— 工作表刻意只放
+   handle、日期與貼文原文,`tier`/`score`/`countries`/`prediction` 一個都不給
+   (`tests/…LabellingLoopTests` 明確斷言這些欄位不存在),判準
+   (`LABEL_RUBRIC`)在動手之前先寫死,而且樣本與工作表共用同一份 ——
+   兩份判準就是兩套標準。`--apply-labels` 只搬「真的答了」的欄位,所以普查
+   一題不會抹掉樣本三題的既有標註;`merge_corpus()` 同樣改成逐欄合併,
+   它原本是整份指派,會在普查後緊接著評分時把那 30 則的普查答案清成 `null`。
+   `label.html` 標註工作台原本把 `tier`、`score`、抽樣層與「系統判定:是」直接
+   印在作答按鈕旁邊 —— 這是每月排程的提醒信實際指過去的那個工具,也就是說
+   整套流程最容易被定錨的地方就在這裡。現在這些欄位一律等該題作答後才揭露
+   (未作答時標頭只顯示日期,與 CLI 工作表一致),答完再看仍然有用:
+   一致/不一致的回饋不可能再改變已經記下的答案。
+
+   結果(452 則語料庫,其中台灣一題為 430 則全站普查):
+
+   | 任務 | labeled | precision | recall |
+   |---|---|---|---|
+   | 台灣警示 | **452** | **100%**(tp 20 / fp 0) | **100%**(fn 0) |
+   | 顯示/隱藏 | 60 | 91.7% | 95.7% |
+   | CRITICAL 置頂 | 60 | 69.2% | 81.8% |
+
+   台灣那 20 則真警示全部來自 TWCERT/CC 的弱點公告,而 430 則裡沒有任何一則
+   非 twcertcc 貼文是真的台灣事件 —— 所以這個 100% 主要驗到的是**來源即國別**
+   那個 roster 判斷是對的,文字規則在這份語料上一則都沒貢獻,也一則都沒誤判
+   (`平台中` 那個修正守住了)。TeamT5 的 TAS/SEMICON/InfoSec Taiwan 文案是
+   刻意判成 FALSE 的那一類:台灣公司是**報導方**,不是受害者。
+   代價要講清楚:標註者與規則作者是同一人,盲標與事先寫死判準只降低這個偏差,
+   不能消除它。
+   同一次評分立刻抓到 CRITICAL 規則兩個缺陷(**尚未修正**):
+   `MyNewTerm Applicant Data on 142,653 Users Offered as a One Time Sale`
+   這種 DarkWebInformer 的簡短標題只判到 HIGH,而 DailyDarkWeb 的
+   `🚨 ZSTORE: … 2,589 Records Leaked`、`美國懸賞伊朗駭客` 與 campuscodi 的
+   每日彙整標題卻被置頂 —— 置頂規則是照散文式寫法調的,對標題式來源失效,
+   而且不看規模。這與 `ransomlook`／`twcertcc` 完全同一類問題。
+   趨勢頁原本只畫 30 則樣本那一組數字,`corpus` 區塊寫進檔案卻沒有任何地方顯示 ——
+   也就是普查唯一有意義的那組數字讀不到。現在兩組並列(各自標明 labeled 筆數),
+   `tests/test_metrics_dashboard.mjs` 的 DOM stub 也改成真的載入
+   `data/evaluation-results.json`(它原本對每個 JSON 請求都回 `{}`,所以人工
+   評鑑面板從來沒有被任何測試渲染過)。
    `predict_now()` 每次都用「現在的規則」重算,所以規則一改就立刻被評分,不必
    等下個月的抽樣。它必須把 `handle` 傳進**每一個**規則函式,而這裡已經錯過兩次
    (先是 `classify_countries`,後是 `score_post`)—— 少傳一次的後果是評鑑器

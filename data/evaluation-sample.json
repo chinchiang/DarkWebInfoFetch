@@ -1,23 +1,24 @@
 {
   "schema_version": 1,
   "period": "2026-08",
-  "generated_at": "2026-08-10T08:34:40Z",
-  "rules_version": "2026-08-10.5",
-  "sample_method": "deterministic simple random sample",
-  "population_size": 288,
+  "generated_at": "2026-08-28T23:59:22Z",
+  "rules_version": "2026-08-29.2",
+  "sample_method": "deterministic stratified sample (taiwan_alert/critical/country_alert/high/noise/normal)",
+  "population_size": 430,
   "sample_size": 30,
   "label_instructions": {
     "should_show": "true if the post belongs in the analyst feed; false if it should be hidden as noise",
     "should_pin": "true only if the post deserves CRITICAL pinning",
-    "should_taiwan_alert": "true only if this post is a real Taiwan-related threat event"
+    "should_taiwan_alert": "true only when a Taiwanese organisation, product or person is the affected party or named subject of a concrete security event: a named Taiwanese victim, a leak or sale of a Taiwanese entity's data, an unpatched flaw in a product built by a Taiwanese vendor, or a campaign stated to target Taiwan. false when Taiwan appears only as one country in a list, as geopolitical background, or as the home of the *reporting* vendor rather than the victim; false for event and marketing copy."
   },
   "items": [
     {
-      "post_key": "darkwebinformer:2085835485419585963",
-      "handle": "DarkWebInformer",
-      "created_at": "2026-08-07T21:08:27Z",
-      "text": "🚨‼️🚨 URGENT 🚨‼️🚨 BTCPay Server disclosed Friday that a critical vulnerability is being actively exploited and urged users to update their servers to version 2.4.2 immediately, according to the project’s official X account. The team warned that user funds could be at risk, although it remains unclear how many servers have been compromised or whether any funds have been stolen. Users who cannot update immediately were advised to shut down their BTCPay Server instances to prevent potential unauthorized access until the patch can be applied. Details about the vulnerability and the ongoing exploitation remain limited. The Block said it contacted BTCPay Server for additional information.",
-      "url": "https://x.com/DarkWebInformer/status/2085835485419585963",
+      "post_key": "campuscodi:md-117133428978907757",
+      "stratum": "country_alert",
+      "handle": "campuscodi",
+      "created_at": "2026-08-21T12:11:24Z",
+      "text": "-Academics find source code overlaps between Geedge and China's Great Firewall -Hackers breach Latvia's road traffic agency -US warns of AI attacks on Siemens PLCs -Hacking tool enrolls an attacker's passkey to your account -Applebee's leak -Sakura Internet discloses breach -T-Mobile cut cables to prevent hacks -Alation reports breach -Court delays Google-Spirit data acquisition -Calls to designate AI as critical infrastructure N: https:// news.risky.biz/risky-bulletin- academics-find-source-code-overlaps-between-geedge-and-chinas-great-firewall/ P: https:// risky.biz/RBNEWS603/",
+      "url": "https://mastodon.social/@campuscodi/117133428978907757",
       "prediction": {
         "show": true,
         "pin": false,
@@ -27,17 +28,144 @@
       },
       "human": {
         "should_show": true,
-        "should_pin": true,
+        "should_pin": false,
         "should_taiwan_alert": false,
-        "notes": "主動遭利用的重大漏洞且資金有風險,屬今日必須處理等級"
+        "notes": ""
       }
     },
     {
-      "post_key": "monthreat:2082469018988884141",
-      "handle": "MonThreat",
-      "created_at": "2026-07-29T14:11:19Z",
-      "text": "🚨 Obsidian Claims 1.5M User Records Leaked on Darkweb Forum A darkweb forum post alleges that the Obsidian note-taking application has suffered a significant data breach, exposing the personal and account information of more than 1.5 million users. The listing, published recently, includes a sample CSV file containing hashed passwords, email addresses, usernames, and financial details related to subscription plans. According to the post, the leaked dataset contains the following fields: * user_id * email * password_hash (bcrypt format) * username * country_code and country * email_verified status * account_created date * catalyst_license and purchase dates * sync_plan, billing_cycle, and expiration dates * publish_sites and associated billing details * commercial_seats and expiration * obsidian_credit and lifetime_spend_usd * newsletter_opt_in preference * account_status * last_login_at timestamp * registration_ip address The sample data provided in the thread shows users from various countries, including the United States, China, Germany, Canada, and Turkey. The records include both free users and those with paid \"plus\" or \"standard\" subscriptions, revealing their total lifetime spending in US dollars. The password hashes appear to be in bcrypt format ($2y$), which is generally considered secure against rapid cracking but still poses a risk if users have reused passwords across other services. Obsidian is a popular local-first markdown note-taking app known for its privacy-focused approach, as user data is typically stored locally on devices rather than in the cloud. However, this alleged breach targets the central authentication and billing database used for Obsidian Sync and Publish services. If authentic, the exposure of email addresses and IP addresses could facilitate targeted phishing campaigns against the user base. At the time of reporting, the alleged breach has not been independently verified by Obsidian or third-party security researchers.",
-      "url": "https://x.com/MonThreat/status/2082469018988884141",
+      "post_key": "groupib_ti:2080210988867989821",
+      "stratum": "country_alert",
+      "handle": "GroupIB_TI",
+      "created_at": "2026-07-23T08:38:42Z",
+      "text": "R to @GroupIB_TI: Our investigation uncovered a complete offensive ecosystem spanning TriBack Loader, AdaptixC2, Beagle backdoor deployments, tunneling tools, and phishing infrastructure all tied together through NameSilo-registered domains. Operational overlaps with multiple PRC-linked threat actor ecosystems provide a rare view into how modern China-nexus operators blend intrusion, phishing, and stealthy malware delivery at scale. Read the full technical analysis: https://link.group-ib.com/44Oh1Ee",
+      "url": "https://x.com/GroupIB_TI/status/2080210988867989821",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": false,
+        "tier": "high",
+        "score": 3
+      },
+      "human": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11048-c8ce2-1.html",
+      "stratum": "taiwan_alert",
+      "handle": "twcertcc",
+      "created_at": "2026-07-29T03:12:00Z",
+      "text": "馥鴻科技｜IP攝影機 - 存在2個漏洞",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11048-c8ce2-1.html",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": true,
+        "tier": "normal",
+        "score": 2
+      },
+      "human": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11129-4a040-1.html",
+      "stratum": "taiwan_alert",
+      "handle": "twcertcc",
+      "created_at": "2026-08-26T07:09:00Z",
+      "text": "鎧應科技｜CMS-WS/CMS-SE/SMP - Arbitrary File Upload",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11129-4a040-1.html",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": true,
+        "tier": "normal",
+        "score": 2
+      },
+      "human": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "gossithedog:md-117134921152803148",
+      "stratum": "high",
+      "handle": "GossiTheDog",
+      "created_at": "2026-08-21T18:30:53Z",
+      "text": "Cyber insurers Resilience, At-Bay, Cowbell Cyber and Root Evidence are all saying now they've had zero pay outs for Generative AI cyber incidents. All are saying payouts have been from incidents caused by foundational issues. Verizons DBIR and their follow-up insurance report, the Breach Impact Study, also say the same. It's also the same if you look at good DFIR vendors yearly reports. Are you doing cybersecurity, or are you chasing budget by crying wolf?",
+      "url": "https://cyberplace.social/@GossiTheDog/117134921152803148",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": false,
+        "tier": "high",
+        "score": 3
+      },
+      "human": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "gossithedog:md-117095861534605389",
+      "stratum": "noise",
+      "handle": "GossiTheDog",
+      "created_at": "2026-08-14T20:57:31Z",
+      "text": "This is only the third UK nationwide alert (prior two were tests). And.. each time it has crashed my dog’s Vodafone IoT tracking collar 🤣 still not working hours later.",
+      "url": "https://cyberplace.social/@GossiTheDog/117095861534605389",
+      "prediction": {
+        "show": false,
+        "pin": false,
+        "taiwan_alert": false,
+        "tier": "noise",
+        "score": 0
+      },
+      "human": {
+        "should_show": false,
+        "should_pin": false,
+        "should_taiwan_alert": false,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "teamt5_official:2064168936451752436",
+      "stratum": "noise",
+      "handle": "TeamT5_Official",
+      "created_at": "2026-06-09T02:13:19Z",
+      "text": "TeamT5 will be exhibiting at Cyber Defense Symposium Atami 2026, a premier event focused on defense and national security. As Japan continues to advance its Active Cyber Defense initiatives, proactive cybersecurity capabilities have become more critical than ever. At our booth, we will showcase our APAC-focused #ThreatIntelligence and #ThreatHunting solutions, designed to help organizations identify, understand, and respond to emerging cyber threats with greater speed and precision. 📅 June 20 (Sat.) ~ June 21 (Sun.) 📍 Atami Korakuen Hotel (Atami City, Shizuoka, Japan) 👉More details: https://www.5th-battlefield.com/ #5thbf @Battlefield5th",
+      "url": "https://x.com/TeamT5_Official/status/2064168936451752436",
+      "prediction": {
+        "show": false,
+        "pin": false,
+        "taiwan_alert": false,
+        "tier": "noise",
+        "score": 0
+      },
+      "human": {
+        "should_show": false,
+        "should_pin": false,
+        "should_taiwan_alert": false,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "campuscodi:md-117173017501839920",
+      "stratum": "critical",
+      "handle": "campuscodi",
+      "created_at": "2026-08-28T11:59:17Z",
+      "text": "-Meta takes down accounts linked to surveillance vendors -Most investigations require cross-border data requests -New malicious Chrome and Edge extensions -New ToxNetV2 botnet, Aurora ransomware, Miraak framework, PackClient RAT -Russian disinfo op poses as a fake Israeli think tank -New Dark Caracal, TortoiseShell, and BlueDelta ops -DPRK remote workers expand beyond IT jobs -New ZBT router backdoors -PaperCut zero-day -GPUThor Rowhammer attack -Gitea bug exploited in the wild",
+      "url": "https://mastodon.social/@campuscodi/117173017501839920",
       "prediction": {
         "show": true,
         "pin": true,
@@ -47,237 +175,18 @@
       },
       "human": {
         "should_show": true,
-        "should_pin": true,
-        "should_taiwan_alert": false,
-        "notes": "150 萬筆使用者資料外洩並附樣本,典型極重要"
-      }
-    },
-    {
-      "post_key": "campuscodi:md-117067072432298126",
-      "handle": "campuscodi",
-      "created_at": "2026-08-09T18:56:04Z",
-      "text": "A new attack can poison NAT tables and hijack or crash connections https:// natjack.io/",
-      "url": "https://mastodon.social/@campuscodi/117067072432298126",
-      "prediction": {
-        "show": true,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "normal",
-        "score": 1
-      },
-      "human": {
-        "should_show": true,
         "should_pin": false,
         "should_taiwan_alert": false,
-        "notes": "新攻擊手法研究,值得看但非事件"
+        "notes": ""
       }
     },
     {
-      "post_key": "groupib_ti:2064614121539289411",
-      "handle": "GroupIB_TI",
-      "created_at": "2026-06-10T07:42:19Z",
-      "text": "#SilabRAT is a newly emerging Malware-as-a-Service (#MaaS) platform developed by the threat actor \"o1oo1\" and advertised on underground forums since late 2025. Sold for $5,000 per month, the Remote Access Trojan (#RAT) combines credential theft, session hijacking, HVNC access, Chrome App-Bound Encryption bypasses using COM elevation, and cryptocurrency-focused tooling into a single platform built for financially motivated cybercrime.",
-      "url": "https://x.com/GroupIB_TI/status/2064614121539289411",
-      "prediction": {
-        "show": true,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "high",
-        "score": 3
-      },
-      "human": {
-        "should_show": true,
-        "should_pin": false,
-        "should_taiwan_alert": false,
-        "notes": "地下論壇兜售的 MaaS 平台,重要情資但非受害者揭露"
-      }
-    },
-    {
-      "post_key": "monthreat:2082470628167123044",
-      "handle": "MonThreat",
-      "created_at": "2026-07-29T14:17:42Z",
-      "text": "🚨 Alleged Paris City Database Leak Exposes 320K Resident Records A darkweb forum post claims that a database containing personal information for over 320,000 residents of Paris has been compromised and is being offered for sale. The listing, titled \"[FR] Paris DB Leak 320K,\" alleges that the breach occurred on July 27, 2026, affecting the official website of the City of Paris, http://www.paris.fr. According to the post, the leaked dataset includes sensitive personally identifiable information (PII) for each record. The compromised data fields are listed as: * Last Name * First Name * Date of Birth * Full Address * Area Code * City * Phone Number * Email Address The seller lists the price for the full database at $150. Samples provided in the thread show records from various arrondissements in Paris and surrounding suburbs such as Drancy, Yerres, and Boulogne-Billancourt, with email addresses hosted on major providers like iCloud, Gmail, Yahoo, and Outlook. The City of Paris is a major municipal government entity responsible for administering one of the world's most populous cities. A breach of this scale could facilitate targeted phishing campaigns, identity theft, and social engineering attacks against residents and public servants. If authentic, the exposure of direct contact details alongside dates of birth presents a significant privacy risk to the affected individuals. At the time of reporting, the alleged breach has not been independently verified by the City of Paris or third-party security researchers.",
-      "url": "https://x.com/MonThreat/status/2082470628167123044",
-      "prediction": {
-        "show": true,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "high",
-        "score": 3
-      },
-      "human": {
-        "should_show": true,
-        "should_pin": true,
-        "should_taiwan_alert": false,
-        "notes": "32 萬筆巴黎市民資料遭販售 — 與 #2 同類卻未被判極重要"
-      }
-    },
-    {
-      "post_key": "gossithedog:md-117051288677497042",
-      "handle": "GossiTheDog",
-      "created_at": "2026-08-07T00:02:03Z",
-      "text": "Check your N-central server for traffic to Cloudflare Tunnels, they’re doing persistence via that even after patching.",
-      "url": "https://cyberplace.social/@GossiTheDog/117051288677497042",
-      "prediction": {
-        "show": false,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "noise",
-        "score": 0
-      },
-      "human": {
-        "should_show": true,
-        "should_pin": false,
-        "should_taiwan_alert": false,
-        "notes": "可立即執行的獵捕指引(修補後仍以 Cloudflare Tunnel 維持存取)卻被當噪音"
-      }
-    },
-    {
-      "post_key": "gi7w0rm:2079889384610959769",
-      "handle": "Gi7w0rm",
-      "created_at": "2026-07-22T11:20:46Z",
-      "text": "#Phishing -as-a-Service offer #Kratos has been taken down by the German and US Federal Police. - Main administrator arrested - all services taken down - Users of the platform recieved DMs from Law Enforcement Link to press statement in first comment. via @g0njxa",
-      "url": "https://x.com/Gi7w0rm/status/2079889384610959769",
-      "prediction": {
-        "show": true,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "normal",
-        "score": 1
-      },
-      "human": {
-        "should_show": true,
-        "should_pin": false,
-        "should_taiwan_alert": false,
-        "notes": "釣魚即服務平台遭執法查扣、主嫌落網"
-      }
-    },
-    {
-      "post_key": "darkwebinformer:2085830956389159120",
-      "handle": "DarkWebInformer",
-      "created_at": "2026-08-07T20:50:27Z",
-      "text": "I have added 8 forums to the Forums Status Monitoring section on the threat feed, that are currently being onboarded. Almost all of them are of the carding variety. CTRL+SHIFT+R to refresh the page. No dates as to completion, but you will know once done.",
-      "url": "https://x.com/DarkWebInformer/status/2085830956389159120",
-      "prediction": {
-        "show": false,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "noise",
-        "score": 0
-      },
-      "human": {
-        "should_show": false,
-        "should_pin": false,
-        "should_taiwan_alert": false,
-        "notes": "帳號自身服務公告,非情資"
-      }
-    },
-    {
-      "post_key": "gossithedog:md-117039110829122658",
-      "handle": "GossiTheDog",
-      "created_at": "2026-08-04T20:25:04Z",
-      "text": "Shouldn’t have skeeted this. But less FOMO more JOMO.",
-      "url": "https://cyberplace.social/@GossiTheDog/117039110829122658",
-      "prediction": {
-        "show": false,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "noise",
-        "score": 0
-      },
-      "human": {
-        "should_show": false,
-        "should_pin": false,
-        "should_taiwan_alert": false,
-        "notes": "純閒聊"
-      }
-    },
-    {
-      "post_key": "gi7w0rm:2067581178937274722",
-      "handle": "Gi7w0rm",
-      "created_at": "2026-06-18T12:12:21Z",
-      "text": "R to @Gi7w0rm: @500mk500 @UK_Daniel_Card @atomiczsec @NexusFuzzy @Cryptolaemus1 @aejleslie @jstrosch @ViriBack @0xToxin @Merlax_ @malwrhunterteam @James_inthe_box @vxremalware @dr4k0nia @crep1x @1ZRR4H @RussianPanda9xx @SOSIntel @tosscoinwitcher @0xperator @Jane_0sint @OxSaiyangod @vxunderground",
-      "url": "https://x.com/Gi7w0rm/status/2067581178937274722",
-      "prediction": {
-        "show": true,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "high",
-        "score": 3
-      },
-      "human": {
-        "should_show": false,
-        "should_pin": false,
-        "should_taiwan_alert": false,
-        "notes": "內容只有一串 @提及,無任何情資"
-      }
-    },
-    {
-      "post_key": "teamt5_official:2069948693860831459",
-      "handle": "TeamT5_Official",
-      "created_at": "2026-06-25T01:00:01Z",
-      "text": "Collecting threat intelligence isn't enough—you have to operationalize it. Learn how to defend your APAC infrastructure against advanced China-nexus espionage in our upcoming live session with TeamT5 & @FiligranHQ. 🗓️ July 7, 11:00 AM UTC+8 🔗 Grab your spot: https://forms.gle/XNBiYUPMTsg7L3Gp7 #cybersecurity #CISO #APAC",
-      "url": "https://x.com/TeamT5_Official/status/2069948693860831459",
-      "prediction": {
-        "show": true,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "normal",
-        "score": 1
-      },
-      "human": {
-        "should_show": false,
-        "should_pin": false,
-        "should_taiwan_alert": false,
-        "notes": "線上講座宣傳(Grab your spot)"
-      }
-    },
-    {
-      "post_key": "dailydarkweb:2085756134342738186",
+      "post_key": "dailydarkweb:2090252213771809067",
+      "stratum": "country_alert",
       "handle": "DailyDarkWeb",
-      "created_at": "2026-08-07T15:53:08Z",
-      "text": "🔐 Microsoft Makes Passkeys the Default Authentication Method in Entra ID Microsoft has announced that **passkeys are now the default authentication method in Microsoft Entra ID**, marking a significant step toward eliminating passwords and strengthening enterprise identity security. * New users signing into Microsoft Entra ID will now be guided toward registering a passkey as their primary authentication method. * Passkeys use phishing-resistant cryptographic authentication based on the FIDO2 standard, replacing traditional passwords. * Microsoft says the change reduces the risk of credential theft, phishing, password spraying, and account takeover attacks. * Organizations can manage passkey adoption through Entra ID policies while maintaining support for other authentication methods during the transition. * The update is part of Microsoft's broader passwordless strategy to improve usability while enhancing enterprise security. **Analyst Note:** Identity remains the primary attack surface for modern cyber threats. Moving to phishing-resistant authentication such as passkeys significantly raises the bar against credential theft and business email compromise (BEC). Organizations should accelerate passwordless adoption alongside MFA, Conditional Access, and continuous identity monitoring. Source: https://www.microsoft.com/en-us/security/blog/2026/07/13/microsoft-entra-id-security-updates-passkeys-are-the-default-authentication-method-in-entra-id/ #Microsoft #EntraID #Passkeys #CyberSecurity #DDW",
-      "url": "https://x.com/DailyDarkWeb/status/2085756134342738186",
-      "prediction": {
-        "show": true,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "high",
-        "score": 3
-      },
-      "human": {
-        "should_show": true,
-        "should_pin": false,
-        "should_taiwan_alert": false,
-        "notes": "防禦面產品新聞,相關但非事件"
-      }
-    },
-    {
-      "post_key": "gi7w0rm:2076970708324737035",
-      "handle": "Gi7w0rm",
-      "created_at": "2026-07-14T10:02:59Z",
-      "text": "Yesterday, the EU added new individuals and entities to the list of sanctioned entities under its cyber-sanctions regulation. Entities added include the #BPH MediaLand LLC and its owner, 2 individuals behind #Lumma Stealer, 2 members of Cyber Army of Russia Reborn, Bentley/Stern known from the #Conti leaks and 2 members of GRU Unit 29155. Link in first comment.",
-      "url": "https://x.com/Gi7w0rm/status/2076970708324737035",
-      "prediction": {
-        "show": true,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "normal",
-        "score": 2
-      },
-      "human": {
-        "should_show": true,
-        "should_pin": false,
-        "should_taiwan_alert": false,
-        "notes": "歐盟制裁 Lumma Stealer 與 Conti 成員,地下行為者歸因"
-      }
-    },
-    {
-      "post_key": "vxunderground:2085958316962787657",
-      "handle": "vxunderground",
-      "created_at": "2026-08-08T05:16:32Z",
-      "text": "> be me > get email > \"smelly, is this malware?\" > look inside > 23,000 line VBS file",
-      "url": "https://x.com/vxunderground/status/2085958316962787657",
+      "created_at": "2026-08-20T01:38:57Z",
+      "text": "Are these autonomous combat robots the future of military defense or a terrifying step toward autonomous warfare? As the US and China race to test armed humanoid and dog prototypes, the battlefield is changing forever. Safe or concerned? 🤖💥 #TechNews #DarkWeb #AI #Robotics #MilitaryTech #FutureOfWarfare",
+      "url": "https://x.com/DailyDarkWeb/status/2090252213771809067",
       "prediction": {
         "show": true,
         "pin": false,
@@ -289,175 +198,79 @@
         "should_show": false,
         "should_pin": false,
         "should_taiwan_alert": false,
-        "notes": "梗圖式閒聊,無 IOC、無行為者、無受害者"
+        "notes": ""
       }
     },
     {
-      "post_key": "monthreat:2082525071122284983",
+      "post_key": "darkwebinformer:6a8db3dd4973550001ee7dd8",
+      "stratum": "high",
+      "handle": "DarkWebInformer",
+      "created_at": "2026-08-25T15:27:12Z",
+      "text": "Agence Vauban Client Accounts and Property Files Shared Free on a Forum",
+      "url": "https://darkwebinformer.com/agence-vauban-client-accounts-and-property-files-shared-free-on-a-forum/",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": false,
+        "tier": "high",
+        "score": 5
+      },
+      "human": {
+        "should_show": true,
+        "should_pin": true,
+        "should_taiwan_alert": false,
+        "notes": "named victim, client accounts and property files published free: pin"
+      }
+    },
+    {
+      "post_key": "monthreat:2087190762278584637",
+      "stratum": "critical",
       "handle": "MonThreat",
-      "created_at": "2026-07-29T17:54:03Z",
-      "text": "🚨 Threat Actor Claims 3M Mondial Relay Records Leaked on Darkweb A post on an underground forum claims the release of a database containing over 3 million records belonging to Mondial Relay, a major French parcel delivery and logistics service. The actor alleges that the data was extracted in December 2025 and is now available for download in JSON format. According to the listing, the exposed dataset includes sensitive personally identifiable information (PII) and detailed shipping logs for customers. The sample data provided in the thread reveals the following fields: * Full names of recipients * Residential addresses * Mobile phone numbers * Parcel tracking numbers and shipment IDs * Pickup point locations (\"pointRelais\") * Sender details, including names of major e-commerce retailers such as Zalando, Cdiscount, Fnac, and La Redoute * Detailed tracking history with timestamps and status updates Mondial Relay is a significant player in the European logistics sector, operating thousands of pickup points across France and other countries. The company handles millions of parcels annually for major online retailers, making its customer database a high-value target for identity theft and fraud. If authentic, the exposure of this volume of PII could facilitate targeted phishing campaigns or social engineering attacks against affected consumers. At the time of reporting, the alleged breach has not been independently verified by security researchers or confirmed by Mondial Relay.",
-      "url": "https://x.com/MonThreat/status/2082525071122284983",
+      "created_at": "2026-08-11T14:53:50Z",
+      "text": "🚨 Alleged West Bengal SHG Data Breach Exposes Aadhaar and Financial Information A large-scale data breach allegedly affecting the Government of West Bengal’s Self Help Group & Self Employment portal has exposed an 80GB SQL database containing sensitive citizen information. The dataset reportedly includes Aadhaar numbers, bank account details, IFSC codes, loan records, mobile numbers, addresses, identity documents, and user photographs linked to Self Help Group beneficiaries. The incident presents serious privacy and financial security concerns, as the combination of identity, banking, and contact information could be abused for identity theft, financial fraud, phishing, account takeover attempts, and highly targeted social engineering campaigns.",
+      "url": "https://x.com/MonThreat/status/2087190762278584637",
       "prediction": {
         "show": true,
         "pin": true,
         "taiwan_alert": false,
         "tier": "critical",
-        "score": 3
-      },
-      "human": {
-        "should_show": true,
-        "should_pin": true,
-        "should_taiwan_alert": false,
-        "notes": "300 萬筆 Mondial Relay 資料外洩"
-      }
-    },
-    {
-      "post_key": "teamt5_official:2076834063508242674",
-      "handle": "TeamT5_Official",
-      "created_at": "2026-07-14T01:00:01Z",
-      "text": "Not every threat deserves the same response. The real #challenge for security leaders is knowing: ✔ Which threats are relevant ✔ Which vulnerabilities need immediate attention ✔ Where limited resources will have the greatest impact That's where #threat #intelligence comes in. 👉https://teamt5.org/en/posts/limited-resources-endless-threats-why-you-need-intelligence-driven-security-decisions/ #CyberSecurity #ThreatIntelligence #RiskManagement #ThreatVision",
-      "url": "https://x.com/TeamT5_Official/status/2076834063508242674",
-      "prediction": {
-        "show": true,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "normal",
-        "score": 1
-      },
-      "human": {
-        "should_show": true,
-        "should_pin": false,
-        "should_taiwan_alert": false,
-        "notes": "偏行銷但含威脅優先排序觀點,邊緣保留"
-      }
-    },
-    {
-      "post_key": "gossithedog:md-117017800906034122",
-      "handle": "GossiTheDog",
-      "created_at": "2026-08-01T02:05:40Z",
-      "text": "Veikkaus, a Finnish government-owned betting agency which holds a monopoly in the country, has informed customers their cryptocurrency may have been stolen as they use Adform. https://www. voice.fi/ilmiot/veikkauksen-ve rkkosivuilla-ollut-haittakoodia-lottokansan-tulee-tehda-nyt-nain",
-      "url": "https://cyberplace.social/@GossiTheDog/117017800906034122",
-      "prediction": {
-        "show": false,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "noise",
-        "score": 0
-      },
-      "human": {
-        "should_show": true,
-        "should_pin": false,
-        "should_taiwan_alert": false,
-        "notes": "芬蘭國營博彩客戶加密貨幣遭竊的真實事件,卻被當噪音"
-      }
-    },
-    {
-      "post_key": "monthreat:2082472317599322224",
-      "handle": "MonThreat",
-      "created_at": "2026-07-29T14:24:25Z",
-      "text": "🚨 Threat Actor Claims Persistent Access to Saudi Government Ecosystem A darkweb forum post reveals that a threat actor is offering persistent administrative access to a government ecosystem in Saudi Arabia. The listing, posted on July 27, 2026, alleges the compromise of multiple critical infrastructure components, including an admin panel, backend API keys, and active SAML signing certificates. According to the post, the actor claims to have obtained full access to a MySQL database containing sensitive government records. The alleged data exposure includes: * 100,271 government email addresses * Full names of associated individuals * Hashed passwords * GOV GMAIL SMTP access * SMS API keys * Secondary backend access to a connected http://gov.sa subdomain The actor describes the breach as providing \"persistent administrative access\" to a government panel, suggesting long-term control over the compromised systems rather than a one-time data exfiltration. The inclusion of SAML signing certificates and SMS API keys indicates potential for further lateral movement or identity-based attacks within the broader government network. Saudi Arabia's digital government infrastructure has been a target for various cyber threats in recent years, with critical sectors including energy, finance, and public administration frequently scrutinized for security vulnerabilities. A breach of this scale, if authentic, could enable significant intellectual property theft, infrastructure targeting, and large-scale phishing campaigns using legitimate government credentials. At the time of reporting, the alleged breach has not been independently verified by Saudi authorities or independent security researchers. #DataBreach #SaudiArabia #GovernmentHack #SAML #DarkWeb #CyberSecurity #ThreatIntelligence",
-      "url": "https://x.com/MonThreat/status/2082472317599322224",
-      "prediction": {
-        "show": true,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "high",
-        "score": 3
-      },
-      "human": {
-        "should_show": true,
-        "should_pin": true,
-        "should_taiwan_alert": false,
-        "notes": "沙國政府生態系的持續性管理員存取遭兜售,等同重大入侵"
-      }
-    },
-    {
-      "post_key": "vxunderground:2084665555001201031",
-      "handle": "vxunderground",
-      "created_at": "2026-08-04T15:39:34Z",
-      "text": "Someone is DDoSing vx-underground. This is terrible news. I was going to work on the website, but now all I can do is spend time with my family and enjoy a beautiful summer day Terrible, this is just plain terrible Welp, do your thing big dawg, hit me up when you're done",
-      "url": "https://x.com/vxunderground/status/2084665555001201031",
-      "prediction": {
-        "show": true,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "normal",
-        "score": 1
-      },
-      "human": {
-        "should_show": false,
-        "should_pin": false,
-        "should_taiwan_alert": false,
-        "notes": "帳號自述被 DDoS 的閒聊"
-      }
-    },
-    {
-      "post_key": "monthreat:2081755158292136413",
-      "handle": "MonThreat",
-      "created_at": "2026-07-27T14:54:41Z",
-      "text": "🚨 Threat Actor Claims Massive Breach of Defense Contractor IMCO Group A threat actor operating under the alias 'Cyber_Isnaad_Front' has posted on an underground forum claiming to have breached IMCO Group, a major defense and aerospace contractor. The post alleges that the group accessed sensitive sections of the company's infrastructure in Israel, the United States, and Europe, dumping over 250 terabytes of data. The actor demands $700,000 in Bitcoin or Monero for the full dataset, offering proof-of-concept files with the password 'CyberIsnaadFront'. According to the listing, the stolen data includes: - CCTV images and videos from the U.S. branch - Confidential documents and engineering blueprints - Employee personal and identity information for over 500 staff across 7 sites in 3 countries - Department of Defense (DoD) contracts - Communications with subsidiaries, partners, and major customers including Rafael Advanced Defense Systems, Elbit Systems, Israel Aerospace Industries (IAI), U.S. Naval Forces, U.S. Air Forces, IDF, and ATENA - Product information, operational tests, defects, and weaknesses of specific military-defense products - Videos of managers' meetings with customers IMCO Group is a significant player in the defense industry, known for manufacturing unmanned aerial vehicles (UAVs) and providing services to military clients globally. The alleged exposure of engineering blueprints and defect reports for military products could pose severe national security risks if authentic. The actor claims to have full access to work contracts and internal communications involving high-profile defense entities. At the time of reporting, the alleged breach has not been independently verified by IMCO Group or third-party security researchers. No contact details for the threat actor are included in this report. #DataBreach #IMCOGroup #DefenseIndustry #Cyber_Isnaad_Front #Ransomware",
-      "url": "https://x.com/MonThreat/status/2081755158292136413",
-      "prediction": {
-        "show": true,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "high",
         "score": 6
       },
       "human": {
         "should_show": true,
         "should_pin": true,
         "should_taiwan_alert": false,
-        "notes": "國防承包商遭入侵、傾印 250TB — 因單位寫成 terabytes 未被判極重要"
+        "notes": ""
       }
     },
     {
-      "post_key": "dailydarkweb:2086171739562573919",
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11125-9d359-1.html",
+      "stratum": "taiwan_alert",
+      "handle": "twcertcc",
+      "created_at": "2026-08-24T02:49:00Z",
+      "text": "Hepta Platforms｜Heptabase - Stored Cross-Site Scripting",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11125-9d359-1.html",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": true,
+        "tier": "normal",
+        "score": 2
+      },
+      "human": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "dailydarkweb:2089541596110864504",
+      "stratum": "critical",
       "handle": "DailyDarkWeb",
-      "created_at": "2026-08-08T19:24:36Z",
-      "text": "🚨 OpenAI Says Upcoming Model May Be Approaching \"Critical\" Cyber Capability OpenAI says preliminary evaluations of an upcoming model, **Astra**, show such significant advances in agentic coding and cybersecurity that the company can no longer rule out the **Critical cybersecurity capability threshold** under its Preparedness Framework. * OpenAI defines \"Critical\" capability as being able to autonomously develop functional zero-day exploits against many hardened, real-world critical systems, or execute novel end-to-end attacks against hardened targets from only a high-level objective. * Previous models, including **GPT-5.6 Sol**, were assessed at the lower **High** threshold. * OpenAI says Astra's preliminary performance is strong enough that Critical-level capability cannot currently be ruled out. * The company is strengthening isolation, restricting network and tool access, increasing model-weight protections, expanding monitoring, and using sandboxed execution. * Some internal Astra activities have been paused until they meet the strengthened security requirements. * OpenAI says it has also introduced universal monitoring for risky or misaligned actions across Astra's agentic applications and plans additional testing with government agencies and AI safety organizations. **Analyst Note:** The important development isn't that OpenAI has declared Astra capable of autonomous zero-day exploitation, it hasn't. The significant point is that its internal results are now strong enough that OpenAI says it **cannot rule out** that capability. If confirmed through further evaluation, this would represent an important threshold for both offensive and defensive cybersecurity and substantially raise the importance of model access controls, sandboxing, monitoring, and AI-agent governance. Source: OpenAI — Responding to the next frontier of critical cyber capabilities: https://openai.com/index/responding-next-frontier-critical-cyber-capabilities",
-      "url": "https://x.com/DailyDarkWeb/status/2086171739562573919",
-      "prediction": {
-        "show": true,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "high",
-        "score": 6
-      },
-      "human": {
-        "should_show": true,
-        "should_pin": false,
-        "should_taiwan_alert": false,
-        "notes": "AI 攻擊能力評估,威脅情勢相關"
-      }
-    },
-    {
-      "post_key": "vxunderground:2085998933533147545",
-      "handle": "vxunderground",
-      "created_at": "2026-08-08T07:57:56Z",
-      "text": "R to @vxunderground: these nerds put in a significant amount of effort to make this as multi-staged and as convoluted as possible. this is 100% AI generated. they left the notes in place. however, based on everything i'm seeing, i think this person probably has a decent understanding of malware and understands how annoying this is tl;dr not super sophisticated malware, but really fucking annoying",
-      "url": "https://x.com/vxunderground/status/2085998933533147545",
-      "prediction": {
-        "show": true,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "high",
-        "score": 3
-      },
-      "human": {
-        "should_show": true,
-        "should_pin": false,
-        "should_taiwan_alert": false,
-        "notes": "惡意軟體分析討論"
-      }
-    },
-    {
-      "post_key": "darkwebinformer:2086106055478476894",
-      "handle": "DarkWebInformer",
-      "created_at": "2026-08-08T15:03:36Z",
-      "text": "1/2🚨 Cl0p Ransomware claims 44 victims 🇨🇳 Mindray - A global medical technology manufacturer. The listing claims 50 GB of databases and project files, with listed revenue of $5 billion. 🇺🇸 Continental Aerospace Technologies - A U.S. aerospace manufacturer specializing in aircraft engines and components. The listing claims 347 GB of databases and project files, with listed revenue of $91 million. net****** - Redacted organization. The listing claims 230 GB of projects, CAD files, backups, and Windchill files, with listed revenue of $370.9 million. sh****** - Redacted organization. The listing claims 89 GB of engineering drawings, facility photographs, facility testing reports, and project plans, with listed revenue of $2.673 trillion. g****** - Redacted organization. The listing claims 391 GB of software backups, system files, and projects, with listed revenue of $113 billion. fis****** - Redacted organization. The listing claims 874 GB of projects, CAD files, Windchill files, and software, with listed revenue of $21.2 billion. phi****** - Redacted organization. The listing claims 13.5 GB of PDF drawings, diagrams, and blueprints, with listed revenue of $20.7 billion. ald****** - Redacted organization. The listing claims 424 GB of TSV files, software, projects, and CAD files, with listed revenue of $14.8 billion. jr**** - Redacted organization. The listing claims 556.4 GB of CAD files, PDF drawings, diagrams, product presentations, specifications, manuals, and instructions, with listed revenue of $7.8 billion. toa****** - Redacted organization. The listing claims 215 GB of project data, database backups, and logs, with listed revenue of $6.4 billion. lar****** - Redacted organization. The listing claims 56 GB of project files and software, with listed revenue of $1.7 billion. sta****** - Redacted organization. The listing claims 3,030 GB of databases and project data, with listed revenue of $939.2 million. par****** - Redacted organization. The listing claims 24 GB of databases, projects, CAD files, and backups, with listed revenue of $475.7 million. mam****** - Redacted organization. The listing claims 136 GB of PNG and Windchill files, with listed revenue of $281 million. cor****** - Redacted organization. The listing claims 3,684 GB of databases, projects, PDFs, TXT files, and DOC files, with listed revenue of $269.8 million. mam****** - Redacted organization. The listing claims 1.18 GB of databases and project files, with listed revenue of $131 million. tri****** - Redacted organization. The listing claims 1,579.9 GB of databases and project files, with listed revenue of $1 billion. sma****** - Redacted organization. The listing claims 6.08 GB of databases and project files, with listed revenue of $113 million. suu****** - Redacted organization. The listing claims 1,470 GB of databases and project files, with listed revenue of $111 million. bri****** - Redacted organization. The listing claims 22.4 GB of databases and project files, with listed revenue of $100 million. jpm****** - Redacted organization. The listing claims 75.4 GB of databases and project files, with listed revenue of $400 million. clo****** - Redacted organization. The listing claims 651 GB of databases and project files, with listed revenue of $400 million. ato****** - Redacted organization. The listing claims 980 GB of databases and project files, with listed revenue of $68 million. hon****** - Redacted organization. The listing claims 1,588 GB of databases and project files, with listed revenue of $470 million. int****** - Redacted organization. The listing claims 261 GB of databases, projects, PDFs, XLSX, XLS, and DOCX files, with listed revenue of $31 million. int****** - Redacted organization. The listing claims 271 GB of databases, projects, backups, software installers, updates, and XML files, with listed revenue of $27 million. gal****** - Redacted organization. The listing claims 382 GB of databases, projects, project backups, and SQL database backups, with listed revenue of $15 million. wat****** - Redacted organization. The listing claims 382 GB of databases, projects, project backups, and SQL database backups, with listed revenue of $5.8 million. the****** - Redacted organization. The listing claims 285 GB of databases, projects, and software installers, with listed revenue of $9 million. nuo****** - Redacted organization. The listing claims 279 GB of databases, projects, and software installers, with listed revenue of $6.6 million. iva****** - Redacted organization. The listing claims 109 GB of databases, projects, and backups, with listed revenue of $8.1 million. sp****** - Redacted organization. The listing claims 581 GB of databases and projects, with listed revenue of $7.6 million. lif****** - Redacted organization. The listing claims 168 GB of databases, projects, backups, logs, software installers, PDFs, TXT files, and XML files, with listed revenue of $200 million. omn****** - Redacted organization. The listing claims 83 GB of databases, projects, SQL backups, software installers, JPEGs, PNGs, and PDFs, with listed revenue of $10 million. arc****** - Redacted organization. The listing claims 1.84 GB of databases and projects, with listed revenue of under $5 million. G3A****** - Redacted organization. The listing claims 319 GB of databases and projects, with listed revenue of $1 million. itk****** - Redacted organization. The listing claims 40.7 GB of databases and projects, with listed revenue of $1.7 billion. mid****** - Redacted organization. The listing claims 0.5 GB of databases and project data, with listed revenue of $5 million. flu****** - Redacted organization. The listing claims 26.4 GB of databases, project data, and CAD files, with listed revenue of $5 million. qc****** - Redacted organization. The listing claims 501 GB of databases and project data, with listed revenue of $5 million. st****** - Redacted organization. The listing claims 13.2 GB of databases and project data, with listed revenue of $5 million. ecc****** - Redacted organization. The listing claims 241 GB of DBF files, CAD files, projects, software, and backups, with listed revenue of $5 million. ipm****** - Redacted organization. The listing claims 253 GB of PDFs, CAD files, and software, with listed revenue of $5 million. nuv****** - Redacted organization. The listing claims 89.8 GB of project data and software, with listed revenue of $5 million.",
-      "url": "https://x.com/DarkWebInformer/status/2086106055478476894",
+      "created_at": "2026-08-18T02:35:12Z",
+      "text": "🇦🇪 UAE: Threat Actor Claims Access to PII of UAE Citizens and Residents A newly registered threat actor on an underground forum claims to have access to a system capable of retrieving extensive personal information on UAE citizens and residents using an individual's national ID number. According to the listing, the alleged lookup service can return: * Full name * Personal photograph * Nationality * Date of birth * Phone number * Email address * Employment information * Passport number, type and expiration date * Additional personal information The actor is advertising individual lookups for $50 per person and included what appears to be a redacted sample record and photograph as purported evidence. 🔎 Analyst Note: This is currently an unverified threat-actor claim. DDW found no public UAE government disclosure or independent confirmation establishing that a government identity database has been compromised. The screenshot alone does not establish the underlying source of the information or prove the actor has access to \"all\" UAE citizens and residents. The claim is nevertheless notable because the UAE's national digital-identity ecosystem uses Emirates ID as a core identifier for citizens and residents. If the advertised access is genuine, identifying the upstream data source would be critical to determining the scope and impact. #DDW #DarkWeb #UAE #DataBreach #DataLeak #PII #CyberSecurity #ThreatIntelligence",
+      "url": "https://x.com/DailyDarkWeb/status/2089541596110864504",
       "prediction": {
         "show": true,
         "pin": true,
@@ -467,77 +280,60 @@
       },
       "human": {
         "should_show": true,
-        "should_pin": true,
+        "should_pin": false,
         "should_taiwan_alert": false,
-        "notes": "Cl0p 宣稱 44 名受害者並列出清單"
+        "notes": "claimed national-ID lookup service, no dataset or volume stated: high, not pin"
       }
     },
     {
-      "post_key": "teamt5_official:2072847800799264787",
-      "handle": "TeamT5_Official",
-      "created_at": "2026-07-03T01:00:02Z",
-      "text": "Cyber risk isn’t uniform. Different regions and industries face different threat dynamics—and context is critical to understanding real exposure. Our latest podcast explores how regional factors and industry profiles shape cyber risk. 🎧https://youtu.be/lPrhaiy4CU4 #CyberRisk #APAC #CyberDefense #IndustrySecurity #Podcast",
-      "url": "https://x.com/TeamT5_Official/status/2072847800799264787",
+      "post_key": "dailydarkweb:2090242342141796627",
+      "stratum": "critical",
+      "handle": "DailyDarkWeb",
+      "created_at": "2026-08-20T00:59:43Z",
+      "text": "🇺🇸🇮🇷 U.S. Offers Up to $10 Million for Information on Iranian Hackers The U.S. State Department's Rewards for Justice program is offering a reward of up to $10 million for information leading to the location of five alleged Iranian cyber actors following the unsealing of new federal charges. * Behzad Mesri, aka \"Skote Vahshat\" * Keyvan Fayaz, aka \"Achilles,\" \"The Joker\" and \"http://bc.monster\" * Mojtaba Galekuhi, aka \"Mojtaba Ghaleh Koui\" * Arman Kahzadian * Saber Shahbazi Ballojeh The five are among 17 alleged members of Iran-based Mabna Institute charged in a massive cyber-theft campaign. * Prosecutors say Mabna Institute targeted 144 U.S. universities and 178 foreign universities * At least 42 U.S. companies and 11 foreign companies were targeted * At least five U.S. federal and state government agencies and two NGOs were also targeted * More than 31 TB of academic data and intellectual property was allegedly stolen * Prosecutors say the university spearphishing operation was conducted on behalf of Iran's Islamic Revolutionary Guard Corps (IRGC) * Some defendants allegedly used password spraying, unauthorized system access and data exfiltration against private-sector and government targets * Behzad Mesri and several of the defendants were also allegedly involved in the 2017 HBO intrusion, in which proprietary information was stolen and approximately $6 million in Bitcoin was demanded ⚠️ Analyst Note: This is not simply a historical wanted notice. The reward announcement accompanies a newly unsealed superseding indictment and illustrates the U.S. government's continued use of indictments, attribution and financial incentives to impose costs on state-linked cyber operators years after their alleged operations. Official Source: U.S. Department of Justice https://www.justice.gov/opa/pr/17-iranians-charged-conducting-massive-cyber-theft-campaign-behalf-islamic-revolutionary #DDW #Iran #CyberSecurity #ThreatIntelligence #IRGC",
+      "url": "https://x.com/DailyDarkWeb/status/2090242342141796627",
+      "prediction": {
+        "show": true,
+        "pin": true,
+        "taiwan_alert": false,
+        "tier": "critical",
+        "score": 3
+      },
+      "human": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "campuscodi:md-117173003320864745",
+      "stratum": "country_alert",
+      "handle": "campuscodi",
+      "created_at": "2026-08-28T11:55:41Z",
+      "text": "-Breach at US water sector software provider -Meta settles for $17b -Egypt launches biometric verification system -Chrome 152 is out -Google adds SMS blaster protection to Android -Google rolls out ECH on Android -US launches Quantum-Readiness Task Force -White House prepares water sector cyber program -White House bans foreign equipment in US electric grid -NSA wants all the AI -Moobot source code leaks",
+      "url": "https://mastodon.social/@campuscodi/117173003320864745",
       "prediction": {
         "show": true,
         "pin": false,
         "taiwan_alert": false,
         "tier": "normal",
-        "score": 1
-      },
-      "human": {
-        "should_show": false,
-        "should_pin": false,
-        "should_taiwan_alert": false,
-        "notes": "Podcast 宣傳"
-      }
-    },
-    {
-      "post_key": "groupib_ti:2077652089594114416",
-      "handle": "GroupIB_TI",
-      "created_at": "2026-07-16T07:10:33Z",
-      "text": "A new #macOS stealer named #ClickLockStealer has been discovered with zero detections on VirusTotal, targeting users across Europe, North America, and MEA. The malware uses #ClickFix social engineering to trick victims into pasting a malicious command into Terminal, then forces password entry killing all visible applications until the user complies, acting as a \"locker\". The attack chain requires no exploits or elevated privileges to succeed. #ThreatIntel",
-      "url": "https://x.com/GroupIB_TI/status/2077652089594114416",
-      "prediction": {
-        "show": true,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "high",
-        "score": 6
+        "score": 2
       },
       "human": {
         "should_show": true,
         "should_pin": false,
         "should_taiwan_alert": false,
-        "notes": "零檢出的 macOS 竊密程式,重要但非受害者揭露"
+        "notes": ""
       }
     },
     {
-      "post_key": "campuscodi:md-117030505061653013",
-      "handle": "campuscodi",
-      "created_at": "2026-08-03T07:56:30Z",
-      "text": "-Russia is behind the recent hotel WiFi hacks -Anthropic models also did the hacky-hacky -npm adds publish-time malware scanning -Coldcard hacked for $70m -CyberCom to open Silicon Valley office -Iran water hacks impacted seven states -Wemix hacked again -DNC falls for BEC scam -Google pauses Google Earth genAI feature over disinformation fears -Telco data breach reporting rules under assault again -SMS blaster arrested in Malaysia P: https:// risky.biz/RBNEWS595/ N: https:// news.risky.biz/risky-bulletin- russia-is-behind-the-recent-hotel-wifi-hacks/",
-      "url": "https://mastodon.social/@campuscodi/117030505061653013",
-      "prediction": {
-        "show": true,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "high",
-        "score": 6
-      },
-      "human": {
-        "should_show": true,
-        "should_pin": false,
-        "should_taiwan_alert": false,
-        "notes": "多起真實事件彙整"
-      }
-    },
-    {
-      "post_key": "gossithedog:md-117053668245325965",
-      "handle": "GossiTheDog",
-      "created_at": "2026-08-07T10:07:12Z",
-      "text": "That time I met Felix while working at Co-op Group. I got reported to mgmt by the Cyber Intelligence manager there for posting this image on social media, as they said it gave away our badge design. Our badge design was an off the shelf badge system. I responded with images of our senior leadership team wearing the badges on social media. Never heard back. 🤣",
-      "url": "https://cyberplace.social/@GossiTheDog/117053668245325965",
+      "post_key": "darkwebinformer:2090137643438756157",
+      "stratum": "noise",
+      "handle": "DarkWebInformer",
+      "created_at": "2026-08-19T18:03:41Z",
+      "text": "Securo: Self-hosted, privacy-first open-source personal finance manager. GitHub: https://github.com/securo-finance/securo",
+      "url": "https://x.com/DarkWebInformer/status/2090137643438756157",
       "prediction": {
         "show": false,
         "pin": false,
@@ -549,15 +345,184 @@
         "should_show": false,
         "should_pin": false,
         "should_taiwan_alert": false,
-        "notes": "個人往事"
+        "notes": ""
       }
     },
     {
-      "post_key": "gossithedog:md-117044707326774294",
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11098-0fb4a-1.html",
+      "stratum": "taiwan_alert",
+      "handle": "twcertcc",
+      "created_at": "2026-08-11T02:44:00Z",
+      "text": "威茗國際｜旅行社管理系統 - SQL Injection",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11098-0fb4a-1.html",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": true,
+        "tier": "normal",
+        "score": 2
+      },
+      "human": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "darkwebinformer:6a8dde8e4973550001ee7e35",
+      "stratum": "high",
+      "handle": "DarkWebInformer",
+      "created_at": "2026-08-25T18:29:55Z",
+      "text": "MyNewTerm Applicant Data on 142,653 Users Offered as a One Time Sale",
+      "url": "https://darkwebinformer.com/mynewterm-applicant-data-on-142-653-users-offered-as-a-one-time-sale/",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": false,
+        "tier": "high",
+        "score": 5
+      },
+      "human": {
+        "should_show": true,
+        "should_pin": true,
+        "should_taiwan_alert": false,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "monthreat:2084898131498406094",
+      "stratum": "critical",
+      "handle": "MonThreat",
+      "created_at": "2026-08-05T07:03:44Z",
+      "text": "🚨 Alleged Pakistan Telecom Breach Exposes 30M Citizens' Data for Sale A listing on an underground forum claims that personal data belonging to over 30 million Pakistani citizens has been stolen from a telecommunications provider and is now available for purchase. The post, dated August 2, 2026, alleges the sale of a database containing sensitive personally identifiable information (PII) linked to telecom subscribers. According to the listing, the dataset includes the following fields: * First Name * Last Name * National ID Number (CNIC Number) * Address The actor is reportedly asking $150 for access to the full database and provided a SHA-256 hash (057abdb0c54519cf95179a84e74e040729c94fc3bac92e176e70e4acb674ae8d07) as proof of sample availability. While the specific telecommunications company is not named in the thread, the inclusion of CNIC numbers—a mandatory identifier for all mobile registrations in Pakistan—suggests the data originates from one of the country's major carriers, such as Jazz, Telenor, Zong, or Ufone. If authentic, the exposure of national ID numbers alongside addresses poses significant risks for identity theft, fraud, and targeted phishing campaigns against millions of users. Pakistan's telecom sector is highly regulated, and such a breach would likely trigger investigations by the Pakistan Telecommunication Authority (PTA). At the time of reporting, the alleged breach has not been independently verified, and no official statement has been issued by any Pakistani telecom operator regarding this incident. #DataBreach #Pakistan #TelecomSecurity #IdentityTheft #DarkWeb #PII #ThreatIntelligence",
+      "url": "https://x.com/MonThreat/status/2084898131498406094",
+      "prediction": {
+        "show": true,
+        "pin": true,
+        "taiwan_alert": false,
+        "tier": "critical",
+        "score": 3
+      },
+      "human": {
+        "should_show": true,
+        "should_pin": true,
+        "should_taiwan_alert": false,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11133-e0167-1.html",
+      "stratum": "taiwan_alert",
+      "handle": "twcertcc",
+      "created_at": "2026-08-26T07:20:00Z",
+      "text": "思考軟體科技｜EFence - 存在3個漏洞",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11133-e0167-1.html",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": true,
+        "tier": "normal",
+        "score": 2
+      },
+      "human": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "gossithedog:md-117158770007131213",
+      "stratum": "noise",
       "handle": "GossiTheDog",
-      "created_at": "2026-08-05T20:08:19Z",
-      "text": "Senior US, UK, and Canadian cyber officials today urged critical infrastructure businesses to stop obsessing over AI nightmare hacks and prioritize basic and inevitable incidents. https://www. cybersecuritydive.com/news/ai- cybersecurity-resilience-black-hat-government-panel/827137/",
-      "url": "https://cyberplace.social/@GossiTheDog/117044707326774294",
+      "created_at": "2026-08-25T23:35:58Z",
+      "text": "Both Xcancel and Nitter have had cease and desist letter from Twitter. You can still follow Twitter account on Mastodon via account@bird.makeup and the like. Eg @ c_c_krebs",
+      "url": "https://cyberplace.social/@GossiTheDog/117158770007131213",
+      "prediction": {
+        "show": false,
+        "pin": false,
+        "taiwan_alert": false,
+        "tier": "noise",
+        "score": 0
+      },
+      "human": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false,
+        "notes": "not threat intel, but real collection-infrastructure news for an OSINT analyst"
+      }
+    },
+    {
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11116-2c1d8-1.html",
+      "stratum": "taiwan_alert",
+      "handle": "twcertcc",
+      "created_at": "2026-08-24T01:52:00Z",
+      "text": "網韻資訊｜NewSiteServer (NSS)新式校園網站系統 - Arbitrary File Upload",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11116-2c1d8-1.html",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": true,
+        "tier": "normal",
+        "score": 2
+      },
+      "human": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "groupib_ti:2077652107168264470",
+      "stratum": "high",
+      "handle": "GroupIB_TI",
+      "created_at": "2026-07-16T07:10:37Z",
+      "text": "R to @GroupIB_TI: Group-IB Threat Intelligence has already identified 100+ ClickLock Stealer victims across 33 countries since May 2026, proving that macOS threats are evolving beyond rare, sophisticated attacks. The malware uses compromised WordPress infrastructure for payload delivery and self-deletes after execution, leaving minimal forensic traces. Read Group-IB's full technical breakdown here: https://link.group-ib.com/4gC4lHJ",
+      "url": "https://x.com/GroupIB_TI/status/2077652107168264470",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": false,
+        "tier": "high",
+        "score": 6
+      },
+      "human": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11025-fa1d9-1.html",
+      "stratum": "taiwan_alert",
+      "handle": "twcertcc",
+      "created_at": "2026-07-06T06:42:00Z",
+      "text": "博格資訊管理顧問｜博格管理系統 - 存在2個漏洞",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11025-fa1d9-1.html",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": true,
+        "tier": "normal",
+        "score": 2
+      },
+      "human": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "dailydarkweb:2090162929156972925",
+      "stratum": "normal",
+      "handle": "DailyDarkWeb",
+      "created_at": "2026-08-19T19:44:10Z",
+      "text": "🚨 Flock Safety Built an AI Police Tool That Can Identify People, Map Movements and Find “Associates” WIRED says it obtained and reconstructed code for Flock Safety's next-generation AI investigation platform, known as OS Investigate, revealing capabilities that extend significantly beyond traditional license-plate searches. * OS Investigate can combine Flock's vehicle-camera network with police case files, 911 dispatch logs, arrest records, ballistics information and commercial identity databases * Flock's camera network records vehicle movements across more than 6,000 communities * WIRED found 69 prewritten AI prompts and references to 45 investigative tools within code served from Flock's own login infrastructure * Investigators do not necessarily need a person's name or license plate to begin a search * Officers can search based on locations, time periods, travel patterns, physical descriptions and behavioral patterns * One capability can identify vehicles repeatedly appearing near a target vehicle and rank them as potential “associates” * Another can identify vehicles frequently present in a particular neighborhood and potentially convert license plates into names and home addresses * Some searches can combine physical characteristics including sex, race, ethnicity, height, weight, scars, marks and tattoos with geographic areas * WIRED reports that 19 of the preloaded prompts focus on behavioral patterns, while 14 require no plate, name or physical description at all * Flock says OS Investigate is still under development and is being tested with a small group of law-enforcement partners, meaning its capabilities may change before broader release The significance of OS Investigate is the transition from searching for a known suspect to using AI to discover potential subjects based on movement, associations and behavioral patterns. Combining large-scale vehicle telemetry with police and commercial identity datasets could dramatically accelerate investigations, but it also raises substantial questions around privacy, warrant requirements, profiling, false associations, access controls and AI-assisted predictive policing. Source: WIRED https://www.wired.com/story/flock-safety-os-investigate/ #DDW #Intelligence #AI #Surveillance",
+      "url": "https://x.com/DailyDarkWeb/status/2090162929156972925",
       "prediction": {
         "show": true,
         "pin": false,
@@ -569,15 +534,16 @@
         "should_show": true,
         "should_pin": false,
         "should_taiwan_alert": false,
-        "notes": "跨國官方對關鍵基礎設施的建議"
+        "notes": ""
       }
     },
     {
-      "post_key": "darkwebinformer:2086486604030284184",
-      "handle": "DarkWebInformer",
-      "created_at": "2026-08-09T16:15:46Z",
-      "text": "🚨🇺🇸 Pokémon Center vending machine data and broader retail SaaS infrastructure allegedly breached ⠀ A forum actor claims to have breached a US-based automated retail SaaS platform used to operate more than 217 smart vending machines and kiosks across 28 brands, including 66 Pokémon Center vending machines. The claim appears to target the underlying SwyftStore / Zoom Systems infrastructure rather than Pokémon directly. ⠀ The actor claims the exposed environment includes: ⠀ • 206,092 unique email addresses • 70,546 payment card hashes • 59,797 customer receipts containing masked card numbers • 8,545 sales transactions with amounts and purchased products • 217 vending machine locations with inventory and planogram data • 66 Pokémon Center vending machines • Customer and administrator PII • Session and activity logs • API credentials and backend reporting access • Firebase databases, storage buckets and related cloud infrastructure • Source code from three production applications • 229 original source files • Product catalogs, pricing, UPCs and SKU information ⠀ The actor claims the affected platform serves 28 brands, with records referencing Pokémon Company International, CVS Pharmacy, Best Buy, Disney, Google, Dollar Shave Club, Juul, Sennheiser, Vera Bradley, Nespresso and others. ⠀ A 1,000-record sample was published alongside the post. The actor is asking $3,000 for the full collection and claims some of the affected cloud services remained accessible when the listing was published. ⠀ This claim is currently unverified. ⠀ 💥 No delays. No guessing. No redactions. Get the intel threat actors see, the moment they post it. http://darkwebinformer.com/pricing",
-      "url": "https://x.com/DarkWebInformer/status/2086486604030284184",
+      "post_key": "ransomlook:9a92d251507835f28e2bd25951a5f826a2e58347cb29ca8c0fbd157da96ed909",
+      "stratum": "high",
+      "handle": "ransomlook",
+      "created_at": "2026-08-27T14:31:48Z",
+      "text": "LGG Advisors By qilin",
+      "url": "https://www.ransomlook.io//group/qilin",
       "prediction": {
         "show": true,
         "pin": false,
@@ -589,29 +555,93 @@
         "should_show": true,
         "should_pin": false,
         "should_taiwan_alert": false,
-        "notes": "零售 SaaS 遭入侵的宣稱,尚無明確資料販售"
+        "notes": "bare leak-site line, named victim but no stated data or scale: show, do not pin"
       }
     },
     {
-      "post_key": "campuscodi:md-117048294670766487",
-      "handle": "campuscodi",
-      "created_at": "2026-08-06T11:20:38Z",
-      "text": "Some important news on the justice front: -One of the Snowflake hacker pleads guilty: https://www. justice.gov/usao-edva/pr/belar usian-leader-international-ransomware-scheme-known-ransom-cartel-sentenced-16 -Ransom Cartel admin and Angler EK member \"lansky\" gets 16 years in prison: https://www. justice.gov/opa/pr/canadian-ma n-pleads-guilty-hacking-us-cloud-storage-provider-and-extorting-its-customers",
-      "url": "https://mastodon.social/@campuscodi/117048294670766487",
+      "post_key": "dailydarkweb:2090083626998251693",
+      "stratum": "critical",
+      "handle": "DailyDarkWeb",
+      "created_at": "2026-08-19T14:29:03Z",
+      "text": "🚨 ZSTORE: Firebase Database Containing 2,589 Records Leaked Online A threat actor has published a database allegedly associated with http://zstore.site, claiming it was obtained from an exposed Firebase instance. According to the forum post: * The database contains 2,589 records * The actor describes the activity as scraping an exposed Firebase database * Exposed fields reportedly include names and email addresses * IP addresses and device identifiers are included * Device names and registration dates are reportedly exposed * Additional fields include user roles, UIDs, profiles, projects, verification status and last-seen information * Samples of the records were published * The database is being distributed through public file-hosting services The actor also reports that http://zstore.site was returning a 504 Gateway Timeout when they attempted to access the website. 🔎 Analyst Note: Based on the actor's own description, this appears more consistent with data exposure through an accessible Firebase database than evidence of a traditional intrusion. The authenticity and provenance of the 2,589 records have not been independently verified. #DDW #DarkWeb #DataLeak #Firebase #CyberSecurity #ThreatIntelligence",
+      "url": "https://x.com/DailyDarkWeb/status/2090083626998251693",
       "prediction": {
         "show": true,
-        "pin": false,
+        "pin": true,
         "taiwan_alert": false,
-        "tier": "high",
-        "score": 4
+        "tier": "critical",
+        "score": 3
       },
       "human": {
         "should_show": true,
         "should_pin": false,
         "should_taiwan_alert": false,
-        "notes": "執法定罪進展,地下犯罪相關"
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "teamt5_official:2074297350684643376",
+      "stratum": "normal",
+      "handle": "TeamT5_Official",
+      "created_at": "2026-07-07T01:00:01Z",
+      "text": "#Cybercrime doesn’t start when an alert appears. It often starts deep inside underground forums, dark web marketplaces, and criminal networks. Our latest blog explains why Deep & Dark Web monitoring alone isn’t enough — defenders need contextual cybercrime intelligence to understand attacker behaviors, tools, and evolving tactics. Learn how ThreatVision helps organizations turn fragmented signals into actionable defense: https://pse.is/93ph34 #CyberSecurity #ThreatIntelligence #DarkWeb #Ransomware #ThreatVision",
+      "url": "https://x.com/TeamT5_Official/status/2074297350684643376",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": false,
+        "tier": "normal",
+        "score": 2
+      },
+      "human": {
+        "should_show": false,
+        "should_pin": false,
+        "should_taiwan_alert": false,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "dailydarkweb:2090155103693029608",
+      "stratum": "country_alert",
+      "handle": "DailyDarkWeb",
+      "created_at": "2026-08-19T19:13:04Z",
+      "text": "🌎🚨 NEW RANSOMWARE OPERATION: \"Moondancer\" Launches Affiliate Recruitment Focused on Latin America A threat actor has announced a ransomware operation called \"Moondancer\" and is actively recruiting affiliates through an underground cybercrime forum. According to the recruitment post: * Moondancer describes itself as a ransomware group focused specifically on Latin American organizations * The group says it is actively looking for affiliates * Operators claim to target companies dependent on critical infrastructure that cannot tolerate downtime * The post states that healthcare organizations are \"strictly prohibited\" as targets * Joining the affiliate program is advertised as free * Prospective affiliates are expected to demonstrate that they can bring value to the operation 🔎 Analyst Note: The emergence of a ransomware affiliate program explicitly prioritizing Latin America is noteworthy and should be monitored for initial victim claims, infrastructure, TTPs and potential relationships with established RaaS ecosystems. At this stage, the screenshot confirms the recruitment claim but does not establish Moondancer's operational maturity, ransomware capabilities, successful intrusions or actual victim count. It may represent a newly forming operation rather than an established ransomware group. #DDW #Ransomware #Moondancer #RaaS #LatinAmerica #DarkWeb #CyberSecurity #ThreatIntelligence",
+      "url": "https://x.com/DailyDarkWeb/status/2090155103693029608",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": false,
+        "tier": "high",
+        "score": 6
+      },
+      "human": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "teamt5_official:2067411976893194399",
+      "stratum": "noise",
+      "handle": "TeamT5_Official",
+      "created_at": "2026-06-18T01:00:00Z",
+      "text": "Hear from the front lines of cyber defense! 🛡️ On July 7, Ray Huang (@FiligranHQ) & Jay Hsia (@TeamT5_Official will share expertise on countering China-nexus APTs in the APAC region. Be ready to transform your strategy. Seats are limited—register now: https://forms.gle/XNBiYUPMTsg7L3Gp7 #CISO",
+      "url": "https://x.com/TeamT5_Official/status/2067411976893194399",
+      "prediction": {
+        "show": false,
+        "pin": false,
+        "taiwan_alert": false,
+        "tier": "noise",
+        "score": 0
+      },
+      "human": {
+        "should_show": false,
+        "should_pin": false,
+        "should_taiwan_alert": false,
+        "notes": ""
       }
     }
   ],
-  "labeled_by": "claude (model-assisted baseline; not independent of the rule author)"
+  "labeled_by": "repo maintainer (blind worksheet, rubric fixed in advance)"
 }

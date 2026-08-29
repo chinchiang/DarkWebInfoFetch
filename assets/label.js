@@ -34,7 +34,8 @@ const I18N = {
     notes: "備註(選填)",
     empty: "找不到評鑑樣本 — 每月 1 日排程會自動產生。",
     foot: "人工標註是規則系統唯一可靠的 ground truth",
-    strata: { critical: "極重要", country_alert: "國別警示", high: "高優先", noise: "噪音", normal: "一般" },
+    strata: { taiwan_alert: "台灣警示", critical: "極重要", country_alert: "國別警示", high: "高優先", noise: "噪音", normal: "一般" },
+    hidden: "作答後揭露",
     tiers: { critical: "極重要", high: "高優先", normal: "一般", noise: "噪音" },
   },
   en: {
@@ -58,7 +59,8 @@ const I18N = {
     notes: "Notes (optional)",
     empty: "No evaluation sample found — the monthly job creates one on the 1st.",
     foot: "human labels are the only reliable ground truth for a rule system",
-    strata: { critical: "critical", country_alert: "country alert", high: "high", noise: "noise", normal: "normal" },
+    strata: { taiwan_alert: "Taiwan alert", critical: "critical", country_alert: "country alert", high: "high", noise: "noise", normal: "normal" },
+    hidden: "revealed after you answer",
     tiers: { critical: "CRITICAL", high: "HIGH", normal: "normal", noise: "noise" },
   },
 };
@@ -139,16 +141,25 @@ function renderItems() {
           <button type="button" class="label-btn${value === true ? " on-yes" : ""}" data-key="${escapeHtml(item.post_key)}" data-field="${field.key}" data-value="1">${escapeHtml(L.yes)}</button>
           <button type="button" class="label-btn${value === false ? " on-no" : ""}" data-key="${escapeHtml(item.post_key)}" data-field="${field.key}" data-value="0">${escapeHtml(L.no)}</button>
         </span>
-        <span class="label-pred">${escapeHtml(L.predicted)}: <b>${escapeHtml(predicted ? L.yes : L.no)}</b> ${mark}</span>
+        <span class="label-pred">${typeof value === "boolean"
+          ? `${escapeHtml(L.predicted)}: <b>${escapeHtml(predicted ? L.yes : L.no)}</b> ${mark}`
+          : `<i>${escapeHtml(L.hidden)}</i>`}</span>
       </div>`;
     }).join("");
+    /* Withheld until the post is answered. The labeller here is usually also
+       the person who wrote the rules, and this line used to print the tier, the
+       score and "Rules said: Yes" directly beside the buttons -- which collects
+       agreement, not judgement. The date is what the blind CLI worksheet shows. */
     const tier = L.tiers[pred.tier] || pred.tier || "—";
     const stratum = L.strata[item.stratum] || item.stratum || "—";
+    const meta = answered(item.post_key)
+      ? `${escapeHtml(L.stratum)}: ${escapeHtml(stratum)} · ${escapeHtml(tier)} · score ${escapeHtml(String(pred.score ?? "—"))}`
+      : escapeHtml(String(item.created_at || "").slice(0, 10));
     return `<article class="label-card${answered(item.post_key) ? " done" : ""}">
       <div class="label-head">
         <span class="label-index">#${index + 1}</span>
         <span class="label-handle">@${escapeHtml(item.handle)}</span>
-        <span class="label-meta">${escapeHtml(L.stratum)}: ${escapeHtml(stratum)} · ${escapeHtml(tier)} · score ${escapeHtml(String(pred.score ?? "—"))}</span>
+        <span class="label-meta">${meta}</span>
       </div>
       <p class="label-text">${escapeHtml(item.text || "")}</p>
       ${questions}
