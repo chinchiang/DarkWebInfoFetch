@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data" / "feed.json"
 METRICS_FILE = ROOT / "data" / "metrics.jsonl"
 RSS_FILE = ROOT / "feed.xml"
-RULES_VERSION = "2026-08-29.2"
+RULES_VERSION = "2026-08-29.3"
 SCHEMA_VERSION = 2
 
 # Dark-web-focused roster. category: core = 高度推薦(暗網專門),
@@ -291,18 +291,70 @@ SIGNAL_RULES = [
                    r"資安|修補|更新程式|釣魚|威脅|風險|通報|警訊|防護|逮捕|起訴|查扣|制裁|資訊洩漏", re.I)),
 ]
 
+# CRITICAL is decided on the post's lead, not the whole body. These sources
+# put the event first and the background after: a campuscodi bulletin is a
+# dash-separated list of eleven unrelated headlines and one of them said
+# "Gitea bug exploited in the wild" at character 461, and a US reward
+# announcement mentioned "31 TB of academic data" at 863 while describing a
+# years-old case. Both were pinned as if they were one act-today event. The
+# window is generous enough to cover a flag, a headline and its first
+# sentence; scale figures deeper in the body still count, but only once the
+# lead has established that there is an event at all.
+CRITICAL_LEAD_CHARS = 240
+
+# Nouns that make a bare number a claim about scale rather than a price, a
+# CVE year or a count of companies named in a listing. The contact-detail nouns
+# are here because these listings itemise what was taken -- "25,150 unique email
+# addresses * 25,101 phone numbers * 2,755 KYC records" -- and reading only the
+# noun "records" would size that breach at 2,755.
+COUNTED_NOUNS = (r"records?|users?|customers?|accounts?|rows|clients?|citizens?|"
+                 r"subscribers?|patients?|applicants?|employees?|entries|profiles?|"
+                 r"e-?mail(?:\s+address)?e?s?|phone\s+numbers?|individuals?|people|"
+                 r"persons?|voters?|members?|students?|residents?")
+
 # Posts that read as a victim disclosure or a data sale are the highest
 # value intel; only these concrete phrases can enter CRITICAL.
 CRITICAL_RULES = [
     re.compile(r"claims?\s+\d+\s+victims?|added\s+to\s+(the\s+)?(leak|victim)|listed\s+on\s+.{0,25}leak site", re.I),
-    re.compile(r"(database|records?|accounts?|credentials?)\s+(allegedly\s+)?(for sale|on sale|being sold|leaked|exposed)", re.I),
+    # The noun and the verb are rarely adjacent in a headline: "Client Accounts
+    # and Property Files Shared Free on a Forum", "CRM Data Allegedly Leaked",
+    # "Database Allegedly Offered for Sale". Requiring "records for sale" back
+    # to back left nine real victim headlines at HIGH, two of them labelled as
+    # pins by hand. The gap cannot cross a sentence boundary.
+    re.compile(r"\b(database|records?|accounts?|credentials?|files?|data)\b[^.!?]{0,40}?"
+               r"\b(for sale|on sale|being sold|offered\s+(?:for|as)|put\s+up\s+for\s+sale|"
+               r"shared\s+free|leaked|exposed)\b", re.I),
+    # "Alleged Sale of 5TB Lucid Motors Engineering Data Archive" -- the object
+    # comes after the verb here, so the rule above cannot reach it.
+    re.compile(r"\b(sale|leak|dump)\s+of\b.{0,40}?\b(data|database|records?|archive)", re.I),
     re.compile(r"\b\d{2,3}(\.\d+)?\s*(m|million|gb|tb)\b.{0,40}(records?|users?|customers?|rows|data)", re.I),
     # 320K records / 250 terabytes dumped -- units the numeric rule missed
-    re.compile(r"\b\d{1,4}(\.\d+)?\s*(k|thousand|million|billion|gigabytes?|terabytes?)\b.{0,40}"
+    re.compile(r"\b\d{1,4}(\.\d+)?\s*(k|thousand|million|billion|gb|tb|gigabytes?|terabytes?)\b.{0,40}"
                r"(records?|users?|customers?|rows|data|files?|databases?)", re.I),
+    # "142,653 Users" -- a plain grouped count, which every unit-based rule
+    # above misses. Scale is then judged by CRITICAL_COUNT_FLOOR, so this rule
+    # reaches the small leaks too and the floor is what sorts them out.
+    re.compile(r"\b\d{1,3}(?:,\d{3})+\s*\+?\s*(?:unique\s+)?(?:" + COUNTED_NOUNS + r")\b", re.I),
     re.compile(r"(dump(ed|ing)?|exfiltrat\w*)\s+(over\s+)?\d[\d,.]*\s*(gb|tb|gigabytes?|terabytes?)", re.I),
-    # persistent/admin access to a named target being sold is a live compromise
-    re.compile(r"(offering|selling|sells?|claims?)\s+(persistent\s+|admin\w*\s+|initial\s+)?access\s+to", re.I),
+    # persistent/admin access to a named target being sold is a live compromise.
+    # Bare "claims access to" is deliberately absent: an offer to sell access is a
+    # live compromise, a reporter writing that an actor "claims access to PII"
+    # is a claim about data. That one word pinned both UAE lookup-service posts,
+    # neither of which had any other critical phrase.
+    re.compile(r"(offering|selling|sells?)\s+(persistent\s+|admin\w*\s+|initial\s+)?access\s+to", re.I),
+    # ...but "claims" *is* allowed once the access is qualified, which is the
+    # distinction the two posts actually turn on: "Claims Persistent
+    # Administrative Access to <government ecosystem>" is a live compromise,
+    # "Claims Access to Full UAE Citizen PII Database" is a claim about a dataset.
+    # Feed-wide this qualified form matches nothing the rule above already had.
+    re.compile(r"\b(?:claim\w*|obtain\w*)\s+(?:to\s+have\s+)?"
+               r"(?:persistent|root|admin\w*|initial|super\w*)[- ]?(?:level\s+)?access\b", re.I),
+    # "Claims Massive Breach of Defense Contractor IMCO Group". The target must be
+    # capitalised, and that carries the whole rule: a *named* victim is an event,
+    # while "breach of trust" or "breach of the agreement" is not. Case matters
+    # here, so this one pattern is deliberately not re.I -- with the flag on,
+    # [A-Z] matches anything and the rule fires on any sentence about a breach.
+    re.compile(r"[Bb]reach(?:ed)?\s+of\s+(?:the\s+)?[A-Z\d]"),
     # an advisory about a flaw already under attack is act-today material
     re.compile(r"(actively (being )?exploited|exploited in the wild|under active (attack|exploitation))", re.I),
     re.compile(r"(資料庫|個資|筆資料|帳號).{0,12}(外洩|洩漏|販售|出售|外流)", re.I),
@@ -326,12 +378,64 @@ MARKETING_RX = re.compile(
     r"our (latest|new) (podcast|episode|report)|listen (now|here)|read more at", re.I)
 
 
+# A leak of 2,589 records is real and belongs in the feed, but pinning it
+# above a 142,653-user sale makes the pin meaningless. Only an explicitly
+# stated magnitude vetoes: "customer database exposed" names no number and
+# stays CRITICAL, because an unstated scale is not a small one.
+CRITICAL_COUNT_FLOOR = 10_000
+# Up to two words may sit between the figure and the noun it counts ("1.9
+# Million French Customers", "13.7 Million Chilean voter records"). The window
+# is deliberately short: this expression only ever *removes* pins, so failing to
+# recognise a magnitude keeps a post CRITICAL, while misreading a price as a
+# record count would silently drop a real mass leak.
+MAGNITUDE_RX = re.compile(r"\b(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*\+?\s*"
+                          r"(k|thousand|m|mn|million|bn|billion)?\b"
+                          r"(?:\s+[A-Za-z][\w'’-]*){0,2}?\s+(?:" + COUNTED_NOUNS + r")\b", re.I)
+MULTIPLIER = {"k": 1e3, "thousand": 1e3, "m": 1e6, "mn": 1e6, "million": 1e6,
+              "bn": 1e9, "billion": 1e9}
+# A byte figure is counted as clearing the floor rather than converted: 600 GB
+# of stolen files is unambiguously mass data, but there is no honest number of
+# records to divide it into.
+BYTES_RX = re.compile(r"\b\d+(?:\.\d+)?\s*(?:gb|tb|pb|gigabytes?|terabytes?|petabytes?)\b", re.I)
+
+
+def stated_magnitudes(text):
+    """Every magnitude the text explicitly claims, normalised to a count."""
+    found = [float(m.group(1).replace(",", "")) * MULTIPLIER.get((m.group(2) or "").lower(), 1)
+             for m in MAGNITUDE_RX.finditer(text or "")]
+    found.extend(float(CRITICAL_COUNT_FLOOR) for _ in BYTES_RX.finditer(text or ""))
+    return found
+
+
+def has_incident_phrase(text):
+    """Whether the post contains a concrete incident phrase anywhere.
+
+    Kept separate from is_critical() on purpose. This one answers "is there any
+    incident behind this prose", which is what the marketing cap in score_post
+    needs; is_critical() answers the much narrower "is this post one act-today
+    event", and only it applies the lead window and the scale floor. Collapsing
+    the two would either un-cap marketing or start pinning digests again.
+    """
+    return any(rx.search(text or "") for rx in CRITICAL_RULES)
+
+
 def is_critical(text):
-    """CRITICAL requires a concrete incident phrase, not just dense
-    security vocabulary -- vendor marketing is dense too."""
+    """CRITICAL requires a concrete incident phrase in the post's lead, not
+    just dense security vocabulary -- vendor marketing is dense too."""
     if MARKETING_RX.search(text):
         return False
-    return any(rx.search(text) for rx in CRITICAL_RULES)
+    lead = (text or "")[:CRITICAL_LEAD_CHARS]
+    if not has_incident_phrase(lead):
+        return False
+    # Scale is read from the whole post, not the lead. Only the *event* has to be
+    # in the lead; these listings itemise the haul further down, and scoping the
+    # veto to the lead as well made the outcome depend on where the window
+    # happened to fall -- widening it from 240 to 280 characters demoted one post
+    # and promoted none, which is not a threshold anyone can reason about.
+    magnitudes = stated_magnitudes(text)
+    if magnitudes and max(magnitudes) < CRITICAL_COUNT_FLOOR:
+        return False
+    return True
 
 
 MENTION_RX = re.compile(r"@\w+")
@@ -352,7 +456,7 @@ def score_post(text, handle=""):
     if MARKETING_RX.search(text):
         # promo copy with no incident behind it is worth nothing to an
         # analyst; keep it only when a strong signal is also present
-        if not any(rx.search(text) for rx in CRITICAL_RULES) and not SIGNAL_RULES[0][1].search(text):
+        if not has_incident_phrase(text) and not SIGNAL_RULES[0][1].search(text):
             return 0
         score = min(score, 2)
     # A leak-site tracker's rows are victim disclosures whatever words they

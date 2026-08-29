@@ -336,6 +336,128 @@ class LabelledSampleRegressions(unittest.TestCase):
         self.assertGreater(feed.score_post("【軟硬體漏洞資訊】Apple 緊急修復 2 個 0-day 漏洞 訂閱電子報"), 0)
 
 
+class CriticalPinningTests(unittest.TestCase):
+    """The pin was tuned on prose and broke on headlines.
+
+    Measured on the 60 hand-labelled posts, priority precision was 0.6923: a
+    142,653-user data sale graded HIGH while a 2,589-record leak, a US reward
+    announcement and a daily digest were all pinned. Every case below is a real
+    post, and each one names the specific rule it exercises.
+    """
+
+    def test_the_event_must_appear_in_the_lead_not_the_body(self):
+        # A campuscodi bulletin is eleven unrelated headlines joined by dashes;
+        # one of them said "exploited in the wild" at character 461 and the whole
+        # digest was pinned as if it were one act-today event.
+        digest = ("-Meta takes down accounts linked to surveillance vendors "
+                  "-Most investigations require cross-border data requests "
+                  "-Australia's new cyber rules take effect next quarter "
+                  "-EU funds a bug bounty for open-source maintainers "
+                  "-Two TeamPCP members arrested in Australia "
+                  "-Gitea bug exploited in the wild")
+        self.assertGreater(digest.index("exploited in the wild"), feed.CRITICAL_LEAD_CHARS)
+        self.assertTrue(feed.has_incident_phrase(digest), "the phrase is there, just not in the lead")
+        self.assertFalse(feed.is_critical(digest))
+        self.assertTrue(feed.is_critical("Gitea bug exploited in the wild"))
+
+    def test_headline_phrasing_reaches_critical(self):
+        # DarkWebInformer writes victim headlines with the noun and the verb
+        # several words apart, which "records for sale" could never match.
+        for text in ("Agence Vauban Client Accounts and Property Files Shared Free on a Forum",
+                     "MyNewTerm Applicant Data on 142,653 Users Offered as a One Time Sale",
+                     "French Real Estate Platform Bien'ici Database Allegedly Offered for Sale",
+                     "Panama Automotive Businesses — CRM Data Allegedly Leaked",
+                     "Alleged Sale of 5TB Lucid Motors Engineering Data Archive"):
+            with self.subTest(text=text):
+                self.assertTrue(feed.is_critical(text))
+
+    def test_a_grouped_count_reaches_critical(self):
+        # "142,653 Users" carries no unit, so every unit-based rule missed it.
+        self.assertTrue(feed.is_critical("Roomer Travel Account Data on More Than 200,000 Users "
+                                         "Shared on a Forum"))
+
+    def test_a_small_stated_count_is_not_pinned(self):
+        # Real, worth reading, but pinning it above a 142,653-user sale makes the
+        # pin meaningless. It stays visible -- only the pin is withdrawn.
+        text = ("ZSTORE: Firebase Database Containing 2,589 Records Leaked Online "
+                "A threat actor has published a database dump on a cybercrime forum.")
+        self.assertTrue(feed.has_incident_phrase(text))
+        self.assertFalse(feed.is_critical(text))
+        self.assertEqual(feed.tier_for_score(feed.score_post(text), False), "high")
+
+    def test_an_unstated_scale_is_not_a_small_one(self):
+        self.assertEqual(feed.stated_magnitudes("Customer database exposed"), [])
+        self.assertTrue(feed.is_critical("Customer database exposed"))
+
+    def test_scale_is_read_from_the_whole_post_not_the_lead(self):
+        # The headline claims a database dump; the body sizes it at 4,000 records.
+        # Scoping the veto to the lead too made the outcome depend on where the
+        # 240-character window happened to fall.
+        text = ("Iran: Garage724 Database Allegedly Leaked on Underground Forum A threat actor "
+                "has published what they claim is a database dump associated with Garage724.ir, "
+                "an Iranian automotive-related platform. According to the underground forum "
+                "listing: * Approximately 4,000 user records are allegedly included * Around "
+                "1,000 vehicle records are reportedly exposed")
+        self.assertGreater(text.index("4,000"), feed.CRITICAL_LEAD_CHARS)
+        self.assertEqual(max(feed.stated_magnitudes(text)), 4000)
+        self.assertFalse(feed.is_critical(text))
+
+    def test_an_itemised_haul_is_sized_by_its_largest_line(self):
+        # Reading only the noun "records" here sizes a 25,150-person breach at
+        # 2,755 and withdraws the pin from a genuine mass leak.
+        text = ("Indian Fintech Mihuru Allegedly Breached — KYC Documents, Financial Data and "
+                "Credentials Exposed. According to the actor, the exposure includes: "
+                "* 25,150 unique email addresses * 25,101 phone numbers * 8,450 PAN numbers "
+                "* 2,755 KYC/travel-document records * 32 employees")
+        self.assertEqual(max(feed.stated_magnitudes(text)), 25150)
+        self.assertTrue(feed.is_critical(text))
+
+    def test_a_joke_about_1k_users_is_not_an_incident(self):
+        # Pinned in production at score 0: "1k ... users" satisfied the unit rule.
+        text = "we need to get 1k mastodon users to log in"
+        self.assertEqual(feed.score_post(text), 0)
+        self.assertFalse(feed.is_critical(text))
+
+    def test_claimed_access_is_pinned_only_when_it_is_qualified(self):
+        # Two posts one word apart. An actor offering persistent administrative
+        # access holds a live foothold; a reporter writing that an actor "claims
+        # access to" a dataset is describing a claim about data.
+        self.assertFalse(feed.is_critical(
+            "Threat Actor Claims Access to Full UAE Citizen PII Database "
+            "A post on an underground forum alleges a lookup service exists."))
+        self.assertTrue(feed.is_critical(
+            "Threat Actor Claims Persistent Access to Saudi Government Ecosystem "
+            "A darkweb forum post reveals that a threat actor is offering "
+            "persistent administrative access to a government ecosystem."))
+
+    def test_a_named_breach_target_is_pinned_and_a_figurative_one_is_not(self):
+        # The capital letter carries this rule, so it is the one pattern that
+        # must not be case-insensitive.
+        self.assertTrue(feed.is_critical(
+            "Threat Actor Claims Massive Breach of Defense Contractor IMCO Group"))
+        self.assertTrue(feed.is_critical(
+            "Threat Actor Claims Breach of 3.1M Spanish Pensioner Records from INSS"))
+        for text in ("the vendor was accused of a breach of contract",
+                     "this was a breach of the agreement signed last year"):
+            with self.subTest(text=text):
+                self.assertFalse(feed.is_critical(text))
+
+    def test_the_marketing_cap_still_sees_incidents_it_cannot_pin(self):
+        # has_incident_phrase and is_critical answer different questions, and
+        # collapsing them would either un-cap marketing or re-pin digests.
+        padding = "Our platform delivers actionable intelligence. " * 5
+        text = padding + "Customer database leaked in the incident we analysed."
+        self.assertTrue(feed.has_incident_phrase(text))
+        self.assertFalse(feed.is_critical(text), "marketing can never be pinned")
+        # Capped, not zeroed. The cap has two outcomes and only one of them is a
+        # cap: promo copy with nothing behind it returns 0 and disappears, promo
+        # copy reporting a real breach is held at 2 and stays visible. Asserting
+        # only "<= 2" cannot tell those apart, so it passed with either helper
+        # wired in here.
+        self.assertGreater(feed.score_post(text), 0)
+        self.assertLessEqual(feed.score_post(text), 2)
+
+
 class MirrorFailureIsolationTests(unittest.TestCase):
     """A bad feed must cost that feed, never the whole run.
 
@@ -766,6 +888,57 @@ class LabellingLoopTests(unittest.TestCase):
         positives = [r for r in answered if r["human"]["should_taiwan_alert"]]
         self.assertGreater(len(answered), 400, "the Taiwan question is no longer a census")
         self.assertTrue(positives, "no labelled Taiwan alert left; precision/recall go null")
+
+    def test_the_sample_block_is_graded_against_todays_rules(self):
+        """Both scopes must be recomputed, not read from the file.
+
+        The sample carries a prediction frozen at draw time, and scoring against
+        it made the sample block permanently reflect the rules of whatever month
+        it was drawn in -- a fix that removed every pin disagreement in the
+        corpus left the sample block reporting the old precision.
+        """
+        sample = {"period": "2026-08", "items": [{
+            "post_key": "monthreat:1", "handle": "MonThreat", "stratum": "critical",
+            "text": "MyNewTerm Applicant Data on 142,653 Users Offered as a One Time Sale",
+            # what the reader saw the month this was drawn, and deliberately wrong now
+            "prediction": {"show": True, "pin": False, "taiwan_alert": False},
+            "human": {"should_show": True, "should_pin": True, "should_taiwan_alert": False}}]}
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = pathlib.Path(tmp)
+            (tmp / "sample.json").write_text(json.dumps(sample), encoding="utf-8")
+            (tmp / "corpus.json").write_text(json.dumps({"schema_version": 1, "items": []}),
+                                             encoding="utf-8")
+            with unittest.mock.patch.multiple(
+                    self.evaluator, SAMPLE_FILE=tmp / "sample.json",
+                    CORPUS_FILE=tmp / "corpus.json", RESULT_FILE=tmp / "results.json"):
+                results = self.evaluator.score()
+        self.assertEqual(results["tasks"]["priority"]["precision"], 1.0,
+                         "the sample block is still reading the frozen prediction")
+        self.assertEqual(results["tasks"]["priority"]["fn"], 0)
+
+    def test_the_corpus_is_used_as_a_regression_gate(self):
+        """The point of paying for 452 labels is that the next rule change is
+        graded against them before it ships, not a month afterwards.
+
+        Asserted as "no worse than the shipped numbers" rather than "equal to
+        1.0": a future change may legitimately trade a little pin precision for
+        recall, and this test should force that trade to be deliberate. It runs
+        predict_now, so it grades the rules as they stand in this working tree,
+        not the tiers stored in data/feed.json by the last scheduled fetch.
+        """
+        corpus = json.loads((pathlib.Path(__file__).resolve().parent.parent
+                             / "data" / "evaluation-corpus.json").read_text(encoding="utf-8"))
+        items = [{"human": r.get("human", {}),
+                  "prediction": self.evaluator.predict_now(r.get("text") or "", r.get("handle") or "")}
+                 for r in corpus["items"]]
+        floors = {"priority": ("should_pin", "pin", 1.0, 1.0),
+                  "visibility": ("should_show", "show", 0.91, 0.95),
+                  "taiwan_alert": ("should_taiwan_alert", "taiwan_alert", 1.0, 1.0)}
+        for task, (human_field, pred_field, min_p, min_r) in floors.items():
+            with self.subTest(task=task):
+                got = self.evaluator.task_metrics(items, human_field, pred_field)
+                self.assertGreaterEqual(got["precision"], min_p, f"{task} precision regressed: {got}")
+                self.assertGreaterEqual(got["recall"], min_r, f"{task} recall regressed: {got}")
 
 
 class ClassificationCoverageTests(unittest.TestCase):

@@ -341,6 +341,17 @@ def score():
     corpus = merge_corpus(sample)
     full_labels = sum(1 for item in items if all(isinstance(item.get("human", {}).get(field), bool)
                       for field in ("should_show", "should_pin", "should_taiwan_alert")))
+    # Graded with predict_now, exactly like the corpus block, instead of against
+    # the item["prediction"] frozen into the file when the sample was drawn.
+    # Reading the frozen field made the sample block un-improvable: the CRITICAL
+    # fix took corpus pin precision from 0.6923 to 1.0 with no disagreement left
+    # on any of the 60 labelled posts, while these same 30 posts still reported
+    # 0.3333 -- two numbers for one rule set, side by side on the trend page.
+    # The stored prediction stays in the sample file as a record of what the
+    # reader actually saw that month; it is provenance, not ground truth.
+    graded = [{"human": item.get("human", {}),
+               "prediction": predict_now(item.get("text") or "", item.get("handle") or "")}
+              for item in items]
     results = {
         "schema_version": 1,
         "period": sample.get("period"),
@@ -354,9 +365,9 @@ def score():
         "labeled": full_labels,
         "coverage": round(full_labels / len(items), 4) if items else 0,
         "tasks": {
-            "visibility": task_metrics(items, "should_show", "show"),
-            "priority": task_metrics(items, "should_pin", "pin"),
-            "taiwan_alert": task_metrics(items, "should_taiwan_alert", "taiwan_alert"),
+            "visibility": task_metrics(graded, "should_show", "show"),
+            "priority": task_metrics(graded, "should_pin", "pin"),
+            "taiwan_alert": task_metrics(graded, "should_taiwan_alert", "taiwan_alert"),
         },
         "corpus": score_corpus(),
         "corpus_size": corpus.get("size", 0),
