@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data" / "feed.json"
 METRICS_FILE = ROOT / "data" / "metrics.jsonl"
 RSS_FILE = ROOT / "feed.xml"
-RULES_VERSION = "2026-08-29.3"
+RULES_VERSION = "2026-08-29.4"
 SCHEMA_VERSION = 2
 
 # Dark-web-focused roster. category: core = 高度推薦(暗網專門),
@@ -440,6 +440,7 @@ def is_critical(text):
 
 MENTION_RX = re.compile(r"@\w+")
 URL_RX = re.compile(r"https?://\S+")
+HASHTAG_RX = re.compile(r"#\w+")
 
 
 def scoreable_text(text):
@@ -453,6 +454,29 @@ def score_post(text, handle=""):
     visible but never outranks real reporting."""
     text = scoreable_text(text)
     score = sum(w for w, rx in SIGNAL_RULES if rx.search(text))
+    # A hashtag is a label the author picked for reach, not a statement about an
+    # event, and it was being scored as content. "#DarkWeb" on a post asking
+    # whether combat robots are the future of warfare was worth 2 points, which
+    # was enough to keep it in the feed; the human labelling loop marked exactly
+    # that post as one that should have been hidden. It was the only visibility
+    # false positive left on an active source.
+    #
+    # A gate and not a strip, and that distinction is the whole measurement:
+    # removing hashtags before scoring also dropped an Argentine municipal
+    # access-for-sale listing and a MilleniumRAT writeup out of HIGH, because
+    # those posts carry their threat words half in prose and half in tags. So
+    # hashtags may still reinforce a signal; they just cannot be the only source
+    # of one. Feed-wide this moves 4 posts of 430, all of them normal -> noise
+    # and none of them intel: two pieces of AI engagement bait, a certification
+    # announcement and one thought-leadership post.
+    #
+    # It reaches only posts whose signal is entirely in the tags, so it does not
+    # touch the three remaining labelled false positives -- a TeamT5 post tagged
+    # "#Cybercrime" whose prose independently says "underground forums, dark web
+    # marketplaces", and two vx-underground shitposts. All three are retired
+    # sources, which is why the corpus is now scored over active sources too.
+    if score and not any(rx.search(HASHTAG_RX.sub(" ", text)) for _w, rx in SIGNAL_RULES):
+        score = 0
     if MARKETING_RX.search(text):
         # promo copy with no incident behind it is worth nothing to an
         # analyst; keep it only when a strong signal is also present

@@ -50,8 +50,11 @@ const TEXT = {
       thread_cap: "超出自家討論串 8 則上限", total_cap: "超出總量上限",
     },
     ok: "正常", fail: "失敗", consecutive: "連續失敗", labeled: "已標註", coverage: "覆蓋率", pending: "待人工標註",
-    sampleScope: "本月樣本", corpusScope: "累積語料庫",
+    sampleScope: "本月樣本", corpusScope: "累積語料庫", activeScope: "累積語料庫(僅現役來源)",
     corpusNote: n => `${n} 則已標註貼文;台灣警示為全站普查而非抽樣估計`,
+    activeNote: (n, gone) => `${n} 則,已排除 ${gone} 則來自已停止收錄來源的貼文。` +
+      `上一組是讀者今天實際看到的(退休來源的貼文仍顯示到 120 天過期),` +
+      `這一組是下個月規則還會被評到的。`,
     labeledCount: n => `${n} 則已標註`,
     tasks: { visibility: "顯示/隱藏", priority: "CRITICAL 置頂", taiwan_alert: "台灣警示" },
     cols: ["時間", "類型", "版本", "成功", "抓取", "新增", "總量", "CRITICAL", "HIGH", "噪音", "觀測值", "翻譯", "串內回覆", "台灣警示"],
@@ -82,7 +85,12 @@ const TEXT = {
     },
     ok: "Healthy", fail: "Failed", consecutive: "consecutive failures", labeled: "Labeled", coverage: "Coverage", pending: "Awaiting human labels",
     sampleScope: "This month's sample", corpusScope: "Cumulative corpus",
+    activeScope: "Cumulative corpus (active sources only)",
     corpusNote: n => `${n} labelled posts; the Taiwan alert is a census of the feed, not an estimate`,
+    activeNote: (n, gone) => `${n} posts, excluding ${gone} from sources no longer ingested. ` +
+      `The block above is what a reader sees today (a retired source's posts stay ` +
+      `visible until the 120-day window expires); this one is what the rules will ` +
+      `still be scored on next month.`,
     labeledCount: n => `${n} labelled`,
     tasks: { visibility: "Show/hide", priority: "CRITICAL pinning", taiwan_alert: "Taiwan alert" },
     cols: ["Time", "Kind", "Rules", "Success", "Fetched", "New", "Total", "CRITICAL", "HIGH", "Noise", "Observables", "Translated", "Thread replies", "Taiwan"],
@@ -179,6 +187,16 @@ function renderHuman() {
   if (result.corpus) {
     html += taskGrid(result.corpus, t().corpusScope);
     html += `<p class="pending-note">${esc(t().corpusNote(result.corpus.corpus_size || 0))}</p>`;
+    /* A quarter of the labelled corpus comes from three handles that will never
+       post again, and they carried two thirds of the visibility errors. Shown as
+       a second scope rather than replacing the first: both are true, and tuning
+       a threshold against the retired posts is fitting to a dead source. */
+    const active = result.corpus.active_sources;
+    if (active) {
+      html += taskGrid(active, t().activeScope);
+      html += `<p class="pending-note">` +
+        `${esc(t().activeNote(active.corpus_size || 0, active.retired_excluded || 0))}</p>`;
+    }
   }
   $("human-eval").innerHTML = html;
 }

@@ -95,13 +95,21 @@ for (const lang of ["zh", "en"]) {
      the census that fixed it lives in the corpus block, so the page has to
      render both scopes and the rare-class row has to carry real numbers. */
   const human = page.html("human-eval");
-  check(label("the human panel shows both the sample and the corpus"),
-    (human.match(/task-scope/g) || []).length === 2, text(human));
-  check(label("both scopes report a labelled count"),
-    (human.match(/<em>/g) || []).length === 6, text(human));
-  const corpusScope = human.split("task-scope").pop();
-  check(label("the corpus reports a Taiwan precision, not an em dash"),
-    !/P —|R —/.test(corpusScope), text(corpusScope));
+  check(label("the human panel shows the sample, the corpus and the active-source scope"),
+    (human.match(/task-scope/g) || []).length === 3, text(human));
+  check(label("all three scopes report a labelled count"),
+    (human.match(/<em>/g) || []).length === 9, text(human));
+  const activeScope = human.split("task-scope").pop();
+  check(label("the active-source scope reports a Taiwan precision, not an em dash"),
+    !/P —|R —/.test(activeScope), text(activeScope));
+  /* A quarter of the corpus is posts from retired handles. If the two scopes
+     ever report the same labelled count the filter has stopped filtering, and
+     the second block becomes a copy of the first that reads as corroboration. */
+  const excluded = JSON.parse(
+    fs.readFileSync(path.join(ROOT, "data/evaluation-results.json"), "utf8")
+  ).corpus?.active_sources?.retired_excluded ?? 0;
+  check(label("the active-source scope excludes posts and says how many"),
+    excluded > 0 && human.includes(String(excluded)), `excluded=${excluded} ${text(human)}`);
 
   for (const id of ["metric-cards", "country-alerts", "dropped-list", "metric-table",
                     "trend-legend", "country-title", "dropped-title", "human-eval"]) {

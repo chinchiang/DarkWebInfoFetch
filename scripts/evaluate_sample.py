@@ -320,19 +320,52 @@ def predict_now(text, handle=""):
     }
 
 
-def score_corpus():
-    corpus = load_json(CORPUS_FILE, {"items": []})
-    items = [{"human": r.get("human", {}),
-              "prediction": predict_now(r.get("text") or "", r.get("handle") or "")}
-             for r in corpus.get("items", [])]
-    if not items:
-        return None
+def all_tasks(items):
     return {
-        "corpus_size": len(items),
         "visibility": task_metrics(items, "should_show", "show"),
         "priority": task_metrics(items, "should_pin", "pin"),
         "taiwan_alert": task_metrics(items, "should_taiwan_alert", "taiwan_alert"),
     }
+
+
+def score_corpus():
+    """Score the whole corpus, and again over active sources only.
+
+    Both numbers are real and they answer different questions. The full corpus
+    is what the site is serving today: a retired source's posts stay visible
+    until the 120-day window expires, so its mistakes are mistakes a reader can
+    still see. The active-sources scope is what the rules will score next month,
+    and 113 of the 452 labelled posts -- a quarter of the corpus -- come from
+    three handles that will never post again (MonThreat, vxunderground,
+    TeamT5_Official). Those three carried 4 of the 6 visibility disagreements,
+    so two thirds of the error came from a quarter of the corpus that is on its
+    way out. Tuning a threshold to move that number is fitting to a dead source.
+
+    Reported side by side rather than replacing one with the other, for the same
+    reason the sample and the corpus are both reported: one scope silently
+    standing in for the other is how a metric stops meaning anything.
+    """
+    corpus = load_json(CORPUS_FILE, {"items": []})
+    records = corpus.get("items", [])
+    if not records:
+        return None
+    retired = {h.lower() for h in rules.RETIRED_HANDLES}
+
+    def graded(subset):
+        return [{"human": r.get("human", {}),
+                 "prediction": predict_now(r.get("text") or "", r.get("handle") or "")}
+                for r in subset]
+
+    active = [r for r in records if (r.get("handle") or "").lower() not in retired]
+    result = {"corpus_size": len(records)}
+    result.update(all_tasks(graded(records)))
+    result["active_sources"] = {
+        "corpus_size": len(active),
+        "retired_excluded": len(records) - len(active),
+        "retired_handles": sorted(rules.RETIRED_HANDLES),
+        **all_tasks(graded(active)),
+    }
+    return result
 
 
 def score():
@@ -364,11 +397,7 @@ def score():
         "sample_size": len(items),
         "labeled": full_labels,
         "coverage": round(full_labels / len(items), 4) if items else 0,
-        "tasks": {
-            "visibility": task_metrics(graded, "should_show", "show"),
-            "priority": task_metrics(graded, "should_pin", "pin"),
-            "taiwan_alert": task_metrics(graded, "should_taiwan_alert", "taiwan_alert"),
-        },
+        "tasks": all_tasks(graded),
         "corpus": score_corpus(),
         "corpus_size": corpus.get("size", 0),
     }

@@ -458,6 +458,96 @@ class CriticalPinningTests(unittest.TestCase):
         self.assertLessEqual(feed.score_post(text), 2)
 
 
+class HashtagGateTests(unittest.TestCase):
+    """A hashtag may reinforce a signal; it may never be the only source of one.
+
+    A hashtag is a label the author picked for reach, not a statement about an
+    event, and it was being scored as content: "#DarkWeb" on a post asking
+    whether combat robots are the future of warfare was worth 2 points, which
+    was enough to keep it in the feed. The human labelling loop marked exactly
+    that post as one that should have been hidden.
+
+    The distinction this class exists to hold is gate vs strip. Stripping
+    hashtags before scoring was measured first and rejected: it fixed three
+    labelled disagreements but demoted a real Argentine municipal
+    access-for-sale listing and a MilleniumRAT writeup out of HIGH, because
+    those posts carry their threat words half in prose and half in tags. Every
+    text below is a real post from data/feed.json.
+    """
+
+    # #TechNews #DarkWeb #AI #Robotics #MilitaryTech #FutureOfWarfare, and
+    # nothing in the prose. Labelled should_show: False.
+    ROBOTS = ("Are these autonomous combat robots the future of military defense "
+              "or a terrifying step toward autonomous warfare? As the US and China "
+              "race to test armed humanoid and dog prototypes, the battlefield is "
+              "changing forever. Safe or concerned? \U0001f916\U0001f4a5 #TechNews "
+              "#DarkWeb #AI #Robotics #MilitaryTech #FutureOfWarfare")
+
+    # Tagged #DarkWeb #DataBreach #Government, but the event is spelled out in
+    # the prose: unauthorized access advertised for sale, with a record count.
+    ARGENTINA = ("\U0001f1e6\U0001f1f7 ARGENTINA: Access to Municipal Government "
+                 "System Allegedly Offered for Sale A threat actor is advertising "
+                 "alleged unauthorized access to an Argentine municipal government "
+                 "environment associated with a *.gob.ar domain. According to the "
+                 "listing, the access allegedly includes: * Administrative panel "
+                 "access * Government Gmail/SMTP access * AWS storage keys * MySQL "
+                 "database access * More than 2,000 records * Contracts and PDF "
+                 "documents The actor claims the exposed information includes DNI "
+                 "numbers, CUIT/CUIL identifiers, dates of birth, phone numbers, "
+                 "government email addresses, physical addresses, postal codes and "
+                 "professional information. \U0001f50e Analyst Note: If authentic, "
+                 "the combination of administrative access, cloud credentials and "
+                 "database access could represent a broader infrastructure compromise "
+                 "rather than a standalone database leak. The specific municipality is "
+                 "not identified in the visible listing. The claims remain unverified, "
+                 "and no independent confirmation of the access or exposed data has "
+                 "been established. #DDW #Argentina #DarkWeb #CyberSecurity "
+                 "#ThreatIntelligence #DataBreach #Government")
+
+    # The one that makes "strip" the wrong verb: the subject of the sentence is
+    # "#MilleniumRAT" and the noun is "#malware", so a strip leaves prose that
+    # names no threat at all.
+    MILLENIUM = ("#MilleniumRAT (v4.x) marks a significant evolution in the threat "
+                 "landscape. The #malware has been completely rewritten from .NET to "
+                 "a native C++ application, removing .NET dependencies. This "
+                 "architectural shift enables greater stealth and resilience, making "
+                 "detection more challenging. The #Telegram Bot API remains the core "
+                 "C2 mechanism.")
+
+    def test_a_post_whose_only_signal_is_a_hashtag_scores_nothing(self):
+        self.assertEqual(feed.score_post(self.ROBOTS), 0)
+        self.assertEqual(feed.tier_for_score(feed.score_post(self.ROBOTS),
+                                             feed.is_critical(self.ROBOTS)), "noise")
+
+    def test_the_gate_fires_on_a_post_that_would_otherwise_have_been_visible(self):
+        # Without this the test above would pass for a post that scored 0
+        # anyway, and the gate could be deleted with no test failing. The
+        # hashtags really are the whole score: with them spelled out as prose
+        # the same words are worth keeping.
+        self.assertGreater(feed.score_post(self.ROBOTS.replace("#", "")), 0)
+
+    def test_hashtags_still_reinforce_a_signal_the_prose_also_carries(self):
+        for name, text in (("argentina", self.ARGENTINA), ("milleniumrat", self.MILLENIUM)):
+            with self.subTest(post=name):
+                score = feed.score_post(text)
+                self.assertEqual(score, 3)
+                self.assertEqual(feed.tier_for_score(score, feed.is_critical(text)), "high")
+
+    def test_the_reinforcing_posts_would_lose_their_tier_to_a_strip(self):
+        # The measurement that chose the gate over the strip, kept as a test so
+        # a later "simplification" to HASHTAG_RX.sub("", text) fails loudly
+        # instead of quietly demoting two real intel posts.
+        for name, text in (("argentina", self.ARGENTINA), ("milleniumrat", self.MILLENIUM)):
+            with self.subTest(post=name):
+                stripped = feed.HASHTAG_RX.sub(" ", text)
+                self.assertLess(feed.score_post(stripped), feed.score_post(text))
+
+    def test_a_hashtag_cannot_carry_a_critical_pin_either(self):
+        # is_critical runs on its own vocabulary, so the gate on score_post does
+        # not reach it. A tag-only post must not be pinned by that path.
+        self.assertFalse(feed.is_critical(self.ROBOTS))
+
+
 class MirrorFailureIsolationTests(unittest.TestCase):
     """A bad feed must cost that feed, never the whole run.
 
@@ -926,19 +1016,64 @@ class LabellingLoopTests(unittest.TestCase):
         predict_now, so it grades the rules as they stand in this working tree,
         not the tiers stored in data/feed.json by the last scheduled fetch.
         """
-        corpus = json.loads((pathlib.Path(__file__).resolve().parent.parent
-                             / "data" / "evaluation-corpus.json").read_text(encoding="utf-8"))
-        items = [{"human": r.get("human", {}),
-                  "prediction": self.evaluator.predict_now(r.get("text") or "", r.get("handle") or "")}
-                 for r in corpus["items"]]
-        floors = {"priority": ("should_pin", "pin", 1.0, 1.0),
-                  "visibility": ("should_show", "show", 0.91, 0.95),
-                  "taiwan_alert": ("should_taiwan_alert", "taiwan_alert", 1.0, 1.0)}
-        for task, (human_field, pred_field, min_p, min_r) in floors.items():
-            with self.subTest(task=task):
-                got = self.evaluator.task_metrics(items, human_field, pred_field)
-                self.assertGreaterEqual(got["precision"], min_p, f"{task} precision regressed: {got}")
-                self.assertGreaterEqual(got["recall"], min_r, f"{task} recall regressed: {got}")
+        scored = self.evaluator.score_corpus()
+        # Both scopes are gated. Only flooring the full corpus would let a change
+        # that hurts the active sources hide behind 113 retired posts, and only
+        # flooring the active scope would stop watching the posts a reader can
+        # still see for the next four months.
+        # The two visibility floors differ on purpose. The full corpus keeps
+        # three false positives that no rule reaches without over-fitting -- a
+        # TeamT5 post whose prose names underground forums and two
+        # vx-underground shitposts -- and all three are retired sources, so the
+        # active scope is at 1.0 and is floored there.
+        floors = {
+            "": {"priority": (1.0, 1.0), "visibility": (0.93, 0.95), "taiwan_alert": (1.0, 1.0)},
+            "active_sources": {"priority": (1.0, 1.0), "visibility": (1.0, 0.97),
+                               "taiwan_alert": (1.0, 1.0)},
+        }
+        for scope, tasks in floors.items():
+            block = scored[scope] if scope else scored
+            for task, (min_p, min_r) in tasks.items():
+                with self.subTest(scope=scope or "full corpus", task=task):
+                    got = block[task]
+                    self.assertGreaterEqual(got["precision"], min_p, f"precision regressed: {got}")
+                    self.assertGreaterEqual(got["recall"], min_r, f"recall regressed: {got}")
+
+    def test_the_corpus_is_scored_again_over_active_sources_only(self):
+        """A quarter of the labelled corpus can never be fetched again.
+
+        113 of the 452 posts come from MonThreat, vxunderground and
+        TeamT5_Official, and those three carried 4 of the 6 visibility
+        disagreements -- two thirds of the error from a quarter of the corpus,
+        all of it on its way out of the 120-day window. Both scopes are
+        reported, because a retired source's posts are still on the site and
+        still wrong there; what the split prevents is tuning a threshold to move
+        a number that only a dead source produces.
+        """
+        retired = sorted(feed.RETIRED_HANDLES)[0]
+        wrong = {"post_key": f"{retired.lower()}:1", "handle": retired,
+                 # scores 0 and hides, and the label says it should have shown
+                 "text": "Anno 1503 had the best soundtrack of any strategy game",
+                 "human": {"should_show": True}}
+        right = {"post_key": "darkwebinformer:1", "handle": "DarkWebInformer",
+                 "text": "Customer database leaked after a breach of ACME Corp",
+                 "human": {"should_show": True}}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "corpus.json"
+            path.write_text(json.dumps({"items": [wrong, right]}), encoding="utf-8")
+            with unittest.mock.patch.object(self.evaluator, "CORPUS_FILE", path):
+                scored = self.evaluator.score_corpus()
+        active = scored["active_sources"]
+        self.assertEqual(scored["corpus_size"], 2)
+        self.assertEqual(active["corpus_size"], 1)
+        self.assertEqual(active["retired_excluded"], 1)
+        self.assertIn(retired, active["retired_handles"])
+        # The retired post is the only disagreement, so the split has to move the
+        # metric. Asserting only that the sizes differ would pass while both
+        # scopes reported the same recall, which is the whole point of the split.
+        self.assertEqual(scored["visibility"]["fn"], 1)
+        self.assertEqual(active["visibility"]["fn"], 0)
+        self.assertEqual(active["visibility"]["recall"], 1.0)
 
 
 class ClassificationCoverageTests(unittest.TestCase):
