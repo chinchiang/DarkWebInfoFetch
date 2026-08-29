@@ -59,9 +59,6 @@ ACCOUNTS = [
      "profile": "https://x.com/DarkWebInformer",
      "feeds": [("site", "https://darkwebinformer.com/rss/"),
                ("mastodon", "https://infosec.exchange/@DarkWebInformer.rss")]},
-    {"handle": "DailyDarkWeb", "category": "core",
-     "profile": "https://x.com/DailyDarkWeb",
-     "feeds": [("site", "https://dailydarkweb.net/feed/")]},
     # Replaces @ransomwatcher, which never produced a post: both of these
     # publish the same thing it promised -- ransomware leak-site victim
     # postings -- and they publish it as RSS.
@@ -97,6 +94,23 @@ ACCOUNTS = [
 # accounts_total: a permanently dead source dragging source_health down for
 # ever would only teach the reader to ignore the degradation banner.
 RETIRED_ACCOUNTS = [
+    # Retired on evidence, not on a hunch, and the notifier had been saying so
+    # for over a week. dailydarkweb.net/feed/ still answers 200 with a
+    # well-formed body: 10 items, newest 2026-04-27, four months past the
+    # 120-day retention window, so prepare_posts drops every one of them and the
+    # source contributes nothing. That is exactly the case stale_feed was added
+    # to name, and notify_health.py already documents the remedy -- "the fix is
+    # retirement, not a retry". It sat at 19 consecutive failures, nearly twice
+    # ALERT_THRESHOLD, which is the part worth noticing: the machinery reported
+    # this correctly for a week and nobody acted on it.
+    #
+    # Its 40 retained posts all carry ingest_source "nitter" and stop at
+    # 2026-08-20 -- the last batch captured before the mirrors died. There is no
+    # remaining path to this publisher: not the site feed, not Nitter, and the X
+    # API answers 402 on the free plan.
+    {"handle": "DailyDarkWeb", "category": "core",
+     "reason": "dailydarkweb.net/feed/ parses but its newest item is 2026-04-27; "
+               "no Nitter mirror survives and X API access is not funded"},
     {"handle": "vxunderground", "category": "extra",
      "reason": "X and Telegram only; the infosec.exchange mirror stopped in 2022"},
     {"handle": "MonThreat", "category": "extra", "reason": "X only, no feed"},
@@ -114,11 +128,16 @@ ALL_ACCOUNTS = ACCOUNTS + RETIRED_ACCOUNTS
 def x_accounts():
     """The subset the X API can actually answer for.
 
-    Four sources in the roster are not X accounts -- two are leak-site
-    trackers, one is a Mastodon author, one is a CERT -- so asking the API
-    for them returns not_found no matter what the token is. Splitting the
-    roster here is what lets both paths run in the same fetch instead of the
-    feed-only sources going dark the day a token is configured.
+    Only two of the eight sources still are: six are not X accounts -- two
+    leak-site trackers, two Mastodon authors, a vendor blog and a CERT -- so
+    asking the API for them returns not_found no matter what the token is.
+    Splitting the roster here is what lets both paths run in the same fetch
+    instead of the feed-only sources going dark the day a token is configured.
+
+    The count keeps shrinking in one direction, which is the thing worth
+    reading here: @DailyDarkWeb was the third X account until its own site
+    feed was found to have stopped in April 2026, and with Nitter gone an X
+    handle without a first-party feed has no fetch path at all.
     """
     return [a for a in ACCOUNTS if a["profile"].startswith("https://x.com/")]
 
@@ -476,7 +495,13 @@ def score_post(text, handle=""):
     # whether combat robots are the future of warfare was worth 2 points, which
     # was enough to keep it in the feed; the human labelling loop marked exactly
     # that post as one that should have been hidden. It was the only visibility
-    # false positive left on an active source.
+    # false positive left on an active source when this was written -- and one
+    # commit later @DailyDarkWeb was retired, which puts all four posts this gate
+    # moves (2 DailyDarkWeb, 1 MonThreat, 1 TeamT5) in the retired set. So its
+    # measurable effect on active sources today is zero. It stays because it is a
+    # rule about how hashtags work rather than about those four posts, and every
+    # source still live publishes hashtags; but the honest reading of the numbers
+    # is that this fixed a class, not a currently-observable error.
     #
     # A gate and not a strip, and that distinction is the whole measurement:
     # removing hashtags before scoring also dropped an Argentine municipal

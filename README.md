@@ -6,7 +6,7 @@ Automatically fetches the latest posts from curated dark-web threat-intel
 sources twice daily around 05:00 and 13:00 Taipei time (UTC+8), and
 presents them on an interactive bilingual (繁中/EN) website.
 
-## 追蹤來源 / Tracked sources(9,以暗網為主 dark-web-focused)
+## 追蹤來源 / Tracked sources(8,以暗網為主 dark-web-focused)
 
 抓取對象是**來源自家發布的 RSS/Atom**,不再是 X 帳號的第三方鏡像
 (原因見下方「抓取來源」)。`handle` 沿用原本的帳號名以保留歷史資料的
@@ -15,7 +15,6 @@ presents them on an interactive bilingual (繁中/EN) website.
 | 分類 Category | 來源 Source | Feed |
 |---|---|---|
 | 高度推薦(暗網專門)Top picks | @DarkWebInformer | `darkwebinformer.com/rss/` + `infosec.exchange/@DarkWebInformer.rss` |
-| | @DailyDarkWeb | `dailydarkweb.net/feed/` |
 | | Ransomware.live(`ransomwarelive`) | `ransomware.live/rss.xml` |
 | | RansomLook(`ransomlook`) | `ransomlook.io/rss.xml` |
 | 強力推薦 Strong | @campuscodi | `news.risky.biz/rss/` + `mastodon.social/@campuscodi.rss` |
@@ -30,6 +29,7 @@ presents them on an interactive bilingual (繁中/EN) website.
 
 | 來源 Source | 停止原因 Reason |
 |---|---|
+| @DailyDarkWeb | `dailydarkweb.net/feed/` 仍可解析,但最新一則是 2026-04-27;Nitter 鏡像全滅,X API 未付費 |
 | @vxunderground | 只在 X 與 Telegram 發布;infosec.exchange 鏡像 2022 年即停更 |
 | @MonThreat | 只在 X 發布,無任何 feed |
 | @TeamT5_Official | teamt5.org 未提供 feed |
@@ -134,7 +134,12 @@ assets/style.css, app.js      兩頁共用的樣式與程式
   (規則版本 `2026-08-29.4`):hashtag 是作者為了觸及率貼上的標籤,不是對事件的
   陳述,但它一直被當成內容計分。一則問「自主作戰機器人是國防的未來還是恐怖的
   一步?」的貼文因為結尾掛了 `#DarkWeb` 拿到 2 分,足以留在 feed 裡;人工標註
-  正好把這一則標成「應該隱藏」,而它是現役來源上僅剩的一個顯示誤判。
+  正好把這一則標成「應該隱藏」,而它是當時現役來源上僅剩的一個顯示誤判。
+  **這個「當時」現在必須加上**:下一個 commit 就把 `@DailyDarkWeb` 退休了,
+  而這條規則移動的 4 則貼文(2 則 DailyDarkWeb、1 則 MonThreat、1 則 TeamT5)
+  全部落在退休來源裡,所以它今天對現役來源的可量測效果是**零**。它留下來的
+  理由不是那 4 則,而是「hashtag 是怎麼運作的」這件事對每一個還在供稿的來源
+  都成立;但誠實的讀法是:它修掉的是一整類錯,不是一個現在量得到的錯。
   現在的規則是:**把 hashtag 拿掉後如果一個訊號詞都不剩,分數歸零**。
   「gate 而不是 strip」這個區別就是整個量測結果:直接在計分前刪掉 hashtag
   雖然修好三則不一致,卻同時把一則阿根廷市政府系統存取權販售、一則
@@ -226,11 +231,16 @@ assets/style.css, app.js      兩頁共用的樣式與程式
   12 個來源只剩 2 個在供稿(這正是 Nitter 死亡後的實際狀況)。因此
   `fetch_feed.py` 會寫入 `accounts_ok`、`accounts_total` 與 `source_health`
   (`ok` / `degraded`(回報數低於半數)/ `down` / `unknown`),
-  前端據此顯示「來源回報 7/9」計數與紅色降級橫幅。
+  前端據此顯示「來源回報 7/8」計數與紅色降級橫幅。
   另外,一個 feed 可以回 200、格式完全正確,而最新一則已經超過 120 天保留
   期限 —— 那些貼文全部會被清理掉,來源實際貢獻為零,卻仍算「成功」。
   這種情況記為 `stale_feed` 而不是 `ok`(門檻直接沿用保留期限,不是另訂一個
-  判斷),目前 `@DailyDarkWeb` 就是如此:網站自 2026-04-27 起未再更新。
+  判斷)。`@DailyDarkWeb` 就是這樣被抓出來的:`dailydarkweb.net/feed/` 一直
+  回 200、格式也沒問題,但最新一則是 2026-04-27,已經比保留期限舊了四個月。
+  它現在已經退休(見上方「已停止收錄」)—— 值得記下來的其實是另一半:
+  `account_failures` 累到 **19 次**才有人動手,那是 `ALERT_THRESHOLD` 的
+  將近兩倍。機制正確地講了一個多星期,沒有人在聽,所以這一段量到的不只是
+  一個死掉的 feed,還有「通知有沒有被讀」這件事本身沒有被量。
   門檻(`DEGRADED_BELOW_RATIO`)刻意放在 Python 而非瀏覽器,以便被測試涵蓋、
   不會像評分規則那樣兩邊漂移;`validate_data.py` 也會驗證這三個欄位與
   `account_status` 一致。原有的 26 小時橫幅仍然保留,它擋的是另一種故障:
@@ -383,10 +393,10 @@ assets/style.css, app.js      兩頁共用的樣式與程式
 
    **退休來源分開算 / A second scope, for the sources that still exist**
    (規則版本 `2026-08-29.4`):三項裡只有「顯示/隱藏」沒到 100%,而先量了一件事
-   再動規則 —— 452 則語料庫有 **113 則(25%)**來自三個已停止收錄的帳號
-   (MonThreat 44、vxunderground 43、TeamT5_Official 26),而 6 個不一致有 **4 個**
-   出自它們。**三分之二的誤差來自四分之一、而且正在離開的語料**:這些帳號沒有
-   feed 可抓,不會再有新貼文,照這個數字調門檻就是對死掉的來源過擬合。
+   再動規則 —— 452 則語料庫有 **155 則(34%)**來自四個已停止收錄的帳號
+   (MonThreat 44、vxunderground 43、DailyDarkWeb 42、TeamT5_Official 26),而 5 個
+   不一致有 **4 個**出自它們。**大部分的誤差來自三分之一、而且正在離開的語料**:
+   這些帳號沒有 feed 可抓,不會再有新貼文,照這個數字調門檻就是對死掉的來源過擬合。
    所以 `score_corpus()` 改成報**兩個 scope**,而不是拿一個換掉另一個 ——
    與「樣本 / 語料庫」並列是同一個做法,理由也一樣:讓一個 scope 悄悄代表
    另一個,是指標失去意義的標準路徑。全語料庫是**讀者今天實際看到的**
@@ -402,12 +412,19 @@ assets/style.css, app.js      兩頁共用的樣式與程式
    | 顯示/隱藏 | labeled | precision | recall |
    |---|---|---|---|
    | 全語料庫(讀者今天看到的) | 60 | 91.7%(fp 4) → **93.6%**(fp 3) | 95.7%(fn 2) |
-   | 僅現役來源(下個月會被評的) | 44 | 97.3%(fp 1) → **100%**(fp 0) | 97.3%(fn 1) |
+   | 僅現役來源(下個月會被評的) | 36 | 97.3%(fp 1) → **100%**(fp 0) | 96.7%(fn 1) |
+
+   **退休一個來源不會讓數字變好看,這一點要講清楚**:退掉 `@DailyDarkWeb` 之後
+   現役 scope 的 recall 從 97.3% 掉到 96.7%,而不是升上去 —— 它那 8 則標註過的
+   顯示/隱藏貼文全部判對(7 tp + 1 tn),所以移走它只是把 tp 從 36 減到 29,
+   那唯一的 fn 留在原地。分母變小是量測變弱,不是成績變好;
+   `LabellingLoopTests` 的現役 recall 下限也因此**刻意從 0.97 調到 0.96**,
+   並在程式碼裡寫下原因 —— 迴歸閘門的下限往下走而沒有理由,它就不再是閘門了。
 
    剩下的 3 個 fp 全部來自退休來源:一則 TeamT5 掛 `#Cybercrime` 但正文自己就寫了
    `underground forums, dark web marketplaces`(所以 hashtag gate 碰不到它),
    以及兩則 vx-underground 的閒聊。迴歸閘門**兩個 scope 都鎖**:只鎖全語料庫,
-   會讓傷害現役來源的修改躲在 113 則退休貼文後面;只鎖現役 scope,就不再看著
+   會讓傷害現役來源的修改躲在 155 則退休貼文後面;只鎖現役 scope,就不再看著
    讀者接下來四個月還看得到的那些貼文。兩條下限刻意不同(全語料庫
    precision 0.93、現役 1.0),因為那 3 個 fp 沒有不過擬合的修法。
    趨勢頁的人工評鑑面板因此變成三個 scope 並列,每一組都標明 labeled 筆數與
@@ -436,8 +453,9 @@ Push 與 Pull Request 會由 `Validate DARKWATCH` workflow 自動執行同一組
    沒有 token 時抓取各來源自家的 RSS/Atom(見上方「抓取來源」)。
    注意:**免費方案的 token 沒有用** —— 本 repo 目前設定的 token 每次執行都在
    使用者查詢階段收到 `HTTP 402 Payment Required`,然後退回自家 feed
-   (2026-08-28 實測)。要走 X API 需要 Basic 方案以上。九個來源中只有三個
-   還是 X 帳號,所以這條路徑能補的內容也有限。
+   (2026-08-28 實測)。要走 X API 需要 Basic 方案以上。八個來源中只有兩個
+   還是 X 帳號(`@DarkWebInformer`、`@campuscodi`;第三個 `@DailyDarkWeb` 已退休),
+   所以這條路徑能補的內容也有限。
 2. **啟用排程 / Enable the schedule**:GitHub 的排程 workflow 只在
    **預設分支(main)** 上執行 —— 將本分支合併到 `main` 後,
    `fetch.yml` 會於每日約 05:00 與 13:00(UTC+8)自動執行

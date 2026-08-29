@@ -335,11 +335,18 @@ def score_corpus():
     is what the site is serving today: a retired source's posts stay visible
     until the 120-day window expires, so its mistakes are mistakes a reader can
     still see. The active-sources scope is what the rules will score next month,
-    and 113 of the 452 labelled posts -- a quarter of the corpus -- come from
-    three handles that will never post again (MonThreat, vxunderground,
-    TeamT5_Official). Those three carried 4 of the 6 visibility disagreements,
-    so two thirds of the error came from a quarter of the corpus that is on its
-    way out. Tuning a threshold to move that number is fitting to a dead source.
+    and 155 of the 452 labelled posts -- a third of the corpus -- come from four
+    handles that will never post again (MonThreat 44, vxunderground 43,
+    DailyDarkWeb 42, TeamT5_Official 26). Those four carry 4 of the 5 remaining
+    visibility disagreements, so most of the error comes from a third of the
+    corpus that is on its way out. Tuning a threshold to move that number is
+    fitting to a dead source.
+
+    Retiring a source does not flatter this. DailyDarkWeb's 8 labelled
+    visibility posts were all graded correctly, so dropping it took the active
+    scope from 44 labels to 36 and recall from 0.9730 to 0.9667 while precision
+    stayed at 1.0: a smaller denominator is a weaker measurement, not a better
+    score.
 
     Reported side by side rather than replacing one with the other, for the same
     reason the sample and the corpus are both reported: one scope silently

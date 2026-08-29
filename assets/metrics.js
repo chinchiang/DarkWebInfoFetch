@@ -187,10 +187,12 @@ function renderHuman() {
   if (result.corpus) {
     html += taskGrid(result.corpus, t().corpusScope);
     html += `<p class="pending-note">${esc(t().corpusNote(result.corpus.corpus_size || 0))}</p>`;
-    /* A quarter of the labelled corpus comes from three handles that will never
-       post again, and they carried two thirds of the visibility errors. Shown as
-       a second scope rather than replacing the first: both are true, and tuning
-       a threshold against the retired posts is fitting to a dead source. */
+    /* A third of the labelled corpus comes from four handles that will never
+       post again, and they carry most of the visibility errors. Shown as a
+       second scope rather than replacing the first: both are true, and tuning
+       a threshold against the retired posts is fitting to a dead source.
+       Reads corpus_size and retired_excluded off the data, so retiring a
+       source moves these numbers without touching this file. */
     const active = result.corpus.active_sources;
     if (active) {
       html += taskGrid(active, t().activeScope);

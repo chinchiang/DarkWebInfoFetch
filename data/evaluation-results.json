@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "period": "2026-08",
-  "scored_at": "2026-08-29T05:46:38Z",
+  "scored_at": "2026-08-29T07:30:09Z",
   "rules_version": "2026-08-29.4",
   "sampled_under_rules_version": "2026-08-29.2",
   "sample_size": 30,
@@ -66,39 +66,40 @@
       "recall": 1.0
     },
     "active_sources": {
-      "corpus_size": 339,
-      "retired_excluded": 113,
+      "corpus_size": 297,
+      "retired_excluded": 155,
       "retired_handles": [
         "CTI_Alerts",
+        "DailyDarkWeb",
         "MonThreat",
         "TeamT5_Official",
         "ransomwatcher",
         "vxunderground"
       ],
       "visibility": {
-        "labeled": 44,
-        "tp": 36,
+        "labeled": 36,
+        "tp": 29,
         "fp": 0,
         "fn": 1,
-        "tn": 7,
+        "tn": 6,
         "precision": 1.0,
-        "recall": 0.973
+        "recall": 0.9667
       },
       "priority": {
-        "labeled": 44,
+        "labeled": 36,
         "tp": 4,
         "fp": 0,
         "fn": 0,
-        "tn": 40,
+        "tn": 32,
         "precision": 1.0,
         "recall": 1.0
       },
       "taiwan_alert": {
-        "labeled": 339,
+        "labeled": 297,
         "tp": 20,
         "fp": 0,
         "fn": 0,
-        "tn": 319,
+        "tn": 277,
         "precision": 1.0,
         "recall": 1.0
       }
