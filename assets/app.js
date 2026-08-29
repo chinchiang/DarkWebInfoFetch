@@ -160,7 +160,14 @@ const TAGS = {
      - its Taiwan regex had no 平台中 guard, so it would have re-created the
        one false country alert the fetcher documents as fixed.
    Nothing here decides; these read what Python wrote. A post without a tier
-   is reported as unrated rather than quietly graded by a different rule set. */
+   is reported as unrated rather than quietly graded by a different rule set.
+
+   Which is also why the row this file renders had to be made self-consistent on
+   the Python side: three posts arrived carrying tier "critical" and score 0 or 2,
+   and this file dutifully printed both, because printing what Python decided is
+   its whole job. Fixed in score_post()'s critical floor as of 2026-08-30.1 -- a
+   CRITICAL post now always arrives with a score of at least 3. Not asserted here:
+   a guard in this file would be a fourth reading of the same rule. */
 const scoreOf = p => (typeof p.score === "number" ? p.score : null);
 /* -1, not 0: unrated sorts below a genuine 0 instead of tying with it */
 const sortScore = p => (typeof p.score === "number" ? p.score : -1);

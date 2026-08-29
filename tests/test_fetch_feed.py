@@ -14,6 +14,22 @@ from email.utils import format_datetime
 
 from scripts import fetch_feed as feed
 
+LIVE_FEED = pathlib.Path(__file__).resolve().parents[1] / "data" / "feed.json"
+
+
+def live_feed_posts():
+    """Every post the site is currently serving, minus the placeholder samples.
+
+    An invariant asserted over three fixtures is an invariant about three
+    fixtures. The corpus tests already grade the rules against the real data on
+    disk; anything that must be true of every row belongs here for the same
+    reason.
+    """
+    posts = json.loads(LIVE_FEED.read_text(encoding="utf-8")).get("posts", [])
+    live = [p for p in posts if not p.get("sample")]
+    assert live, f"{LIVE_FEED} has no real posts; this would vacuously pass"
+    return live
+
 
 class ScoringTests(unittest.TestCase):
     def test_crypto_drain_is_visible(self):
@@ -682,6 +698,98 @@ class SourceAlertFormatTests(unittest.TestCase):
         self.assertTrue(feed.SOURCE_ALERT, "the table must not be silently empty")
 
 
+class CriticalScoreAgreementTests(unittest.TestCase):
+    """A post pinned as CRITICAL may not also be scored as noise.
+
+    is_critical() and SIGNAL_RULES were two independent readings of "is this an
+    incident", and where they disagreed the site published both answers side by
+    side: a red CRITICAL badge on the first row, and a score of 0 underneath it.
+    All three texts below are real feed posts that were in that state.
+
+    This is the last of the four same-shaped defects in this repo -- the browser's
+    duplicate scoring engine, the shadowed URL_RX, classify()'s duplicate gate,
+    and this. See the critical floor in score_post().
+    """
+
+    # score 0, and the labelling census says it should be shown. The worst of the
+    # three: nothing in it scores except "data", and "stole" is deliberately not
+    # in SIGNAL_RULES (see the comment there).
+    STOLE = "TeamPCP lists what appears to be Alation on their portal, saying they’ve stole 73gb of data."
+    # score 2, from "data ... advertised"; the magnitude is what makes it CRITICAL.
+    ROLL = "Electoral Roll Data on 13.7 Million Chileans Advertised as a Complete Database"
+
+    def test_a_pinned_post_is_never_scored_as_noise(self):
+        self.assertTrue(feed.is_critical(self.STOLE))
+        self.assertEqual(feed.tier_for_score(feed.score_post(self.STOLE, "GossiTheDog"),
+                                             feed.is_critical(self.STOLE)), "critical")
+        self.assertGreaterEqual(feed.score_post(self.STOLE, "GossiTheDog"), feed.HIGH_SCORE)
+
+    def test_the_floor_is_what_is_holding_it_up(self):
+        # Without this the test above would pass on a post that scored on its own
+        # words, and the floor could be deleted with nothing failing.
+        self.assertEqual(sum(w for w, rx in feed.SIGNAL_RULES
+                             if rx.search(feed.scoreable_text(self.STOLE))), 0)
+
+    def test_the_floor_lifts_a_partial_score_too(self):
+        # 2 is worse than 0 in one way: it is close enough to HIGH_SCORE to look
+        # like a considered judgement rather than an obvious contradiction.
+        self.assertEqual(feed.score_post(self.ROLL, "DarkWebInformer"), feed.HIGH_SCORE)
+
+    def test_the_floor_does_not_reach_posts_that_are_not_critical(self):
+        # The same sentence with the scale taken out of it. The scale is part of
+        # the incident phrase itself here, not of stated_magnitudes() -- "13.7
+        # Million" is not a count MAGNITUDE_RX parses -- so has_incident_phrase()
+        # stops matching, is_critical() declines, and the score is left exactly as
+        # SIGNAL_RULES scored it.
+        small = "Electoral Roll Data on 12 Chileans Advertised as a Complete Database"
+        self.assertFalse(feed.has_incident_phrase(small))
+        self.assertFalse(feed.is_critical(small))
+        self.assertLess(feed.score_post(small, "DarkWebInformer"), feed.HIGH_SCORE)
+
+    def test_marketing_still_beats_the_floor(self):
+        # is_critical() refuses MARKETING_RX on its own, so this asserts the two
+        # agree rather than that the ordering saves us. If is_critical() ever stops
+        # checking, this fails instead of the site pinning a webinar invitation.
+        #
+        # Both halves of the marketing rule are here because the floor could undo
+        # either one. The second is the sharper case: promo copy that cites a real
+        # breach at real scale is not gated to 0, it is capped at 2, and the cap
+        # exists so a vendor writeup never outranks the incident it is selling
+        # against. A floor of 3 applied above the cap would silently outrank it.
+        gated = ("Register now for our webinar series! Our platform delivers "
+                 "actionable intelligence for your SOC. Limited seats.")
+        capped = ("Register now for our webinar: our platform delivers actionable "
+                  "intelligence on the breach of 13,700,000 customer records. "
+                  "Limited seats -- sign up today.")
+        for promo, expected in ((gated, 0), (capped, 2)):
+            with self.subTest(promo=promo[:30]):
+                self.assertFalse(feed.is_critical(promo))
+                self.assertEqual(feed.score_post(promo, "DarkWebInformer"), expected)
+
+    def test_one_threshold_not_two(self):
+        # The floor and the tier boundary must be the same number; two literal 3s
+        # is how they drift apart again.
+        self.assertEqual(feed.tier_for_score(feed.HIGH_SCORE), "high")
+        self.assertEqual(feed.tier_for_score(feed.HIGH_SCORE - 1), "normal")
+
+    def test_the_whole_feed_agrees_with_itself(self):
+        # The invariant, over every post on disk rather than over three fixtures.
+        for post in live_feed_posts():
+            score = feed.score_post(post["text"], post["handle"])
+            if feed.is_critical(post["text"]):
+                self.assertGreaterEqual(score, feed.HIGH_SCORE,
+                                        f"pinned CRITICAL, scored {score}: {post['text'][:60]}")
+
+    def test_no_critical_post_has_a_scoring_gate_fired(self):
+        # The floor is applied below scoring_gate() on the SOURCE_ALERT precedent,
+        # and this records that the ordering is currently untested by real data:
+        # 0 of the 47 CRITICAL posts have any gate fired. If this ever fails, the
+        # ordering has become load-bearing and deserves its own measurement.
+        gated = [p for p in live_feed_posts()
+                 if feed.is_critical(p["text"]) and feed.scoring_gate(p["text"])]
+        self.assertEqual(gated, [])
+
+
 class MirrorFailureIsolationTests(unittest.TestCase):
     """A bad feed must cost that feed, never the whole run.
 
@@ -1186,6 +1294,11 @@ class LabellingLoopTests(unittest.TestCase):
         # eight remaining false negatives are all vendor-report headlines and
         # thread replies with no security vocabulary at all, so the next honest
         # gain there will not come from another word.
+        #
+        # The critical floor in score_post() then moved none of these six numbers,
+        # which is recorded here rather than nowhere: it was a coherence fix, and
+        # a coherence fix that moved a metric would have meant it was really a
+        # threshold change wearing a coherence fix's clothes.
         floors = {
             "": {"priority": (1.0, 1.0), "visibility": (0.86, 0.97), "taiwan_alert": (1.0, 1.0)},
             "active_sources": {"priority": (1.0, 1.0), "visibility": (0.92, 0.96),

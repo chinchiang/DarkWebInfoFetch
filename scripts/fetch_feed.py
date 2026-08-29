@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data" / "feed.json"
 METRICS_FILE = ROOT / "data" / "metrics.jsonl"
 RSS_FILE = ROOT / "feed.xml"
-RULES_VERSION = "2026-08-29.5"
+RULES_VERSION = "2026-08-30.1"
 SCHEMA_VERSION = 2
 
 # Dark-web-focused roster. category: core = 高度推薦(暗網專門),
@@ -319,6 +319,17 @@ TAG_ORDER = [tag for tag, _ in TAG_RULES]
 # precision from 0.9212 to 0.9069. Vendor blogs discuss fraud in the abstract far
 # more often than they report one. The two words kept cost nothing on the same
 # measurement; parity was the reason to look, not the reason to keep.
+#
+# "stol(e|en)\b" at weight 2 is the fourth and was rejected the same way. The
+# breach tag below carries it and names the GossiTheDog TeamPCP post in its
+# comment, so parity flagged it; measured, it recovers 0 false negatives and pays
+# 4 new false positives (0.8607 -> 0.8512 corpus precision), all four of them
+# @vxunderground writing about their own life -- "just stole my credit card",
+# "these people have stolen from us". Theft is ordinary English in a way "dumped"
+# is not, and a tag that is merely wrong costs a reader one glance while a signal
+# that is wrong puts the post on the page. That is the asymmetry that lets the
+# same word be right in TAG_RULES and wrong here. The post that prompted the look
+# is fixed instead by the critical floor in score_post().
 SIGNAL_RULES = [
     (3, re.compile(r"\bcve-\d{4}-\d+|\biocs?\b|ransom|data (leak|breach)|victim|\.onion\b|zero.?day|\b0.?day\b|"
                    # A named organisation's customer/user data being offered is a
@@ -600,20 +611,26 @@ def scoring_gate(text):
     return ""
 
 
+# The score at which a post is HIGH, read by both tier_for_score() and
+# score_post() so that the boundary between "important" and "not" is one number
+# in one place rather than two that can drift apart. See the critical floor below.
+HIGH_SCORE = 3
+
+
 def score_post(text, handle=""):
     """Signal strength 0-6. Marketing prose is capped so it stays
     visible but never outranks real reporting."""
-    text = scoreable_text(text)
-    gate = scoring_gate(text)
+    body = scoreable_text(text)
+    gate = scoring_gate(body)
     if gate == "marketing without an incident":
         return 0
-    score = 0 if gate else sum(w for w, rx in SIGNAL_RULES if rx.search(text))
+    score = 0 if gate else sum(w for w, rx in SIGNAL_RULES if rx.search(body))
     # Marketing prose that *does* have an incident behind it stays visible but
     # capped, so a vendor writeup of a real campaign never outranks the campaign.
     # The cap lives here rather than in scoring_gate() because it is a ranking
     # decision, not a claim that the post's security words are fake -- and
     # classify() must keep tagging these posts.
-    if MARKETING_RX.search(text):
+    if MARKETING_RX.search(body):
         score = min(score, 2)
     # A leak-site tracker's rows are victim disclosures whatever words they
     # happen to contain; the floor is applied after the marketing cap because
@@ -623,15 +640,51 @@ def score_post(text, handle=""):
     # and nothing more. Below the marketing gate above, deliberately: see
     # SOURCE_ALERT.
     alert = SOURCE_ALERT.get(handle)
-    if alert is not None and alert.search(text):
+    if alert is not None and alert.search(body):
         floor = max(floor, 1)
+    # ...and a post this file pins to the top of the site as CRITICAL is worth at
+    # least what it takes to be HIGH. Three posts were badged CRITICAL, pinned,
+    # and scored as if they were noise, because is_critical() and SIGNAL_RULES
+    # were two independent readings of one question -- the same shape as the
+    # browser's duplicate scoring engine and classify()'s duplicate gate. Worst
+    # of the three was @GossiTheDog's "TeamPCP lists what appears to be Alation
+    # on their portal, saying they've stole 73gb of data": red badge, first row,
+    # score 0, and the labelling census says it should be shown.
+    #
+    # The fix is on the score side because is_critical() is the stricter rule of
+    # the two -- it demands a concrete incident phrase in the post's lead, refuses
+    # marketing outright, and vetoes anything whose stated magnitude is below
+    # CRITICAL_COUNT_FLOOR -- so where they disagree it is the vocabulary that is
+    # short a word, not the pin that is wrong. All three posts pass it on the
+    # phrase: none of them state a magnitude that MAGNITUDE_RX parses. This
+    # is a floor and not a rewrite of SIGNAL_RULES for the same reason
+    # SOURCE_FLOOR is: it makes the contradiction unrepresentable instead of
+    # patching the three posts that happen to expose it today.
+    #
+    # Measured feed-wide (430 labelled posts) and over both corpus scopes: 3
+    # scores move (0->3, 2->3, 2->3), no tier moves, no visibility decision moves,
+    # no country list moves, and all six precision/recall figures are identical to
+    # four decimal places. That is the expected result and the reason to do it --
+    # tier_for_score() already answered "critical" for these posts, so the only
+    # things that could change are the printed number, the ranking inside the tier
+    # and classify_countries()' score gate, which the GossiTheDog post now clears
+    # and gets nothing from because it names no country. This buys no accuracy. It
+    # removes a row where the badge and the number contradicted each other, which
+    # is worth doing on its own: a reader who compares them learns which one lies.
+    #
+    # Applied to floor, alongside the source floors, so the marketing gate above
+    # still wins: is_critical() independently refuses MARKETING_RX, and feed-wide
+    # 0 of the 47 CRITICAL posts have any gate fired, so the two agree today and
+    # the ordering is belt-and-braces rather than load-bearing.
+    if is_critical(text):
+        floor = max(floor, HIGH_SCORE)
     return max(score, floor)
 
 
 def tier_for_score(score, critical=False):
     if critical:
         return "critical"
-    if score >= 3:
+    if score >= HIGH_SCORE:
         return "high"
     if score == 0:
         return "noise"

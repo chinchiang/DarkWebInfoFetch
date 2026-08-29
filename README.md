@@ -555,6 +555,39 @@ assets/style.css, app.js      兩頁共用的樣式與程式
    `RedHook Returns with a Dangerous Upgrade`、GossiTheDog 的 `cease and desist`),
    下一個誠實的進展不會再是加一個字。
    其他標籤率因此從 19.3% 升到 23.0%,原因與讀法見上方「其他標籤率為什麼回升」。
+
+   **紅色 CRITICAL 徽章旁邊寫著 0 分 / The badge and the number disagreed**
+   (規則版本 `2026-08-30.1`):有 3 則貼文被置頂在網站最上方、標成紅色
+   CRITICAL,而它們自己的分數說那是雜訊 —— 最糟的一則是 GossiTheDog 的
+   「TeamPCP lists what appears to be Alation on their portal, saying they've
+   stole 73gb of data」:紅徽章、第一列、**0 分**,而普查說這則該顯示。
+   原因與前面幾個缺陷是同一個形狀:`is_critical()` 與 `SIGNAL_RULES`
+   是同一個問題的兩份各自獨立的讀法,而網站把兩個答案並排印出來。
+   這是這個 repo 裡這一類缺陷的**第四個、也是最後一個**
+   (瀏覽器裡的第二套計分引擎、被遮蔽的 `URL_RX`、`classify()` 的第二套 gate、
+   然後是這個)。
+
+   修在 score 那一側,因為 `is_critical()` 是兩者中較嚴的一條 —— 它要求開頭
+   240 字裡有具體事件片語、直接拒絕行銷文案、並否決規模低於門檻的貼文 ——
+   所以兩者不一致時,是詞彙少了一個字,不是置頂判斷錯了。做成 floor
+   (與 `SOURCE_FLOOR`/`SOURCE_ALERT` 並列)而不是去改 `SIGNAL_RULES`:
+   讓這種矛盾**無法被表示**,而不是去補今天剛好露出來的那 3 則。
+
+   **這次沒有買到任何準確度,而那正是預期結果**:430 則 feed 標註與兩個語料庫
+   scope 全部重量,3 個分數變動(0→3、2→3、2→3)、**tier 變動 0、顯示/隱藏
+   變動 0、國別變動 0、六個 precision/recall 數字到小數第四位完全相同**。
+   `tier_for_score()` 早就對這 3 則回答 critical 了,所以能變的只有印出來的
+   數字、同一級內的排序,以及 `classify_countries()` 的分數門檻 —— 後者現在
+   那則 GossiTheDog 過得去了,但它沒提到任何國家,所以還是什麼都沒拿到。
+   一個一致性修正如果讓指標動了,那它其實是一次披著一致性外衣的門檻調整。
+
+   順帶退掉第四個字:`stol(e|en)\b`。`breach` tag 規則本來就有這個字、
+   註解裡還點名了上面那則 GossiTheDog 貼文,所以 parity 檢查會指到它;
+   量過之後 **0 個 fn、4 個新 fp**(全語料庫 precision 0.8607 → 0.8512),
+   四則全是 vxunderground 在講自己的生活(「just stole my credit card」)。
+   偷竊在日常英文裡是普通字,`dumped` 不是 —— 而且**tag 錯只花讀者一眼,
+   signal 錯會把貼文放上頁面**。同一個字可以在 `TAG_RULES` 裡是對的、
+   在 `SIGNAL_RULES` 裡是錯的,靠的就是這個不對稱。
 3. **使用者回饋**:每張卡片的「回報誤判」會開啟 GitHub Issue,預填公開貼文鍵、
    現行分級與來源 URL;請勿提交憑證、個資或非公開暗網存取資訊。
 
