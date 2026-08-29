@@ -146,58 +146,31 @@ const TAGS = {
   other:      { color: "var(--muted)",   chip: "chip-plain" }
 };
 
-/* security-signal scoring, mirrors scripts/fetch_feed.py; the fetcher
-   stores `score` in feed.json — this is the client-side fallback */
-const SIGNAL_RULES = [
-  [3, /\bcve-\d{4}-\d+|\biocs?\b|ransom|data (leak|breach)|victim|\.onion\b|zero.?day|\b0.?day\b|勒索|外洩|洩漏|竊取|受害者|暗網|零時差|資料庫.{0,6}(販售|出售|外流)/i],
-  [2, /exploit|malware|stealer|botnet|breach|leak(ed|s|age)?\b|dark ?web|darknet|threat actor|credential|infostealer|compromis|defac|drain(ed|ing)?\b|crypto\w*.{0,30}(theft|stolen|heist)|for sale|selling access|intrusion|data (sold|dump)|persistence|indicators? of compromise|actively exploited|funds .{0,20}stolen|may have been stolen|漏洞|惡意程式|惡意軟體|駭侵|入侵|攻擊|木馬|挖礦|殭屍網路|後門|竊密/i],
-  [1, /vulnerab|phishing|hack(ed|er|ing)|securit|infosec|\bapt\b|threat intel|patch(es|ed)?\b|backdoor|\btor\b|osint|\bddos\b|c2\b|attack|breached|forum post|underground|資安|修補|更新程式|釣魚|威脅|風險|通報|警訊|防護/i]
-];
-const CRITICAL_RULES = [
-  /claims?\s+\d+\s+victims?|added\s+to\s+(the\s+)?(leak|victim)|listed\s+on\s+.{0,25}leak site/i,
-  /(database|records?|accounts?|credentials?)\s+(allegedly\s+)?(for sale|on sale|being sold|leaked|exposed)/i,
-  /\b\d{2,3}(\.\d+)?\s*(m|million|gb|tb)\b.{0,40}(records?|users?|customers?|rows|data)/i,
-  /\b\d{1,4}(\.\d+)?\s*(k|thousand|million|billion|gigabytes?|terabytes?)\b.{0,40}(records?|users?|customers?|rows|data|files?|databases?)/i,
-  /(dump(ed|ing)?|exfiltrat\w*)\s+(over\s+)?\d[\d,.]*\s*(gb|tb|gigabytes?|terabytes?)/i,
-  /(offering|selling|sells?|claims?)\s+(persistent\s+|admin\w*\s+|initial\s+)?access\s+to/i,
-  /(資料庫|個資|筆資料|帳號).{0,12}(外洩|洩漏|販售|出售|外流)/i,
-  /(actively (being )?exploited|exploited in the wild|under active (attack|exploitation))/i,
-  /(?:聲稱|宣稱).{0,30}(?:受害者|外洩|洩漏|販售|出售)/i,
-  /\d+(?:\.\d+)?\s*(?:萬|億|百萬|千萬)\s*(?:筆|名|個)?.{0,20}(?:資料|紀錄|記錄|帳號|用戶|客戶).{0,20}(?:外洩|洩漏|販售|出售|外流)/i
-];
-/* vendor marketing mimics intel vocabulary but never reports an
-   incident, so it must not reach the CRITICAL tier */
-function scoreableText(text) {
-  return String(text ?? "").replace(/https?:\/\/\S+/g, " ").replace(/@\w+/g, " ");
-}
-const MARKETING_RX = /#threatvision|our (platform|solution|report)|learn more|register now|webinar|summit|book a demo|contact us|actionable intelligence|visibility, context|stay (informed|secured)|訂閱|報名|研討會|白皮書|立即報名|歡迎參加|高峰會|講座|工作坊|感謝(蒞臨|參觀)|活動現場|攤位|展位|會議報名|報名連結|早鳥優惠|\bcfp\b|call for papers|submit now|register start|registration (?:for .{0,40})?(?:is )?(?:open|opens|now)|event registration|participation fee|countdown|don't miss|join .{0,30}session|meet teamt5|exhibiting|visit (us|our booth)|we're curious|our latest (podcast|blog)|thank you|see you at|hear from the front lines|grab your spot|live session|upcoming (live |web)?session|save your seat|our (latest|new) (podcast|episode|report)|listen (now|here)|read more at/i;
-function postScore(p) {
-  if (typeof p.score === "number") return p.score;
-  if (p._score == null) {
-    const t = p.text || "";
-    const st = scoreableText(t);
-    let s = SIGNAL_RULES.reduce((acc, r) => acc + (r[1].test(st) ? r[0] : 0), 0);
-    if (MARKETING_RX.test(t)) {
-      if (!CRITICAL_RULES.some(r => r.test(t)) && !SIGNAL_RULES[0][1].test(t)) {
-        s = 0;
-      } else {
-        s = Math.min(s, 2);
-      }
-    }
-    p._score = s;
-  }
-  return p._score;
-}
-/* three tiers: CRITICAL pins to the top, HIGH is badged, rest is normal.
-   CRITICAL needs a concrete incident phrase, not just dense vocabulary. */
-const isCritical = p => {
-  if (p.tier) return p.tier === "critical";
-  if (typeof p.critical === "boolean") return p.critical;
-  const t = p.text || "";
-  return !MARKETING_RX.test(t) && CRITICAL_RULES.some(r => r.test(t));
-};
-const isPriority = p => p.tier ? ["critical", "high"].includes(p.tier) : isCritical(p) || postScore(p) >= 3;
-const isNoise = p => p.tier ? p.tier === "noise" : postScore(p) === 0;
+/* ===== the browser does not score anything =====
+   This file used to carry a second copy of the scoring engine -- SIGNAL_RULES,
+   CRITICAL_RULES, MARKETING_RX and a tierForScore() -- as a "fallback" for
+   posts arriving without a tier. It was never a fallback, it was a second
+   policy, and it had already drifted three ways from scripts/fetch_feed.py:
+     - its CRITICAL_RULES were the pre-2026-08-29.3 set, so it knew nothing
+       about the 240-character lead window, the 10,000 scale floor, headline
+       phrasing or the claims-access distinction -- the exact rules the human
+       labelling loop measured at 0.6923 pin precision before they were fixed;
+     - its tierForScore() promoted any score >= 5 to CRITICAL, something the
+       Python tier function has never done at any version;
+     - its Taiwan regex had no 平台中 guard, so it would have re-created the
+       one false country alert the fetcher documents as fixed.
+   Nothing here decides; these read what Python wrote. A post without a tier
+   is reported as unrated rather than quietly graded by a different rule set. */
+const scoreOf = p => (typeof p.score === "number" ? p.score : null);
+/* -1, not 0: unrated sorts below a genuine 0 instead of tying with it */
+const sortScore = p => (typeof p.score === "number" ? p.score : -1);
+const isCritical = p => p.tier === "critical";
+const isPriority = p => p.tier === "critical" || p.tier === "high";
+/* An unrated post is not noise. Hiding it would silently drop a post for
+   failing to carry a field, which is the opposite of degradation being
+   visible; it stays in the feed, carries no priority badge, and reads as
+   "unrated" wherever a tier is written out (report body, CSV). */
+const isNoise = p => p.tier === "noise";
 
 /* ================= mascots (inline SVG) ================= */
 /* sleeping ghost — empty state */
@@ -233,31 +206,16 @@ const FACE_CALM = `
 
 /* ================= watch countries (alert bar) ================= */
 const COUNTRIES = {
-  taiwan:    { zh: "台灣",   en: "Taiwan",
-               rx: [/\u{1F1F9}\u{1F1FC}/u, /taiwan(ese)?/i, /台灣|臺灣|台湾/, /\btsmc\b/i, /中華民國/, /formosa/i,
-                    /\.tw\b/i,                                        /* .tw domains */
-                    /taipei|kaohsiung|taichung|tainan|hsinchu/i,      /* major cities */
-                    /台北|臺北|高雄|台中|臺中|台南|臺南|新竹/,
-                    /foxconn|mediatek|\basus\b|\bacer\b/i,            /* flagship companies */
-                    /鴻海|聯發科|台積電|華碩|宏碁/] },
-  japan:     { zh: "日本",   en: "Japan",
-               rx: [/\u{1F1EF}\u{1F1F5}/u, /japan(ese)?/i, /日本/, /tokyo/i] },
-  korea:     { zh: "韓國",   en: "Korea",
-               rx: [/\u{1F1F0}\u{1F1F7}/u, /korean?/i, /韓國|南韓|한국/, /seoul/i] },
-  china:     { zh: "中國",   en: "China",
-               rx: [/\u{1F1E8}\u{1F1F3}/u, /\bchina\b|chinese/i, /中國|中国/, /beijing|shanghai/i, /\bPRC\b/] },
-  hongkong:  { zh: "香港",   en: "Hong Kong",
-               rx: [/\u{1F1ED}\u{1F1F0}/u, /hong\s?kong/i, /香港/, /\bHK\b/] },
-  singapore: { zh: "新加坡", en: "Singapore",
-               rx: [/\u{1F1F8}\u{1F1EC}/u, /singapore(an)?/i, /新加坡/] },
-  usa:       { zh: "美國",   en: "USA",
-               rx: [/\u{1F1FA}\u{1F1F8}/u, /united states|u\.s\.a?|american?\b/i, /\bUSA?\b/, /美國/] },
-  uk:        { zh: "英國",   en: "UK",
-               rx: [/\u{1F1EC}\u{1F1E7}/u, /united kingdom|britain|british/i, /\bUK\b/, /英國/] },
-  germany:   { zh: "德國",   en: "Germany",
-               rx: [/\u{1F1E9}\u{1F1EA}/u, /germany?|german\b/i, /德國/] },
-  australia: { zh: "澳洲",   en: "Australia",
-               rx: [/\u{1F1E6}\u{1F1FA}/u, /australian?/i, /澳洲|澳大利亞/] }
+  taiwan:    { zh: "台灣", en: "Taiwan" },
+  japan:     { zh: "日本", en: "Japan" },
+  korea:     { zh: "韓國", en: "Korea" },
+  china:     { zh: "中國", en: "China" },
+  hongkong:  { zh: "香港", en: "Hong Kong" },
+  singapore: { zh: "新加坡", en: "Singapore" },
+  usa:       { zh: "美國", en: "USA" },
+  uk:        { zh: "英國", en: "UK" },
+  germany:   { zh: "德國", en: "Germany" },
+  australia: { zh: "澳洲", en: "Australia" }
 };
 
 /* ================= i18n ================= */
@@ -367,29 +325,42 @@ const I18N = {
 };
 
 /* ===== seed data start (replaced by data/feed.json at runtime) ===== */
+/* The tier, score and countries below are what scripts/fetch_feed.py returns for
+   these placeholder texts, pasted in -- not values chosen by hand and not values
+   the browser works out. Before the client-side engine was deleted the seed was
+   scored in the browser instead, and its `score >= 5 -> critical` rule badged
+   four of these seven placeholders as CRITICAL: the drift was on display in the
+   demo the whole time. If the placeholder text is edited, re-run the scorer. */
 const SEED = {
   generated_at: "2026-07-11T00:00:00Z",
   source: "sample",
   posts: [
     { id: "s1", handle: "DailyDarkWeb", name: "Daily Dark Web", sample: true,
+      tier: "high", score: 3, countries: [],
       text: "[Sample 示範] Ransomware victim claim placeholder — live posts from @DailyDarkWeb will appear here after the first scheduled fetch.",
       url: "https://x.com/DailyDarkWeb", created_at: "2026-07-10T22:10:00Z", tags: ["ransomware"] },
     { id: "s2", handle: "DarkWebInformer", name: "Dark Web Informer", sample: true,
+      tier: "high", score: 5, countries: [],
       text: "[Sample 示範] Data breach / leak alert placeholder — IOC and dark web market updates from @DarkWebInformer will appear here.",
       url: "https://x.com/DarkWebInformer", created_at: "2026-07-10T21:05:00Z", tags: ["breach", "market"] },
     { id: "s4", handle: "campuscodi", name: "Catalin Cimpanu", sample: true,
+      tier: "high", score: 6, countries: [],
       text: "[Sample 示範] Security journalism placeholder — dark web leak and ransomware reporting from @campuscodi will appear here.",
       url: "https://x.com/campuscodi", created_at: "2026-07-10T18:20:00Z", tags: ["breach"] },
     { id: "s5", handle: "GossiTheDog", name: "Kevin Beaumont", sample: true,
+      tier: "high", score: 6, countries: [],
       text: "[Sample 示範] Early warning placeholder — vulnerability and exploitation alerts from @GossiTheDog will appear here. CVE-0000-00000",
       url: "https://x.com/GossiTheDog", created_at: "2026-07-10T16:55:00Z", tags: ["vuln"] },
     { id: "s7", handle: "vxunderground", name: "vx-underground", sample: true,
+      tier: "high", score: 3, countries: [],
       text: "[Sample 示範] Malware research placeholder — sample analysis and underground forum notes from @vxunderground will appear here.",
       url: "https://x.com/vxunderground", created_at: "2026-07-10T14:00:00Z", tags: ["malware"] },
     { id: "s8", handle: "Gi7w0rm", name: "Gi7w0rm", sample: true,
+      tier: "high", score: 5, countries: [],
       text: "[Sample 示範] Researcher notes placeholder — malware and data leak findings from @Gi7w0rm will appear here.",
       url: "https://x.com/Gi7w0rm", created_at: "2026-07-10T12:45:00Z", tags: ["malware", "breach"] },
     { id: "s9", handle: "MonThreat", name: "ThreatMon", sample: true,
+      tier: "high", score: 3, countries: [],
       text: "[Sample 示範] Threat intel placeholder — Middle East & global dark web tracking from @MonThreat will appear here.",
       url: "https://x.com/MonThreat", created_at: "2026-07-10T11:15:00Z", tags: ["other"] }
   ]
@@ -497,19 +468,14 @@ function isRecent(p) {
   const ts = Date.parse(p.created_at);
   return isNaN(ts) ? true : (Date.now() - ts) <= WEEK_MS;
 }
-/* Country matching ignores URLs: TWCERT links twcert.org.tw in every
-   post, which would otherwise make every one of them "Taiwan-related". */
-const stripUrls = t => (t || "").replace(/https?:\/\/\S+/g, " ");
+/* Country matching is decided by classify_countries() in the fetcher and read
+   from p.countries here. The browser-side copy of the ten country regexes went
+   with the scoring engine: it had no 平台中 guard and no SOURCE_COUNTRY roster,
+   so on a post without p.countries it answered a different question than the
+   site's own metrics did. A post that carries no countries field matches no
+   country -- the fetcher writes the field for every post it keeps. */
 function matchCountry(p) {
-  if (Array.isArray(p.countries)) return p.countries.includes(state.watch);
-  const c = COUNTRIES[state.watch];
-  if (!c) return false;
-  const body = stripUrls(p.text) + " " + stripUrls(p.text_zh);
-  if (!c.rx.some(r => r.test(body))) return false;
-  // Chinese-source accounts require the stricter threshold requested by
-  // the audit; other accounts only need a non-zero threat signal.
-  const meta = ACCOUNT_META[p.handle];
-  return postScore(p) >= (meta && meta.category === "zhtw" ? 2 : 1);
+  return Array.isArray(p.countries) && p.countries.includes(state.watch);
 }
 function matchedKeywords(p) {
   if (!state.keywords.length) return [];
@@ -620,7 +586,7 @@ function renderTop5() {
   const L = t();
   const items = (state.data.posts || []).filter(p => isRecent(p) && isPriority(p));
   items.sort((a, b) => (isCritical(b) - isCritical(a)) ||
-    (postScore(b) - postScore(a)) ||
+    (sortScore(b) - sortScore(a)) ||
     ((Date.parse(b.created_at) || 0) - (Date.parse(a.created_at) || 0)));
   const top = items.slice(0, 5);
   section.hidden = !top.length;
@@ -735,8 +701,11 @@ function reportUrl(p) {
     "## DARK//WATCH misclassification report",
     "",
     `- Post: ${key}`,
-    `- Predicted tier: ${p.tier || tierForScore(postScore(p))}`,
-    `- Score: ${postScore(p)}`,
+    // What the reader was actually shown, not a re-derivation. A report saying
+    // "predicted tier: high" when the site rendered nothing would send the
+    // maintainer looking for a rule that never fired.
+    `- Predicted tier: ${p.tier || "unrated"}`,
+    `- Score: ${scoreOf(p) ?? "unrated"}`,
     `- Country matches: ${(p.countries || []).join(", ") || "none"}`,
     `- Source: ${safeUrl(p.url, "")}`,
     "",
@@ -746,10 +715,6 @@ function reportUrl(p) {
     "### Reason",
   ].join("\n");
   return `https://github.com/${owner}/${repo}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
-}
-
-function tierForScore(score) {
-  return score >= 5 ? "critical" : score >= 3 ? "high" : score === 0 ? "noise" : "normal";
 }
 
 function iocButtons(p, L) {
@@ -1037,7 +1002,9 @@ function csvCell(value) {
 function exportCsv() {
   const headers = ["id", "handle", "created_at", "tier", "score", "tags", "countries", "observables", "text", "text_zh", "url"];
   const rows = visiblePosts().map(p => [
-    favoriteKey(p), p.handle, p.created_at, p.tier || tierForScore(postScore(p)), postScore(p),
+    // tier gets the explicit string "unrated"; score is left blank, because it
+    // is a numeric column and a word in it breaks every spreadsheet that sums it.
+    favoriteKey(p), p.handle, p.created_at, p.tier || "unrated", scoreOf(p) ?? "",
     (p.tags || []).join("|"), (p.countries || []).join("|"), Object.values(p.iocs || {}).flat().join("|"),
     p.text, p.text_zh, safeUrl(p.url, ""),
   ]);

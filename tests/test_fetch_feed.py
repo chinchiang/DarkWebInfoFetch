@@ -1241,5 +1241,129 @@ class DashboardLabelTests(unittest.TestCase):
         self.assertEqual(listed, set(feed.COUNTRY_RULES))
 
 
+class BrowserDecidesNothingTests(unittest.TestCase):
+    """app.js renders the fetcher's decisions and must not make any of its own.
+
+    It used to carry a full second copy of the engine -- SIGNAL_RULES,
+    CRITICAL_RULES, MARKETING_RX, postScore, tierForScore and the ten country
+    regexes -- wired in as `p.tier || tierForScore(postScore(p))`. Calling that a
+    fallback is what let it rot: it held the pre-2026-08-29.3 CRITICAL rules (the
+    ones the labelling loop measured at 0.6923 pin precision), promoted any score
+    >= 5 to CRITICAL, which the Python tier function has never done at any
+    version, and matched Taiwan without the 平台中 guard.
+
+    No test can assert "the browser does not decide" in general, so each one here
+    names a specific way the copy could come back.
+    """
+
+    ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+    @classmethod
+    def setUpClass(cls):
+        cls.source = (cls.ROOT / "assets" / "app.js").read_text(encoding="utf-8")
+        # The header comment in app.js names every deleted symbol on purpose, so
+        # a test searching the raw file would fail on the tombstone. Block
+        # comments go entirely; line comments only when `//` opens the line,
+        # because "https://x.com/..." appears in a dozen string literals and
+        # cutting at those would delete real code from the end of those lines.
+        code = re.sub(r"/\*.*?\*/", "", cls.source, flags=re.S)
+        cls.code = re.sub(r"(?m)^\s*//.*$", "", code)
+        # A stripper that ate the file would make every assertion below pass.
+        assert "function renderFeed" in cls.code, "comment stripping removed real code"
+        assert len(cls.code) > 0.6 * len(cls.source), "comment stripping removed too much"
+
+    def function_body(self, name):
+        after = self.code.split(f"function {name}(", 1)
+        self.assertEqual(len(after), 2, f"{name}() is gone from app.js")
+        depth, body = 0, []
+        for char in after[1]:
+            if char == "{":
+                depth += 1
+            elif char == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+            body.append(char)
+        return "".join(body)
+
+    def test_no_scoring_engine_is_defined_in_the_browser(self):
+        for symbol in ("SIGNAL_RULES", "CRITICAL_RULES", "MARKETING_RX",
+                       "postScore", "tierForScore", "scoreableText"):
+            with self.subTest(symbol=symbol):
+                self.assertNotIn(symbol, self.code,
+                                 f"{symbol} is back in app.js; policy belongs in fetch_feed.py")
+
+    def test_no_tier_is_derived_from_a_number(self):
+        """The exact shape of the drift: `score >= 5 ? "critical" : ...`. Any
+        statement mentioning a tier name and comparing a number is either that
+        rule again or something close enough to read as it."""
+        examined = 0
+        for statement in re.split(r"[;\n]", self.code):
+            if not re.search(r'"(?:critical|high|normal|noise)"', statement):
+                continue
+            examined += 1
+            with self.subTest(statement=statement.strip()[:90]):
+                self.assertIsNone(re.search(r"[<>]=?\s*\d", statement),
+                                  "a tier is being computed from a threshold")
+        # Without this the test passes by finding nothing to look at, which is
+        # exactly what a renamed tier vocabulary would do.
+        self.assertGreaterEqual(examined, 5, "found no tier names to check")
+
+    def test_the_tier_helpers_only_read_the_field(self):
+        """Asserted as a whole-definition match rather than "contains p.tier",
+        because the bug was an *added* `|| something(p)`, which every
+        substring check still passes."""
+        expected = {
+            "isCritical": 'const isCritical = p => p.tier === "critical";',
+            "isNoise": 'const isNoise = p => p.tier === "noise";',
+            "isPriority": 'const isPriority = p => p.tier === "critical" || p.tier === "high";',
+        }
+        for name, line in expected.items():
+            with self.subTest(helper=name):
+                self.assertIn(line, self.code)
+
+    def test_country_matching_only_reads_the_field(self):
+        body = self.function_body("matchCountry")
+        self.assertIn("p.countries", body)
+        self.assertNotIn("/", body, "a country regex is back in the browser")
+        self.assertNotIn("state.lang", body, "country matching must not read the translation")
+
+    def test_the_watch_selector_lists_exactly_what_the_fetcher_classifies(self):
+        """COUNTRIES is now purely labels, and labels are the kind of thing that
+        gets left behind: an entry the fetcher never emits is a dropdown option
+        that can never match anything, and a missing entry is a country tagged in
+        the data that no reader can select."""
+        block = self.source.split("const COUNTRIES = {", 1)[1].split("\n};", 1)[0]
+        entries = re.findall(r'(\w+):\s*\{ zh: "[^"]+", en: "[^"]+" \}', block)
+        self.assertEqual(set(entries), set(feed.COUNTRY_RULES))
+        self.assertNotIn("rx", block, "the country regexes are back in app.js")
+
+    def test_the_report_and_the_csv_quote_the_stored_decision(self):
+        """Both of these print a tier at a human. Deriving one means the report
+        can name a tier the reader was never shown, which sends the maintainer
+        looking for a rule that never fired."""
+        for name in ("reportUrl", "exportCsv"):
+            body = self.function_body(name)
+            with self.subTest(function=name):
+                self.assertIn('p.tier || "unrated"', body)
+                self.assertIn("scoreOf(p)", body)
+
+    def test_the_seed_placeholders_carry_the_tier_python_gives_them(self):
+        """The bundled placeholder feed has no tier of its own -- it used to be
+        scored in the browser, and four of these seven showed as CRITICAL
+        because of the `>= 5` rule. The values are now pasted in, so this
+        asserts they are still the fetcher's answer and not a stale guess."""
+        seed = self.source.split("const SEED = {", 1)[1].split("\n};", 1)[0]
+        posts = re.findall(r'handle: "(\w+)".*?tier: "(\w+)", score: (\d+),.*?text: "([^"]+)"',
+                           seed, re.S)
+        self.assertEqual(len(posts), 7, "seed posts are not all carrying a tier and score")
+        for handle, tier, score, text in posts:
+            with self.subTest(handle=handle):
+                expected_score = feed.score_post(text, handle)
+                expected_tier = feed.tier_for_score(expected_score, feed.is_critical(text))
+                self.assertEqual(int(score), expected_score)
+                self.assertEqual(tier, expected_tier)
+
+
 if __name__ == "__main__":
     unittest.main()

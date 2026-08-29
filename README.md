@@ -130,9 +130,34 @@ assets/style.css, app.js      兩頁共用的樣式與程式
   規模門檻同時修掉一則在正式環境被置頂、分數卻是 0 的貼文:
   `we need to get 1k mastodon users to log in` —— 一句玩笑話命中了
   「數字＋單位＋users」。
+- **只有一套引擎 / One engine, and it lives in Python**:`assets/app.js` 曾經帶著
+  第二份評分引擎 —— `SIGNAL_RULES`、`CRITICAL_RULES`、`MARKETING_RX`、`postScore`、
+  `tierForScore` 與十國比對正則 —— 以 `p.tier || tierForScore(postScore(p))` 當
+  「後備」接在「回報誤判」連結與 CSV 匯出上。**叫它後備正是它腐爛的原因**:實測
+  它已經與 `fetch_feed.py` 漂了三個方向 ——
+  - 它的 CRITICAL 規則是 `2026-08-29.3` 之前那一套,不知道開頭 240 字元窗口、
+    規模門檻 10,000、標題式句型與 `claims access` 的區別 —— 也就是人工標註量到
+    置頂 precision 69.2% 的那一套;
+  - 它的 `tierForScore()` 把 score ≥ 5 直接升成 CRITICAL,而 Python 的
+    `tier_for_score()` 在任何版本都沒有這樣做過;
+  - 它的台灣正則沒有 `平台中` 防護,會把已經修掉的那則巴拿馬誤判重新做出來。
+
+  現在 `app.js` 只剩 `p.tier === "critical"` 這種讀欄位的判斷,國別只讀
+  `p.countries`,沒有任何正則碰到貼文內容。缺 `tier` 的貼文在報告與 CSV 裡明確
+  寫成 `unrated`,而不是被另一套規則偷偷判一次;它也**不會被隱藏** ——
+  少一個欄位不該讓一則貼文從讀者眼前消失,這與「降級可見」是同一個原則。
+  內建的示範貼文(第一次抓取前顯示的 placeholder)本來就是靠瀏覽器評分的,
+  那條 `≥ 5` 規則把七則裡的四則標成 CRITICAL —— 漂移一直就擺在示範資料上給人看。
+  現在示範貼文的 `tier`/`score` 直接貼上 `fetch_feed.py` 的答案,
+  `BrowserDecidesNothingTests` 逐則重算比對,七條斷言全部做過「故意改壞程式、
+  確認測試真的會失敗」的檢查(重新加回 `tierForScore`、給 `isPriority` 補一個
+  分數後備、把國別正則放回 `matchCountry` 與 `COUNTRIES`、報告與 CSV 各自改回原樣、
+  改掉一則示範貼文的 tier、在下拉選單裡多加一個 Python 不會產出的國別)。
+  `COUNTRIES` 現在純粹是標籤表,所以它也被斷言必須與 `COUNTRY_RULES` 完全一致 ——
+  多一個是永遠選不到東西的選項,少一個是資料裡有、讀者卻選不到的國別。
 - **主題分類 / Topic tagging**:17 個主題標籤(含 `lawenforcement` 執法行動 ——
   逮捕、起訴、查扣、制裁與 takedown 原本沒有任何分類可以落腳)。分類規則只
-  存在 Python;`app.js` 只有顏色與中英文標籤對照表,`validate_data.py` 的
+  存在 Python(同上);`app.js` 只有顏色與中英文標籤對照表,`validate_data.py` 的
   合法標籤集也是從 `TAG_RULES` 推導,因此不會兩邊漂移。
   詞彙以「來源實際怎麼寫」為準而非教科書用語:TWCERT/CC 的每一則公告都寫成
   「廠商｜產品 - Missing Authentication」,通篇沒有 `vulnerability`、`exploit`
