@@ -168,6 +168,23 @@ assets/style.css, app.js      兩頁共用的樣式與程式
   改掉一則示範貼文的 tier、在下拉選單裡多加一個 Python 不會產出的國別)。
   `COUNTRIES` 現在純粹是標籤表,所以它也被斷言必須與 `COUNTRY_RULES` 完全一致 ——
   多一個是永遠選不到東西的選項,少一個是資料裡有、讀者卻選不到的國別。
+
+  **同一個 bug class 在 Python 這邊也有一份**:`fetch_feed.py` 相隔 60 行宣告了
+  兩次 `URL_RX`,Python 不會抗議 —— 後面那個直接生效,所以
+  `scoreable_text()`(在計分前把 URL 抹掉)一直用的是**觀測值抽取**那一版正則,
+  不是它自己那一版。這兩者的需求正好相反:抹除必須吃到下一個空白為止,
+  因為抹一半才是真正的失敗(`.../malware-report` 只留下 `malware` 會讓貼文被
+  自己的引用計分);抽取則必須在引號與標籤處停下來,因為它抽到什麼就會原樣
+  交給讀者。現在兩者分別叫 `STRIP_URL_RX` 與 `IOC_URL_RX`。
+  實測影響:430 則裡兩版正則只有 2 則抹除結果不同、**0 則分數不同**,
+  所以這是潛在而非現行的錯,規則版本不變、feed 也不需要重建
+  (重算 430 則的 score/tier/countries/iocs 與網站上的完全一致)。
+  正因為沒有症狀才值得補結構性測試:`ShadowedConstantTests` 用 `ast` 掃
+  `scripts/` 下每一個檔案,任何 module-level 名字宣告兩次就失敗 —— 斷言寫成
+  「掃全部」而不是「檢查 URL_RX」,因為只盯已經咬過人的那一個,永遠抓不到下一個。
+  四條斷言都做過故意改壞的檢查(把 shadow 加回去、把兩個正則指成同一個物件、
+  讓 `scoreable_text` 改用抽取版、讓 `extract_iocs` 改用抹除版),
+  並且在另一個 script 裡也試過重複宣告,確認 subTest 真的逐檔掃。
 - **主題分類 / Topic tagging**:17 個主題標籤(含 `lawenforcement` 執法行動 ——
   逮捕、起訴、查扣、制裁與 takedown 原本沒有任何分類可以落腳)。分類規則只
   存在 Python(同上);`app.js` 只有顏色與中英文標籤對照表,`validate_data.py` 的

@@ -1,3 +1,5 @@
+import ast
+import collections
 import json
 import pathlib
 import random
@@ -1498,6 +1500,80 @@ class BrowserDecidesNothingTests(unittest.TestCase):
                 expected_tier = feed.tier_for_score(expected_score, feed.is_critical(text))
                 self.assertEqual(int(score), expected_score)
                 self.assertEqual(tier, expected_tier)
+
+
+class ShadowedConstantTests(unittest.TestCase):
+    """One rule, one definition -- checked structurally, not per-name.
+
+    `URL_RX` was declared twice in fetch_feed.py, 60 lines apart. Python does
+    not complain: the second definition simply won, so scoreable_text(), which
+    reads the module global at call time, had been stripping URLs with the
+    observable-extraction pattern rather than its own. Nothing failed, and
+    nothing would have: measured across the 430-post feed the two patterns
+    disagreed on 2 texts and changed 0 scores. That is what makes it worth a
+    structural test -- a latent second definition produces no symptom until the
+    day the two patterns stop agreeing, and by then the code reads as though the
+    first one is in force.
+
+    Asserted over every script rather than over URL_RX, because naming the one
+    that already bit us is the assertion that cannot catch the next one.
+    """
+
+    ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+    def module_level_names(self, path):
+        """Every name bound once at module level, with how many times."""
+        counts = collections.Counter()
+        for node in ast.parse(path.read_text(encoding="utf-8")).body:
+            if isinstance(node, ast.Assign):
+                targets = node.targets
+            elif isinstance(node, ast.AnnAssign):
+                targets = [node.target]
+            elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                counts[node.name] += 1
+                continue
+            else:
+                continue
+            for target in targets:
+                if isinstance(target, ast.Name):
+                    counts[target.id] += 1
+        return counts
+
+    def test_no_script_declares_a_module_level_name_twice(self):
+        scripts = sorted((self.ROOT / "scripts").glob("*.py"))
+        # An empty glob would make this pass while checking nothing.
+        self.assertGreaterEqual(len(scripts), 4, "scripts/ did not resolve")
+        for path in scripts:
+            with self.subTest(script=path.name):
+                counts = self.module_level_names(path)
+                # And a parser returning nothing would too.
+                self.assertGreater(len(counts), 5, f"{path.name} parsed to nothing")
+                self.assertEqual({name: n for name, n in counts.items() if n > 1}, {},
+                                 "declared twice; the later definition silently wins")
+
+    def test_the_two_url_patterns_are_named_for_the_job_they_do(self):
+        # The split is real and not a rename: these two must not be the same
+        # object, because collapsing them is how the bug comes back.
+        self.assertIsNot(feed.STRIP_URL_RX, feed.IOC_URL_RX)
+
+    def test_the_scoring_stripper_erases_the_whole_url(self):
+        # A URL ending in a quote is where the two patterns part company, and a
+        # partial erase is the failure that matters: the leftover would be read
+        # as prose and scored.
+        text = 'Analysis here: https://example.com/ransomware-"leak"-report and that is all'
+        stripped = feed.scoreable_text(text)
+        for word in ("ransomware", "leak", "example.com"):
+            with self.subTest(word=word):
+                self.assertNotIn(word, stripped)
+        self.assertIn("Analysis here", stripped, "the stripper ate the prose too")
+
+    def test_the_observable_extractor_stops_at_markup_and_quoting(self):
+        # The opposite requirement: this pattern publishes what it matched, so a
+        # trailing quote or bracket would be handed to the reader as part of the
+        # URL. Asserted through extract_iocs, not the regex, because that is the
+        # caller whose output reaches the page.
+        urls = feed.extract_iocs('see <a href="https://evil.example.com/panel">here</a>')["urls"]
+        self.assertEqual(urls, ["https://evil.example.com/panel"])
 
 
 if __name__ == "__main__":

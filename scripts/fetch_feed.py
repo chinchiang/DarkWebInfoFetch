@@ -439,14 +439,31 @@ def is_critical(text):
 
 
 MENTION_RX = re.compile(r"@\w+")
-URL_RX = re.compile(r"https?://\S+")
 HASHTAG_RX = re.compile(r"#\w+")
+# Two jobs, two patterns, and they are deliberately not the same one.
+#
+# This one erases a URL so the words inside it stop being read as prose, and it
+# runs to the next whitespace precisely because a partial erase is the failure
+# mode: leaving "malware" behind out of ".../malware-report" would score the
+# post on its own citation. Nothing downstream looks at what it removed.
+#
+# IOC_URL_RX below has the opposite requirement -- it publishes what it matched,
+# so it must stop at markup and quoting rather than swallow it.
+#
+# They used to share the name URL_RX, declared once here and again 60 lines
+# down, so the second definition silently won and scoreable_text() had been
+# using the observable-extraction pattern for months. Measured before the fix:
+# the two disagreed on 2 of 430 posts and changed no score, so this was latent,
+# not live. It is the same bug class as the browser's duplicate scoring engine
+# -- one rule with two definitions, one of which is a lie -- and
+# ShadowedConstantTests now fails on any module-level name declared twice.
+STRIP_URL_RX = re.compile(r"https?://\S+", re.I)
 
 
 def scoreable_text(text):
     """Handles and URLs carry words like "malware" or "underground"
     without being about them, so they are removed before scoring."""
-    return URL_RX.sub(" ", MENTION_RX.sub(" ", text or ""))
+    return STRIP_URL_RX.sub(" ", MENTION_RX.sub(" ", text or ""))
 
 
 def score_post(text, handle=""):
@@ -499,7 +516,9 @@ def tier_for_score(score, critical=False):
     return "normal"
 
 
-URL_RX = re.compile(r"https?://[^\s<>\"']+", re.I)
+# The only observable pattern carrying a prefix, because it is the only one
+# something else in this file also needs a URL for. See STRIP_URL_RX above.
+IOC_URL_RX = re.compile(r"https?://[^\s<>\"']+", re.I)
 CVE_RX = re.compile(r"\bCVE-\d{4}-\d{4,7}\b", re.I)
 ONION_RX = re.compile(r"\b(?:[a-z2-7]{16}|[a-z2-7]{56})\.onion\b", re.I)
 DOMAIN_RX = re.compile(r"(?<![@\w-])(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\b", re.I)
@@ -653,7 +672,7 @@ def is_indicator_domain(domain):
 def extract_iocs(text):
     """Extract copy-ready observables without treating them as verified IOCs."""
     text = text or ""
-    urls = _unique(m.group(0).rstrip(".,);]") for m in URL_RX.finditer(text))
+    urls = _unique(m.group(0).rstrip(".,);]") for m in IOC_URL_RX.finditer(text))
     onions = _unique(m.group(0).lower() for m in ONION_RX.finditer(text))
     cves = _unique(m.group(0).upper() for m in CVE_RX.finditer(text))
     domains = []
@@ -679,7 +698,6 @@ def extract_iocs(text):
     }
 
 
-STRIP_URL_RX = re.compile(r"https?://\S+", re.I)
 COUNTRY_RULES = {
     "taiwan": [re.compile(p, re.I) for p in [
         "🇹🇼", r"taiwan(?:ese)?", "台灣|臺灣|台湾", r"\btsmc\b", "中華民國", "formosa",
