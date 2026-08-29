@@ -358,8 +358,9 @@ def score_corpus():
     handles that will never post again (MonThreat 44, vxunderground 43,
     DailyDarkWeb 42, TeamT5_Official 26). Once every feed post was labelled the
     split got sharper, not blurrier: those four carry 31 of the 50 visibility
-    false positives and none of the 16 false negatives. The junk on the site is
-    mostly posted by sources that cannot post again; the intel this feed still
+    false positives and none of the false negatives -- 16 of them at the census,
+    8 after SOURCE_ALERT and two words of signal vocabulary. The junk on the site
+    is mostly posted by sources that cannot post again; the intel this feed still
     buries belongs entirely to the live roster. Tuning a threshold against the
     first number is fitting to a dead source; the second number is the one worth
     working on.

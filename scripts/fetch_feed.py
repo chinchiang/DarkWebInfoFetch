@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data" / "feed.json"
 METRICS_FILE = ROOT / "data" / "metrics.jsonl"
 RSS_FILE = ROOT / "feed.xml"
-RULES_VERSION = "2026-08-29.4"
+RULES_VERSION = "2026-08-29.5"
 SCHEMA_VERSION = 2
 
 # Dark-web-focused roster. category: core = 高度推薦(暗網專門),
@@ -53,10 +53,12 @@ SCHEMA_VERSION = 2
 #
 # "topics"/"floor"/"country" exist for machine-generated single-purpose feeds,
 # where what a post means comes from the source rather than from its words. See
-# SOURCE_TOPICS and SOURCE_COUNTRY below.
+# SOURCE_TOPICS and SOURCE_COUNTRY below. "alert" is the same idea one step
+# weaker: see SOURCE_ALERT.
 ACCOUNTS = [
     {"handle": "DarkWebInformer", "category": "core",
      "profile": "https://x.com/DarkWebInformer",
+     "alert": "‼",
      "feeds": [("site", "https://darkwebinformer.com/rss/"),
                ("mastodon", "https://infosec.exchange/@DarkWebInformer.rss")]},
     # Replaces @ransomwatcher, which never produced a post: both of these
@@ -72,6 +74,7 @@ ACCOUNTS = [
      "feeds": [("site", "https://www.ransomlook.io/rss.xml")]},
     {"handle": "campuscodi", "category": "strong",
      "profile": "https://x.com/campuscodi",
+     "alert": r"^\s*Risky Bulletin\b",
      "feeds": [("site", "https://news.risky.biz/rss/"),
                ("mastodon", "https://mastodon.social/@campuscodi.rss")]},
     {"handle": "GossiTheDog", "category": "strong",
@@ -172,6 +175,32 @@ def feed_only_accounts():
 SOURCE_TOPICS = {a["handle"]: a["topics"] for a in ALL_ACCOUNTS if a.get("topics")}
 SOURCE_FLOOR = {a["handle"]: a["floor"] for a in ALL_ACCOUNTS if a.get("floor")}
 
+# The same argument as SOURCE_FLOOR, one step weaker. Two sources mark their own
+# alerts in a format no keyword rule reads, and both markers turned out to be
+# perfect predictors of "worth showing" across the whole feed:
+#
+#   campuscodi       "Risky Bulletin: Russia starts blocking DoH and DoT"
+#   DarkWebInformer  "‼️🇦🇷 Argentine Hardware Wallet Retailer Allegedly Exposed"
+#
+# 5 posts open with "Risky Bulletin:" and 6 carry the U+203C marker; the
+# labelling census says all 11 should be shown, and the rules were hiding 5 of
+# them -- a newsletter headline about DoH blocking contains no security keyword
+# at all, and neither does a wallet retailer being "Exposed". This is not a
+# guess about what the words mean; it is the publisher stating that this row is
+# an alert, in the one channel a keyword lexicon cannot see.
+#
+# The floor is 1, not 3, and the difference is the whole point: 1 clears the
+# noise threshold and nothing more, so these posts become visible without
+# ranking above a CVE advisory. SOURCE_FLOOR's 3 is earned by feeds where every
+# row is a victim disclosure; "the author flagged it" earns visibility only.
+#
+# Applied through the same max() as SOURCE_FLOOR, which puts it below the
+# marketing gate on purpose: if DarkWebInformer ever marks its own product
+# announcements with ‼️, scoring_gate() still returns 0 and the post stays
+# hidden. A source's format convention is evidence, not an override.
+SOURCE_ALERT = {a["handle"]: re.compile(a["alert"], re.I)
+                for a in ALL_ACCOUNTS if a.get("alert")}
+
 # Shared by the tag rule and the signal rule below. Written once because the
 # first version of this had the charging vocabulary in the tag only, so
 # "US charges 17 members of the Mabna Institute" came out tagged
@@ -198,7 +227,15 @@ TAG_RULES = [
                           r"\b(shared|offered|advertised|circulating|up for sale)\b|"
                           r"\bexposing\b.{0,50}(data|records?|users?|customers?|credentials?|officials?|flags?)|"
                           r"外洩|洩漏|個資|竊取", re.I)),
-    ("market", re.compile(r"darknet market|dark ?web market|underground (market|forum)|for sale|selling access|marketplace|"
+    # "on a cybercrime forum" is the phrase DarkWebInformer ends almost every
+    # listing headline with, and it was reaching this tag through none of the
+    # patterns below. It looked covered because "darkwebinformer.com" in the
+    # post's own link was being read as the topic "darkweb"; once classify()
+    # stopped scoring URLs, 7 listings that name the forum they appeared on were
+    # left with no market or darkweb tag at all. The tag was right by accident
+    # and is now right on purpose.
+    ("market", re.compile(r"(cyber ?crime|criminal|hacking|hacker)\s+forum|"
+                          r"darknet market|dark ?web market|underground (market|forum)|for sale|selling access|marketplace|"
                           # a dataset "Shared on a Forum" or "as a One Time Sale" is
                           # a market listing however politely it is worded
                           r"\b(shared|offered|advertised|posted|sold|available)\s+(for\s+)?"
@@ -241,7 +278,14 @@ TAG_RULES = [
                        r"進階持續性威脅|國家級|國家支持|駭客組織", re.I)),
     ("ddos", re.compile(r"\bddos\b|distributed denial|denial.of.service|booter|stresser|分散式阻斷服務|阻斷服務", re.I)),
     ("credential", re.compile(r"credential|password|login data|combo list|account(s)?.{0,20}(sale|sold|leak)|帳密|帳號密碼|密碼|登入資料", re.I)),
-    ("access", re.compile(r"initial access|selling access|access broker|rce\b|remote code execution|intrusion|初始存取|遠端(程式碼|代碼)執行|入侵", re.I)),
+    # "the sale of RDP and VPN access" is an access-broker listing that matched
+    # nothing here: the verb and the noun are separated by the protocol names, so
+    # "selling access" cannot reach it. Naming the protocol is what makes this
+    # safe -- "VPN access" in a post is access to something, whereas a bare
+    # "access" is any English sentence.
+    ("access", re.compile(r"initial access|selling access|access broker|rce\b|remote code execution|intrusion|"
+                          r"\b(rdp|vpn|ssh|citrix|webshell|domain admin)\s+access\b|"
+                          r"初始存取|遠端(程式碼|代碼)執行|入侵", re.I)),
     ("crypto", re.compile(r"wallet|cryptocurrency|crypto.{0,20}(theft|stolen|heist)|drain(ed|ing)?\b|"
                           r"crypto ?(mining|jacking)|coinminer|\bxmrig\b|挖礦|"
                           r"加密貨幣|虛擬貨幣|錢包", re.I)),
@@ -258,6 +302,23 @@ TAG_ORDER = [tag for tag, _ in TAG_RULES]
 
 # Security-signal scoring: 0 = no security relevance (hidden by default
 # on the site), >=3 = high-priority intel (badged and sorted first).
+#
+# Two additions below -- "\brat\b" at weight 1 and a bare "\bdump\b" at weight 2
+# -- come from a check worth repeating whenever recall stalls: which words does
+# TAG_RULES know that these rules do not? A post tagged "malware" and scored 0 is
+# the same defect LAW_ENFORCEMENT_SRC was written to end, and it was still
+# happening -- "Millenium: A RAT Rewritten, A Threat Multiplied" was tagged
+# malware by \brat\b and scored 0, and the two GossiTheDog posts about the
+# TeamPCP dump were tagged breach by \bdump\b and scored 0. Both words already
+# existed in this file, one line up, deciding the other half of the question.
+#
+# The check generates candidates; it does not license them. "scam|fraud|carding"
+# is the third word the same comparison turned up, and it was measured and
+# rejected: over the 453 visibility labels it buys 2 false negatives and pays 3
+# new false positives, taking corpus precision from 0.8575 to 0.8487 and active
+# precision from 0.9212 to 0.9069. Vendor blogs discuss fraud in the abstract far
+# more often than they report one. The two words kept cost nothing on the same
+# measurement; parity was the reason to look, not the reason to keep.
 SIGNAL_RULES = [
     (3, re.compile(r"\bcve-\d{4}-\d+|\biocs?\b|ransom|data (leak|breach)|victim|\.onion\b|zero.?day|\b0.?day\b|"
                    # A named organisation's customer/user data being offered is a
@@ -275,7 +336,10 @@ SIGNAL_RULES = [
                    r"勒索|外洩|洩漏|竊取|受害者|暗網|零時差|資料庫.{0,6}(販售|出售|外流)", re.I)),
     (2, re.compile(r"exploit|malware|stealer|botnet|breach|leak(ed|s|age)?\b|dark ?web|darknet|threat actor|"
                    r"credential|infostealer|compromis|defac|drain(ed|ing)?\b|"
-                   r"crypto\w*.{0,30}(theft|stolen|heist)|for sale|selling access|intrusion|data (sold|dump)|"
+                   r"crypto\w*.{0,30}(theft|stolen|heist)|for sale|selling access|intrusion|"
+                   # was "data (sold|dump)": a dump is a dump whether or not the
+                   # word "data" precedes it. "the TeamPCP LiteLLM dump" did not.
+                   r"data sold|\bdump(ed|s)?\b|"
                    r"persistence|indicators? of compromise|actively exploited|"
                    r"funds .{0,20}stolen|may have been stolen|"
                    # A named flaw class means an actual advisory rather than
@@ -297,7 +361,7 @@ SIGNAL_RULES = [
                    r"漏洞|惡意程式|惡意軟體|駭侵|入侵|攻擊|木馬|挖礦|殭屍網路|後門|竊密|"
                    r"注入|跨站(腳本|指令碼|請求偽造)|任意檔案|權限提升|驗證繞過|緩衝區溢位", re.I)),
     (1, re.compile(r"vulnerab|phishing|hack(ed|er|ing)|securit|infosec|\bapt\b|threat intel|patch(es|ed)?\b|"
-                   r"backdoor|\btor\b|osint|\bddos\b|c2\b|attack|breached|forum post|underground|"
+                   r"backdoor|\btor\b|osint|\bddos\b|c2\b|attack|breached|forum post|underground|\brat\b|"
                    # Takedowns, arrests and sanctions are reporting on the threat
                    # actor rather than the threat, and were scoring nothing.
                    + LAW_ENFORCEMENT_SRC + r"|cybercrime|"
@@ -485,11 +549,30 @@ def scoreable_text(text):
     return STRIP_URL_RX.sub(" ", MENTION_RX.sub(" ", text or ""))
 
 
-def score_post(text, handle=""):
-    """Signal strength 0-6. Marketing prose is capped so it stays
-    visible but never outranks real reporting."""
+def scoring_gate(text):
+    """Why this post's security words do not count as security content, or "".
+
+    Shared by score_post() and classify() because the two used to answer this
+    question separately and therefore differently. score_post correctly ruled a
+    TeamT5 event invitation to be ad copy and gave it 0, while classify read the
+    same sentence and tagged it "apt" -- and a CFP reminder listing the topics it
+    wants papers on came out tagged "malware". Feed-wide, 12 hidden posts carried
+    a tag asserting a topic their own score had already rejected, and all 12 are
+    posts the labelling census agreed should be hidden. One rule with two
+    definitions, one of which is a lie: the same shape as the browser's duplicate
+    scoring engine and the shadowed URL_RX above.
+
+    Order matters and is load-bearing. The marketing reason is checked first
+    because in score_post it beats a source floor while the hashtag reason does
+    not -- a leak-site tracker's row still scores its floor if its only signal
+    sits in a tag, but promo copy with no incident behind it is worth nothing
+    from any source.
+    """
     text = scoreable_text(text)
-    score = sum(w for w, rx in SIGNAL_RULES if rx.search(text))
+    # Promo copy with no incident behind it is worth nothing to an analyst.
+    if (MARKETING_RX.search(text) and not has_incident_phrase(text)
+            and not SIGNAL_RULES[0][1].search(text)):
+        return "marketing without an incident"
     # A hashtag is a label the author picked for reach, not a statement about an
     # event, and it was being scored as content. "#DarkWeb" on a post asking
     # whether combat robots are the future of warfare was worth 2 points, which
@@ -511,24 +594,38 @@ def score_post(text, handle=""):
     # of one. Feed-wide this moves 4 posts of 430, all of them normal -> noise
     # and none of them intel: two pieces of AI engagement bait, a certification
     # announcement and one thought-leadership post.
-    #
-    # It reaches only posts whose signal is entirely in the tags, so it does not
-    # touch the three remaining labelled false positives -- a TeamT5 post tagged
-    # "#Cybercrime" whose prose independently says "underground forums, dark web
-    # marketplaces", and two vx-underground shitposts. All three are retired
-    # sources, which is why the corpus is now scored over active sources too.
-    if score and not any(rx.search(HASHTAG_RX.sub(" ", text)) for _w, rx in SIGNAL_RULES):
-        score = 0
+    if (any(rx.search(text) for _w, rx in SIGNAL_RULES)
+            and not any(rx.search(HASHTAG_RX.sub(" ", text)) for _w, rx in SIGNAL_RULES)):
+        return "signal only in hashtags"
+    return ""
+
+
+def score_post(text, handle=""):
+    """Signal strength 0-6. Marketing prose is capped so it stays
+    visible but never outranks real reporting."""
+    text = scoreable_text(text)
+    gate = scoring_gate(text)
+    if gate == "marketing without an incident":
+        return 0
+    score = 0 if gate else sum(w for w, rx in SIGNAL_RULES if rx.search(text))
+    # Marketing prose that *does* have an incident behind it stays visible but
+    # capped, so a vendor writeup of a real campaign never outranks the campaign.
+    # The cap lives here rather than in scoring_gate() because it is a ranking
+    # decision, not a claim that the post's security words are fake -- and
+    # classify() must keep tagging these posts.
     if MARKETING_RX.search(text):
-        # promo copy with no incident behind it is worth nothing to an
-        # analyst; keep it only when a strong signal is also present
-        if not has_incident_phrase(text) and not SIGNAL_RULES[0][1].search(text):
-            return 0
         score = min(score, 2)
     # A leak-site tracker's rows are victim disclosures whatever words they
     # happen to contain; the floor is applied after the marketing cap because
     # these feeds are machine-generated and have no marketing copy to cap.
-    return max(score, SOURCE_FLOOR.get(handle, 0))
+    floor = SOURCE_FLOOR.get(handle, 0)
+    # ...and a post the publisher marked as an alert clears the noise threshold
+    # and nothing more. Below the marketing gate above, deliberately: see
+    # SOURCE_ALERT.
+    alert = SOURCE_ALERT.get(handle)
+    if alert is not None and alert.search(text):
+        floor = max(floor, 1)
+    return max(score, floor)
 
 
 def tier_for_score(score, critical=False):
@@ -897,8 +994,26 @@ def classify(text, handle=""):
     a ransomlook row that does name a CVE should carry both. Output stays in
     TAG_RULES order so the leading tag -- the one the site colours a card by --
     does not depend on whether the tag came from the text or the source.
+
+    Reads the same text score_post() reads, and honours the same gate. Both of
+    those were divergences, and both had the same cause -- this line was written
+    once and then never revisited while the scoring path learned things:
+
+    * scoreable_text(): a URL and an @handle carry words like "malware" without
+      being about them. 20 of 430 posts carried a tag that existed nowhere but
+      inside a link or a mention, and 17 of those were the string
+      "darkwebinformer.com" being read as the topic "darkweb" -- the publisher's
+      own domain name tagging its every post, including "No onion. 😭" and a
+      video credit. The other three were "malware" out of a Europol press-release
+      slug and out of @malwrhunterteam in a list of thanks.
+    * scoring_gate(): see there. A tag asserting a topic the score has already
+      ruled to be ad copy is the tag lying, not the score.
+
+    Source topics survive the gate on purpose: they are a fact about the feed
+    the row came from, not a reading of its words.
     """
-    tags = {tag for tag, rx in TAG_RULES if rx.search(text)}
+    body = scoreable_text(text)
+    tags = set() if scoring_gate(body) else {tag for tag, rx in TAG_RULES if rx.search(body)}
     tags |= set(SOURCE_TOPICS.get(handle, ()))
     return [tag for tag in TAG_ORDER if tag in tags] or ["other"]
 

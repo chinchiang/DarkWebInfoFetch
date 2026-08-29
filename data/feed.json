@@ -1,6 +1,6 @@
 {
  "schema_version": 2,
- "rules_version": "2026-08-29.4",
+ "rules_version": "2026-08-29.5",
  "generated_at": "2026-08-29T02:53:09Z",
  "source": "feeds",
  "new_count": 0,
@@ -3112,9 +3112,9 @@
     "other"
    ],
    "ingest_source": "site",
-   "score": 0,
+   "score": 1,
    "critical": false,
-   "tier": "noise",
+   "tier": "normal",
    "iocs": {
     "cves": [],
     "onions": [],
@@ -3643,9 +3643,9 @@
     "other"
    ],
    "ingest_source": "site",
-   "score": 0,
+   "score": 1,
    "critical": false,
-   "tier": "noise",
+   "tier": "normal",
    "iocs": {
     "cves": [],
     "onions": [],
@@ -4165,9 +4165,9 @@
     "access"
    ],
    "ingest_source": "site",
-   "score": 0,
+   "score": 1,
    "critical": false,
-   "tier": "noise",
+   "tier": "normal",
    "iocs": {
     "cves": [],
     "onions": [],
@@ -4178,7 +4178,9 @@
    },
    "self_reply": false,
    "text_zh": "風險公告：學者發現 Geedge 和中國防火牆之間的原始碼重疊",
-   "countries": []
+   "countries": [
+    "china"
+   ]
   },
   {
    "id": "md-117129213344668390",
@@ -4218,9 +4220,9 @@
    ],
    "ingest_source": "mastodon",
    "text_zh": "TeamPCP LiteLLM 轉儲的先前線程，影響了 2000 多家公司，其中包括一些全球最大的公司。為了透明起見，我向幾家公司報告了他們沒有透過負責任的披露來輪換他們的信譽——而且他們現在都透過日誌發現了事件。 https://cyberplace.social/@GossiTheDog /117082931383028334",
-   "score": 0,
+   "score": 2,
    "critical": false,
-   "tier": "noise",
+   "tier": "normal",
    "iocs": {
     "cves": [],
     "onions": [],
@@ -4270,9 +4272,9 @@
    ],
    "ingest_source": "mastodon",
    "text_zh": "Alation 廣泛出現在公用 TeamPCP 轉儲中，包括 AWS 機密。",
-   "score": 0,
+   "score": 2,
    "critical": false,
-   "tier": "noise",
+   "tier": "normal",
    "iocs": {
     "cves": [],
     "onions": [],
@@ -4507,7 +4509,7 @@
    "url": "https://x.com/DailyDarkWeb/status/2090252213771809067",
    "created_at": "2026-08-20T01:38:57Z",
    "tags": [
-    "darkweb"
+    "other"
    ],
    "ingest_source": "nitter",
    "score": 0,
@@ -4799,6 +4801,7 @@
    "created_at": "2026-08-19T21:32:34Z",
    "tags": [
     "breach",
+    "market",
     "darkweb",
     "credential",
     "access"
@@ -4863,7 +4866,7 @@
    "url": "https://x.com/DarkWebInformer/status/2090172891174146110",
    "created_at": "2026-08-19T20:23:45Z",
    "tags": [
-    "darkweb"
+    "other"
    ],
    "ingest_source": "nitter",
    "score": 2,
@@ -4891,6 +4894,7 @@
    "url": "https://x.com/DarkWebInformer/status/2090172889093812263",
    "created_at": "2026-08-19T20:23:44Z",
    "tags": [
+    "market",
     "credential",
     "access",
     "crypto",
@@ -4920,13 +4924,13 @@
    "url": "https://x.com/DarkWebInformer/status/2090171703842218414",
    "created_at": "2026-08-19T20:19:02Z",
    "tags": [
-    "darkweb",
+    "market",
     "crypto"
    ],
    "ingest_source": "nitter",
-   "score": 0,
+   "score": 1,
    "critical": false,
-   "tier": "noise",
+   "tier": "normal",
    "iocs": {
     "cves": [],
     "onions": [],
@@ -4952,7 +4956,6 @@
     "breach",
     "market",
     "malware",
-    "darkweb",
     "crypto"
    ],
    "ingest_source": "nitter",
@@ -4982,7 +4985,6 @@
    "created_at": "2026-08-19T20:02:52Z",
    "tags": [
     "market",
-    "darkweb",
     "credential",
     "incident"
    ],
@@ -5012,7 +5014,8 @@
    "url": "https://x.com/DarkWebInformer/status/2090165921524437188",
    "created_at": "2026-08-19T19:56:03Z",
    "tags": [
-    "market"
+    "market",
+    "access"
    ],
    "ingest_source": "nitter",
    "score": 2,
@@ -5070,7 +5073,7 @@
    "url": "https://x.com/DarkWebInformer/status/2090164905127063854",
    "created_at": "2026-08-19T19:52:01Z",
    "tags": [
-    "darkweb"
+    "access"
    ],
    "ingest_source": "nitter",
    "score": 4,
@@ -5157,6 +5160,7 @@
    "created_at": "2026-08-19T19:38:40Z",
    "tags": [
     "breach",
+    "market",
     "darkweb",
     "phishing",
     "access",
@@ -5252,6 +5256,7 @@
    "created_at": "2026-08-19T19:18:15Z",
    "tags": [
     "breach",
+    "market",
     "darkweb",
     "incident"
    ],
@@ -5310,6 +5315,7 @@
    "created_at": "2026-08-19T19:13:04Z",
    "tags": [
     "ransomware",
+    "market",
     "darkweb",
     "apt",
     "access"
@@ -5340,8 +5346,7 @@
    "url": "https://x.com/DarkWebInformer/status/2090147259157528753",
    "created_at": "2026-08-19T18:41:54Z",
    "tags": [
-    "breach",
-    "darkweb"
+    "breach"
    ],
    "ingest_source": "nitter",
    "score": 5,
@@ -5515,7 +5520,7 @@
    "url": "https://x.com/MonThreat/status/2090130651060322809",
    "created_at": "2026-08-19T17:35:54Z",
    "tags": [
-    "credential"
+    "other"
    ],
    "ingest_source": "nitter",
    "score": 0,
@@ -5544,7 +5549,7 @@
    "created_at": "2026-08-19T17:33:29Z",
    "tags": [
     "breach",
-    "darkweb",
+    "market",
     "access"
    ],
    "ingest_source": "nitter",
@@ -5575,7 +5580,7 @@
    "tags": [
     "ransomware",
     "breach",
-    "darkweb",
+    "market",
     "access",
     "crypto"
    ],
@@ -5605,7 +5610,7 @@
    "url": "https://x.com/DarkWebInformer/status/2090110798609690813",
    "created_at": "2026-08-19T16:17:01Z",
    "tags": [
-    "darkweb"
+    "other"
    ],
    "ingest_source": "nitter",
    "score": 0,
@@ -5632,7 +5637,7 @@
    "created_at": "2026-08-19T16:15:16Z",
    "tags": [
     "ransomware",
-    "darkweb"
+    "market"
    ],
    "ingest_source": "nitter",
    "score": 6,
@@ -5662,13 +5667,12 @@
    "url": "https://x.com/DarkWebInformer/status/2090106944904163424",
    "created_at": "2026-08-19T16:01:42Z",
    "tags": [
-    "darkweb",
     "crypto"
    ],
    "ingest_source": "nitter",
-   "score": 0,
+   "score": 1,
    "critical": false,
-   "tier": "noise",
+   "tier": "normal",
    "iocs": {
     "cves": [],
     "onions": [],
@@ -5692,7 +5696,6 @@
    "created_at": "2026-08-19T15:53:12Z",
    "tags": [
     "breach",
-    "darkweb",
     "access",
     "crypto"
    ],
@@ -5724,7 +5727,6 @@
    "tags": [
     "breach",
     "market",
-    "darkweb",
     "access"
    ],
    "ingest_source": "nitter",
@@ -5754,7 +5756,7 @@
    "created_at": "2026-08-19T15:40:13Z",
    "tags": [
     "breach",
-    "darkweb",
+    "market",
     "access"
    ],
    "ingest_source": "nitter",
@@ -5785,7 +5787,6 @@
    "tags": [
     "breach",
     "market",
-    "darkweb",
     "credential",
     "access",
     "incident"
@@ -6302,7 +6303,7 @@
    "created_at": "2026-08-18T22:24:03Z",
    "tags": [
     "breach",
-    "darkweb",
+    "market",
     "access"
    ],
    "ingest_source": "nitter",
@@ -6385,7 +6386,7 @@
    "url": "https://x.com/DarkWebInformer/status/2089814339754610745",
    "created_at": "2026-08-18T20:39:00Z",
    "tags": [
-    "darkweb"
+    "other"
    ],
    "ingest_source": "nitter",
    "score": 0,
@@ -6803,7 +6804,6 @@
    "url": "https://x.com/Gi7w0rm/status/2089758827449143733",
    "created_at": "2026-08-18T16:58:24Z",
    "tags": [
-    "malware",
     "incident"
    ],
    "ingest_source": "nitter",
@@ -6969,7 +6969,7 @@
    "url": "https://x.com/vxunderground/status/2089549558078439866",
    "created_at": "2026-08-18T03:06:51Z",
    "tags": [
-    "malware"
+    "other"
    ],
    "ingest_source": "nitter",
    "text_zh": "R 致@vxunderground：今天沒有上社交媒體，非常忙碌，我今天下午跳上來看看我錯過了什麼，我錯過的只是人們不斷參與的那些老廢話人工智能論點，請開始討論其他事情。我想從混亂的個人生活中回歸到 AI sloponomics 以外的領域。感謝所有向我發送惡意軟體的人，我真的很感激，不幸的是，由於家庭事務和生活事務，我一直超級超級忙碌。我愛你。我非常感激。不管怎樣，我的網站上有一些惡意軟體，一有機會我就會推送它。我愛你 Mwah Mwah Kisses xoxoxoxo - 臭味靈頓",
@@ -9166,8 +9166,7 @@
    "url": "https://x.com/TeamT5_Official/status/2085530946124812448",
    "created_at": "2026-08-07T00:58:19Z",
    "tags": [
-    "incident",
-    "supplychain"
+    "other"
    ],
    "ingest_source": "nitter",
    "text_zh": "供應鏈攻擊呈上升趨勢，最薄弱的環節可能會危及整個組織。我們很好奇：您的#supply #chain #cybersecurity 的哪個領域最需要改進？",
@@ -10142,7 +10141,7 @@
    "url": "https://x.com/TeamT5_Official/status/2081907497925779637",
    "created_at": "2026-07-28T01:00:02Z",
    "tags": [
-    "ai"
+    "other"
    ],
    "ingest_source": "nitter",
    "text_zh": "人工智慧不再只是產生內容，而是執行命令。由於人工智慧代理直接與企業系統交互，組織需要了解： 👀 人工智慧正在做什麼 ⚙️ 它執行哪些命令 🚨 行為是否有風險 閱讀更多： 🔗 https://teamt5.org/en/posts/when-ai-starts-executing-commands-how-can-enterprises-liut-abe在內",
@@ -10893,8 +10892,7 @@
    "url": "https://x.com/TeamT5_Official/status/2076929686769381776",
    "created_at": "2026-07-14T07:19:59Z",
    "tags": [
-    "malware",
-    "access"
+    "other"
    ],
    "ingest_source": "nitter",
    "text_zh": "感謝您加入#ThreatHuntingForum2026。已有近 100 名參與者加入了我們。我們衷心感謝參加 TeamT5 會議的所有人。我們的 CTO 兼首席分析師 Charles Li 上台發表了題為「從事件到基礎設施：在現實世界入侵中尋找和擴展對手 C2 網路」的演講。要了解有關我們研究的更多資訊：https://teamt5.org/en/blog/",
@@ -10922,7 +10920,7 @@
    "url": "https://x.com/TeamT5_Official/status/2076834063508242674",
    "created_at": "2026-07-14T01:00:01Z",
    "tags": [
-    "vuln"
+    "other"
    ],
    "ingest_source": "nitter",
    "text_zh": "並非所有威脅都應該得到相同的回應。安全領導者面臨的真正#挑戰是了解： ✔ 哪些威脅是相關的 ✔ 哪些漏洞需要立即關注 ✔ 有限的資源將在哪裡產生最大的影響 這就是 #threat #intelligence 的用武之地。 👉https://teamt5.org/en/posts/limited-resources-endless-threats-why-you-need-intelligence-driven-security-decisions/ #Cyber​​Security #ThreatIntelligence #風險管理#ThreatVision",
@@ -11036,9 +11034,9 @@
    ],
    "ingest_source": "nitter",
    "text_zh": "#RedHook Android RAT 带着危险的升级回来了。该恶意软件现在自动滥用 ADB 无线调试来获取 shell 级权限 (uid 2000)，而无需 root 访问权限。这是第一个观察到的 #malware 利用此技术在野外滥用权限的实例。 #威脅情報",
-   "score": 2,
+   "score": 3,
    "critical": false,
-   "tier": "normal",
+   "tier": "high",
    "iocs": {
     "cves": [],
     "onions": [],
@@ -11330,7 +11328,7 @@
    "url": "https://x.com/TeamT5_Official/status/2072123024560869426",
    "created_at": "2026-07-01T01:00:01Z",
    "tags": [
-    "apt"
+    "other"
    ],
    "ingest_source": "nitter",
    "text_zh": "⏰ 倒數計時 不要錯過 @FiligranHQ 和 TeamT5 探索如何將複雜的威脅資料轉化為針對與中國關係的 APT 組織的主動防禦。 🗓️ 7 月 7 日 |上午 11:00 UTC+8 🔗 最後報名機會：https://forms.gle/XNBiYUPMTsg7L3Gp7 #Cyber​​Security #Webinar",
@@ -11358,7 +11356,7 @@
    "url": "https://x.com/TeamT5_Official/status/2071398245314773021",
    "created_at": "2026-06-29T01:00:01Z",
    "tags": [
-    "malware"
+    "other"
    ],
    "ingest_source": "nitter",
    "text_zh": "🌟提醒：#TAS26 的 CFP 提交仍然開放。對亞太地區的 APT、惡意軟體、威脅情報或新興網路威脅有研究嗎？與全球安全社群分享您的發現。立即提交：https://tas.teamt5.org/cfp2026（提案提交截止日期為 7 月 15 日。）#Cyber​​Security #ThreatIntelligence #Cyber​​Threats",
@@ -11440,9 +11438,9 @@
     "malware"
    ],
    "ingest_source": "site",
-   "score": 0,
+   "score": 1,
    "critical": false,
-   "tier": "noise",
+   "tier": "normal",
    "iocs": {
     "cves": [],
     "onions": [],
@@ -11463,7 +11461,7 @@
    "url": "https://x.com/TeamT5_Official/status/2069948693860831459",
    "created_at": "2026-06-25T01:00:01Z",
    "tags": [
-    "apt"
+    "other"
    ],
    "ingest_source": "nitter",
    "text_zh": "收集威脅情報是不夠的，您必須將其付諸實施。在我們即將與 TeamT5 和 @FiligranHQ 進行的現場會議中，了解如何保護您的亞太地區基礎設施免受先進的中國間諜活動的影響。 🗓️ 7 月 7 日上午 11:00 UTC+8 🔗 搶佔席位：https://forms.gle/XNBiYUPMTsg7L3Gp7 #cybersecurity #CISO #APAC",
@@ -11518,7 +11516,6 @@
    "created_at": "2026-06-24T15:14:30Z",
    "tags": [
     "breach",
-    "malware",
     "lawenforcement"
    ],
    "text_zh": "R 致@Gi7w0rm：影片：https://operation-endgame.com/videos/S03E04_STEALC.mp4 歐洲刑警組織新聞稿：https://www.europol.europa.eu/media-press/newsroom/news/global-cyber-strike-disrupts-socghol-disrupts-socg-disrupt-cyber-strike-disrupts-socghol-disrupt-sware-dis-disrupt-sware-disrupt-Soch-disrupt-sware-disruph-soch-disrupp的缺陷：面板洩漏： https://bazaar.abuse.ch/sample/45ec2531c9773be220be52556b2b4d57e355ff5b2162361cd7ddf75d69e076ee/#StealC很糟糕： https://lumma-labs.com/autopsy-of-a-failed-stealer-stealc-v2-a4e32da04396",
@@ -11768,7 +11765,7 @@
    "url": "https://x.com/Gi7w0rm/status/2067581178937274722",
    "created_at": "2026-06-18T12:12:21Z",
    "tags": [
-    "malware"
+    "other"
    ],
    "ingest_source": "nitter",
    "text_zh": "R至@Gi7w0rm：@500mk500 @UK_Daniel_Card @atomiczsec @NexusFuzzy @Cryptolaemus1 @aejleslie @jstrosch @ViriBack @0xToxin @Merlax_ @malwrhunterteam @Jamesfinthe_warebox @0xToxin @Merlax_@malwrhunterteam @ @SOSIntel @tosscoinwitcher @0xperator @Jane_0sint @OxSaiyangod @vxunderground",
@@ -11846,7 +11843,7 @@
    "url": "https://x.com/TeamT5_Official/status/2067411976893194399",
    "created_at": "2026-06-18T01:00:00Z",
    "tags": [
-    "apt"
+    "other"
    ],
    "ingest_source": "nitter",
    "text_zh": "聆聽網路防禦前線的聲音！ 🛡️ 7 月 7 日，Ray Huang (@FiligranHQ) 和 Jay Hsia (@TeamT5_Official) 將分享在亞太地區反擊中國關聯 APT 的專業知識。準備好改變您的策略。席位有限－立即報名：https://forms.gle/XNBiYUPMTsg7L3Gp7 #CISO",
@@ -11988,9 +11985,7 @@
    "url": "https://x.com/TeamT5_Official/status/2064875265042366940",
    "created_at": "2026-06-11T01:00:01Z",
    "tags": [
-    "breach",
-    "access",
-    "incident"
+    "other"
    ],
    "text_zh": "📢威脅狩獵論壇2026：報名開始 📅7/10（週五）13:00-19:00 📍瑞穗丸之內大廈 🗣️日語和英語（提供同聲傳譯） ✅參與費用：免費#Cyber​​Attack變得更加複雜，僅僅不夠“了“ttack”已經更加複雜。在這種背景下，「#ThreatHunting」受到越來越多的關注，它主動檢測和分析組織內潛伏的威脅跡象，作為基於漏洞的防禦的一部分。此次活動匯集了來自政府機構、金融機構和安全廠商的專家。我們從各個角度分享威脅追蹤的現狀和實務知識。 👉https://peatix.com/event/5027167 #Cyber​​Security",
    "score": 0,
@@ -12116,5 +12111,5 @@
    "countries": []
   }
  ],
- "rebuilt_at": "2026-08-29T07:39:02Z"
+ "rebuilt_at": "2026-08-29T08:51:39Z"
 }

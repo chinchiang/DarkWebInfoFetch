@@ -550,6 +550,138 @@ class HashtagGateTests(unittest.TestCase):
         self.assertFalse(feed.is_critical(self.ROBOTS))
 
 
+class TagAndScoreAgreementTests(unittest.TestCase):
+    """classify() and score_post() must read the same text and honour the same gate.
+
+    They used to be two independent passes over the raw string, and the
+    disagreement went both ways. Feed-wide, 20 of 430 posts carried a tag that
+    existed nowhere but inside a link or a mention -- 17 of them the string
+    "darkwebinformer.com" being read as the topic "darkweb" -- and 12 hidden
+    posts carried a tag asserting a topic their own score had already rejected as
+    ad copy. This is the repository's recurring defect: one rule with two
+    definitions, one of which is a lie. The browser's duplicate scoring engine
+    and the shadowed URL_RX were the same shape.
+    """
+
+    # A real feed post. The only occurrence of any topic word is the publisher's
+    # own domain in the link.
+    LINK_ONLY = ("Tails 7.11 has been released... update if you haven't already "
+                 "done so. https://darkwebinformer.com/tails-7-11/")
+
+    # Marketing with no incident behind it: scoring_gate() zeroes the score, so
+    # the tags must go too or the post is labelled "malware" and hidden at once.
+    PROMO = ("Register now for our webinar series! Our platform delivers "
+             "actionable malware intelligence for your SOC. "
+             "Limited seats -- sign up today.")
+
+    def test_a_topic_that_exists_only_in_a_url_is_not_a_topic(self):
+        self.assertNotIn("darkweb", feed.classify(self.LINK_ONLY, "DarkWebInformer"))
+
+    def test_the_url_really_was_the_only_source_of_that_tag(self):
+        # Without this the test above passes for a post that was never going to
+        # be tagged darkweb, and the scoreable_text() call in classify() could be
+        # deleted with nothing failing.
+        spelled_out = self.LINK_ONLY.replace("https://darkwebinformer.com/tails-7-11/",
+                                             "seen on a dark web mirror")
+        self.assertIn("darkweb", feed.classify(spelled_out, "DarkWebInformer"))
+
+    def test_a_gated_post_is_not_tagged_with_the_topic_it_was_denied(self):
+        self.assertEqual(feed.score_post(self.PROMO), 0)
+        self.assertEqual(feed.classify(self.PROMO), ["other"])
+
+    def test_the_promo_post_would_otherwise_have_been_tagged(self):
+        # Same words, without the marketing frame the gate reads.
+        real = "Emotet malware campaign delivers ransomware to SOC-monitored hosts."
+        self.assertGreater(feed.score_post(real), 0)
+        self.assertIn("malware", feed.classify(real))
+
+    def test_source_topics_survive_the_gate(self):
+        # A roster topic is a fact about the feed the row came from, not a reading
+        # of its words, so it is not the kind of claim the gate can refute.
+        tags = feed.classify(self.PROMO, "ransomlook")
+        self.assertIn("ransomware", tags)
+        self.assertNotIn("other", tags)
+
+    def test_a_listing_that_names_its_forum_is_tagged_market(self):
+        # What the URL fix exposed rather than caused: 7 real listings were left
+        # with neither market nor darkweb, because the tag they had been getting
+        # came from "darkwebinformer.com" in their own link and never from the
+        # phrase every one of them ends with.
+        text = ("Permis Plus Sherbrooke database allegedly leaked on a cybercrime "
+                "forum, 1,292 records claimed")
+        self.assertIn("market", feed.classify(text, "DarkWebInformer"))
+
+    def test_a_protocol_access_sale_is_tagged_access(self):
+        # The one post the URL fix left with no tag at all while still ranking it
+        # HIGH: a tier without a topic is a row a reader cannot filter.
+        text = ("A forum actor advertises the sale of RDP and VPN access, "
+                "offering to use a guarantor (escrow)")
+        self.assertIn("access", feed.classify(text, "DarkWebInformer"))
+
+    def test_a_tagged_post_is_never_silently_scored_to_zero(self):
+        # The defect LAW_ENFORCEMENT_SRC was written to end, asserted directly:
+        # every word these tag rules recognise must also be worth something to
+        # the scorer, or the post is labelled and hidden at the same time.
+        cases = {
+            "malware": "Millenium: A RAT Rewritten, A Threat Multiplied",
+            "breach": "Prior thread for the TeamPCP LiteLLM dump, which hit 2000 companies",
+            "lawenforcement": "US charges 17 members of the Mabna Institute",
+        }
+        for tag, text in cases.items():
+            with self.subTest(tag=tag):
+                self.assertIn(tag, feed.classify(text))
+                self.assertGreater(feed.score_post(text), 0)
+
+
+class SourceAlertFormatTests(unittest.TestCase):
+    """A publisher's own alert marker is evidence the keyword lexicon cannot see.
+
+    Both texts below are real feed posts the labelling census marked as
+    should_show and the rules were hiding: neither contains a single security
+    keyword. What they do contain is the source's own convention for "this row
+    is an alert" -- a newsletter prefix and a U+203C marker.
+    """
+
+    BULLETIN = "Risky Bulletin: Russia starts blocking DoH and DoT"
+    MARKED = ("‼\U0001f1e6\U0001f1f7 Argentine Hardware Wallet Retailer "
+              "Allegedly Exposed, Linking Named Buyers to Home Addresses")
+
+    def test_the_marker_lifts_a_post_out_of_noise(self):
+        for handle, text in (("campuscodi", self.BULLETIN),
+                             ("DarkWebInformer", self.MARKED)):
+            with self.subTest(handle=handle):
+                score = feed.score_post(text, handle)
+                self.assertEqual(feed.tier_for_score(score, feed.is_critical(text)),
+                                 "normal")
+
+    def test_the_marker_is_the_only_thing_keeping_them_visible(self):
+        # Without this the test above would pass for posts that scored on their
+        # words, and SOURCE_ALERT could be deleted with nothing failing.
+        self.assertEqual(feed.score_post(self.BULLETIN, "GossiTheDog"), 0)
+        self.assertEqual(feed.score_post(self.MARKED, "GossiTheDog"), 0)
+
+    def test_visibility_is_all_it_buys(self):
+        # Floor 1, not SOURCE_FLOOR's 3: "the author flagged it" earns a place in
+        # the feed, never a place above a CVE advisory.
+        self.assertEqual(feed.score_post(self.BULLETIN, "campuscodi"), 1)
+
+    def test_the_marketing_gate_still_beats_the_marker(self):
+        # If a source ever marks its own product announcements, the marker must
+        # not launder them. This is why the floor is applied after scoring_gate()
+        # rather than inside it.
+        promo = ("‼ Register now for our webinar: our platform delivers "
+                 "actionable intelligence. Limited seats -- sign up today.")
+        self.assertEqual(feed.score_post(promo, "DarkWebInformer"), 0)
+
+    def test_the_marker_does_not_leak_to_other_sources(self):
+        self.assertEqual(feed.score_post(self.MARKED, "campuscodi"), 0)
+
+    def test_every_alert_pattern_belongs_to_a_declared_source(self):
+        handles = {a["handle"] for a in feed.ALL_ACCOUNTS}
+        self.assertTrue(set(feed.SOURCE_ALERT) <= handles)
+        self.assertTrue(feed.SOURCE_ALERT, "the table must not be silently empty")
+
+
 class MirrorFailureIsolationTests(unittest.TestCase):
     """A bad feed must cost that feed, never the whole run.
 
@@ -1042,9 +1174,21 @@ class LabellingLoopTests(unittest.TestCase):
         # the score threshold: all 99 hidden posts score exactly 0, so the tier
         # boundary has no resolution left to trade, and 31 of the 50 false
         # positives are retired handles that will age out on their own.
+        #
+        # The recall floors then moved up, which is the direction a floor is
+        # supposed to move. SOURCE_ALERT and two words of signal vocabulary took
+        # the feed's false negatives from 16 to 8 and cost nothing measurable:
+        # full recall 0.9495 -> 0.9748 with precision *up* from 0.8575 to 0.8607,
+        # active recall 0.9328 -> 0.9664 with precision up from 0.9212 to 0.9237.
+        # Precision rose because the 8 posts recovered are all posts the census
+        # says should be shown, so they land in tp with no new fp beside them.
+        # Floored at the measured values, not a round number below them: the
+        # eight remaining false negatives are all vendor-report headlines and
+        # thread replies with no security vocabulary at all, so the next honest
+        # gain there will not come from another word.
         floors = {
-            "": {"priority": (1.0, 1.0), "visibility": (0.85, 0.94), "taiwan_alert": (1.0, 1.0)},
-            "active_sources": {"priority": (1.0, 1.0), "visibility": (0.92, 0.93),
+            "": {"priority": (1.0, 1.0), "visibility": (0.86, 0.97), "taiwan_alert": (1.0, 1.0)},
+            "active_sources": {"priority": (1.0, 1.0), "visibility": (0.92, 0.96),
                                "taiwan_alert": (1.0, 1.0)},
         }
         for scope, tasks in floors.items():
@@ -1060,10 +1204,10 @@ class LabellingLoopTests(unittest.TestCase):
 
         155 of the 469 posts come from MonThreat, vxunderground, DailyDarkWeb and
         TeamT5_Official, and the census sharpened what the split is worth: those
-        four carry 31 of the 50 visibility false positives and none of the 16
-        false negatives. The junk on the site is disproportionately posted by
-        sources that cannot post again; the intel this feed still buries is
-        entirely the live roster's. Both scopes are
+        four carry 31 of the 50 visibility false positives and none of the 8
+        remaining false negatives. The junk on the site is disproportionately
+        posted by sources that cannot post again; the intel this feed still
+        buries is entirely the live roster's. Both scopes are
         reported, because a retired source's posts are still on the site and
         still wrong there; what the split prevents is tuning a threshold to move
         a number that only a dead source produces.
@@ -1099,6 +1243,15 @@ class ClassificationCoverageTests(unittest.TestCase):
     45% of the corpus was coming out tagged "other" -- and 131 of those 195
     posts were scoring 0, which on this site means hidden from the reader.
     The tag metric was the visible symptom; the buried intel was the bug.
+
+    The rate then went the other way once classify() stopped reading URLs:
+    83 of 430 posts were "other"-only, and 99 are now. Sixteen of the seventeen
+    posts that lost their last tag had been tagged by the string
+    "darkwebinformer.com" inside their own link, and fifteen of those sixteen
+    are posts the labelling census says should be hidden anyway. A coverage
+    rate that rises because a lie stopped counting is the rate improving. See
+    TagAndScoreAgreementTests for the mechanism and the one HIGH post the fix
+    exposed as genuinely untagged.
     """
 
     def tags(self, text, handle=""):
