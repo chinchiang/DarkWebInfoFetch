@@ -188,11 +188,17 @@ function renderHuman() {
     html += taskGrid(result.corpus, t().corpusScope);
     html += `<p class="pending-note">${esc(t().corpusNote(result.corpus.corpus_size || 0))}</p>`;
     /* A third of the labelled corpus comes from four handles that will never
-       post again, and they carry most of the visibility errors. Shown as a
-       second scope rather than replacing the first: both are true, and tuning
-       a threshold against the retired posts is fitting to a dead source.
-       Reads corpus_size and retired_excluded off the data, so retiring a
-       source moves these numbers without touching this file. */
+       post again, and they carry 31 of the 50 visibility false positives and
+       none of the 16 false negatives. Shown as a second scope rather than
+       replacing the first: both are true, and tuning a threshold against the
+       retired posts is fitting to a dead source. Reads corpus_size and
+       retired_excluded off the data, so retiring a source moves these numbers
+       without touching this file.
+
+       Visibility precision reads far worse here than it did a week ago because
+       the whole feed got labelled, not because a rule changed -- until then the
+       labels were drawn mostly from posts the rules already showed. The number
+       shown is the one being measured; it is not a claim that it improved. */
     const active = result.corpus.active_sources;
     if (active) {
       html += taskGrid(active, t().activeScope);

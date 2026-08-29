@@ -55,6 +55,16 @@ STRATA = [
 # worksheet so the two can never state different standards. "Taiwan-related"
 # was the vague one: TeamT5 publishing research about a Russian gang is a
 # Taiwanese company in the post without being a Taiwanese victim.
+#
+# Left as written even though the 2026-08 census showed should_show is now the
+# loosest of the three. 37 of the 430 censused posts already carried a
+# should_show from an earlier blind pass by the same labeller, and 36 of the 37
+# came back the same -- 97% intra-rater agreement, so roughly one label in
+# thirty is noise rather than signal, which is the right scale to read the
+# precision figure against. The single flip was a vendor thought-leadership
+# post with a product link, exactly where "belongs in the analyst feed" stops
+# deciding anything. Sharpening the wording now would silently regrade 430
+# labels; the honest move is to publish the disagreement rate instead.
 LABEL_RUBRIC = {
     "should_show": "true if the post belongs in the analyst feed; false if it should be hidden as noise",
     "should_pin": "true only if the post deserves CRITICAL pinning",
@@ -160,6 +170,15 @@ def worksheet(cover_all=False):
     --all covers every post instead of the sample: recall for a rare class
     cannot be estimated from 30 posts, but the whole feed is 430, so the
     Taiwan question can simply be counted instead.
+
+    should_show was censused the same way in 2026-08, and the reason it had to
+    be the whole feed is worth keeping. The question asked was "what is the
+    rules' recall inside the 99 posts they hide?", and a worksheet holding only
+    those 99 would not have been blind: the selection is itself the prediction,
+    so every post in the file arrives pre-argued for "hide". Labelling all 430
+    answers the question asked and prices the other half of it -- the 48 posts
+    the rules show that a reader would not want -- at no extra cost in
+    blindness.
     """
     feed = load_json(FEED_FILE)
     posts = [p for p in feed.get("posts", []) if not p.get("sample")]
@@ -335,12 +354,15 @@ def score_corpus():
     is what the site is serving today: a retired source's posts stay visible
     until the 120-day window expires, so its mistakes are mistakes a reader can
     still see. The active-sources scope is what the rules will score next month,
-    and 155 of the 452 labelled posts -- a third of the corpus -- come from four
+    and 155 of the 469 labelled posts -- a third of the corpus -- come from four
     handles that will never post again (MonThreat 44, vxunderground 43,
-    DailyDarkWeb 42, TeamT5_Official 26). Those four carry 4 of the 5 remaining
-    visibility disagreements, so most of the error comes from a third of the
-    corpus that is on its way out. Tuning a threshold to move that number is
-    fitting to a dead source.
+    DailyDarkWeb 42, TeamT5_Official 26). Once every feed post was labelled the
+    split got sharper, not blurrier: those four carry 31 of the 50 visibility
+    false positives and none of the 16 false negatives. The junk on the site is
+    mostly posted by sources that cannot post again; the intel this feed still
+    buries belongs entirely to the live roster. Tuning a threshold against the
+    first number is fitting to a dead source; the second number is the one worth
+    working on.
 
     Retiring a source does not flatter this. DailyDarkWeb's 8 labelled
     visibility posts were all graded correctly, so dropping it took the active

@@ -1010,7 +1010,7 @@ class LabellingLoopTests(unittest.TestCase):
         self.assertEqual(results["tasks"]["priority"]["fn"], 0)
 
     def test_the_corpus_is_used_as_a_regression_gate(self):
-        """The point of paying for 452 labels is that the next rule change is
+        """The point of paying for 469 labels is that the next rule change is
         graded against them before it ships, not a month afterwards.
 
         Asserted as "no worse than the shipped numbers" rather than "equal to
@@ -1021,26 +1021,30 @@ class LabellingLoopTests(unittest.TestCase):
         """
         scored = self.evaluator.score_corpus()
         # Both scopes are gated. Only flooring the full corpus would let a change
-        # that hurts the active sources hide behind 113 retired posts, and only
+        # that hurts the active sources hide behind 155 retired posts, and only
         # flooring the active scope would stop watching the posts a reader can
         # still see for the next four months.
-        # The two visibility floors differ on purpose. The full corpus keeps
-        # three false positives that no rule reaches without over-fitting -- a
-        # TeamT5 post whose prose names underground forums and two
-        # vx-underground shitposts -- and all three are retired sources, so the
-        # active scope is at 1.0 and is floored there.
+        # Both visibility floors fell hard in 2026-08 -- full precision 0.973 ->
+        # 0.857, active precision 1.0 -> 0.921, active recall 0.967 -> 0.933 --
+        # and no rule changed. What changed is that every one of the 430 feed
+        # posts got a should_show label instead of only the ones a sample or an
+        # earlier worksheet had happened to draw. The old floors were measured
+        # over 60 labels, only 37 of which were posts still in the feed; these
+        # are measured over 453.
+        # A floor that moves down is only allowed to move for a reason, and the
+        # reason here is that the previous one was flattering: the labelled set
+        # was biased toward posts the rules already showed, so the 50 shown posts
+        # a reader would call noise and the 16 hidden posts that are real intel
+        # were both outside the denominator. Nothing got worse; it got counted.
         #
-        # The active recall floor was lowered from 0.97 to 0.96 when
-        # @DailyDarkWeb was retired, and that direction is the honest surprise:
-        # its 8 labelled visibility posts were all correctly shown, so removing
-        # them took tp from 36 to 29 while the single fn stayed, and recall fell
-        # 0.9730 -> 0.9667. Retiring a source shrinks the denominator; it does
-        # not flatter the metric. Lowered deliberately and recorded here rather
-        # than quietly, because a floor that moves down without a reason is how a
-        # regression gate stops being one.
+        # Precision is now the weaker half, which reverses the standing story
+        # that this feed's problem was burying intel. Do not "fix" it by raising
+        # the score threshold: all 99 hidden posts score exactly 0, so the tier
+        # boundary has no resolution left to trade, and 31 of the 50 false
+        # positives are retired handles that will age out on their own.
         floors = {
-            "": {"priority": (1.0, 1.0), "visibility": (0.93, 0.95), "taiwan_alert": (1.0, 1.0)},
-            "active_sources": {"priority": (1.0, 1.0), "visibility": (1.0, 0.96),
+            "": {"priority": (1.0, 1.0), "visibility": (0.85, 0.94), "taiwan_alert": (1.0, 1.0)},
+            "active_sources": {"priority": (1.0, 1.0), "visibility": (0.92, 0.93),
                                "taiwan_alert": (1.0, 1.0)},
         }
         for scope, tasks in floors.items():
@@ -1054,10 +1058,12 @@ class LabellingLoopTests(unittest.TestCase):
     def test_the_corpus_is_scored_again_over_active_sources_only(self):
         """A third of the labelled corpus can never be fetched again.
 
-        155 of the 452 posts come from MonThreat, vxunderground, DailyDarkWeb and
-        TeamT5_Official, and those four carry 4 of the 5 remaining visibility
-        disagreements -- most of the error from a third of the corpus, all of it
-        on its way out of the 120-day window. Both scopes are
+        155 of the 469 posts come from MonThreat, vxunderground, DailyDarkWeb and
+        TeamT5_Official, and the census sharpened what the split is worth: those
+        four carry 31 of the 50 visibility false positives and none of the 16
+        false negatives. The junk on the site is disproportionately posted by
+        sources that cannot post again; the intel this feed still buries is
+        entirely the live roster's. Both scopes are
         reported, because a retired source's posts are still on the site and
         still wrong there; what the split prevents is tuning a threshold to move
         a number that only a dead source produces.
