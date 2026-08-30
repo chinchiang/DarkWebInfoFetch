@@ -96,6 +96,12 @@ ACCOUNTS = [
 # 120-day window expires, but these handles do not count toward
 # accounts_total: a permanently dead source dragging source_health down for
 # ever would only teach the reader to ignore the degradation banner.
+#
+# They carry "profile" for the same reason the live ones do: their posts are
+# still on the site for the next four months, and a reader checking one by hand
+# needs somewhere to go. It used to live only in assets/app.js, which made that
+# file the sole authority on six of the fourteen sources -- see the roster
+# parity test in DashboardLabelTests.
 RETIRED_ACCOUNTS = [
     # Retired on evidence, not on a hunch, and the notifier had been saying so
     # for over a week. dailydarkweb.net/feed/ still answers 200 with a
@@ -112,20 +118,45 @@ RETIRED_ACCOUNTS = [
     # remaining path to this publisher: not the site feed, not Nitter, and the X
     # API answers 402 on the free plan.
     {"handle": "DailyDarkWeb", "category": "core",
+     "profile": "https://x.com/DailyDarkWeb",
      "reason": "dailydarkweb.net/feed/ parses but its newest item is 2026-04-27; "
                "no Nitter mirror survives and X API access is not funded"},
     {"handle": "vxunderground", "category": "extra",
+     "profile": "https://x.com/vxunderground",
      "reason": "X and Telegram only; the infosec.exchange mirror stopped in 2022"},
-    {"handle": "MonThreat", "category": "extra", "reason": "X only, no feed"},
+    {"handle": "MonThreat", "category": "extra",
+     "profile": "https://x.com/MonThreat", "reason": "X only, no feed"},
     {"handle": "TeamT5_Official", "category": "zhtw",
+     "profile": "https://teamt5.org/tw/",
      "reason": "teamt5.org publishes no feed"},
     {"handle": "ransomwatcher", "category": "core",
+     "profile": "https://x.com/ransomwatcher",
      "reason": "never produced a post; no feed under this or any nearby handle"},
     {"handle": "CTI_Alerts", "category": "strong",
+     "profile": "https://x.com/CTI_Alerts",
      "reason": "never produced a post; no feed under this or any nearby handle"},
 ]
 RETIRED_HANDLES = {a["handle"] for a in RETIRED_ACCOUNTS}
 ALL_ACCOUNTS = ACCOUNTS + RETIRED_ACCOUNTS
+
+
+def roster_payload():
+    """The roster facts the site renders: what category a source is in, whether
+    it is still ingested, and where a reader checks it by hand.
+
+    Published instead of hardcoded in assets/app.js because that file kept its
+    own copy of all three and read its copy in preference to these two, so a
+    roster edit here reached the scoring rules and not the page -- and six of the
+    fourteen profile URLs existed nowhere else at all. Built in one function
+    because both writers below had already grown the same comprehension twice.
+    Bilingual names and descriptions stay in app.js: those are presentation, and
+    nothing in this file decides them.
+    """
+    return {
+        "categories": {a["handle"]: a["category"] for a in ALL_ACCOUNTS},
+        "profiles": {a["handle"]: a["profile"] for a in ALL_ACCOUNTS},
+        "retired": sorted(RETIRED_HANDLES),
+    }
 
 
 def x_accounts():
@@ -1615,8 +1646,7 @@ def run_fetch():
         "account_status": status,
         "account_failures": failures,
         "account_failing_since": failing_since,
-        "categories": {a["handle"]: a["category"] for a in ALL_ACCOUNTS},
-        "retired": sorted(RETIRED_HANDLES),
+        **roster_payload(),
         "posts": posts,
     }
     write_feed(feed)
@@ -1646,8 +1676,7 @@ def run_rebuild():
         "accounts_ok": accounts_ok,
         "accounts_total": len(ACCOUNTS),
         "source_health": source_health(accounts_ok, len(ACCOUNTS)),
-        "categories": {a["handle"]: a["category"] for a in ALL_ACCOUNTS},
-        "retired": sorted(RETIRED_HANDLES),
+        **roster_payload(),
         "posts": posts,
     })
     write_feed(feed)

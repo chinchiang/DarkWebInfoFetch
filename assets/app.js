@@ -20,10 +20,11 @@ const ACCOUNT_META = {
     }
   },
   DailyDarkWeb: {
-    name: "Daily Dark Web", category: "core", profile: "https://x.com/DailyDarkWeb",
+    name: "Daily Dark Web", category: "core", retired: true,
+    profile: "https://x.com/DailyDarkWeb",
     desc: {
-      zh: "專門追蹤暗網資料外洩、勒索軟體攻擊與資料販售,更新頻繁,入門首選。",
-      en: "Tracks dark web data leaks, ransomware attacks and data sales. Frequent updates — a top starting point."
+      zh: "已停止收錄:dailydarkweb.net 的 feed 仍能解析,但最新一則是 2026-04-27,早已超出 120 天保留期。",
+      en: "No longer ingested: dailydarkweb.net still serves a parseable feed, but its newest item is 2026-04-27 — well past the 120-day window."
     }
   },
   ransomwarelive: {
@@ -124,6 +125,51 @@ const CATEGORIES = {
   zhtw:   { color: "var(--magenta)", chip: "chip-magenta" }
 };
 const CATEGORY_ORDER = ["core", "strong", "extra", "zhtw"];
+/* An unknown category is a roster the fetcher has moved on from, not a reason to
+   throw: CATEGORIES[undefined].color took the whole render down with it. */
+const CATEGORY_STYLE = cat => CATEGORIES[cat] || { color: "var(--muted)", chip: "chip-plain" };
+
+/* ===== one roster, two files, and only one of them decides =====
+   ACCOUNT_META above is presentation: the bilingual name and description, which
+   nothing in fetch_feed.py has an opinion about. Everything a reader can act on
+   -- which category a source counts in, whether it is still ingested, and where
+   to check it by hand -- is the fetcher's, and is read from data/feed.json here.
+
+   It was not, and the drift was already live: ACCOUNT_META's own `category` was
+   what the filter chips, the card colours and the source list all used, while
+   feed.json published `categories` every run to nobody. @DailyDarkWeb was
+   missing `retired: true` here for a week and only looked right because the
+   retired check happened to union both copies. `profile` for the six retired
+   sources existed in this file and nowhere else at all.
+
+   The literal is the offline fallback -- index.html renders SEED before the
+   fetch resolves, and that has to keep working -- so both copies must stay true.
+   DashboardLabelTests gates them against the roster field by field. */
+function accountMeta(handle) {
+  const meta = ACCOUNT_META[handle] || null;
+  const data = state.data || {};
+  const category = (data.categories || {})[handle] || (meta && meta.category);
+  return {
+    name: (meta && meta.name) || handle,
+    desc: meta && meta.desc,
+    category,
+    profile: (data.profiles || {})[handle] || (meta && meta.profile) || "",
+    /* `retired` is a list rather than a flag per source, so an absent list means
+       "not published", not "nothing is retired" -- fall back rather than union. */
+    retired: Array.isArray(data.retired) ? data.retired.includes(handle)
+                                         : Boolean(meta && meta.retired),
+    known: Boolean(meta) || Boolean((data.categories || {})[handle]),
+  };
+}
+
+/* Every source the fetcher knows about, plus any this file names that it does
+   not. Iterating ACCOUNT_META alone meant a source added to the Python roster
+   was absent from the site's source list until someone remembered to edit here,
+   and its posts were dropped by every category filter on the way. */
+const rosterHandles = () => [
+  ...new Set([...Object.keys((state.data || {}).categories || {}),
+              ...Object.keys(ACCOUNT_META)]),
+];
 
 const TAGS = {
   ransomware: { color: "var(--red)",     chip: "chip-red" },
@@ -496,8 +542,10 @@ function matchWatch(p) {
 function visiblePosts() {
   const q = state.q.trim().toLowerCase();
   return (state.data.posts || []).filter(p => {
-    const meta = ACCOUNT_META[p.handle];
-    if (state.cat !== "all" && (!meta || meta.category !== state.cat)) return false;
+    /* A post from a source neither the data nor this file names is shown under
+       "all" and filtered out of every category, which is the old behaviour; what
+       changed is that the fetcher's roster is now what decides the category. */
+    if (state.cat !== "all" && accountMeta(p.handle).category !== state.cat) return false;
     if (state.account && p.handle !== state.account) return false;
     if (state.tags.size && !(p.tags || []).some(tag => state.tags.has(tag))) return false;
     const iocText = Object.values(p.iocs || {}).flat().join(" ");
@@ -629,8 +677,8 @@ function renderChips() {
 
   const catCounts = { core: 0, strong: 0, extra: 0, zhtw: 0 };
   posts.forEach(p => {
-    const m = ACCOUNT_META[p.handle];
-    if (m) catCounts[m.category]++;
+    const cat = accountMeta(p.handle).category;
+    if (cat in catCounts) catCounts[cat]++;
   });
   const catNames = { all: L.catAll, core: L.catCore, strong: L.catStrong, extra: L.catExtra, zhtw: L.catZh };
   let html = `<span class="chip-label">${escapeHtml(L.catLabel)}</span>`;
@@ -666,25 +714,28 @@ function renderAccounts() {
   const L = t();
   const catNames = { core: L.catCore, strong: L.catStrong, extra: L.catExtra, zhtw: L.catZh };
   let html = "";
-  const retired = new Set(state.data.retired || []);
-  for (const [handle, meta] of Object.entries(ACCOUNT_META)) {
-    const color = CATEGORIES[meta.category].color;
+  for (const handle of rosterHandles()) {
+    const meta = accountMeta(handle);
     const status = (state.data.account_status || {})[handle] || "unknown";
     const failures = (state.data.account_failures || {})[handle] || 0;
     const healthy = status.startsWith("ok");
     /* a retired source is not a failing one: painting it red for ever is how
        a health indicator gets learned as decoration and stops being read */
-    const off = meta.retired || retired.has(handle);
+    const off = meta.retired;
     const dot = off ? "off" : (healthy ? "ok" : "fail");
-    html += `<button class="account${off ? " account-off" : ""}" data-account="${handle}" style="--acc:${color}"` +
+    /* A source the fetcher knows and this file does not still gets a row, with
+       its handle in place of a name and no description. Silently omitting it is
+       how the roster and the site drifted in the first place. */
+    const desc = meta.desc ? meta.desc[state.lang] : "";
+    html += `<button class="account${off ? " account-off" : ""}" data-account="${handle}" style="--acc:${CATEGORY_STYLE(meta.category).color}"` +
       ` aria-pressed="${state.account === handle}">` +
       `<span class="acc-head">` +
         `<span class="ava" aria-hidden="true">${escapeHtml(handle[0].toUpperCase())}</span>` +
         `<span class="handle">@${handle}</span>` +
-        `<span class="cat">${escapeHtml(off ? L.catRetired : catNames[meta.category])}</span>` +
+        `<span class="cat">${escapeHtml(off ? L.catRetired : (catNames[meta.category] || meta.category || ""))}</span>` +
         `<span class="health ${dot}" title="${escapeHtml(off ? L.catRetired : status + " · " + failures)}">●</span>` +
       `</span>` +
-      `<div class="desc">${escapeHtml(meta.desc[state.lang])}</div>` +
+      `<div class="desc">${escapeHtml(desc)}</div>` +
       `<div class="count">${escapeHtml(L.postsCount(counts[handle] || 0))}</div>` +
       `</button>`;
   }
@@ -761,8 +812,8 @@ function renderFeed() {
     return;
   }
   $("feed").innerHTML = posts.map(p => {
-    const meta = ACCOUNT_META[p.handle];
-    const accColor = meta ? CATEGORIES[meta.category].color : "var(--muted)";
+    const meta = accountMeta(p.handle);
+    const accColor = CATEGORY_STYLE(meta.category).color;
     const mainTag = (p.tags || ["other"])[0];
     const tagColor = (TAGS[mainTag] || TAGS.other).color;
     let tags = (p.tags || []).map(tag =>
@@ -801,8 +852,8 @@ function renderFeed() {
       `<div class="card-head">` +
         /* not every source is an X account any more, so the profile link
            comes from the roster instead of being assumed to be x.com */
-        `<a class="handle" href="${escapeHtml(safeUrl((meta && meta.profile) || `https://x.com/${encodeURIComponent(p.handle || "")}`))}" target="_blank" rel="noopener noreferrer">@${escapeHtml(p.handle)}</a>` +
-        `<span class="name">${escapeHtml(p.name || (meta ? meta.name : ""))}</span>` + prio +
+        `<a class="handle" href="${escapeHtml(safeUrl(meta.profile || `https://x.com/${encodeURIComponent(p.handle || "")}`))}" target="_blank" rel="noopener noreferrer">@${escapeHtml(p.handle)}</a>` +
+        `<span class="name">${escapeHtml(p.name || meta.name)}</span>` + prio +
         `<time datetime="${escapeHtml(p.created_at || "")}" title="${escapeHtml(fmtUtc(p.created_at))}">${escapeHtml(timeAgo(p.created_at))}</time>` +
       `</div>` +
       `<p class="card-text">${linkify(bodyText)}</p>` +

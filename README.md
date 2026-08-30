@@ -190,6 +190,29 @@ assets/style.css, app.js      兩頁共用的樣式與程式
   四條斷言都做過故意改壞的檢查(把 shadow 加回去、把兩個正則指成同一個物件、
   讓 `scoreable_text` 改用抽取版、讓 `extract_iocs` 改用抹除版),
   並且在另一個 script 裡也試過重複宣告,確認 subTest 真的逐檔掃。
+
+  **同一份名冊也有兩份 / One roster, two files**:`app.js` 的 `ACCOUNT_META`
+  第一行註解就寫著「Mirrors the roster in `scripts/fetch_feed.py`」,而它沒有,
+  也沒有任何東西在檢查。它自己那份 `category` 才是分類 chip、卡片顏色與來源清單
+  實際使用的值,而 `fetch_feed.py` 每次執行都把 `categories` 寫進 `feed.json`
+  **給沒有人讀** —— 這正是這個專案自己列為失敗模式的那件事。具體的漂移:
+  `@DailyDarkWeb` 在這裡少了 `retired: true` 整整一週,只因為退休判斷剛好把兩份
+  來源 union 起來才看起來沒事;六個退休來源的 `profile` URL 只存在於 `app.js`,
+  Python 那邊根本沒有。而**來源清單是走 `Object.entries(ACCOUNT_META)`**,所以
+  一個只加進 Python 名冊的來源不只不會出現在清單裡,它的貼文還會被每一個分類
+  篩選丟掉 —— 兩者都不會拋錯,所以都不會被發現。
+
+  現在讀者能據以行動的三件事(分類、是否仍在收錄、去哪裡自己查)由
+  `roster_payload()` 一次發佈,`accountMeta()` 是唯一的解析點,清單走
+  「資料 ∪ 本地」的聯集。中英文名稱與說明留在 `app.js`:那是呈現,
+  Python 對它沒有意見。本地那份是離線後備(第一次抓取解析完成前 `index.html`
+  就得先畫得出來),所以兩份都必須是真的 —— `DashboardLabelTests` 逐欄位鎖住
+  14 個 handle 的 `category`/`profile`/`retired` 與雙語說明,另外斷言
+  `ACCOUNT_META[` 在整個檔案裡**只能出現一次**。這條 gate 第一次跑就抓到上面那個
+  `@DailyDarkWeb`。12 條斷言全部做過故意改壞的檢查,其中一次抓到我自己寫弱了的
+  測試:原本只檢查 `data.categories` 這個字串有沒有出現在 resolver 裡,而
+  `known:` 那一行也提到它,所以把真正決定分類的那次讀取刪掉,測試照樣過 ——
+  改成把每個欄位鎖在它自己的賦值上。
 - **主題分類 / Topic tagging**:17 個主題標籤(含 `lawenforcement` 執法行動 ——
   逮捕、起訴、查扣、制裁與 takedown 原本沒有任何分類可以落腳)。分類規則只
   存在 Python(同上);`app.js` 只有顏色與中英文標籤對照表,`validate_data.py` 的

@@ -886,6 +886,15 @@ class RosterTests(unittest.TestCase):
         live = {a["handle"] for a in feed.ACCOUNTS}
         self.assertEqual(live & feed.RETIRED_HANDLES, set())
 
+    def test_every_source_says_where_a_reader_can_check_it(self):
+        """Including the retired ones: their posts stay on the site for the rest
+        of the 120-day window, and the card links the handle to this URL. These
+        six lived only in assets/app.js until the roster started publishing
+        them."""
+        for account in feed.ALL_ACCOUNTS:
+            with self.subTest(handle=account["handle"]):
+                self.assertTrue(account["profile"].startswith("https://"))
+
     def test_retired_sources_keep_a_category_for_their_retained_posts(self):
         # TeamT5's posts stay on the stricter zhtw country threshold.
         for account in feed.RETIRED_ACCOUNTS:
@@ -1651,6 +1660,89 @@ class DashboardLabelTests(unittest.TestCase):
             for keys in names + colours:
                 with self.subTest(tag=tag):
                     self.assertIn(tag, keys)
+
+    def account_meta(self):
+        """ACCOUNT_META parsed out of app.js, one dict per handle.
+
+        Parsed rather than executed: app.js touches `document` at the top level,
+        so it cannot be imported, and running node from the test suite would make
+        a Python test depend on a toolchain this repo otherwise does not need.
+        """
+        block = self.app.split("const ACCOUNT_META = {", 1)[1].split("\n};", 1)[0]
+        parts = re.split(r"\n  (\w+): \{", "\n" + block)
+        meta = {}
+        for handle, body in zip(parts[1::2], parts[2::2]):
+            name = re.search(r'name:\s*"([^"]*)"', body)
+            profile = re.search(r'profile:\s*"([^"]*)"', body)
+            category = re.search(r'category:\s*"(\w+)"', body)
+            meta[handle] = {
+                "name": name.group(1) if name else None,
+                "profile": profile.group(1) if profile else None,
+                "category": category.group(1) if category else None,
+                "retired": bool(re.search(r"retired:\s*true", body)),
+                "langs": set(re.findall(r"\b(zh|en):\s*\"", body)),
+            }
+        # A formatting change that defeats the regex would otherwise turn every
+        # assertion below into a loop over nothing.
+        self.assertEqual(len(meta), len(feed.ALL_ACCOUNTS),
+                         f"parsed {sorted(meta)} out of app.js")
+        return meta
+
+    def test_every_roster_source_is_nameable_on_the_site(self):
+        """A source in the fetcher's roster and not in ACCOUNT_META used to be
+        invisible twice over: absent from the source list, which iterated the JS
+        literal, and dropped by every category filter, which read its category
+        from the same place. Neither is a crash, so neither would be noticed."""
+        meta = self.account_meta()
+        self.assertEqual(set(meta), {a["handle"] for a in feed.ALL_ACCOUNTS})
+        for handle, entry in sorted(meta.items()):
+            with self.subTest(handle=handle):
+                self.assertTrue(entry["name"], "a source needs a display name")
+                self.assertEqual(entry["langs"], {"zh", "en"},
+                                 "a source needs a description in both languages")
+
+    def test_the_site_keeps_no_second_answer_to_a_roster_question(self):
+        """Which category a source is in, whether it is still ingested, and where
+        to check it by hand are the fetcher's answers. app.js keeps a copy for the
+        offline SEED render, so the copy has to agree -- @DailyDarkWeb's
+        `retired: true` was missing here for a week and only looked right because
+        the retired check unioned both copies."""
+        roster = {a["handle"]: a for a in feed.ALL_ACCOUNTS}
+        for handle, entry in sorted(self.account_meta().items()):
+            with self.subTest(handle=handle):
+                self.assertEqual(entry["category"], roster[handle]["category"])
+                self.assertEqual(entry["profile"], roster[handle]["profile"])
+                self.assertEqual(entry["retired"], handle in feed.RETIRED_HANDLES)
+
+    def test_the_roster_facts_are_published_for_the_browser_to_read(self):
+        payload = feed.roster_payload()
+        handles = {a["handle"] for a in feed.ALL_ACCOUNTS}
+        self.assertEqual(set(payload["categories"]), handles)
+        self.assertEqual(set(payload["profiles"]), handles)
+        self.assertEqual(payload["retired"], sorted(feed.RETIRED_HANDLES))
+        # Published every run and read by nobody is this project's other standing
+        # failure mode, so assert the page actually reads all three.
+        #
+        # Anchored to each field's own assignment rather than to the mere presence
+        # of the string: `known` mentions data.categories too, so deleting the
+        # read that actually decides the category left a substring check passing.
+        resolver = self.app.split("function accountMeta(", 1)[1].split("\n}", 1)[0]
+        reads = (
+            ("categories", r"const category = \(data\.categories \|\| \{\}\)\[handle\]"),
+            ("profiles", r"profile: \(data\.profiles \|\| \{\}\)\[handle\]"),
+            ("retired", r"retired: Array\.isArray\(data\.retired\)"),
+        )
+        for field, pattern in reads:
+            with self.subTest(field=field):
+                self.assertRegex(resolver, pattern,
+                                 f"accountMeta() no longer resolves {field} from the feed")
+
+    def test_only_the_resolver_reads_the_literal(self):
+        """The point of accountMeta() is that there is one place where the
+        fetcher's answer wins over the local copy. Five call sites read the
+        literal directly before this, and each was a chance to forget."""
+        self.assertEqual(self.app.count("ACCOUNT_META["), 1,
+                         "a consumer is indexing ACCOUNT_META instead of calling accountMeta()")
 
     def test_the_dashboard_lists_the_countries_the_fetcher_scores(self):
         """COUNTRY_KEYS drives the rendering order, so a country present in
