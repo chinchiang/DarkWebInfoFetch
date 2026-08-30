@@ -274,6 +274,32 @@ assets/style.css, app.js      兩頁共用的樣式與程式
   與貼文原文中。使用前請自行查證,勿直接匯入封鎖清單。
 - **安全呈現 / Safe rendering**:所有外部貼文先做 HTML escaping,外部連結僅允許
   HTTP(S),並以 Content Security Policy、`noopener` 與嚴格 referrer policy 限縮瀏覽器風險。
+  四頁共用同一份 CSP 字串,而其中 `font-src` 原本寫成
+  `font-src https://fonts.gstatic.com` —— 它覆蓋了 `default-src 'self'`,卻沒有把
+  `'self'` 帶上。今天看不出任何差別(專案沒有一個本地字型檔),但只要哪天為了
+  隱私把 Google Fonts 換成自家字型,四個檔案會同時擋掉它,而且沒有人會記得
+  是這裡擋的。現在是 `font-src 'self' https://fonts.gstatic.com`。
+  `ContentSecurityPolicyTests` 測的**不是**「`font-src` 裡有 `'self'`」——
+  那只是把這個 bug 的名字拼得更長,下一個犯同樣錯的 directive 照樣測不出來 ——
+  而是**任何縮限 `default-src` 的 fetch directive 都必須把 `'self'` 帶上**,
+  除了直接用 `'none'` 關掉的那些(`base-uri`、`form-action` 是 navigation
+  directive、本來就不 fallback 到 `default-src`,所以不算)。另外兩條:四頁的
+  policy 必須逐字相同(複製四份的東西會漂);頁面實際會去載入的每一個外部
+  來源都必須被對應的 directive 允許 —— `fonts.googleapis.com` 的 CSS 屬
+  `style-src`,它接著抓的 `fonts.gstatic.com` 字型檔屬 `font-src`,少掉任何
+  一邊單獨看都像無害的清理。
+- **第三方程式碼 / Third-party code**:抓取端只用 Python 標準函式庫、前端是三個
+  手寫的 `.js`,所以這個 repo 的第三方程式碼就是 `.github/workflows/` 裡的兩個
+  action。它們都釘在 commit SHA 上、後面用註解寫版本
+  (`actions/checkout@3d3c42e5... # v7.0.1`)—— 供應鏈上這是對的做法,但單獨
+  這一半就是**永遠不會動的 pin**:SHA 不會收到安全修補。
+  `.github/dependabot.yml` 是另外一半,它會把 SHA 與那行註解一起改掉
+  (那行註解存在的唯一理由就是給它讀)。兩半各自看都像做完了,所以
+  `ThirdPartyCodeTests` 兩半都測;而且第二條是對「repo 裡實際存在的每一種
+  manifest」測,不是對今天唯一的 `github-actions` 測 —— 哪天多一個
+  `requirements.txt` 或 `package.json`,沒有人會記得那也要來這個檔案宣告一次。
+  反向也測:宣告了一個 repo 裡沒有對應 manifest 的 ecosystem,是一段永遠不會
+  執行的設定。
 - **來源健康監控 / Source health**:每次抓取後會檢查各帳號連續失敗次數。達到
   WARN(≥5)或 ALERT(≥10)門檻時,自動建立或更新一張固定標題的 GitHub Issue
   (`DARK//WATCH — Source health status`),方便維護者及時處理失效來源。

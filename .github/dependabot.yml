@@ -1,0 +1,35 @@
+version: 2
+
+# One ecosystem, because there is only one. The fetcher is Python standard
+# library only and the dashboard is three hand-written .js files served as
+# static assets, so there is no requirements.txt and no package.json for
+# Dependabot to read. The only third-party code in this repository is the
+# handful of GitHub Actions in .github/workflows/.
+#
+# Those are pinned to a commit SHA with the release as a trailing comment:
+#
+#   uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+#
+# Dependabot understands that shape: it bumps the SHA and rewrites the
+# comment together, which is the whole reason the comment is there. Without
+# this file a SHA pin is a pin that never moves, so the supply-chain
+# argument for pinning quietly turns into an argument for staying on an old
+# checkout forever.
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    commit-message:
+      # The repository's own commits are Conventional Commits ("chore: ...",
+      # "feat: ..."), and the fetch workflow writes "chore: update threat
+      # intel feed" on a schedule. Matching that keeps the log readable.
+      prefix: chore
+    groups:
+      # Three workflows use the same two actions, so an ungrouped upgrade is
+      # two pull requests that both have to pass the same CI run. One is
+      # enough.
+      actions:
+        patterns:
+          - "*"

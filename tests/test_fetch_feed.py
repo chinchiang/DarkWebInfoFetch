@@ -2497,5 +2497,191 @@ class ShadowedConstantTests(unittest.TestCase):
         self.assertEqual(urls, ["https://evil.example.com/panel"])
 
 
+class ThirdPartyCodeTests(unittest.TestCase):
+    """The two halves of an action pin live in different files.
+
+    Every `uses:` in this repository is pinned to a commit SHA with the release
+    as a trailing comment, which is the supply-chain-correct way to depend on
+    someone else's workflow code. On its own it is also a pin that never moves:
+    a SHA does not get security fixes. `.github/dependabot.yml` is the other
+    half -- it bumps the SHA and rewrites the comment together -- and the
+    comment is only there because Dependabot reads it.
+
+    Either half alone reads as finished work. So both are asserted here, and
+    the second is asserted over *whatever* third-party code the repository
+    turns out to contain rather than over the one ecosystem it contains today:
+    the day a requirements.txt or a package.json appears, nobody will remember
+    that this file is where it also has to be declared.
+    """
+
+    ROOT = pathlib.Path(__file__).resolve().parents[1]
+    # owner/repo@<40 hex> # vX.Y.Z -- both halves, in that order.
+    PINNED_RX = re.compile(r"^[\w.-]+/[\w.-]+(?:/[\w.-]+)*@[0-9a-f]{40}\s+#\s*v?\d+(\.\d+)*$")
+    # A manifest the ecosystem is named for. This is the whole list of things
+    # Dependabot could possibly have to watch here; the repo has none of the
+    # last four, which is the reason dependabot.yml lists one ecosystem.
+    MANIFESTS = {
+        "package.json": "npm",
+        "requirements.txt": "pip",
+        "pyproject.toml": "pip",
+        "Pipfile": "pip",
+        "Dockerfile": "docker",
+    }
+
+    def workflows(self):
+        paths = sorted((self.ROOT / ".github" / "workflows").glob("*.yml"))
+        self.assertGreaterEqual(len(paths), 3, "no workflows found; nothing was checked")
+        return paths
+
+    def test_every_action_is_pinned_to_a_sha_and_says_which_release(self):
+        checked = 0
+        for path in self.workflows():
+            for line in path.read_text(encoding="utf-8").splitlines():
+                match = re.search(r"\buses:\s*(.+?)\s*$", line)
+                if not match or match.group(1).startswith("./"):
+                    continue
+                checked += 1
+                with self.subTest(workflow=path.name, uses=match.group(1)):
+                    self.assertRegex(
+                        match.group(1), self.PINNED_RX,
+                        "expected owner/repo@<40-char sha> # vX.Y.Z -- a tag is mutable, "
+                        "and a SHA with no comment is one Dependabot cannot label")
+        self.assertGreaterEqual(checked, 3, "found no actions to check")
+
+    def test_every_kind_of_third_party_code_here_is_declared_to_dependabot(self):
+        config = self.ROOT / ".github" / "dependabot.yml"
+        self.assertTrue(config.is_file(), "no dependabot.yml: every pin is frozen")
+        # Read with a regex, not a YAML parser, because adding PyYAML to run
+        # the tests would create the first real dependency in a repository
+        # whose whole point here is that it has none.
+        declared = set(re.findall(r"package-ecosystem:\s*[\"']?([\w-]+)",
+                                  config.read_text(encoding="utf-8")))
+        self.assertIn("github-actions", declared,
+                      "the workflows use third-party actions and nothing updates them")
+
+        needed = {eco for name, eco in self.MANIFESTS.items()
+                  if (self.ROOT / name).is_file()}
+        self.assertEqual(needed - declared, set(),
+                         "a dependency manifest was added without telling Dependabot")
+        # And the mirror image: an ecosystem declared for code that is not here
+        # is a config that will silently never run.
+        self.assertEqual(declared - needed - {"github-actions"}, set(),
+                         "declared an ecosystem this repository has no manifest for")
+
+
+class ContentSecurityPolicyTests(unittest.TestCase):
+    """One policy, four copies of it, and a directive that quietly dropped
+    `'self'`.
+
+    `font-src https://fonts.gstatic.com` was on all four pages. It is not a
+    typo you can see: the page renders, the fonts load, nothing is logged. What
+    it does is override `default-src 'self'` for fonts *without* carrying the
+    default forward, so the first same-origin font this project ever ships --
+    the obvious move if Google Fonts is ever dropped for privacy -- is blocked
+    by a policy nobody remembers editing, in four files at once.
+
+    So the assertion here is not "font-src contains 'self'". That is the bug's
+    name spelled at greater length, and it would pass while the next directive
+    makes the same mistake. It is: any directive that narrows the default must
+    still allow the origin the default allowed, unless it shuts the door
+    completely with 'none'.
+    """
+
+    ROOT = pathlib.Path(__file__).resolve().parents[1]
+    PAGES = ("index.html", "archive.html", "metrics.html", "label.html")
+    CSP_RX = re.compile(
+        r'<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]*)"', re.I)
+    # Fetch directives only. base-uri and form-action are navigation
+    # directives: they do not fall back to default-src, so 'self' is not
+    # implied for them and its absence would mean nothing.
+    FETCH_DIRECTIVES = frozenset("""default-src script-src style-src font-src
+    img-src connect-src object-src media-src frame-src worker-src""".split())
+
+    @classmethod
+    def setUpClass(cls):
+        cls.policies, cls.sources = {}, {}
+        for name in cls.PAGES:
+            text = (cls.ROOT / name).read_text(encoding="utf-8")
+            match = cls.CSP_RX.search(text)
+            assert match, f"{name} has no Content-Security-Policy meta tag"
+            cls.policies[name], cls.sources[name] = match.group(1), text
+
+    def directives(self, policy):
+        out = {}
+        for clause in policy.split(";"):
+            parts = clause.split()
+            if parts:
+                out[parts[0].lower()] = parts[1:]
+        return out
+
+    def test_the_four_pages_carry_one_policy_and_not_four(self):
+        """A policy copied four times drifts. Asserted as equality between the
+        pages rather than against a literal, so tightening it stays a one-line
+        job on every page instead of a five-line job that fails here."""
+        distinct = set(self.policies.values())
+        self.assertEqual(len(distinct), 1,
+                         "the pages disagree about the policy:\n" +
+                         "\n".join(f"  {n}: {p}" for n, p in sorted(self.policies.items())))
+
+    def test_a_directive_that_narrows_the_default_still_allows_the_default(self):
+        policy = next(iter(self.policies.values()))
+        directives = self.directives(policy)
+        self.assertIn("'self'", directives.get("default-src", []),
+                      "default-src no longer allows 'self'; this test's premise is gone")
+        checked = 0
+        for name, values in directives.items():
+            if name == "default-src" or name not in self.FETCH_DIRECTIVES:
+                continue
+            if "'none'" in values:
+                continue
+            checked += 1
+            with self.subTest(directive=name):
+                self.assertIn("'self'", values,
+                              f"{name} overrides default-src 'self' and forgets to carry it")
+        # A renamed directive vocabulary would leave nothing to look at, and an
+        # empty loop is the assertion passing for the wrong reason.
+        self.assertGreaterEqual(checked, 4, "found almost no fetch directives to check")
+
+    def test_the_font_host_is_allowed_because_a_remote_stylesheet_asks_for_it(self):
+        """The two halves of loading a Google font live in different
+        directives: the CSS comes from fonts.googleapis.com (style-src), the
+        font files it then requests come from fonts.gstatic.com (font-src).
+        Removing the <link> is a change to one file; removing the font host is
+        a change to another, and each looks harmless without the other."""
+        for name, source in self.sources.items():
+            with self.subTest(page=name):
+                directives = self.directives(self.policies[name])
+                asks = "fonts.googleapis.com/css2" in source
+                self.assertEqual(
+                    asks, "https://fonts.googleapis.com" in directives.get("style-src", []),
+                    "the page and the policy disagree about the font stylesheet")
+                if asks:
+                    self.assertIn("https://fonts.gstatic.com", directives.get("font-src", []),
+                                  "the stylesheet is allowed but the fonts it fetches are not")
+
+    def test_every_remote_subresource_the_pages_request_is_allowed(self):
+        """preconnect and dns-prefetch are deliberately not checked: they are
+        hints, governed by no fetch directive, and a policy listing a host only
+        because a preconnect names it would be wider than the page needs."""
+        wanted = re.compile(r'<(?:link|script)\b[^>]*>', re.I)
+        checked = 0
+        for name, source in self.sources.items():
+            directives = self.directives(self.policies[name])
+            for tag in wanted.findall(source):
+                url = re.search(r'(?:href|src)="(https?://[^"]+)"', tag)
+                if not url:
+                    continue
+                rel = (re.search(r'rel="([^"]*)"', tag) or [None, ""])[1].lower()
+                if "preconnect" in rel or "dns-prefetch" in rel:
+                    continue
+                directive = "script-src" if tag.lower().startswith("<script") else "style-src"
+                origin = "/".join(url.group(1).split("/")[:3])
+                checked += 1
+                with self.subTest(page=name, origin=origin):
+                    self.assertIn(origin, directives.get(directive, []),
+                                  f"{origin} is fetched but {directive} does not allow it")
+        self.assertGreaterEqual(checked, 4, "found no remote subresources to check")
+
+
 if __name__ == "__main__":
     unittest.main()
