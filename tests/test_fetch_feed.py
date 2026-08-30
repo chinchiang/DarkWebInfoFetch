@@ -283,6 +283,96 @@ class VendorContentMarketingTests(unittest.TestCase):
         self.assertEqual(feed.tier_for_score(2, False), "normal")
 
 
+class IndustryCommentaryTests(unittest.TestCase):
+    """An opinion about ransomware is not a report of a ransomware attack.
+
+    Nine of the 46 visibility false positives were @GossiTheDog writing about the
+    field he works in, and three of them scored HIGH because "ransomware" is a
+    weight-3 word. What separates those posts from his intel is not vocabulary and
+    not the source -- it is that an incident report names something. Both halves of
+    the gate are held out below, because each on its own is worse than nothing:
+    first person alone breaks 14 real posts, names-nothing alone breaks 23.
+    """
+
+    OPINION = ("The biggest problem I’ve had with fighting ransomware over the past "
+               "5 years is private cyber companies basically lobbying for nothing to "
+               "change. A lot of companies have made a lot of money, so putting them "
+               "in charge of stopping it seems optimistic.")
+
+    def test_an_opinion_about_the_industry_is_not_an_incident(self):
+        for text in (self.OPINION,
+                     "There’s definitely merit in the idea of hacking ransomware "
+                     "groups and it does already in fact happen (don’t ask me how I "
+                     "know). But the correct incentives have gotta be there.",
+                     "In October I've been doing cybersecurity for 27 years. I "
+                     "haven't had a break between companies or career break."):
+            with self.subTest(text=text[:40]):
+                self.assertEqual(feed.scoring_gate(text),
+                                 "commentary without an incident")
+                self.assertEqual(feed.score_post(text, "GossiTheDog"), 0)
+
+    def test_a_first_person_report_that_names_its_target_still_scores(self):
+        """The same author, the same pronoun, and these are the posts the feed
+        exists for. Every one of them is why "I" alone cannot be the rule."""
+        for text in ("CVE-2026-8452 in Netscaler is under active pray and spray "
+                     "exploitation - somebody popped my honeypot with it today.",
+                     "I wrote some detections for CVE-2026-66804 exploitation",
+                     "Prior thread for the TeamPCP LiteLLM dump, which impacted over "
+                     "2000 companies including some of the world’s biggest. For "
+                     "transparency I’ve reported to them."):
+            with self.subTest(text=text[:40]):
+                self.assertEqual(feed.scoring_gate(text), "")
+                self.assertGreater(feed.score_post(text, "GossiTheDog"), 0)
+
+    def test_a_first_person_report_with_no_name_in_it_survives_on_the_phrase(self):
+        """The incident-phrase guard, which measures zero on the corpus and ships
+        anyway: it is a restraint rather than another way to fire, and it is what
+        makes this gate provably unable to unpin a post -- is_critical() needs the
+        same phrases, so anything gated here was never CRITICAL."""
+        text = "I can confirm this is being exploited in the wild against my honeypot."
+        self.assertFalse(feed.names_something(text))
+        self.assertEqual(feed.scoring_gate(text), "")
+        self.assertTrue(feed.is_critical(text))
+        self.assertGreaterEqual(feed.score_post(text, "GossiTheDog"), feed.HIGH_SCORE)
+
+    def test_the_word_that_opens_a_sentence_is_not_a_name(self):
+        """Worth half the gate: without this exemption 4 of its 8 wins are lost,
+        this post among them, because English capitalises "The"."""
+        self.assertFalse(feed.names_something(self.OPINION))
+        self.assertEqual(feed.score_post(self.OPINION, "GossiTheDog"), 0)
+
+    def test_a_date_is_not_the_name_of_a_victim(self):
+        """The whole CALENDAR_WORDS list earns this one post today. It ships where
+        the 79 threat-actor names did not because twelve months and seven weekdays
+        is the entire list, forever."""
+        text = "In October I've been doing cybersecurity for 27 years."
+        self.assertFalse(feed.names_something(text))
+        self.assertTrue(feed.names_something("In October Netscaler was exploited"))
+
+    def test_a_leak_site_row_is_kept_visible_by_the_first_person_half(self):
+        """names_something() is False for these rows -- "Dotlines" opens the
+        sentence and "qilin" is lower case -- which is exactly why names-nothing
+        alone created 23 false negatives. Nothing in the row is first person, and
+        that is the only reason it survives."""
+        text = "Dotlines By qilin"
+        self.assertFalse(feed.names_something(text))
+        self.assertFalse(feed.FIRST_PERSON_RX.search(text))
+        self.assertEqual(feed.scoring_gate(text), "")
+        self.assertGreaterEqual(feed.score_post(text, "ransomlook"), feed.HIGH_SCORE)
+
+    def test_chinese_commentary_is_out_of_this_gates_reach_entirely(self):
+        """Stated rather than left to be discovered later: both halves are English,
+        so a Chinese-language post is neither caught nor protected by them. This
+        sentence is commentary by exactly the standard above and it still scores as
+        content -- no source on the roster writes it, and adding 我 to
+        FIRST_PERSON_RX without giving names_something() a Chinese answer would gate
+        every Chinese-language post that names its victim in characters."""
+        commentary = "我覺得整個資安產業的問題就是沒有人願意改變"
+        self.assertFalse(feed.FIRST_PERSON_RX.search(commentary))
+        self.assertFalse(feed.names_something(commentary))
+        self.assertEqual(feed.scoring_gate(commentary), "")
+
+
 class CountryTests(unittest.TestCase):
     def test_flag_is_high_value_country_signal(self):
         self.assertIn("taiwan", feed.classify_countries("🇹🇼 victim data leak", 3, "DarkWebInformer"))
@@ -1636,9 +1726,17 @@ class LabellingLoopTests(unittest.TestCase):
         # that the tier boundary "has no resolution left to trade" still holds --
         # this gain came from the marketing gate, which is the other end of the
         # same pipeline and the only end with room left in it.
+        #
+        # Both precision floors move again, 0.87 -> 0.89 and 0.93 -> 0.95, from the
+        # commentary reason in scoring_gate(): first-person prose that names nothing
+        # and carries no incident phrase. Full precision 0.8708 -> 0.8908, active
+        # 0.9390 -> 0.9506, recall identical in both scopes again. Read the active
+        # floor as the real one here -- 5 of the 8 posts it recovers are
+        # @vxunderground, retired, so the live gain is 3 posts on @GossiTheDog,
+        # who is also the source carrying 3 of the 7 remaining false negatives.
         floors = {
-            "": {"priority": (1.0, 1.0), "visibility": (0.87, 0.97), "taiwan_alert": (1.0, 1.0)},
-            "active_sources": {"priority": (1.0, 1.0), "visibility": (0.93, 0.97),
+            "": {"priority": (1.0, 1.0), "visibility": (0.89, 0.97), "taiwan_alert": (1.0, 1.0)},
+            "active_sources": {"priority": (1.0, 1.0), "visibility": (0.95, 0.97),
                                "taiwan_alert": (1.0, 1.0)},
         }
         for scope, tasks in floors.items():

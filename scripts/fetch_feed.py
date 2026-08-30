@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data" / "feed.json"
 METRICS_FILE = ROOT / "data" / "metrics.jsonl"
 RSS_FILE = ROOT / "feed.xml"
-RULES_VERSION = "2026-08-30.3"
+RULES_VERSION = "2026-08-30.4"
 SCHEMA_VERSION = 2
 
 # Dark-web-focused roster. category: core = 高度推薦(暗網專門),
@@ -700,6 +700,59 @@ def scoreable_text(text):
     return STRIP_URL_RX.sub(" ", MENTION_RX.sub(" ", text or ""))
 
 
+FIRST_PERSON_RX = re.compile(r"\b(?:I|I['’](?:m|ve|d|ll)|me|my|myself)\b")
+# A name, for this purpose: a capitalised word of three letters or more, or an
+# initialism of two or more -- Alation, Netscaler, AWS, GTA. Searched inside the
+# token rather than matched against the whole of it, so "TeamPCP", "ShieldBreak"
+# and "MageCart" count too.
+NAME_TOKEN_RX = re.compile(r"[A-Z][a-z]{2,}|[A-Z]{2,}")
+# Words and sentence breaks in one pass, so "the first word of a sentence" is a
+# position in a single scan rather than a slice of the post per candidate word.
+WORD_OR_BREAK_RX = re.compile(r"[.!?\n:]+|[^\W\d_][\w'’-]*")
+# The one list in this rule, and a closed one: twelve months and seven weekdays,
+# no upkeep and no expiry, because a date is not the name of a victim. It earns
+# exactly one post today ("In October I've been doing cybersecurity for 27
+# years"), which is the arithmetic that got the 79 threat-actor names rejected in
+# SIGNAL_RULES; the difference is that this list cannot grow.
+CALENDAR_WORDS = frozenset("""january february march april may june july august
+september october november december monday tuesday wednesday thursday friday
+saturday sunday""".split())
+
+
+def names_something(text):
+    """Whether the post names a thing, as opposed to talking about a field.
+
+    An incident report has a subject with a name -- Alation, Netscaler, TeamPCP,
+    CVE-2026-8452 -- while commentary about the industry has only common nouns:
+    companies, ransomware groups, banks. Asking whether a post names *anything* is
+    the inverse of the threat-actor list this file measured and rejected: no list
+    to maintain, and nothing to expire.
+
+    The sentence-initial word is not a name. "Banks and other financial
+    institutions are largely clueless about the operational reality of
+    cybersecurity" opens with a capital and names nobody, and exempting that
+    position is worth half of what the gate below recovers: without the exemption
+    4 of its 8 wins are lost.
+
+    Case-sensitive and English-only by construction, which is a real limit -- a
+    Chinese-language post names its victims in characters this cannot see. It is
+    only ever read next to FIRST_PERSON_RX, which is English too, so the pair
+    never fires on the Chinese-language sources at all.
+    """
+    sentence_start = True
+    for match in WORD_OR_BREAK_RX.finditer(text):
+        token = match.group(0)
+        if not token[0].isalpha():
+            sentence_start = True
+            continue
+        first, sentence_start = sentence_start, False
+        if first or token.lower() in CALENDAR_WORDS:
+            continue
+        if NAME_TOKEN_RX.search(token):
+            return True
+    return False
+
+
 def scoring_gate(text):
     """Why this post's security words do not count as security content, or "".
 
@@ -748,6 +801,57 @@ def scoring_gate(text):
     if (any(rx.search(text) for _w, rx in SIGNAL_RULES)
             and not any(rx.search(HASHTAG_RX.sub(" ", text)) for _w, rx in SIGNAL_RULES)):
         return "signal only in hashtags"
+    # Commentary about the industry is not a report about an event. @GossiTheDog is
+    # the clearest case in the corpus: 9 of the 46 visibility false positives are
+    # his opinion posts, and three of them scored HIGH because "ransomware" is a
+    # weight-3 word. "The biggest problem I've had with fighting ransomware over
+    # the past 5 years is private cyber companies basically lobbying for nothing to
+    # change" is a 3-point post with no victim, no vulnerability and nothing to act
+    # on. A career note ("In October I've been doing cybersecurity for 27 years")
+    # and a joke about phishing awareness training scored 1 each the same way.
+    #
+    # Both halves are load-bearing, measured over the 469-label corpus:
+    #   * first person alone: fixes 21 false positives and creates 14 false
+    #     negatives, because every source writes "I" about its own findings --
+    #     "I wrote some detections for CVE-2026-66804 exploitation" is first person,
+    #     so is "somebody popped my honeypot with it today".
+    #   * names-nothing alone: fixes 12 and creates 23, because a ransomlook victim
+    #     row ("Dotlines By qilin") and a TWCERT advisory in Chinese are all name
+    #     and no prose.
+    #   * together: 8 fixed, 0 broken. Full precision 0.8708 -> 0.8908,
+    #     active-source 0.9390 -> 0.9506, recall unchanged in both scopes,
+    #     priority and Taiwan untouched. Feed-wide 8 posts move to noise, 4 of them
+    #     out of HIGH.
+    # The honest reading of those 8: five are @vxunderground, retired, so the live
+    # gain is 3 posts on one source. It ships as a shape and not for those three
+    # because every source on the roster writes in the first person.
+    #
+    # The incident-phrase guard measures zero on this corpus and is kept anyway,
+    # which is the opposite call from \bretainer\b in MARKETING_RX. The difference
+    # is direction: retainer was another way to *fire* and recovered nothing, while
+    # this is a restraint. "I can confirm this is being exploited in the wild
+    # against my honeypot" is first-person prose that names nothing, and it is the
+    # most useful sentence @GossiTheDog writes. It also makes this reason provably
+    # unable to unpin a post: is_critical() needs the phrases has_incident_phrase()
+    # tests, so a post gated here was never CRITICAL.
+    #
+    # Rejected, each measured:
+    #   * an opinion-vocabulary arm (seems, I think, in my opinion, clueless,
+    #     irresponsible, problematic, optimistic) instead of, or beside, the
+    #     first-person test: the entire list earns 1 post, through the single word
+    #     "clueless", and holding out each of the others changes nothing. One post
+    #     is that post's name spelled at greater length.
+    #   * a \d{3,} clause in names_something(), on the theory that "400M records"
+    #     is a subject: worth nothing in 469 posts, because a post carrying a
+    #     number that large names the victim next to it.
+    #
+    # Unlike the two reasons above, this one's position in this function is not
+    # load-bearing -- it and the hashtag reason are both beaten by a source floor
+    # and neither can co-occur with a floored source's rows, so the order only
+    # decides which string a caller reads back.
+    if (FIRST_PERSON_RX.search(text) and not names_something(text)
+            and not has_incident_phrase(text)):
+        return "commentary without an incident"
     return ""
 
 
