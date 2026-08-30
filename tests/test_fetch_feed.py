@@ -1995,6 +1995,136 @@ class DashboardLabelTests(unittest.TestCase):
         self.assertEqual(listed, set(feed.COUNTRY_RULES))
 
 
+class SeedFallbackTests(unittest.TestCase):
+    """SEED in assets/app.js is a promise, and it was breaking it.
+
+    Every placeholder says the source's posts "will appear here after the first
+    scheduled fetch", so a handle in there that the fetcher no longer reads is
+    the first paint of a cold visit telling a reader to wait for something that
+    is never coming. Three of the seven did that -- @DailyDarkWeb,
+    @vxunderground and @MonThreat, all retired -- and two sent the reader to
+    x.com for sources that publish on a Mastodon instance. Four active sources
+    had no placeholder at all, including both leak-site trackers, which are the
+    two that carry the feed.
+
+    It is the third copy of the roster and the only one that was unchecked. It
+    also cannot rot loudly: fetch() replaces it within a second of load, so
+    nothing a reader does gets near it and no amount of use would have reported
+    any of this. Hence a test per field.
+    """
+
+    ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+    @classmethod
+    def setUpClass(cls):
+        source = (cls.ROOT / "assets" / "app.js").read_text(encoding="utf-8")
+        cls.block = source[source.index("const SEED = {"):
+                           source.index("/* ===== seed data end ===== */")]
+        # Every post literal opens with `{ id: "sN"`, which no comment or string
+        # inside the block repeats, so splitting there gives one chunk per post
+        # and nothing for the object around them.
+        cls.posts = [cls.parse_post(chunk) for chunk in cls.block.split('{ id: "')[1:]]
+        assert cls.posts, "no SEED post parsed; every assertion here would pass vacuously"
+        meta = source[source.index("const ACCOUNT_META"):source.index("const SEED = {")]
+        cls.display_names = dict(re.findall(r'^  (\w+): \{\n\s*name: "([^"]+)"', meta, re.M))
+
+    @staticmethod
+    def parse_post(chunk):
+        def field(pattern, default=""):
+            found = re.search(pattern, chunk)
+            return found.group(1) if found else default
+
+        return {
+            "id": field(r'^([^"]+)'),
+            "handle": field(r'handle: "([^"]*)"'),
+            "name": field(r'name: "([^"]*)"'),
+            "sample": field(r"sample: (\w+)"),
+            "tier": field(r'tier: "([^"]*)"'),
+            "score": int(field(r"score: (-?\d+)", "-1")),
+            "countries": re.findall(r'"([^"]+)"', field(r"countries: \[([^\]]*)\]")),
+            "text": field(r'text: "((?:[^"\\]|\\.)*)"'),
+            "url": field(r'url: "([^"]*)"'),
+            "tags": re.findall(r'"([^"]+)"', field(r"tags: \[([^\]]*)\]")),
+        }
+
+    def test_the_fallback_covers_the_active_roster_exactly(self):
+        """Sorted lists, not sets: a duplicated handle is as wrong as a missing
+        one, and a source added to the Python roster has to show up here too."""
+        self.assertEqual(sorted(p["handle"] for p in self.posts),
+                         sorted(a["handle"] for a in feed.ACCOUNTS))
+
+    def test_no_retired_source_is_promised_a_first_fetch(self):
+        """The specific rot this class was written for. Implied by the test
+        above only for as long as RosterTests keeps the two lists disjoint."""
+        for post in self.posts:
+            with self.subTest(handle=post["handle"]):
+                self.assertNotIn(post["handle"], feed.RETIRED_HANDLES)
+
+    def test_each_placeholder_links_to_where_that_source_publishes(self):
+        profiles = {a["handle"]: a["profile"] for a in feed.ACCOUNTS}
+        for post in self.posts:
+            with self.subTest(handle=post["handle"]):
+                self.assertEqual(post["url"], profiles.get(post["handle"]))
+
+    def test_each_placeholder_names_the_source_it_stands_in_for(self):
+        """The @handle in the text is what makes it a promise rather than
+        filler, so a card whose byline and body disagree is the same lie in
+        one post."""
+        for post in self.posts:
+            with self.subTest(handle=post["handle"]):
+                self.assertIn("@" + post["handle"], post["text"])
+
+    def test_the_display_name_is_the_one_the_account_panel_uses(self):
+        for post in self.posts:
+            with self.subTest(handle=post["handle"]):
+                self.assertEqual(post["name"], self.display_names.get(post["handle"]))
+
+    def test_the_score_and_tier_are_what_the_fetcher_would_return(self):
+        """Moved here from BrowserDecidesNothingTests, which asserted exactly
+        this and passed. What it could not see is the reason the class exists:
+        it opened with `assertEqual(len(posts), 7)`, so it graded whichever
+        seven handles the literal happened to contain. Three of them had been
+        retired for months. The count comes from the roster now."""
+        for post in self.posts:
+            with self.subTest(handle=post["handle"]):
+                score = feed.score_post(post["text"], post["handle"])
+                self.assertEqual(post["score"], score,
+                                 f"paste {score} in for {post['id']}")
+                self.assertEqual(post["tier"],
+                                 feed.tier_for_score(score, feed.is_critical(post["text"])))
+
+    def test_the_tags_are_the_ones_the_fetcher_would_derive(self):
+        """Same argument as the score, for the field nothing was checking. Five
+        of the seven old placeholders carried chips picked by hand: @campuscodi
+        showed one where classify() gives three, and @MonThreat showed "other"
+        -- the tag that means the classifier found nothing -- for text the
+        classifier tags "darkweb". The chips are the most visible thing on a
+        card, and they were the least true part of the demo."""
+        for post in self.posts:
+            with self.subTest(handle=post["handle"]):
+                self.assertEqual(post["tags"], feed.classify(post["text"]))
+
+    def test_no_placeholder_manufactures_a_country_alert(self):
+        """The one field deliberately not pasted from the fetcher:
+        classify_countries() returns ["taiwan"] for the twcertcc placeholder,
+        because the roster pins that source to a country regardless of what the
+        text says. A wrong score is a wrong label on a placeholder; a Taiwan
+        counter reading 1 on a cold visit is an alert for a post that does not
+        exist. If this ever needs changing, change the panel first."""
+        for post in self.posts:
+            with self.subTest(handle=post["handle"]):
+                self.assertEqual(post["countries"], [])
+
+    def test_the_fallback_says_it_is_a_sample(self):
+        """`source: "sample"` is what raises the banner over these cards, and
+        `sample: true` is what keeps them out of live_feed_posts() and out of
+        the corpus."""
+        self.assertIn('source: "sample"', self.block)
+        for post in self.posts:
+            with self.subTest(handle=post["handle"]):
+                self.assertEqual(post["sample"], "true")
+
+
 class BrowserDecidesNothingTests(unittest.TestCase):
     """app.js renders the fetcher's decisions and must not make any of its own.
 
@@ -2102,21 +2232,12 @@ class BrowserDecidesNothingTests(unittest.TestCase):
                 self.assertIn('p.tier || "unrated"', body)
                 self.assertIn("scoreOf(p)", body)
 
-    def test_the_seed_placeholders_carry_the_tier_python_gives_them(self):
-        """The bundled placeholder feed has no tier of its own -- it used to be
-        scored in the browser, and four of these seven showed as CRITICAL
-        because of the `>= 5` rule. The values are now pasted in, so this
-        asserts they are still the fetcher's answer and not a stale guess."""
-        seed = self.source.split("const SEED = {", 1)[1].split("\n};", 1)[0]
-        posts = re.findall(r'handle: "(\w+)".*?tier: "(\w+)", score: (\d+),.*?text: "([^"]+)"',
-                           seed, re.S)
-        self.assertEqual(len(posts), 7, "seed posts are not all carrying a tier and score")
-        for handle, tier, score, text in posts:
-            with self.subTest(handle=handle):
-                expected_score = feed.score_post(text, handle)
-                expected_tier = feed.tier_for_score(expected_score, feed.is_critical(text))
-                self.assertEqual(int(score), expected_score)
-                self.assertEqual(tier, expected_tier)
+    # The bundled placeholder feed used to be scored in the browser, and four of
+    # the seven showed as CRITICAL because of the `>= 5` rule. That the pasted
+    # values are still the fetcher's answer is asserted in SeedFallbackTests,
+    # over a post list taken from the Python roster rather than a hardcoded 7 --
+    # two definitions of "what the seed must satisfy" is the defect this repo
+    # keeps finding, and a second copy in here would be one.
 
 
 class ShadowedConstantTests(unittest.TestCase):

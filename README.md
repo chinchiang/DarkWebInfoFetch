@@ -213,6 +213,25 @@ assets/style.css, app.js      兩頁共用的樣式與程式
   測試:原本只檢查 `data.categories` 這個字串有沒有出現在 resolver 裡,而
   `known:` 那一行也提到它,所以把真正決定分類的那次讀取刪掉,測試照樣過 ——
   改成把每個欄位鎖在它自己的賦值上。
+
+  **第三份名冊,而且它在對讀者說謊 / The third copy, and the one that lied**:
+  離線後備 `SEED` 也是一份名冊。它七則裡有三則是 `@DailyDarkWeb`、
+  `@vxunderground`、`@MonThreat` —— 全部早已退休 —— 而每一則的文字都寫著
+  「首次排程抓取後會顯示於此」,等於在冷啟動第一眼叫讀者等一批永遠不會來的貼文;
+  另外兩則把只發在 Mastodon 的來源指去 x.com;四個現役來源完全沒有 placeholder,
+  包括扛住整個 feed 的兩個洩密站追蹤器。它爛了不會有任何症狀:`fetch()` 一解析完
+  就把它換掉,沒有任何讀者操作走得到這條路徑。
+  舊測試確實存在,但第一行是 `assertEqual(len(posts), 7)` —— 它檢查的是
+  「literal 裡剛好那七個 handle 的分數對不對」,不是「這是不是名冊」。
+  所以 score 與 tier 一直是對的,`tags` 沒人管:五則的 chip 是手挑的,其中一則掛
+  `other`(這個 tag 的意思是分類器什麼都沒找到)而 `classify()` 給的是 `darkweb`。
+  現在是一則對一個現役來源,handle、profile URL、顯示名稱、score、tier、tags
+  全部從 Python 推導,`SeedFallbackTests` 9 條斷言、12 次故意改壞全部抓到,
+  並且把舊那條測試刪掉 —— 兩份「後備該滿足什麼」的定義正是這個 repo 一直在抓的
+  那個缺陷。唯一不推導的欄位是 `countries`:`classify_countries()` 對 twcertcc 的
+  placeholder 會回 `["taiwan"]`(那個來源在 roster 上就綁著國家),貼進去會讓冷啟動
+  第一眼顯示「台灣警訊 1」。分數標錯只是 placeholder 上的標籤錯了,警示數字錯是
+  一則不存在的警報。
 - **主題分類 / Topic tagging**:17 個主題標籤(含 `lawenforcement` 執法行動 ——
   逮捕、起訴、查扣、制裁與 takedown 原本沒有任何分類可以落腳)。分類規則只
   存在 Python(同上);`app.js` 只有顏色與中英文標籤對照表,`validate_data.py` 的

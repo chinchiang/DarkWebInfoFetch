@@ -144,7 +144,11 @@ const CATEGORY_STYLE = cat => CATEGORIES[cat] || { color: "var(--muted)", chip: 
 
    The literal is the offline fallback -- index.html renders SEED before the
    fetch resolves, and that has to keep working -- so both copies must stay true.
-   DashboardLabelTests gates them against the roster field by field. */
+   DashboardLabelTests gates them against the roster field by field.
+
+   SEED itself was the third copy and the one nobody was checking: it named
+   three sources the fetcher had already retired and told the reader their posts
+   were on the way. See the comment above SEED. */
 function accountMeta(handle) {
   const meta = ACCOUNT_META[handle] || null;
   const data = state.data || {};
@@ -378,44 +382,77 @@ const I18N = {
 };
 
 /* ===== seed data start (replaced by data/feed.json at runtime) ===== */
-/* The tier, score and countries below are what scripts/fetch_feed.py returns for
-   these placeholder texts, pasted in -- not values chosen by hand and not values
-   the browser works out. Before the client-side engine was deleted the seed was
-   scored in the browser instead, and its `score >= 5 -> critical` rule badged
-   four of these seven placeholders as CRITICAL: the drift was on display in the
-   demo the whole time. If the placeholder text is edited, re-run the scorer. */
+/* The offline fallback, and a promise this file has to be able to keep.
+   Every post says "will appear here after the first scheduled fetch", so a
+   handle in here that the fetcher no longer reads is the page telling a reader
+   to wait for something that is never coming. Three of the seven did exactly
+   that -- @DailyDarkWeb, @vxunderground and @MonThreat, retired months ago --
+   two more sent the reader to x.com for sources that publish on a Mastodon
+   instance, and four active sources had no placeholder at all, among them both
+   leak-site trackers. It is one post per *active* source now, asserted handle
+   for handle and URL for URL against the Python roster by SeedFallbackTests,
+   which is the only thing that will keep it true: nothing a reader does reaches
+   this code path, so it cannot rot loudly.
+
+   The tier, score and tags are what scripts/fetch_feed.py returns for these
+   texts, pasted in -- not values chosen by hand and not values the browser
+   works out. Before the client-side engine was deleted the seed was scored in
+   the browser instead, and its `score >= 5 -> critical` rule badged four of the
+   then seven as CRITICAL: the drift was on display in the demo the whole time.
+   The score and tier survived that because a test checked them. `tags` did not:
+   five of the seven carried chips chosen by hand, one of them "other" -- the
+   tag that means the classifier found nothing -- for text classify() tags
+   "darkweb". All three are derived now, and if a rule change moves one of these
+   numbers the suite names the post and what the engine returns; pasting that in
+   is the whole fix. `countries` is the one field left alone, for the reason the
+   comment above s8 gives.
+
+   The dates are frozen on purpose. A literal cannot know what today is, and a
+   fallback that is only on screen until fetch() resolves does not need to. */
 const SEED = {
   generated_at: "2026-07-11T00:00:00Z",
   source: "sample",
   posts: [
-    { id: "s1", handle: "DailyDarkWeb", name: "Daily Dark Web", sample: true,
-      tier: "high", score: 3, countries: [],
-      text: "[Sample 示範] Ransomware victim claim placeholder — live posts from @DailyDarkWeb will appear here after the first scheduled fetch.",
-      url: "https://x.com/DailyDarkWeb", created_at: "2026-07-10T22:10:00Z", tags: ["ransomware"] },
-    { id: "s2", handle: "DarkWebInformer", name: "Dark Web Informer", sample: true,
+    { id: "s1", handle: "DarkWebInformer", name: "Dark Web Informer", sample: true,
       tier: "high", score: 5, countries: [],
-      text: "[Sample 示範] Data breach / leak alert placeholder — IOC and dark web market updates from @DarkWebInformer will appear here.",
-      url: "https://x.com/DarkWebInformer", created_at: "2026-07-10T21:05:00Z", tags: ["breach", "market"] },
+      text: "[Sample 示範] Data breach / leak alert placeholder — IOC and dark web market updates from @DarkWebInformer will appear here after the first scheduled fetch.",
+      url: "https://x.com/DarkWebInformer", created_at: "2026-07-10T22:10:00Z", tags: ["breach", "market", "darkweb"] },
+    { id: "s2", handle: "ransomwarelive", name: "Ransomware.live", sample: true,
+      tier: "high", score: 5, countries: [],
+      text: "[Sample 示範] Ransomware victim placeholder — each leak-site listing @ransomwarelive publishes will appear here after the first scheduled fetch.",
+      url: "https://www.ransomware.live/", created_at: "2026-07-10T21:40:00Z", tags: ["ransomware", "breach"] },
+    { id: "s3", handle: "ransomlook", name: "RansomLook", sample: true,
+      tier: "high", score: 6, countries: [],
+      text: "[Sample 示範] Leak-site and forum tracking placeholder — ransomware victims and underground forum posts indexed by @ransomlook will appear here after the first scheduled fetch.",
+      url: "https://www.ransomlook.io/", created_at: "2026-07-10T21:05:00Z", tags: ["ransomware", "breach", "market"] },
     { id: "s4", handle: "campuscodi", name: "Catalin Cimpanu", sample: true,
       tier: "high", score: 6, countries: [],
-      text: "[Sample 示範] Security journalism placeholder — dark web leak and ransomware reporting from @campuscodi will appear here.",
-      url: "https://x.com/campuscodi", created_at: "2026-07-10T18:20:00Z", tags: ["breach"] },
+      text: "[Sample 示範] Security journalism placeholder — dark web leak and ransomware reporting from @campuscodi will appear here after the first scheduled fetch.",
+      url: "https://x.com/campuscodi", created_at: "2026-07-10T18:20:00Z", tags: ["ransomware", "breach", "darkweb"] },
     { id: "s5", handle: "GossiTheDog", name: "Kevin Beaumont", sample: true,
       tier: "high", score: 6, countries: [],
-      text: "[Sample 示範] Early warning placeholder — vulnerability and exploitation alerts from @GossiTheDog will appear here. CVE-0000-00000",
-      url: "https://x.com/GossiTheDog", created_at: "2026-07-10T16:55:00Z", tags: ["vuln"] },
-    { id: "s7", handle: "vxunderground", name: "vx-underground", sample: true,
+      text: "[Sample 示範] Early warning placeholder — vulnerability and exploitation alerts from @GossiTheDog will appear here after the first scheduled fetch. CVE-0000-00000",
+      url: "https://cyberplace.social/@GossiTheDog", created_at: "2026-07-10T16:55:00Z", tags: ["vuln"] },
+    { id: "s6", handle: "GroupIB_TI", name: "Group-IB TI", sample: true,
       tier: "high", score: 3, countries: [],
-      text: "[Sample 示範] Malware research placeholder — sample analysis and underground forum notes from @vxunderground will appear here.",
-      url: "https://x.com/vxunderground", created_at: "2026-07-10T14:00:00Z", tags: ["malware"] },
-    { id: "s8", handle: "Gi7w0rm", name: "Gi7w0rm", sample: true,
+      text: "[Sample 示範] Vendor research placeholder — APT campaign and malware writeups from @GroupIB_TI will appear here after the first scheduled fetch.",
+      url: "https://www.group-ib.com/blog/", created_at: "2026-07-10T15:30:00Z", tags: ["malware", "apt"] },
+    { id: "s7", handle: "Gi7w0rm", name: "Gi7w0rm", sample: true,
       tier: "high", score: 5, countries: [],
-      text: "[Sample 示範] Researcher notes placeholder — malware and data leak findings from @Gi7w0rm will appear here.",
-      url: "https://x.com/Gi7w0rm", created_at: "2026-07-10T12:45:00Z", tags: ["malware", "breach"] },
-    { id: "s9", handle: "MonThreat", name: "ThreatMon", sample: true,
+      text: "[Sample 示範] Researcher notes placeholder — malware and data leak findings from @Gi7w0rm will appear here after the first scheduled fetch.",
+      url: "https://infosec.exchange/@Gi7w0rm", created_at: "2026-07-10T12:45:00Z", tags: ["breach", "malware"] },
+    /* countries stays empty here as it does on every sample, and this is the
+       only field in the seed that is not what the fetcher would return:
+       classify_countries() gives ["taiwan"] for any twcertcc post scoring this
+       high, because the roster pins that source to a country. The watch panel
+       counts what it is given, so pasting that in would open a cold visit on
+       "台灣警訊 1" -- a number a reader would act on and that stands for no
+       real post. A wrong score is a wrong label on a placeholder; a wrong
+       alert count is an alert. */
+    { id: "s8", handle: "twcertcc", name: "TWCERT/CC", sample: true,
       tier: "high", score: 3, countries: [],
-      text: "[Sample 示範] Threat intel placeholder — Middle East & global dark web tracking from @MonThreat will appear here.",
-      url: "https://x.com/MonThreat", created_at: "2026-07-10T11:15:00Z", tags: ["other"] }
+      text: "[Sample 示範] 中文漏洞通報範例 —— @twcertcc 的 TVN 漏洞通報與資安警訊會在首次排程抓取後顯示於此。",
+      url: "https://www.twcert.org.tw/", created_at: "2026-07-10T11:15:00Z", tags: ["vuln"] }
   ]
 };
 /* ===== seed data end ===== */
