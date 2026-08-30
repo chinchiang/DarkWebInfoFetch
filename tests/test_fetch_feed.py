@@ -133,6 +133,81 @@ class ScoringTests(unittest.TestCase):
                 self.assertGreater(feed.score_post(text), 0)
 
 
+class CampaignSignalTests(unittest.TestCase):
+    """A campaign is coordinated activity, and the word was worth exactly weight 1."""
+
+    def test_a_report_of_a_campaign_is_visible(self):
+        text = ("On January 13th 2026, SilentPush released an article about a # MageCart "
+                "campaign. Curious, I submitted a @ThinkstCanary CreditCard Token. 4 days "
+                "ago, it triggered for the first time. Dwelltime: 4 months!")
+        self.assertGreater(feed.score_post(text, "Gi7w0rm"), 0)
+
+    def test_observed_activity_ranks_below_a_named_event(self):
+        # The whole argument for weight 1: "researchers describe a campaign" is a
+        # report, and "ransomware" or "data breach" is an event. If the campaign
+        # word ever reaches 3 on its own it starts outranking the disclosures.
+        self.assertEqual(feed.score_post("Researchers detailed an ongoing campaign"), 1)
+        self.assertEqual(feed.tier_for_score(
+            feed.score_post("Researchers detailed an ongoing campaign"), False), "normal")
+
+    def test_a_blog_announcement_about_a_campaign_is_still_not_intel(self):
+        # Scored 0 not because "campaign" is weak but because the gate runs first.
+        # This is the post that makes a word appearing in 28 of 469 posts safe to
+        # add, so it is the one that has to keep failing.
+        text = ("\U0001f914 What happens when cloud credentials become the target? A recent "
+                "campaign involving alleged theft of Microsoft Azure credentials has put "
+                "cloud identity security back in focus. In our latest blog, we break down "
+                "the campaign, what's known so far, and what organizations should watch "
+                "for. \U0001f517Read the full analysis: http://threatmon.io/azure #ThreatMon")
+        self.assertEqual(feed.scoring_gate(feed.scoreable_text(text)),
+                         "marketing without an incident")
+        self.assertEqual(feed.score_post(text, "MonThreat"), 0)
+
+
+class ThreatActorNameTests(unittest.TestCase):
+    """The rejected lexicon, pinned so it is re-argued rather than re-added.
+
+    The long comment above SIGNAL_RULES records the measurement: a 79-name list
+    of actors and malware families recovers three posts, and deleting the three
+    names that earn them returns every figure to baseline, because the rest of
+    the list never fires. These tests hold the consequence in place -- one post
+    stays invisible, and no rule in this file knows a proper noun.
+    """
+
+    def test_a_headline_that_is_only_a_name_stays_hidden(self):
+        self.assertEqual(feed.score_post("RedHook Returns with a Dangerous Upgrade",
+                                         "GroupIB_TI"), 0)
+
+    def test_the_same_headline_with_one_real_word_is_visible(self):
+        # Not a limitation of the engine: the moment the post says what RedHook
+        # is, the rules that already exist see it. That is the reason a name list
+        # buys so little -- almost every such headline says it.
+        #
+        # "banking trojan" was the phrase this test was first written with, and it
+        # scores 0: SIGNAL_RULES weights 木馬 and has no English "trojan". Left
+        # alone on purpose. Both corpus posts containing the word already score 3
+        # and 6 from other rules, so it recovers nothing, and unlike 木馬 the
+        # English word has senses -- a university's teams, a brand -- that would
+        # put a post on the page at weight 2 for nothing.
+        self.assertGreater(feed.score_post("RedHook malware returns with a "
+                                           "dangerous upgrade", "GroupIB_TI"), 0)
+
+    def test_no_scoring_rule_hardcodes_an_actor_or_malware_name(self):
+        source = (pathlib.Path(__file__).resolve().parents[1]
+                  / "scripts" / "fetch_feed.py").read_text(encoding="utf-8")
+        block = source[source.index("SIGNAL_RULES = ["):source.index("CRITICAL_LEAD_CHARS")]
+        rules_only = "\n".join(line for line in block.splitlines()
+                               if not line.lstrip().startswith("#"))
+        # Names sampled across the families the rejected list covered. Any of them
+        # appearing in a pattern means the list came back a name at a time.
+        for name in ("lockbit", "alphv", "blackcat", "qilin", "akira", "lazarus",
+                     "sandworm", "typhoon", "magecart", "redhook", "tortoiseshell",
+                     "emotet", "qakbot", "lumma", "redline", "cobalt strike",
+                     "scattered spider", "clop", "cl0p", "pegasus"):
+            with self.subTest(name=name):
+                self.assertNotIn(name, rules_only.lower())
+
+
 class CountryTests(unittest.TestCase):
     def test_flag_is_high_value_country_signal(self):
         self.assertIn("taiwan", feed.classify_countries("🇹🇼 victim data leak", 3, "DarkWebInformer"))
@@ -1468,9 +1543,17 @@ class LabellingLoopTests(unittest.TestCase):
         # which is recorded here rather than nowhere: it was a coherence fix, and
         # a coherence fix that moved a metric would have meant it was really a
         # threshold change wearing a coherence fix's clothes.
+        #
+        # "the next honest gain there will not come from another word" was wrong,
+        # and the active recall floor moves 0.96 -> 0.97 because of it: adding
+        # "campaigns?" at weight 1 took full recall to 0.9779 and active recall to
+        # 0.9706 with precision up in both scopes. What the prediction got right is
+        # that the word did not come from the false-negative list -- the list asks
+        # for threat-actor names, which SIGNAL_RULES records as measured and
+        # rejected. Seven remain, and one of them is now unreachable on purpose.
         floors = {
             "": {"priority": (1.0, 1.0), "visibility": (0.86, 0.97), "taiwan_alert": (1.0, 1.0)},
-            "active_sources": {"priority": (1.0, 1.0), "visibility": (0.92, 0.96),
+            "active_sources": {"priority": (1.0, 1.0), "visibility": (0.92, 0.97),
                                "taiwan_alert": (1.0, 1.0)},
         }
         for scope, tasks in floors.items():

@@ -1,6 +1,6 @@
 {
  "schema_version": 2,
- "rules_version": "2026-08-30.1",
+ "rules_version": "2026-08-30.2",
  "generated_at": "2026-08-29T22:43:46Z",
  "source": "feeds",
  "new_count": 0,
@@ -7667,9 +7667,9 @@
    ],
    "ingest_source": "nitter",
    "text_zh": "> 是我 > 得到 dm > 它是我的朋友 @Intel80x86 > @HyperDbg 的作者 > wtf 我愛他 > 打開消息 > “smelly 我得到了 goop” > 我喜歡 goop > “我發現了惡意軟體活動” > wtf 我喜歡惡意軟體活動 > “威脅行為者創建了一個喜歡 goop > “我發現了惡意軟體活動” > wtf 我喜歡惡意軟體活動 > “威脅行為者創建了一個惡意活動的系統來為他們的惡意軟體活動天以前，當他們的「產品」將自己與 HyperDbg 進行比較時，我意識到了這個問題。允許下載 > 分割奈秒觸及磁碟 > windows：OMFG 惡意軟體！ ！ ！ > ???這個惡意軟體很臭 > sha256: 5934d1a64afd62e7d1badb81e8613e01efe9cf9c7d6748271c6d0761e3b11eb7 > wtf > delphi，惡意的裡面 PEA > 惡意程式分類> 記不起任何名為 XRed 的家族 > 2025 年 12 月：XRed 冒充印度財政部和所得稅部 > 2025 年 12 月：XRed 針對在印度開展業務的美國和英國公司 > 2025 年 3 月：XRed 瞄準英國的製造公司 > 2025 年 5 月：威脅行為者 Red Prored > 7 月：威脅行為者入侵電玩滑鼠公司向使用 EndGame Gear 玩遊戲的電玩玩家推送惡意軟體，這很奇怪",
-   "score": 2,
+   "score": 3,
    "critical": false,
-   "tier": "normal",
+   "tier": "high",
    "iocs": {
     "cves": [],
     "onions": [],
@@ -10058,9 +10058,9 @@
    ],
    "ingest_source": "site",
    "text_zh": "XMRig 秘密行動：濫用可信任存取並部署取證煙幕的加密貨幣挖礦活動",
-   "score": 2,
+   "score": 3,
    "critical": false,
-   "tier": "normal",
+   "tier": "high",
    "iocs": {
     "cves": [],
     "onions": [],
@@ -10453,9 +10453,9 @@
    ],
    "ingest_source": "nitter",
    "text_zh": "R 詢問@GroupIB_TI：威脅行為者如何將 Microsoft 365 日曆轉變為隱藏的命令與控制基礎架構？我們的最新研究詳細分析了 HOLLOWGRAPH 的 Graph API 濫用、DNS 隧道憑證刷新機制、Cavern 框架的連結以及該針對性活動背後的交易技術。請在此處閱讀完整的技術分析：https://link.group-ib.com/4wS8490",
-   "score": 2,
+   "score": 3,
    "critical": false,
-   "tier": "normal",
+   "tier": "high",
    "iocs": {
     "cves": [],
     "onions": [],
@@ -12094,9 +12094,9 @@
    ],
    "ingest_source": "mastodon",
    "text_zh": "2026 年 1 月 13 日，SilentPush 發布了一篇有關 #MageCart 活動的文章。出於好奇，我提交了一個 @ThinkstCanary 信用卡令牌。 4天前，第一次觸發。停留時間：4個月！ Carddata 測試透過 @amazon prime 和美國慈善機構完成。 # Magecart # ccfraud # 網頁瀏覽",
-   "score": 0,
+   "score": 1,
    "critical": false,
-   "tier": "noise",
+   "tier": "normal",
    "iocs": {
     "cves": [],
     "onions": [],
@@ -12106,10 +12106,12 @@
     "urls": []
    },
    "self_reply": false,
-   "countries": []
+   "countries": [
+    "usa"
+   ]
   }
  ],
- "rebuilt_at": "2026-08-30T00:45:50Z",
+ "rebuilt_at": "2026-08-30T01:12:09Z",
  "profiles": {
   "DarkWebInformer": "https://x.com/DarkWebInformer",
   "ransomwarelive": "https://www.ransomware.live/",

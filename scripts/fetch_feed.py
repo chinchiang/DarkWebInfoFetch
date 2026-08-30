@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data" / "feed.json"
 METRICS_FILE = ROOT / "data" / "metrics.jsonl"
 RSS_FILE = ROOT / "feed.xml"
-RULES_VERSION = "2026-08-30.1"
+RULES_VERSION = "2026-08-30.2"
 SCHEMA_VERSION = 2
 
 # Dark-web-focused roster. category: core = 高度推薦(暗網專門),
@@ -361,6 +361,56 @@ TAG_ORDER = [tag for tag, _ in TAG_RULES]
 # that is wrong puts the post on the page. That is the asymmetry that lets the
 # same word be right in TAG_RULES and wrong here. The post that prompted the look
 # is fixed instead by the critical floor in score_post().
+#
+# A list of threat-actor and malware-family names is the fifth, and the reason it
+# was rejected is worth more than the list would have been. Three of the eight
+# remaining visibility false negatives are named-threat headlines -- GroupIB's
+# "Tortoiseshell: New Toolset and Operational Infrastructure Exposed" and "RedHook
+# Returns with a Dangerous Upgrade", and Gi7w0rm on a MageCart campaign -- and a
+# 79-name lexicon written from general knowledge does recover all three and costs
+# nothing: 0.8607 -> 0.8619 corpus precision, 0.9748 -> 0.9842 recall, no new
+# false positives. The hold-out is what killed it. Delete the three names that
+# earn those three posts and every one of those figures returns to baseline
+# exactly, because 20 of the 79 names ever fire on the 469-post corpus and the
+# other 17 that do fire land on ransomlook and ransomwarelive victim rows that
+# already score 3 without anyone knowing who Qilin is. So the measured value of
+# the list is three posts matched by three names, and the maintenance is 79 names
+# that go stale on a schedule nobody controls -- three hardcoded exceptions with
+# seventy-six lines of upkeep attached, which is the objection that stopped
+# SOURCE_COUNTRY too.
+#
+# Giving GroupIB_TI a SOURCE_FLOOR of 1 was measured as the alternative, since
+# two of the three posts are theirs and the source has no floor. It recovers
+# three and pays seven new false positives, dropping corpus precision to 0.8455
+# and active precision from 0.9237 to 0.8996: "8 Questions to Ask Before Choosing
+# an Incident Response Retainer" and four instalments of a series called "One
+# Adversary" are what a vendor blog publishes between its research, and a floor
+# cannot tell a research post from a sales post because the floor is the source.
+#
+# "toolset", "operational infrastructure", "dwell time", "web skimming" and
+# "carddata" were each measured as the durable phrasing the lexicon was standing
+# in for, and each fires on exactly 1 of 469 posts -- the same post, in most
+# cases. A rule that matches one post is that post's name spelled at greater
+# length, so they were rejected as the list was. "toolset" is the one worth
+# naming: a vendor writing "our toolset" is prose MARKETING_RX does not cover, so
+# the word carries a false-positive risk this corpus is too small to have shown
+# yet, against a benefit of one post it has.
+#
+# "campaigns?" at weight 1 below is the only candidate of the eight that behaved
+# like a rule rather than an exception -- it fires on 28 posts and 26 of them are
+# ones the human wanted -- and it is the only one kept. It recovers Gi7w0rm's
+# MageCart post and takes recall from 0.9748 to 0.9779 (active 0.9664 -> 0.9706)
+# with precision up a hair in both scopes. The 28th is @MonThreat announcing a
+# blog about a campaign, and it stays at 0 because scoring_gate() calls it
+# marketing without an incident before any of these weights are summed; that
+# gate, not the word list, is what makes a word this common safe to score.
+#
+# What that leaves broken, on purpose: "RedHook Returns with a Dangerous Upgrade"
+# contains no security vocabulary whatsoever, only a proper noun and an adjective.
+# Nothing short of knowing the name reaches it, knowing the name is what was just
+# rejected, and one post out of 469 is the price. ThreatActorNameTests in
+# tests/test_fetch_feed.py pins that decision so the next person to reach for a
+# lexicon finds this comment rather than rediscovering it.
 SIGNAL_RULES = [
     (3, re.compile(r"\bcve-\d{4}-\d+|\biocs?\b|ransom|data (leak|breach)|victim|\.onion\b|zero.?day|\b0.?day\b|"
                    # A named organisation's customer/user data being offered is a
@@ -413,6 +463,15 @@ SIGNAL_RULES = [
                    # flaw classes all score 2 above, and listing one of them here
                    # too would rank it above SQL injection for no reason.
                    r"\bttps?\b|\bopsec\b|[a-z]+-nexus\b|information disclosure|"
+                   # A campaign is the unit of coordinated activity every source
+                   # here reports in, and the word appeared in this file only in
+                   # score_post()'s comment about not outranking one. Weight 1
+                   # rather than 2: "campaign" says activity was observed, which
+                   # is what "attack" and "phishing" say beside it, while the
+                   # weight-2 words name an artifact or a confirmed event. No
+                   # Chinese pair is needed -- 攻擊 and 駭侵 already score 2, so
+                   # 攻擊行動 was covered before this line existed.
+                   r"\bcampaigns?\b|"
                    r"資安|修補|更新程式|釣魚|威脅|風險|通報|警訊|防護|逮捕|起訴|查扣|制裁|資訊洩漏", re.I)),
 ]
 
