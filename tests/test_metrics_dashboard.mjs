@@ -27,12 +27,17 @@ function check(name, condition, detail = "") {
    recorded" -- and on the day it ships the live file only exercises the first,
    so asserting against disk alone would leave the drawn strip untested until an
    outage happened to prove it wrong. */
-function loadDashboard(lang, extraMetrics = []) {
+function loadDashboard(lang, extraMetrics = [], theme = "light") {
   const els = new Map();
   const handlers = new Map();
+  /* setAttribute used to be a no-op, which meant every aria-* the page sets
+     was invisible to this harness -- including the theme toggle's pressed
+     state, which was simply missing. Recording them costs one Map. */
   const element = id => ({
     id, innerHTML: "", textContent: "", dataset: {}, hidden: false,
-    setAttribute() {},
+    attrs: new Map(),
+    setAttribute(name, value) { this.attrs.set(name, String(value)); },
+    getAttribute(name) { return this.attrs.get(name) ?? null; },
     addEventListener(type, fn) { handlers.set(`${id}:${type}`, fn); },
   });
   const metrics = fs.readFileSync(path.join(ROOT, "data/metrics.jsonl"), "utf8")
@@ -47,7 +52,10 @@ function loadDashboard(lang, extraMetrics = []) {
       return els.get(id);
     },
   };
-  global.localStorage = { getItem: key => (key === "dw-lang" ? lang : null), setItem() {} };
+  global.localStorage = {
+    getItem: key => (key === "dw-lang" ? lang : key === "dw-theme" ? theme : null),
+    setItem() {},
+  };
   global.fetch = async url => ({
     ok: true,
     text: async () => (url.includes("metrics") ? metrics : feed),
@@ -58,7 +66,12 @@ function loadDashboard(lang, extraMetrics = []) {
   });
 
   new Function(fs.readFileSync(path.join(ROOT, "assets/metrics.js"), "utf8"))();
-  return { els, handlers, html: id => els.get(id)?.innerHTML ?? "" };
+  return {
+    els, handlers,
+    html: id => els.get(id)?.innerHTML ?? "",
+    textOf: id => els.get(id)?.textContent ?? "",
+    attr: (id, name) => els.get(id)?.attrs.get(name) ?? null,
+  };
 }
 
 const text = html => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
@@ -89,7 +102,9 @@ for (const lang of ["zh", "en"]) {
   check(label("the alert count is not shown as a percentage"),
     !cardValues[7].endsWith("%"), cardValues[7]);
 
-  const headers = (page.html("metric-table").match(/<th>/g) || []).length;
+  // `<th` and not `<th>`: the cells carry scope="col" now, and this assertion
+  // is about how many there are, not what is written on them.
+  const headers = (page.html("metric-table").match(/<th[\s>]/g) || []).length;
   const firstRow = page.html("metric-table").split("<tbody>")[1]?.split("</tr>")[0] ?? "";
   const cells = (firstRow.match(/<td>/g) || []).length;
   check(label("history table header and body agree on column count"),
@@ -106,6 +121,36 @@ for (const lang of ["zh", "en"]) {
 
   check(label("six trend series are plotted"),
     (page.html("trend-chart").match(/trend-series/g) || []).length === 6);
+
+  /* ---- what a screen reader gets ----
+     Each of these was missing, and none of them is visible on the page, which
+     is exactly why nothing noticed. */
+  check(label("the theme toggle reports which way it is set"),
+    page.attr("metric-theme", "aria-pressed") === "false",
+    String(page.attr("metric-theme", "aria-pressed")));
+  /* The other half of this -- aria-labelledby on the grid -- is written in
+     metrics.html, which this harness never parses: it fabricates an element
+     per getElementById, so a check on an attribute the page author wrote would
+     compare null to null and pass. That half is asserted in Python. Here: the
+     heading it points at must actually say something, in this language. */
+  check(label("the card grid's name is filled in and translated"),
+    page.textOf("cards-title").length > 0
+    && page.textOf("cards-title") === (lang === "zh" ? "本次執行的自動指標"
+      : "Automated metrics for the latest run"),
+    `"${page.textOf("cards-title")}"`);
+  check(label("the history table is named by its own heading"),
+    page.attr("metric-table", "aria-labelledby") === "history-title");
+  check(label("every header cell declares its scope"),
+    headers === (page.html("metric-table").match(/scope="col"/g) || []).length,
+    `${headers} headers, ${(page.html("metric-table").match(/scope="col"/g) || []).length} scoped`);
+  /* The chart's alternative text is the only description of it that exists,
+     so it has to be in the reader's language and say what is in it. */
+  const chartLabel = (page.html("trend-chart").match(/aria-label="([^"]*)"/) || [])[1] ?? "";
+  check(label("the chart's alternative text is translated"),
+    lang === "zh" ? /趨勢圖/.test(chartLabel) : /Automated metric trends/.test(chartLabel),
+    chartLabel);
+  check(label("the chart's alternative text says how much data it covers"),
+    new RegExp(String(liveMetrics.length)).test(chartLabel), chartLabel);
 
   /* The 30-post sample reported the Taiwan alert as null for a whole month;
      the census that fixed it lives in the corpus block, so the page has to
@@ -179,6 +224,23 @@ for (const lang of ["zh", "en"]) {
   click("success");
   check(label("showing it again restores the line"),
     (page.html("trend-chart").match(/trend-series/g) || []).length === 6);
+}
+
+/* The toggle's pressed state, from the other side. Checked against a stored
+   dark preference because "false" is also what a hardcoded attribute and a
+   forgotten one both look like. */
+{
+  const page = loadDashboard("en", [], "dark");
+  await new Promise(resolve => setTimeout(resolve, 250));
+  check("[dark] the theme toggle reports pressed when the theme is dark",
+    page.attr("metric-theme", "aria-pressed") === "true",
+    String(page.attr("metric-theme", "aria-pressed")));
+  const toggle = page.handlers.get("metric-theme:click");
+  toggle();
+  await new Promise(resolve => setTimeout(resolve, 50));
+  check("[dark] switching back to light updates the state, not just the colours",
+    page.attr("metric-theme", "aria-pressed") === "false",
+    String(page.attr("metric-theme", "aria-pressed")));
 }
 
 /* The drawn strip, against fabricated runs. The live file cannot exercise this

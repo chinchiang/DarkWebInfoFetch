@@ -37,6 +37,12 @@ const I18N = {
     strata: { taiwan_alert: "台灣警示", critical: "極重要", country_alert: "國別警示", high: "高優先", noise: "噪音", normal: "一般" },
     hidden: "作答後揭露",
     tiers: { critical: "極重要", high: "高優先", normal: "一般", noise: "噪音" },
+    /* The Yes/No pair used to carry its answer in a CSS class and nothing
+       else, so the one thing this page exists to record was the one thing a
+       screen reader could not read back. */
+    cardLabel: (index, handle) => `第 ${index} 則貼文,來自 @${handle}`,
+    notesLabel: index => `第 ${index} 則的備註`,
+    themeLabel: "深色模式",
   },
   en: {
     title: "Human labelling workbench",
@@ -62,6 +68,9 @@ const I18N = {
     strata: { taiwan_alert: "Taiwan alert", critical: "critical", country_alert: "country alert", high: "high", noise: "noise", normal: "normal" },
     hidden: "revealed after you answer",
     tiers: { critical: "CRITICAL", high: "HIGH", normal: "normal", noise: "noise" },
+    cardLabel: (index, handle) => `Post ${index}, from @${handle}`,
+    notesLabel: index => `Notes for post ${index}`,
+    themeLabel: "Dark mode",
   },
 };
 
@@ -113,6 +122,7 @@ function renderStatic() {
   $("foot-note").textContent = L.foot;
   $("label-zh").setAttribute("aria-pressed", String(state.lang === "zh"));
   $("label-en").setAttribute("aria-pressed", String(state.lang === "en"));
+  renderTheme();     // its label is translated, so it changes with the language
 }
 
 function renderProgress() {
@@ -135,11 +145,15 @@ function renderItems() {
       const mark = typeof value === "boolean"
         ? `<span class="label-verdict ${value === predicted ? "ok" : "bad"}">${escapeHtml(value === predicted ? L.agree : L.disagree)}</span>`
         : "";
+      /* Two buttons named "Yes" and "No", three times a card, thirty cards:
+         without the group label they are 180 identical buttons in a row and
+         the question they answer is a sibling <span> that nothing points at. */
+      const groupId = `q-${field.key}-${index}`;
       return `<div class="label-q">
-        <span class="label-q-text">${escapeHtml(L[field.question])}</span>
-        <span class="label-choice">
-          <button type="button" class="label-btn${value === true ? " on-yes" : ""}" data-key="${escapeHtml(item.post_key)}" data-field="${field.key}" data-value="1">${escapeHtml(L.yes)}</button>
-          <button type="button" class="label-btn${value === false ? " on-no" : ""}" data-key="${escapeHtml(item.post_key)}" data-field="${field.key}" data-value="0">${escapeHtml(L.no)}</button>
+        <span class="label-q-text" id="${groupId}">${escapeHtml(L[field.question])}</span>
+        <span class="label-choice" role="group" aria-labelledby="${groupId}">
+          <button type="button" class="label-btn${value === true ? " on-yes" : ""}" aria-pressed="${value === true}" data-key="${escapeHtml(item.post_key)}" data-field="${field.key}" data-value="1">${escapeHtml(L.yes)}</button>
+          <button type="button" class="label-btn${value === false ? " on-no" : ""}" aria-pressed="${value === false}" data-key="${escapeHtml(item.post_key)}" data-field="${field.key}" data-value="0">${escapeHtml(L.no)}</button>
         </span>
         <span class="label-pred">${typeof value === "boolean"
           ? `${escapeHtml(L.predicted)}: <b>${escapeHtml(predicted ? L.yes : L.no)}</b> ${mark}`
@@ -155,7 +169,7 @@ function renderItems() {
     const meta = answered(item.post_key)
       ? `${escapeHtml(L.stratum)}: ${escapeHtml(stratum)} · ${escapeHtml(tier)} · score ${escapeHtml(String(pred.score ?? "—"))}`
       : escapeHtml(String(item.created_at || "").slice(0, 10));
-    return `<article class="label-card${answered(item.post_key) ? " done" : ""}">
+    return `<article class="label-card${answered(item.post_key) ? " done" : ""}" aria-label="${escapeHtml(L.cardLabel(index + 1, item.handle || "?"))}">
       <div class="label-head">
         <span class="label-index">#${index + 1}</span>
         <span class="label-handle">@${escapeHtml(item.handle)}</span>
@@ -164,6 +178,7 @@ function renderItems() {
       <p class="label-text">${escapeHtml(item.text || "")}</p>
       ${questions}
       <input class="label-notes" type="text" maxlength="200" placeholder="${escapeHtml(L.notes)}"
+             aria-label="${escapeHtml(L.notesLabel(index + 1))}"
              data-notes="${escapeHtml(item.post_key)}" value="${escapeHtml(answer.notes || "")}">
     </article>`;
   }).join("");
@@ -245,13 +260,24 @@ document.addEventListener("input", ev => {
   saveAnswers();
 });
 
+/* "◐" is not a name. The same control on index.html says "深色模式 / Dark
+   mode" and reports aria-pressed; here it was an unlabelled button whose
+   state existed only as the colour of the page. */
+function renderTheme() {
+  const dark = document.documentElement.dataset.theme === "dark";
+  const btn = $("label-theme");
+  btn.textContent = "◐";
+  btn.setAttribute("aria-label", t().themeLabel);
+  btn.setAttribute("aria-pressed", String(dark));
+}
 $("label-theme").addEventListener("click", () => {
   const dark = document.documentElement.dataset.theme === "dark";
   document.documentElement.dataset.theme = dark ? "light" : "dark";
   localStorage.setItem("dw-theme", dark ? "light" : "dark");
+  renderTheme();
 });
 if (localStorage.getItem("dw-theme") === "dark") document.documentElement.dataset.theme = "dark";
-$("label-theme").textContent = "◐";
+renderTheme();
 
 fetch("data/evaluation-sample.json", { cache: "no-store" })
   .then(r => (r.ok ? r.json() : Promise.reject(new Error("no sample"))))

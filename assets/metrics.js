@@ -63,6 +63,10 @@ const TEXT = {
       `這一組是下個月規則還會被評到的。`,
     labeledCount: n => `${n} 則已標註`,
     tasks: { visibility: "顯示/隱藏", priority: "CRITICAL 置頂", taiwan_alert: "台灣警示" },
+    /* A chart is an image to a screen reader; "Metric trend chart" told
+       it nothing and told it in English on both sides of the switch. */
+    cardsTitle: "本次執行的自動指標",
+    chartLabel: runs => `自動指標趨勢圖,涵蓋最近 ${runs} 次執行;下方歷史表格是同一份資料的文字版`,
     cols: ["時間", "類型", "版本", "成功", "抓取", "新增", "總量", "CRITICAL", "HIGH", "噪音", "觀測值", "翻譯", "串內回覆", "台灣警示"],
   },
   en: {
@@ -107,6 +111,8 @@ const TEXT = {
       `still be scored on next month.`,
     labeledCount: n => `${n} labelled`,
     tasks: { visibility: "Show/hide", priority: "CRITICAL pinning", taiwan_alert: "Taiwan alert" },
+    cardsTitle: "Automated metrics for the latest run",
+    chartLabel: runs => `Automated metric trends across the last ${runs} runs; the history table below is the same data as text`,
     cols: ["Time", "Kind", "Rules", "Success", "Fetched", "New", "Total", "CRITICAL", "HIGH", "Noise", "Observables", "Translated", "Thread replies", "Taiwan"],
   },
 };
@@ -170,7 +176,7 @@ function renderChart() {
   }).join("");
   const first = rows[0]?.at?.slice(5, 16) || "";
   const last = rows.at(-1)?.at?.slice(5, 16) || "";
-  $("trend-chart").innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Metric trend chart">${grid}${paths}` +
+  $("trend-chart").innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(t().chartLabel(state.metrics.length))}">${grid}${paths}` +
     `<text class="axis-date" x="${left}" y="${height - 8}">${esc(first)}</text>` +
     `<text class="axis-date" text-anchor="end" x="${width - right}" y="${height - 8}">${esc(last)}</text></svg>`;
 }
@@ -312,13 +318,14 @@ function renderDropped() {
 }
 
 function renderTable() {
-  const head = `<thead><tr>${t().cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead>`;
+  const head = `<thead><tr>${t().cols.map(c => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead>`;
   const body = state.metrics.slice(-20).reverse().map(m => `<tr>` + [
     m.at?.replace("T", " ").slice(0, 16), m.kind || "fetch", m.rules_version || "legacy",
     `${m.accounts_ok || 0}/${m.accounts_total || 0}`, m.fetched ?? "—", m.new ?? 0, m.total ?? 0,
     m.critical ?? 0, m.high ?? m.priority ?? 0, m.noise ?? 0,
     m.ioc_posts ?? "—", m.translated ?? "—", m.thread_replies ?? "—", m.taiwan_alerts ?? "—",
   ].map(v => `<td>${esc(v)}</td>`).join("") + `</tr>`).join("");
+  $("metric-table").setAttribute("aria-labelledby", "history-title");
   $("metric-table").innerHTML = head + `<tbody>${body}</tbody>`;
 }
 
@@ -327,11 +334,13 @@ function render() {
   document.documentElement.lang = state.lang === "zh" ? "zh-Hant" : "en";
   document.documentElement.dataset.theme = state.theme;
   $("metric-title").textContent = L.title; $("metric-subtitle").textContent = L.subtitle;
+  $("cards-title").textContent = L.cardsTitle;
   $("back-link").textContent = L.back; $("trend-title").textContent = L.trend; $("trend-note").textContent = L.trendNote;
   $("health-title").textContent = L.health; $("human-title").textContent = L.human; $("history-title").textContent = L.history;
   $("country-title").textContent = L.countries; $("country-note").textContent = L.countryNote;
   $("dropped-title").textContent = L.dropped; $("dropped-note").textContent = L.droppedNote;
   $("metric-theme").textContent = state.theme === "dark" ? L.light : L.dark;
+  $("metric-theme").setAttribute("aria-pressed", String(state.theme === "dark"));
   $("metric-zh").setAttribute("aria-pressed", String(state.lang === "zh"));
   $("metric-en").setAttribute("aria-pressed", String(state.lang === "en"));
   const latest = state.metrics.at(-1);

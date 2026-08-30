@@ -20,7 +20,7 @@
   <div class="topbar-right">
     <a class="tab" href="index.html" id="back-link"></a>
     <a class="tab" href="label.html">✍ 標註 / Label</a>
-    <button class="theme-toggle" id="metric-theme" type="button"></button>
+    <button class="theme-toggle" id="metric-theme" type="button" aria-pressed="false"></button>
     <div class="lang-switch" role="group" aria-label="Language / 語言">
       <button id="metric-zh" aria-pressed="true">中文</button>
       <button id="metric-en" aria-pressed="false">English</button>
@@ -36,7 +36,11 @@
     <p class="metric-meta" id="metric-meta"></p>
   </header>
 
-  <section class="metric-grid" id="metric-cards" aria-live="polite"></section>
+  <!-- Was aria-live="polite": a language switch re-announced all eight
+       cards, and on load a live region announces nothing reliably. What
+       the section needed was a name, not a loudspeaker. -->
+  <h2 class="visually-hidden" id="cards-title"></h2>
+  <section class="metric-grid" id="metric-cards" aria-labelledby="cards-title"></section>
 
   <section class="metric-panel">
     <div class="section-heading"><h2 id="trend-title"></h2><p id="trend-note"></p></div>

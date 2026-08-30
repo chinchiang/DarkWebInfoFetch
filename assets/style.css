@@ -64,6 +64,24 @@ a{color:var(--blue)}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--purple);outline-offset:2px;border-radius:4px}
 
+/* Read by screen readers, never drawn. Not `display:none` and not
+   `visibility:hidden` -- both of those remove the text from the accessibility
+   tree as well, which is the opposite of the point. */
+.visually-hidden{
+  position:absolute;width:1px;height:1px;margin:-1px;padding:0;
+  overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;
+}
+/* The feed starts past a header, a hero, a meta row, an alert bar and five
+   filter groups, which is a long way to tab. Hidden until focused, and then
+   drawn over everything -- the top bar is sticky at z-index 20. */
+.skip-link{
+  position:absolute;left:.75rem;top:-3rem;z-index:40;
+  padding:.5rem .9rem;border-radius:8px;
+  background:var(--purple);color:#fff;font-weight:600;text-decoration:none;
+  transition:top .12s ease-out;
+}
+.skip-link:focus{top:.6rem}
+
 /* ---------- top bar ---------- */
 .topbar{
   position:sticky;top:0;z-index:20;
@@ -222,7 +240,9 @@ html[data-theme="dark"] .topbar{background:rgba(20,16,34,.88)}
   padding:.26rem .8rem;
 }
 .kw-input::placeholder{color:var(--muted)}
-.kw-input:focus{outline:none;border-color:var(--purple)}
+/* A border-colour change on its own is a focus ring you have to already know
+   is there; the search field next to it draws a real one. */
+.kw-input:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 3px color-mix(in srgb,var(--purple) 25%,transparent)}
 
 /* ---------- page tabs ---------- */
 .page-tabs{max-width:1180px;margin:0 auto;padding:1.1rem 1.4rem 0;display:flex;gap:.5rem;flex-wrap:wrap}

@@ -2683,5 +2683,367 @@ class ContentSecurityPolicyTests(unittest.TestCase):
         self.assertGreaterEqual(checked, 4, "found no remote subresources to check")
 
 
+class AccessibleNameTests(unittest.TestCase):
+    """What a control is called, and which way a toggle is set.
+
+    Neither is visible on a rendered page, which is why both rotted quietly.
+    The theme toggle is the clearest case: three copies of one control, and on
+    two of the three pages it was a button whose entire content was "◐" and
+    whose state -- the thing it exists to change -- was recorded nowhere but
+    the colour of the page. Same shape as the rest of this file: one rule with
+    N definitions, and some of them lies.
+
+    Nothing here asserts "label.html sets aria-pressed". That is the bug's
+    name at greater length and it would pass while the next page repeats it.
+    The rules are: a control has a route to a name; a toggle that declares a
+    state has code that changes it; copies of one control agree; and a region
+    that announces itself is not a list the page rewrites.
+    """
+
+    ROOT = pathlib.Path(__file__).resolve().parents[1]
+    PAGES = ("index.html", "archive.html", "metrics.html", "label.html")
+    SCRIPT_RX = re.compile(r'<script\b[^>]*\ssrc="(assets/[^"]+)"')
+    CONTROL_RX = re.compile(r"<(button|select|textarea|input|a)\b([^>]*?)>", re.I)
+    ATTR_RX = re.compile(r'([\w:-]+)(?:\s*=\s*"([^"]*)")?')
+    # A name has to reach the accessibility tree. `placeholder` is not on this
+    # list on purpose: it is a hint that disappears the moment there is a
+    # value in the field, so it is the one attribute that cannot be a name.
+    NAMING = frozenset({"textContent", "aria-label", "aria-labelledby", "title"})
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html, cls.js = {}, {}
+        for page in cls.PAGES:
+            text = (cls.ROOT / page).read_text(encoding="utf-8")
+            scripts = cls.SCRIPT_RX.findall(text)
+            assert scripts, f"{page} loads no script; this class reads the pair"
+            cls.html[page] = text
+            cls.js[page] = "\n".join(
+                (cls.ROOT / src).read_text(encoding="utf-8") for src in scripts)
+
+    @classmethod
+    def attrs(cls, blob):
+        return {m.group(1).lower(): (m.group(2) or "")
+                for m in cls.ATTR_RX.finditer(blob)}
+
+    @classmethod
+    def js_operations(cls, js, el_id):
+        """Every property and attribute the page's script writes on one
+        element, following one level of aliasing.
+
+        `const btn = $("alert-view"); btn.textContent = ...` is how these
+        scripts are written, so a check that only understands
+        `$("id").textContent` reads a named control as unnamed. The alias is
+        followed for 25 lines -- the length of the longest render function
+        here -- because the same short name gets rebound in the next one.
+        """
+        lines = js.split("\n")
+        scopes = [(js, re.escape('$("%s")' % el_id))]
+        binding = re.compile(r'(?:const|let|var)\s+(\w+)\s*=\s*\$\("%s"\)' % re.escape(el_id))
+        for index, line in enumerate(lines):
+            for alias in binding.findall(line):
+                scopes.append(("\n".join(lines[index:index + 25]),
+                               r"\b%s\b" % re.escape(alias)))
+        ops = set()
+        for text, holder in scopes:
+            for match in re.finditer(holder + r"\s*\.\s*(\w+)", text):
+                prop = match.group(1)
+                if prop != "setAttribute":
+                    ops.add(prop)
+                    continue
+                attr = re.match(r'\s*\(\s*"([^"]+)"', text[match.end():])
+                if attr:
+                    ops.add(attr.group(1))
+        return ops
+
+    def controls(self, page):
+        """Interactive elements in a page's own markup, with what names them."""
+        text = self.html[page]
+        for match in self.CONTROL_RX.finditer(text):
+            tag, attrs = match.group(1).lower(), self.attrs(match.group(2))
+            if attrs.get("aria-hidden") == "true" or attrs.get("type") == "hidden":
+                continue
+            if tag == "a" and "href" not in attrs:
+                continue
+            inner = ""
+            if tag not in ("input",):
+                end = text.find("</%s>" % tag, match.end())
+                inner = text[match.end():end] if end != -1 else ""
+            yield tag, attrs, inner, match.start()
+
+    def wrapping_label(self, page, position):
+        """A <label> around a control names it without naming its id, which is
+        how the country selector is named and why a check that only looks at
+        attributes would report it as anonymous."""
+        head = self.html[page][:position]
+        opened = head.rfind("<label")
+        if opened == -1 or "</label>" in head[opened:]:
+            return False
+        closed = self.html[page].find("</label>", position)
+        label = self.html[page][opened:closed if closed != -1 else position]
+        return "data-i18n" in label or bool(re.sub(r"<[^>]*>", "", label).strip())
+
+    def test_every_control_on_every_page_can_be_announced_by_name(self):
+        checked = 0
+        for page in self.PAGES:
+            for tag, attrs, inner, position in self.controls(page):
+                el_id = attrs.get("id", "")
+                routes = {
+                    "text in the markup": bool(re.sub(r"<[^>]*>", "", inner).strip()),
+                    "aria-label": bool(attrs.get("aria-label")),
+                    "aria-labelledby": bool(attrs.get("aria-labelledby")),
+                    "title": bool(attrs.get("title")),
+                    # The pages' own convention for "a translation goes here".
+                    "data-i18n": "data-i18n" in attrs or "data-i18n" in inner,
+                    "a wrapping <label>": self.wrapping_label(page, position),
+                    "the page script": bool(
+                        el_id and self.NAMING & self.js_operations(self.js[page], el_id)),
+                }
+                checked += 1
+                with self.subTest(page=page, control=el_id or tag):
+                    self.assertTrue(
+                        any(routes.values()),
+                        "<%s id=%r> has no accessible name by any route (%s)"
+                        % (tag, el_id, ", ".join(sorted(routes))))
+        # Four pages of controls. A markup change that hides them from this
+        # regex would otherwise leave nothing to check and pass.
+        self.assertGreaterEqual(checked, 30, "found almost no controls to check")
+
+    LITERAL_TEXT_RX = re.compile(
+        r'(?:\$\("([^"]+)"\)|\b(\w+))\s*\.\s*textContent\s*=\s*(["\'])([^"\']*)\3\s*;')
+
+    def test_a_symbol_is_not_a_name(self):
+        """"◐" satisfies every check that asks whether a control has text in
+        it, and tells a reader nothing. It is also the one kind of label that
+        cannot be translated, which is the tell: on a page that exists in two
+        languages, a control whose text is a hardcoded string literal was
+        never labelled -- it was decorated. Those need a real name beside it.
+        """
+        # The repo is allowed to contain no symbol-only control at all, so
+        # there is no count to assert against. What can go silently vacuous is
+        # the detector: rename the property and this test looks at nothing
+        # forever. So it is asked to find a name it is holding in its hand.
+        self.assertIsNotNone(
+            self.LITERAL_TEXT_RX.search('const b = $("x");\nb.textContent = "◐";'),
+            "this test can no longer recognise a hardcoded name")
+        for page in self.PAGES:
+            controls = {attrs.get("id") for _t, attrs, _i, _p in self.controls(page)}
+            js = self.js[page]
+            for match in self.LITERAL_TEXT_RX.finditer(js):
+                el_id, alias, _quote, literal = match.groups()
+                if alias:
+                    bound = re.findall(
+                        r'(?:const|let|var)\s+%s\s*=\s*\$\("([^"]+)"\)' % re.escape(alias),
+                        js[:match.start()])
+                    el_id = bound[-1] if bound else None
+                if el_id not in controls:
+                    continue    # decoration on something nobody operates
+                if re.search(r"[\w一-鿿]", literal):
+                    continue    # words, however untranslated, are a name
+                ops = self.js_operations(js, el_id)
+                with self.subTest(page=page, control=el_id):
+                    self.assertTrue(
+                        {"aria-label", "aria-labelledby"} & ops,
+                        "the whole name of this control is %r" % literal)
+
+    def test_every_aria_reference_points_at_an_element_that_exists(self):
+        """A dangling aria-labelledby is silent: the control keeps working, the
+        name is simply gone. Both halves are checked where both halves are
+        written -- the pages, and the template strings in the scripts, where
+        the id and the reference are built from the same expression and
+        renaming one of them is a one-character edit."""
+        refs = 0
+        wanted = re.compile(r'aria-(?:labelledby|describedby|controls)="([^"]+)"')
+        for page in self.PAGES:
+            ids = set(re.findall(r'\bid="([^"]+)"', self.html[page]))
+            for ref in wanted.findall(self.html[page]):
+                for token in ref.split():
+                    refs += 1
+                    with self.subTest(page=page, ref=token):
+                        self.assertIn(token, ids,
+                                      "nothing on the page has this id")
+        for page in self.PAGES:
+            script_ids = set(re.findall(r'\bid="([^"]*)"', self.js[page]))
+            for ref in wanted.findall(self.js[page]):
+                refs += 1
+                with self.subTest(script_for=page, ref=ref):
+                    self.assertIn(ref, script_ids,
+                                  "the script points at an id it never writes")
+        self.assertGreaterEqual(refs, 6, "found almost no aria references to check")
+
+    def test_a_region_that_announces_itself_is_not_a_list_the_page_rewrites(self):
+        """`aria-live` on the feed and on the metric card grid meant a filter
+        click, a sort change, a Load more, a language switch and the ten-minute
+        auto-refresh each read the whole list out loud. A live region has to be
+        the sentence worth interrupting for, so: anything that announces cannot
+        be an element the script replaces wholesale."""
+        live = re.compile(r'<[^>]*\bid="([^"]+)"[^>]*'
+                          r'(?:aria-live="(?:polite|assertive)"|role="(?:status|alert)")')
+        also = re.compile(r'<[^>]*(?:aria-live="(?:polite|assertive)"|role="(?:status|alert)")'
+                          r'[^>]*\bid="([^"]+)"')
+        found = 0
+        for page in self.PAGES:
+            for el_id in set(live.findall(self.html[page])) | set(also.findall(self.html[page])):
+                found += 1
+                with self.subTest(page=page, region=el_id):
+                    self.assertNotIn("innerHTML", self.js_operations(self.js[page], el_id),
+                                     "this region announces itself and is rebuilt "
+                                     "as markup, so it announces all of it")
+        self.assertGreaterEqual(found, 3, "found almost no live regions to check")
+
+    def test_a_toggle_that_declares_a_state_has_code_that_changes_it(self):
+        """`aria-pressed="false"` written in the markup and never touched again
+        is worse than nothing: it promises a state and then reports the same
+        one forever."""
+        checked = 0
+        for page in self.PAGES:
+            for tag, attrs, _inner, _position in self.controls(page):
+                if "aria-pressed" not in attrs:
+                    continue
+                el_id = attrs.get("id", "")
+                checked += 1
+                with self.subTest(page=page, control=el_id or tag):
+                    self.assertTrue(el_id, "a stateful control needs an id to be updated")
+                    self.assertIn("aria-pressed", self.js_operations(self.js[page], el_id),
+                                  "the markup declares a pressed state that "
+                                  "nothing ever updates")
+        self.assertGreaterEqual(checked, 6, "found almost no toggles to check")
+
+    def test_the_same_control_on_more_than_one_page_exposes_the_same_state(self):
+        """The theme toggle, the language pair and the page tabs are each one
+        control written out three or four times. Grouping by class and
+        comparing the set of aria-* attribute *names* -- not their values --
+        is what makes a copy that forgot one of them fail, without this test
+        having to know which attribute the next control will need."""
+        families = {}
+        for page in self.PAGES:
+            for tag, attrs, _inner, _position in self.controls(page):
+                classes = " ".join(sorted(attrs.get("class", "").split()))
+                if not classes:
+                    continue
+                key = (tag, classes)
+                aria = frozenset(a for a in attrs if a.startswith("aria-"))
+                families.setdefault(key, {})[page] = aria
+        compared = 0
+        for (tag, classes), by_page in sorted(families.items()):
+            if len(by_page) < 2:
+                continue
+            compared += 1
+            with self.subTest(control="%s.%s" % (tag, classes.replace(" ", "."))):
+                self.assertEqual(
+                    len(set(by_page.values())), 1,
+                    "copies of one control disagree about what they expose:\n" +
+                    "\n".join("  %s: %s" % (p, sorted(a) or "nothing")
+                              for p, a in sorted(by_page.items())))
+        self.assertGreaterEqual(compared, 3, "found almost no shared controls to compare")
+
+    TITLE_RX = re.compile(r"<title>([^<]*)</title>")
+
+    def test_the_two_feed_pages_do_not_drift_apart(self):
+        """index.html and archive.html are one page with the mode changed, and
+        every accessibility edit in this pass had to land on both. Asserting
+        the identity is cheaper than remembering it.
+
+        Two things are allowed to differ, and both are checked rather than
+        skipped: the mode, and the <title> -- the one sentence that has to be
+        right in a bookmark and a tab before any script has run."""
+        pages, titles = {}, {}
+        for name, mode in (("index.html", "recent"), ("archive.html", "archive")):
+            text = self.html[name].replace('data-mode="%s"' % mode, 'data-mode="MODE"')
+            title = self.TITLE_RX.search(text)
+            self.assertIsNotNone(title, "%s has no title" % name)
+            titles[name] = title.group(1)
+            pages[name] = self.TITLE_RX.sub("<title>TITLE</title>", text)
+        self.assertEqual(pages["index.html"], pages["archive.html"],
+                         "the two feed pages differ by more than their mode and title")
+        self.assertNotEqual(titles["index.html"], titles["archive.html"],
+                            "both pages call themselves the same thing")
+
+    def test_the_skip_link_comes_first_and_lands_somewhere_focusable(self):
+        """A skip link that is not the first focusable thing on the page skips
+        nothing, and one pointing at a plain <div> moves focus nowhere: the
+        reader jumps visually and the next Tab goes back to the top bar."""
+        checked = 0
+        for page in self.PAGES:
+            if "assets/app.js" not in self.SCRIPT_RX.findall(self.html[page]):
+                continue    # the feed pages are the ones with a long way to tab
+            first = next(self.controls(page))
+            _tag, attrs, _inner, _position = first
+            checked += 1
+            with self.subTest(page=page):
+                self.assertIn("skip-link", attrs.get("class", ""),
+                              "the first focusable element is not the skip link")
+                target = attrs.get("href", "")
+                self.assertTrue(target.startswith("#"), "the skip link leaves the page")
+                anchor = re.search(r'<[^>]*\bid="%s"[^>]*>' % re.escape(target[1:]),
+                                   self.html[page])
+                self.assertIsNotNone(anchor, "the skip link points at nothing")
+                self.assertIn("tabindex", anchor.group(0),
+                              "the skip link's target cannot take focus")
+        self.assertEqual(checked, 2, "expected both feed pages to carry a skip link")
+
+    def test_a_placeholder_is_never_the_only_name_an_input_has(self):
+        """Grey text inside a field is not a label: it is gone as soon as
+        there is anything in the field, and it was the only thing naming the
+        search box, the keyword box and thirty notes fields."""
+        checked = 0
+        for page in self.PAGES:
+            for match in re.finditer(r"<(?:input|textarea)\b[^>]*>", self.js[page]):
+                tag = match.group(0)
+                if "placeholder=" not in tag:
+                    continue
+                checked += 1
+                with self.subTest(script_for=page, tag=tag[:60]):
+                    self.assertTrue("aria-label=" in tag or "aria-labelledby=" in tag,
+                                    "a template field with a placeholder and no name")
+            for el_id in set(re.findall(r'\$\("([^"]+)"\)\.placeholder', self.js[page])):
+                checked += 1
+                with self.subTest(script_for=page, control=el_id):
+                    self.assertTrue(self.NAMING & self.js_operations(self.js[page], el_id),
+                                    "the script gives this field a placeholder "
+                                    "and no name")
+        self.assertGreaterEqual(checked, 3, "found almost no placeholders to check")
+
+    def test_text_hidden_from_the_eye_is_not_hidden_from_the_reader(self):
+        """The feed's count and the card grid's heading are both written for
+        screen readers only. `display:none` or `visibility:hidden` would take
+        them out of the accessibility tree as well, and the page would look
+        exactly the same, which is the whole problem."""
+        css = (self.ROOT / "assets" / "style.css").read_text(encoding="utf-8")
+        rule = re.search(r"\.visually-hidden\s*\{([^}]*)\}", css)
+        self.assertIsNotNone(rule, "the class the pages rely on is not defined")
+        body = rule.group(1).replace(" ", "")
+        for killer in ("display:none", "visibility:hidden", "content-visibility:hidden"):
+            self.assertNotIn(killer, body,
+                             "visually-hidden text is hidden from readers too")
+        users = [p for p in self.PAGES if "visually-hidden" in self.html[p]]
+        self.assertGreaterEqual(len(users), 2,
+                                "no page uses the class, so this rule guards nothing")
+
+    def test_hidden_text_is_either_a_name_or_an_announcement(self):
+        """Text written for readers only is unreachable unless something
+        reaches it. There are exactly two ways: it names another element, or it
+        announces itself. The card grid's heading is the first -- delete the
+        `aria-labelledby` that points at it and it becomes an invisible
+        paragraph, filled in on every render, that nothing ever reads. The
+        feed's count is the second."""
+        checked = 0
+        for page in self.PAGES:
+            html = self.html[page]
+            referenced = set()
+            for ref in re.findall(r'aria-(?:labelledby|describedby)="([^"]+)"', html):
+                referenced.update(ref.split())
+            for tag in re.findall(r'<[^>]*class="[^"]*visually-hidden[^"]*"[^>]*>', html):
+                el_id = (re.search(r'\bid="([^"]+)"', tag) or [None, ""])[1]
+                checked += 1
+                with self.subTest(page=page, element=el_id or tag[:40]):
+                    announces = bool(re.search(
+                        r'aria-live="(?:polite|assertive)"|role="(?:status|alert)"', tag))
+                    self.assertTrue(announces or (el_id and el_id in referenced),
+                                    "hidden text that nothing names and nothing "
+                                    "announces is text nobody can reach")
+        self.assertGreaterEqual(checked, 3, "found almost no hidden text to check")
+
+
 if __name__ == "__main__":
     unittest.main()

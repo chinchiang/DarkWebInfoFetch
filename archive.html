@@ -17,6 +17,7 @@
 <link rel="alternate" type="application/rss+xml" title="DARK//WATCH High-priority Intel" href="feed.xml">
 </head>
 <body data-mode="archive">
+<a class="skip-link" href="#feed" data-i18n="skipToFeed"></a>
 
 <header class="topbar">
   <a class="brand" href="index.html">DARK<span class="slash">//</span>WATCH<span class="cursor">_</span></a>
@@ -47,12 +48,12 @@
   <div class="alert-bar" id="alert-bar" hidden>
     <span class="alert-ico" id="alert-ico" aria-hidden="true">⚠</span>
     <span class="alert-text" id="alert-text" role="status"></span>
-    <button class="alert-view" id="alert-view" hidden></button>
+    <button class="alert-view" id="alert-view" type="button" hidden></button>
     <label class="watch-wrap"><span data-i18n="watchLabel"></span>
       <select id="watch-country"></select>
     </label>
-    <div class="kw-wrap">
-      <span class="chip-label" data-i18n="kwLabel"></span>
+    <div class="kw-wrap" role="group" aria-labelledby="kw-chips-label">
+      <span class="chip-label" id="kw-chips-label" data-i18n="kwLabel"></span>
       <span id="kw-chips"></span>
       <input id="kw-input" class="kw-input" type="text" maxlength="40" autocomplete="off">
     </div>
@@ -85,9 +86,9 @@
     <button class="tool-button" id="favorites-only" type="button" aria-pressed="false"></button>
     <button class="tool-button" id="export-csv" type="button"></button>
   </div>
-  <div class="chip-row" id="cat-chips"><span class="chip-label" data-i18n="catLabel"></span></div>
-  <div class="chip-row" id="tag-chips"><span class="chip-label" data-i18n="tagLabel"></span></div>
-  <div class="chip-row" id="sort-chips"><span class="chip-label" data-i18n="sortLabel"></span></div>
+  <div class="chip-row" id="cat-chips" role="group" aria-labelledby="cat-chips-label"><span class="chip-label" id="cat-chips-label" data-i18n="catLabel"></span></div>
+  <div class="chip-row" id="tag-chips" role="group" aria-labelledby="tag-chips-label"><span class="chip-label" id="tag-chips-label" data-i18n="tagLabel"></span></div>
+  <div class="chip-row" id="sort-chips" role="group" aria-labelledby="sort-chips-label"><span class="chip-label" id="sort-chips-label" data-i18n="sortLabel"></span></div>
 </section>
 
 <main class="layout">
@@ -97,7 +98,8 @@
   </aside>
   <section>
     <h2 class="feed-title" id="feed-title"></h2>
-    <div class="feed" id="feed" aria-live="polite"></div>
+    <p class="visually-hidden" id="feed-status" role="status"></p>
+    <div class="feed" id="feed" tabindex="-1"></div>
   </section>
 </main>
 

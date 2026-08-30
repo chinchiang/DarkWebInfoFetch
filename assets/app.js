@@ -291,6 +291,11 @@ const I18N = {
     downNotice: total => `🔴 ${total} 個追蹤來源全部抓取失敗 —— 以下完全是歷史資料,沒有任何新情資。請以原始來源為準。`,
     sampleNotice: "目前顯示為示範資料 — 首次排程抓取完成後,將自動替換為各帳號的即時貼文。",
     searchPlaceholder: "搜尋全部貼文:關鍵字、帳號、CVE…",
+    /* A placeholder is not a name: it disappears the moment you type and is
+       not what every screen reader reads out. Both inputs get a real one. */
+    searchLabel: "搜尋全部貼文", kwInputLabel: "新增關注關鍵字",
+    skipToFeed: "跳到情資流",
+    feedStatus: (shown, total) => `目前顯示 ${shown} 則,共 ${total} 則`,
     catLabel: "分類", tagLabel: "主題",
     catAll: "全部", catCore: "高度推薦", catStrong: "強力推薦", catExtra: "補充推薦", catZh: "中文情資",
     catRetired: "已停止收錄",
@@ -342,6 +347,9 @@ const I18N = {
     downNotice: total => `🔴 All ${total} tracked sources failed to fetch — everything below is historical data with nothing new. Verify against the original sources.`,
     sampleNotice: "Showing sample data — it will be replaced with live posts after the first scheduled fetch completes.",
     searchPlaceholder: "Search all posts: keywords, accounts, CVEs…",
+    searchLabel: "Search all posts", kwInputLabel: "Add a watch keyword",
+    skipToFeed: "Skip to the intel feed",
+    feedStatus: (shown, total) => `Showing ${shown} of ${total} posts`,
     catLabel: "Category", tagLabel: "Topic",
     catAll: "All", catCore: "Top picks", catStrong: "Strong", catExtra: "Extra", catZh: "Chinese",
     catRetired: "retired",
@@ -615,6 +623,7 @@ function renderStatic() {
   });
   $("hero-title").innerHTML = L.titleHtml;
   $("search").placeholder = L.searchPlaceholder;
+  $("search").setAttribute("aria-label", L.searchLabel);
   $("lang-zh").setAttribute("aria-pressed", String(state.lang === "zh"));
   $("lang-en").setAttribute("aria-pressed", String(state.lang === "en"));
   if ($("theme-toggle")) {
@@ -635,9 +644,13 @@ function renderAlert() {
   bar.classList.toggle("alert-hot", matches.length > 0);
   const clickable = matches.length > 0 || state.watchOnly;
   bar.classList.toggle("alert-clickable", clickable);
-  bar.setAttribute("role", clickable ? "button" : "status");
-  if (clickable) bar.setAttribute("tabindex", "0");
-  else bar.removeAttribute("tabindex");
+  /* This element used to become role="button" with tabindex="0" while it is
+     clickable. It contains a <select>, a text input and three buttons, and a
+     role="button" ancestor flattens all of them: the country selector and the
+     keyword field stop being a selector and a field. Nothing was gained for
+     it either -- #alert-view is a real button, shown under exactly this
+     condition, running exactly this handler, so keyboard users already had
+     the action. The click handler on the bar stays as a mouse affordance. */
   $("alert-ico").innerHTML = matches.length ? FACE_ALERT : FACE_CALM;
   $("alert-text").textContent = matches.length
     ? L.alertHit(name, matches.length)
@@ -655,6 +668,7 @@ function renderAlert() {
     `★ ${escapeHtml(k)} <span class="x">×</span></button>`
   ).join("");
   $("kw-input").placeholder = L.kwPlaceholder;
+  $("kw-input").setAttribute("aria-label", L.kwInputLabel);
 }
 
 function renderNav() {
@@ -841,6 +855,11 @@ function renderFeed() {
   const posts = allPosts.slice(0, state.limit);
   const title = MODE === "archive" ? L.feedTitleArchive : L.feedTitle;
   $("feed-title").textContent = `${title} — ${L.showing} ${posts.length}/${allPosts.length}`;
+  /* The heading above carries the same two numbers, but a heading is not
+     announced when it changes. This is: one sentence per filter change,
+     instead of the 60 cards the feed container used to re-announce when it
+     was the live region. */
+  if ($("feed-status")) $("feed-status").textContent = L.feedStatus(posts.length, allPosts.length);
   if (!allPosts.length) {
     const noFilters = !state.q.trim() && !state.watchOnly && state.cat === "all" &&
       !state.tags.size && !state.account && !state.favoritesOnly;
@@ -993,6 +1012,12 @@ document.addEventListener("click", ev => {
   if (ev.target.closest("[data-load-more]")) {
     state.limit += 60;
     renderFeed();
+    /* renderFeed() rewrites the whole list, which destroys the button that was
+       just pressed and drops focus to <body> -- a keyboard user loses their
+       place in the feed entirely. Put it back on the new button, or on the
+       feed itself once everything is loaded and there is no button left. */
+    const next = $("load-more") || $("feed");
+    if (next) next.focus();
     return;
   }
   const orig = ev.target.closest("[data-orig]");
@@ -1041,13 +1066,9 @@ $("alert-bar").addEventListener("click", ev => {
   if (ev.target.closest(".watch-wrap") || ev.target.closest(".kw-wrap")) return;
   toggleWatchOnly();
 });
-$("alert-bar").addEventListener("keydown", ev => {
-  if ((ev.key === "Enter" || ev.key === " ") &&
-      !ev.target.closest(".watch-wrap") && !ev.target.closest(".kw-wrap")) {
-    ev.preventDefault();
-    toggleWatchOnly();
-  }
-});
+/* No keydown handler here on purpose: the bar is not a button any more (see
+   renderAlert), and #alert-view inside it is, so Enter and Space already
+   reach toggleWatchOnly() through the click that a real button fires. */
 /* user watch keywords: Enter adds, chip click removes */
 function saveKeywords() {
   savePref("dw-keywords", JSON.stringify(state.keywords));
