@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data" / "feed.json"
 METRICS_FILE = ROOT / "data" / "metrics.jsonl"
 RSS_FILE = ROOT / "feed.xml"
-RULES_VERSION = "2026-08-30.2"
+RULES_VERSION = "2026-08-30.3"
 SCHEMA_VERSION = 2
 
 # Dark-web-focused roster. category: core = 高度推薦(暗網專門),
@@ -548,6 +548,48 @@ CRITICAL_RULES = [
 
 # Vendor marketing reads like intel to keyword rules; these phrasings
 # never describe a concrete incident, so they cannot reach CRITICAL.
+#
+# The two additions at the end are the content-marketing register rather than the
+# event-marketing one everything above them describes. Every phrasing above sells
+# attendance -- a webinar, a booth, a CFP -- and @GroupIB_TI's blog does not do
+# that, so all five of its false positives walked straight through: "10
+# Cybersecurity Priorities for E-Commerce Teams This Year" and "Brace Before The
+# Impact: 7 Signals Your Organization Needs A Cybersecurity Services Retainer"
+# scored on the word cybersecurity, and the two "How <a product> <verb>s ..."
+# headlines scored on compromise/compromised. A source floor was measured as the
+# alternative and rejected (see SIGNAL_RULES): a floor cannot tell this genre
+# from the research the same account publishes, because the floor is the account.
+#
+# Both are shapes, not vocabulary. The listicle is a count, up to two adjectives
+# and an enumerated noun -- no incident report is titled "8 Questions to Ask
+# Before Choosing an Incident Response Retainer". The capability claim is a
+# product noun as the subject of a present-tense verb, which is a vendor writing
+# about what its own thing does; an incident report puts the attacker in that
+# position and the verb in the past ("how attackers abused the platform"), so it
+# does not match. Measured over the 469-label corpus: 5 posts matched, all five
+# labelled hide, 4 of them currently visible. Full precision 0.8611 -> 0.8708,
+# active-source precision 0.9240 -> 0.9390, recall unchanged in both scopes and
+# the priority and Taiwan tasks untouched.
+#
+# Measured and rejected, so that each is re-argued rather than re-added:
+#   * "\bretainer\b" -- 2 posts, both already caught by the listicle shape. A
+#     word that recovers nothing is upkeep.
+#   * "your (SOC|organi[sz]ation|business|team)" -- 1 unique post, on a retired
+#     source. It also reads the register backwards: addressing the reader
+#     directly is what an *advisory* does ("if your organization runs X, patch
+#     today"), and the source that writes those is the one with the most false
+#     negatives already.
+#   * "is (quietly )?becoming" -- 2 posts, 1 unique. A reporter writes it about a
+#     threat actor; this is one headline spelled at greater length.
+#   * the bare "how ... <present-tense verb>" form without the product noun --
+#     five of its eight verbs matched nothing in 469 posts, and the two that
+#     worked matched one post each. "How LummaStealer detects sandboxes" is
+#     research and would have been zeroed by it.
+#   * "^\d{1,2}\s+[A-Z]", a headline opening with a count -- it matches "77
+#     Diamonds Customer File Offered With Home Addresses and Appointment
+#     Budgets", a real leak listing for a company whose name starts with a
+#     number. Marketing also vetoes is_critical(), so that would not have
+#     demoted the post, it would have taken it out of the pin set.
 MARKETING_RX = re.compile(
     r"#threatvision|our (platform|solution|report)|learn more|register now|"
     r"webinar|summit|book a demo|contact us|actionable intelligence|"
@@ -559,7 +601,15 @@ MARKETING_RX = re.compile(
     r"join .{0,30}session|meet teamt5|exhibiting|visit (us|our booth)|we're curious|"
     r"our latest (podcast|blog)|thank you|see you at|hear from the front lines|"
     r"grab your spot|live session|upcoming (live |web)?session|save your seat|"
-    r"our (latest|new) (podcast|episode|report)|listen (now|here)|read more at", re.I)
+    r"our (latest|new) (podcast|episode|report)|listen (now|here)|read more at|"
+    r"\b\d{1,2}\s+(?:[a-z][\w-]*\s+){0,2}"
+    r"(?:signals|priorities|ways|reasons|steps|tips|lessons|trends|predictions|"
+    r"takeaways|myths|questions|mistakes|best practices)\b|"
+    r"\bhow\s+(?:[\w'’-]+\s+){0,4}?[\w'’-]*"
+    r"(?:protection|tokeni[sz]ation|automation|analytics|platform|solution|"
+    r"service|suite|engine|orchestration)s?\s+"
+    r"(?:predicts|identifies|detects|protects|prevents|prioriti[sz]es|delivers|"
+    r"enables|helps)\b", re.I)
 
 
 # A leak of 2,589 records is real and belongs in the feed, but pinning it

@@ -208,6 +208,81 @@ class ThreatActorNameTests(unittest.TestCase):
                 self.assertNotIn(name, rules_only.lower())
 
 
+class VendorContentMarketingTests(unittest.TestCase):
+    """A vendor blog sells without ever mentioning a webinar.
+
+    Everything MARKETING_RX carried before this sells attendance -- register
+    now, book a demo, visit our booth -- which is TeamT5's register and not
+    @GroupIB_TI's. All five of that source's visibility false positives were
+    content marketing on a blog that never says any of those words: two
+    listicles, two "How <our product> <verb>s ..." explainers and one piece of
+    thought leadership. The two shapes added score 0 now; the fifth is left
+    visible, because the phrase that would catch it ("is quietly becoming") is
+    one headline spelled at greater length.
+    """
+
+    def test_a_listicle_is_a_sales_shape_not_an_incident(self):
+        for text in ("10 Cybersecurity Priorities for E-Commerce Teams This Year",
+                     "Brace Before The Impact: 7 Signals Your Organization Needs "
+                     "A Cybersecurity Services Retainer",
+                     "8 Questions to Ask Before Choosing an Incident Response Retainer"):
+            with self.subTest(text=text[:40]):
+                self.assertEqual(feed.scoring_gate(feed.scoreable_text(text)),
+                                 "marketing without an incident")
+                self.assertEqual(feed.score_post(text, "GroupIB_TI"), 0)
+
+    def test_a_product_doing_something_in_the_present_tense_is_a_sales_shape(self):
+        for text in ("No Room For Compromise: How Business Email Protection "
+                     "Predicts BEC Before It Starts",
+                     "Inside the Matching Engine: How Distributed Tokenization "
+                     "Identifies Compromised Cards Without Exposing Them"):
+            with self.subTest(text=text[:40]):
+                self.assertEqual(feed.score_post(text, "GroupIB_TI"), 0)
+
+    def test_a_victim_whose_name_starts_with_a_number_is_not_a_listicle(self):
+        """The rejected wider form was "^\\d{1,2}\\s+[A-Z]", a headline opening
+        with a count. It matches this, a real leak listing -- and because
+        MARKETING_RX also vetoes is_critical(), the cost would not have been a
+        demotion but removal from the pin set."""
+        text = ("77 Diamonds Customer File Offered With Home Addresses "
+                "and Appointment Budgets")
+        self.assertFalse(feed.MARKETING_RX.search(feed.scoreable_text(text)))
+        self.assertGreater(feed.score_post(text, "DarkWebInformer"), 0)
+
+    def test_an_attack_on_a_platform_is_not_a_claim_about_a_platform(self):
+        """The product noun has to come *before* the verb, because that is the
+        difference between a vendor writing about what its own thing does and a
+        reporter writing about what was done to someone else's. Deliberately a
+        sentence with no incident phrase and no weight-3 word in it: those would
+        exempt it from the gate on their own and the word order would never be
+        tested."""
+        text = "How attackers abused the payments platform to reach cardholder data"
+        self.assertFalse(feed.has_incident_phrase(text))
+        self.assertEqual(feed.scoring_gate(feed.scoreable_text(text)), "")
+        self.assertGreater(feed.score_post(text, "campuscodi"), 0)
+
+    def test_research_into_what_malware_does_is_not_a_sales_shape(self):
+        """The bare "how ... <verb>s" form was measured and rejected partly for
+        this sentence: five of its eight verbs matched nothing in 469 posts, and
+        it would have zeroed a stealer writeup."""
+        text = "How LummaStealer detects sandboxes before it runs"
+        self.assertGreater(feed.score_post(text, "Gi7w0rm"), 0)
+
+    def test_a_real_report_written_as_a_listicle_is_capped_not_hidden(self):
+        """The accepted cost, stated rather than discovered later. A roundup
+        written in listicle form is caught by the shape, and what saves it is
+        the weight-3 exemption in scoring_gate(): with "ransomware" in the text
+        it scores the marketing cap and stays visible at normal; the same
+        sentence with no weight-3 word ("3 ways attackers got in this month:
+        exposed RDP and weak passwords") scores 0 and is hidden. No source in
+        the 469-post corpus has written that post, which is why this ships, and
+        this is where to look first if one does.
+        """
+        text = "3 ways ransomware crews got in this month: exposed RDP and stolen VPN creds"
+        self.assertEqual(feed.score_post(text, "campuscodi"), 2)
+        self.assertEqual(feed.tier_for_score(2, False), "normal")
+
+
 class CountryTests(unittest.TestCase):
     def test_flag_is_high_value_country_signal(self):
         self.assertIn("taiwan", feed.classify_countries("🇹🇼 victim data leak", 3, "DarkWebInformer"))
@@ -1551,9 +1626,19 @@ class LabellingLoopTests(unittest.TestCase):
         # that the word did not come from the false-negative list -- the list asks
         # for threat-actor names, which SIGNAL_RULES records as measured and
         # rejected. Seven remain, and one of them is now unreachable on purpose.
+        #
+        # Both precision floors then moved up for the first time, 0.86 -> 0.87 and
+        # 0.92 -> 0.93, from two shapes added to MARKETING_RX rather than any
+        # change to the score threshold: a listicle count and a product noun as
+        # the subject of a present-tense verb. Full precision 0.8611 -> 0.8708,
+        # active 0.9240 -> 0.9390, recall identical in both scopes because all
+        # five posts they match are posts the census says to hide. The claim above
+        # that the tier boundary "has no resolution left to trade" still holds --
+        # this gain came from the marketing gate, which is the other end of the
+        # same pipeline and the only end with room left in it.
         floors = {
-            "": {"priority": (1.0, 1.0), "visibility": (0.86, 0.97), "taiwan_alert": (1.0, 1.0)},
-            "active_sources": {"priority": (1.0, 1.0), "visibility": (0.92, 0.97),
+            "": {"priority": (1.0, 1.0), "visibility": (0.87, 0.97), "taiwan_alert": (1.0, 1.0)},
+            "active_sources": {"priority": (1.0, 1.0), "visibility": (0.93, 0.97),
                                "taiwan_alert": (1.0, 1.0)},
         }
         for scope, tasks in floors.items():

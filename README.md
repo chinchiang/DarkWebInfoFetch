@@ -404,14 +404,15 @@ assets/style.css, app.js      兩頁共用的樣式與程式
    | 任務 | labeled | precision | recall |
    |---|---|---|---|
    | 台灣警示 | **452** | **100%**(tp 20 / fp 0) | **100%**(fn 0) |
-   | 顯示/隱藏 | **453** | 93.6%(60 則時)→ **86.1%**(fp 50) | 95.0% → **97.8%**(fn 7) |
+   | 顯示/隱藏 | **453** | 93.6%(60 則時)→ **87.1%**(fp 46) | 95.0% → **97.8%**(fn 7) |
    | CRITICAL 置頂 | 60 | 69.2% → **100%** | 81.8% → **100%** |
 
    顯示/隱藏的 precision 往下走,是因為分母從 60 變成 453,不是因為規則變差 ——
    詳見下方「把隱藏的那 99 則也標了」。recall 那一格則是普查之後真的動了規則:
    16 個 fn 先修掉 8 個、再修掉 1 個(`campaigns?`),precision 同時從 85.8%
    微升到 86.11%,見「作者自己標的警示格式」與「量測全部過關、還是退掉的
-   一份清單」。
+   一份清單」。precision 那一格接著也真的動了:兩個「文案形狀」讓 fp 從 50 掉到
+   46(現役來源 19 → 15),見「廠商部落格不需要提到研討會」。
 
    台灣那 20 則真警示全部來自 TWCERT/CC 的弱點公告,而 430 則裡沒有任何一則
    非 twcertcc 貼文是真的台灣事件 —— 所以這個 100% 主要驗到的是**來源即國別**
@@ -724,6 +725,61 @@ assets/style.css, app.js      兩頁共用的樣式與程式
    也順手修正上面那句預測:「下一個誠實的進展不會再是加一個字」—— 結果**還是
    一個字**,只是那個字不是從 fn 清單裡挑的,是從「這些來源到底用什麼字報導」
    來的。
+
+   **廠商部落格不需要提到研討會 / A vendor blog does not have to mention a
+   webinar**(規則版本 `2026-08-30.3`):recall 動完之後,precision 那一格也
+   第一次真的動了。剩下的 fp 裡最大的一叢是 `@GroupIB_TI` 的 5 則,而
+   `MARKETING_RX` 從第一行到最後一行**只認活動文案** —— webinar、報名、攤位、
+   `call for papers`,賣的全是「來現場」。內容行銷一則都不提這些,所以整叢直接
+   走過去:`10 Cybersecurity Priorities for E-Commerce Teams This Year` 與
+   `Brace Before The Impact: 7 Signals Your Organization Needs A Cybersecurity
+   Services Retainer` 靠 `cybersecurity` 拿分,另外兩則
+   `How <某個產品> <現在式動詞> …` 靠 `compromise`/`compromised` 拿分。
+   替代方案 `SOURCE_FLOOR` 上一段就量過並退掉了 ——
+   **floor 認的是來源,所以它分不出同一個帳號的研究文與業務文。**
+
+   收下來的是**兩個形狀,不是兩個字**。清單體:一個數字、最多兩個形容詞、
+   一個可列舉的名詞(`signals`/`priorities`/`ways`/`reasons`/`steps`/`tips`/
+   `lessons`/`trends`/`predictions`/`takeaways`/`myths`/`questions`/
+   `mistakes`/`best practices`)—— 沒有任何一則事件報導的標題長成
+   `8 Questions to Ask Before Choosing an Incident Response Retainer`。
+   能力宣稱:一個產品名詞當主詞、後面緊跟現在式動詞,那是廠商在寫自己的東西
+   會做什麼;事件報導把攻擊者放在那個位置、動詞用過去式
+   (`How attackers abused the payments platform to reach cardholder data`),
+   所以碰不到。**分辨這兩者的是語序,不是詞彙。**
+
+   | 顯示/隱藏 | labeled | precision | recall |
+   |---|---|---|---|
+   | 全語料庫(讀者今天看到的) | 453 | 86.11% → **87.08%**(fp 50 → 46) | **97.79% 不變**(fn 7) |
+   | 僅現役來源(下個月會被評的) | 298 | 92.40% → **93.90%**(fp 19 → 15) | **97.06% 不變**(fn 7) |
+
+   469 則語料庫裡命中 5 則,**5 則普查都說該隱藏**;置頂與台灣警示兩題維持
+   100%,一則都沒動。feed 內 4 則 normal → noise(噪音 90 → 94),其中 3 則的
+   `tags` 同時從主題退回 `other`(99 → 102)—— 那不是副作用,是
+   `classify()` 與 `score_post()` 共用同一個 gate 的結果:分數已經判定這是
+   文案,主題標籤就沒有資格再說它是 malware。
+
+   量了、**沒收**的五個(寫進 `MARKETING_RX` 上方,讓下一個人重新論證而不是
+   重新加上):`\bretainer\b` —— 命中 2 則,兩則清單體都已經抓到,
+   救不到東西的字只剩維護成本;`your (SOC|organi[sz]ation|business|team)` ——
+   只 1 則獨有,而且**把語氣讀反了**:直接對讀者說話正是**公告**在做的事
+   (「如果你的組織有跑 X,今天就修」),而寫這種句子的來源正是 fn 最多的那個;
+   `is (quietly )?becoming` —— 2 則、1 則獨有,記者拿它寫威脅者,又是一則貼文
+   的長寫法;**沒有產品名詞的裸 `how … <現在式動詞>`** —— 八個動詞裡五個在
+   469 則上一則都沒命中,能命中的兩個各中一則,而且它會把
+   `How LummaStealer detects sandboxes before it runs` 這種研究判成 0 分;
+   `^\d{1,2}\s+[A-Z]`「標題以數字開頭」—— 它命中
+   `77 Diamonds Customer File Offered With Home Addresses and Appointment
+   Budgets`,一間名字以數字開頭的公司的真實外洩貼文,而且因為 marketing
+   同時否決 `is_critical()`,它不是把那則降級,是把它從置頂名單裡拿掉。
+
+   要付的尾巴也講清楚:`3 ways ransomware crews got in this month: exposed
+   RDP and stolen VPN creds` 這種**真的寫成清單體的真報導**會命中形狀,但
+   `scoring_gate()` 對 weight-3 的字有豁免,所以它維持可見、只是被壓到 2 分
+   (normal)。同一句話**沒有** weight-3 的字(把 `ransomware` 換成
+   `attackers`)就是 0 分、會被隱藏 —— 這是量到、寫下來並且接受的代價,
+   `VendorContentMarketingTests` 兩則都測了,連「77 Diamonds 不是清單體」
+   與「對平台的攻擊不是對平台的宣稱」也各有一條。
 3. **使用者回饋**:每張卡片的「回報誤判」會開啟 GitHub Issue,預填公開貼文鍵、
    現行分級與來源 URL;請勿提交憑證、個資或非公開暗網存取資訊。
 
