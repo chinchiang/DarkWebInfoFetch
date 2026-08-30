@@ -2683,6 +2683,79 @@ class ContentSecurityPolicyTests(unittest.TestCase):
         self.assertGreaterEqual(checked, 4, "found no remote subresources to check")
 
 
+class DataWriteBackTests(unittest.TestCase):
+    """Two workflows are the only things that write generated data back to the
+    branch, and both did it with a bare `git push`.
+
+    That push fails if anything landed since checkout, and the failure throws
+    the run's work away: the feed waits twelve hours for the next schedule, the
+    evaluation sample waits a month. The `darkwatch-data-writes` concurrency
+    group is often mistaken for the fix -- it serialises this repository's own
+    workflows against each other, and cannot see a push from somebody's
+    laptop. In a hundred runs it had not happened yet, which is the useful
+    thing to know about it: this is not a bug report, it is the difference
+    between losing a day's data and retrying.
+
+    The assertions are about the shape of any write-back, not about these two
+    files: a third workflow that pushes will be held to the same rules.
+    """
+
+    WORKFLOWS = pathlib.Path(__file__).resolve().parents[1] / ".github" / "workflows"
+
+    @staticmethod
+    def commands(path):
+        """The workflow with its comment lines removed. Both directions matter:
+        a comment saying "no --force" must not fail the check that nothing
+        forces a push, and a comment mentioning a retry must not satisfy the
+        check that one exists."""
+        return "\n".join(line for line in path.read_text(encoding="utf-8").splitlines()
+                         if not line.lstrip().startswith("#"))
+
+    def pushers(self):
+        for path in sorted(self.WORKFLOWS.glob("*.yml")):
+            text = self.commands(path)
+            if re.search(r"^\s*(?:if )?git push\b", text, re.M):
+                yield path.name, text
+
+    def test_every_workflow_that_pushes_can_survive_losing_the_race(self):
+        checked = 0
+        for name, text in self.pushers():
+            checked += 1
+            with self.subTest(workflow=name):
+                self.assertRegex(text, r"git pull --rebase",
+                                 "a rejected push is not retried, so the run's "
+                                 "data is thrown away")
+                self.assertRegex(text, r"for attempt in",
+                                 "an unbounded retry is a job that hangs until "
+                                 "the timeout instead of failing")
+                # A retry that gives up quietly is worse than no retry: the run
+                # goes green and the data is gone.
+                self.assertIn("::error::", text, "giving up says nothing")
+                self.assertRegex(text, r"exit 1", "giving up exits successfully")
+        self.assertGreaterEqual(checked, 2, "found almost no write-back to check")
+
+    def test_no_workflow_ever_forces_a_push(self):
+        """The whole point of the retry is that somebody else's commit is
+        already there. `--force` and `--force-with-lease` both turn a survivable
+        collision into someone's work disappearing."""
+        for path in sorted(self.WORKFLOWS.glob("*.yml")):
+            with self.subTest(workflow=path.name):
+                self.assertNotIn("--force", self.commands(path))
+
+    def test_every_workflow_that_writes_data_takes_the_same_lock(self):
+        """Two workflows rebasing onto each other is a race they can both lose;
+        the group is what makes them take turns. It is only worth anything if
+        every writer names the same one."""
+        groups = set()
+        for name, text in self.pushers():
+            match = re.search(r"concurrency:\s*\n\s*group:\s*(\S+)", text)
+            with self.subTest(workflow=name):
+                self.assertIsNotNone(match, "a data writer with no concurrency group")
+                groups.add(match.group(1))
+        self.assertEqual(len(groups), 1,
+                         "the data writers take different locks: %s" % sorted(groups))
+
+
 class AccessibleNameTests(unittest.TestCase):
     """What a control is called, and which way a toggle is set.
 

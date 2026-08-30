@@ -50,7 +50,32 @@ jobs:
             echo "No feed changes to commit."
           else
             git commit -m "chore: update threat intel feed"
-            git push
+            # A single push fails outright if anything landed on the branch
+            # between checkout and here -- in practice a human commit touching
+            # files this job never writes. The run's data would then be thrown
+            # away and wait for the next schedule: twelve hours here, a month
+            # in evaluate.yml. So rebase onto whatever arrived and try again.
+            # The concurrency group above only serialises this repository's own
+            # workflows against each other; it cannot see a push from a laptop.
+            # No --force anywhere: if the rebase conflicts, the other commit
+            # changed the same generated file and a person has to look.
+            pushed=""
+            for attempt in 1 2 3; do
+              if git push; then
+                pushed=yes
+                break
+              fi
+              echo "push rejected (attempt $attempt); rebasing onto origin/$GITHUB_REF_NAME"
+              if ! git pull --rebase --autostash origin "$GITHUB_REF_NAME"; then
+                git rebase --abort || true
+                echo "::error::rebase onto origin/$GITHUB_REF_NAME conflicted; another commit changed the same data files"
+                exit 1
+              fi
+            done
+            if [ -z "$pushed" ]; then
+              echo "::error::push still rejected after 3 rebase attempts"
+              exit 1
+            fi
           fi
 
       - name: Notify source health

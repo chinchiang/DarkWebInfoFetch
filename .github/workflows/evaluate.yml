@@ -35,7 +35,26 @@ jobs:
             echo "Evaluation sample already exists for this month."
           else
             git commit -m "chore: prepare monthly evaluation sample"
-            git push
+            # Same retry as fetch.yml, and it matters more here: this job runs
+            # once a month, so a lost push means no sample to label until the
+            # 1st of next month. See fetch.yml for why no --force.
+            pushed=""
+            for attempt in 1 2 3; do
+              if git push; then
+                pushed=yes
+                break
+              fi
+              echo "push rejected (attempt $attempt); rebasing onto origin/$GITHUB_REF_NAME"
+              if ! git pull --rebase --autostash origin "$GITHUB_REF_NAME"; then
+                git rebase --abort || true
+                echo "::error::rebase onto origin/$GITHUB_REF_NAME conflicted; another commit changed the same data files"
+                exit 1
+              fi
+            done
+            if [ -z "$pushed" ]; then
+              echo "::error::push still rejected after 3 rebase attempts"
+              exit 1
+            fi
             echo "created=true" >> "$GITHUB_OUTPUT"
           fi
         id: commit

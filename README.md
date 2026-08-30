@@ -300,6 +300,25 @@ assets/style.css, app.js      兩頁共用的樣式與程式
   `requirements.txt` 或 `package.json`,沒有人會記得那也要來這個檔案宣告一次。
   反向也測:宣告了一個 repo 裡沒有對應 manifest 的 ecosystem,是一段永遠不會
   執行的設定。
+- **回寫資料 / Writing data back**:只有兩個 workflow 會把產生出來的資料寫回分支
+  (`fetch.yml`、`evaluate.yml`),而兩邊原本都是一句 `git push`。這句只要在
+  checkout 之後有任何 commit 落到分支上就會被拒絕,而被拒絕的代價是**整次執行的
+  資料就丟了**:情資流要等下一次排程(12 小時),月抽樣要等下個月 1 號。
+  `concurrency: darkwatch-data-writes` 常被當成這件事的解法,它不是 —— 它只讓這個
+  repo 自己的 workflow 互相排隊,看不到有人從筆電上 push。實測過去 100 次執行
+  **一次都沒發生過**,所以這不是 bug 報告,而是「哪天發生時損失一天資料還是重試一次」
+  的差別。現在的做法是 rebase 之後重試,最多三次:`git pull --rebase --autostash`
+  (`--autostash` 是為了將來 —— 今天這兩個 job 在 push 前沒有未 staged 的變更,但
+  有一天會有),任何地方都不用 `--force`(重試的前提就是別人的 commit 已經在那裡,
+  `--force` 會把它變成有人的工作消失),rebase 衝突就用 `::error::` 大聲失敗,因為
+  那代表對方改的是同一個產生檔、需要人看。這段 shell 不是只讀過就算:
+  測試時把 workflow 裡**實際會執行的那段文字**抽出來,在本機用一個 bare repo 當
+  origin、兩個 clone 分別當 job 與人,跑了四種情況(沒人搶、無事可 commit、
+  有人推了不相干的檔案、有人推了同一個資料檔),並且每一種都確認對方的 commit
+  還在。`DataWriteBackTests` 則是把形狀鎖住:**任何**會 push 的 workflow 都必須
+  rebase 重試、必須有上限、放棄時必須 `::error::` 且 `exit 1`、不准出現 `--force`、
+  而且必須跟其他寫入者拿同一把鎖(比對時會先把註解行拿掉,否則一句
+  「no --force anywhere」的註解就能同時騙過兩個方向的檢查)。
 - **可讀出來 / Accessibility**:控件叫什麼名字、開關現在是哪一邊,這兩件事在螢幕上
   都看不出少了 —— 所以都爛掉了。最清楚的是亮/暗色切換:同一個控件在四個頁面各寫
   一次,標註工作台那一份的內容整個就是「◐」(沒有名字),而它負責的那個狀態在
