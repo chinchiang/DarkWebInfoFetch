@@ -22,7 +22,12 @@ function check(name, condition, detail = "") {
   console.error(`FAIL: ${name}${detail ? ` — ${detail}` : ""}`);
 }
 
-function loadDashboard(lang) {
+/* `extraMetrics` appends snapshots to the real history. The per-source health
+   strip has two states -- "no run recorded this yet" and "here is what the runs
+   recorded" -- and on the day it ships the live file only exercises the first,
+   so asserting against disk alone would leave the drawn strip untested until an
+   outage happened to prove it wrong. */
+function loadDashboard(lang, extraMetrics = []) {
   const els = new Map();
   const handlers = new Map();
   const element = id => ({
@@ -30,7 +35,8 @@ function loadDashboard(lang) {
     setAttribute() {},
     addEventListener(type, fn) { handlers.set(`${id}:${type}`, fn); },
   });
-  const metrics = fs.readFileSync(path.join(ROOT, "data/metrics.jsonl"), "utf8");
+  const metrics = fs.readFileSync(path.join(ROOT, "data/metrics.jsonl"), "utf8")
+    + extraMetrics.map(m => JSON.stringify(m) + "\n").join("");
   const feed = fs.readFileSync(path.join(ROOT, "data/feed.json"), "utf8");
   const evaluation = fs.readFileSync(path.join(ROOT, "data/evaluation-results.json"), "utf8");
 
@@ -56,6 +62,16 @@ function loadDashboard(lang) {
 }
 
 const text = html => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+const count = (html, pattern) => (html.match(pattern) || []).length;
+
+const liveFeed = JSON.parse(fs.readFileSync(path.join(ROOT, "data/feed.json"), "utf8"));
+const liveMetrics = fs.readFileSync(path.join(ROOT, "data/metrics.jsonl"), "utf8")
+  .split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line));
+/* The same filter renderHealth applies, restated from the data rather than
+   copied from the assertion: only runs that recorded per-source status, and no
+   rebuilds, because a rebuild carries the previous fetch's status. */
+const recordedRuns = liveMetrics.filter(m => m.failing && typeof m.failing === "object");
+const drawnRuns = recordedRuns.filter(m => m.kind !== "rule_rebuild").slice(-24);
 
 for (const lang of ["zh", "en"]) {
   const page = loadDashboard(lang);
@@ -111,8 +127,40 @@ for (const lang of ["zh", "en"]) {
   check(label("the active-source scope excludes posts and says how many"),
     excluded > 0 && human.includes(String(excluded)), `excluded=${excluded} ${text(human)}`);
 
+  /* Six of the fourteen handles in the roster are retired: nothing fetches
+     them, so they have no account_status, and this panel painted all six as a
+     red "Failed · unknown" while the feed page reported 8 of 8 healthy. Both
+     numbers are read off the feed here so the panel cannot answer differently
+     from the file it renders. */
+  const health = page.html("health-list");
+  check(label("every roster source has a health row"),
+    count(health, /class="health-row"/g) === Object.keys(liveFeed.categories).length,
+    `${count(health, /class="health-row"/g)} rows vs ${Object.keys(liveFeed.categories).length} sources`);
+  check(label("retired sources are marked retired, not failed"),
+    count(health, /health-dot off/g) === liveFeed.retired.length,
+    `${count(health, /health-dot off/g)} off vs ${liveFeed.retired.length} retired`);
+  check(label("the panel reports exactly as many failures as the feed does"),
+    count(health, /health-dot fail/g) === liveFeed.accounts_total - liveFeed.accounts_ok,
+    `${count(health, /health-dot fail/g)} failing vs ` +
+    `${liveFeed.accounts_total - liveFeed.accounts_ok} in the feed`);
+  /* Only recorded fetches are drawn. Thirty-eight of the first fifty-two
+     snapshots are degraded and none of them says which sources were down, so a
+     square for those runs would invent a history the file does not contain. */
+  const firstLive = health.split('class="health-row"')
+    .find(row => /health-dot ok|health-dot fail/.test(row)) ?? "";
+  check(label("the run strip draws one square per recorded fetch and no others"),
+    count(firstLive, /<i class=/g) === drawnRuns.length,
+    `${count(firstLive, /<i class=/g)} squares vs ${drawnRuns.length} recorded fetches ` +
+    `(${recordedRuns.length} snapshots carry per-source status)`);
+  check(label("with no recorded fetch the strip says so instead of drawing green"),
+    drawnRuns.length > 0 || /runs none/.test(firstLive), text(firstLive));
+  check(label("retired sources get no run history"),
+    !/<i class=/.test(health.split('class="health-row"').find(r => /health-dot off/.test(r)) ?? ""),
+    text(health));
+
   for (const id of ["metric-cards", "country-alerts", "dropped-list", "metric-table",
-                    "trend-legend", "country-title", "dropped-title", "human-eval"]) {
+                    "trend-legend", "country-title", "dropped-title", "human-eval",
+                    "health-list"]) {
     const el = page.els.get(id);
     check(label(`${id} has no undefined or NaN`),
       !/undefined|NaN/.test((el?.innerHTML ?? "") + (el?.textContent ?? "")));
@@ -131,6 +179,46 @@ for (const lang of ["zh", "en"]) {
   click("success");
   check(label("showing it again restores the line"),
     (page.html("trend-chart").match(/trend-series/g) || []).length === 6);
+}
+
+/* The drawn strip, against fabricated runs. The live file cannot exercise this
+   until a scheduled fetch has recorded per-source status, and the point of the
+   strip is to make the next outage legible -- so the outage is simulated rather
+   than waited for. Two of the three injected runs are fetches; the third is a
+   rebuild that names a broken source and must be ignored, because a rebuild
+   reaches no network and repeats whatever the last fetch saw. */
+{
+  const base = liveMetrics.at(-1);
+  const [broken, healthy] = Object.keys(liveFeed.account_status);
+  const page = loadDashboard("en", [
+    { ...base, at: "2026-09-01T05:00:00Z", kind: "fetch", failing: {} },
+    { ...base, at: "2026-09-01T06:00:00Z", kind: "rule_rebuild", failing: { [broken]: "error" } },
+    { ...base, at: "2026-09-01T17:00:00Z", kind: "fetch", failing: { [broken]: "http_404" } },
+  ]);
+  await new Promise(resolve => setTimeout(resolve, 250));
+  const health = page.html("health-list");
+  const rowFor = handle => health.split('class="health-row"')
+    .find(row => row.includes(`@${handle}<`)) ?? "";
+  const label = suffix => `[injected] ${suffix}`;
+
+  const brokenRow = rowFor(broken), healthyRow = rowFor(healthy);
+  check(label(`a row is found for @${broken} and @${healthy}`),
+    brokenRow && healthyRow, `${text(brokenRow)} / ${text(healthyRow)}`);
+  check(label("the rebuild is not drawn as a run of its own"),
+    count(brokenRow, /<i class=/g) === 2 + drawnRuns.length,
+    `${count(brokenRow, /<i class=/g)} squares, expected ${2 + drawnRuns.length}`);
+  check(label("the failing fetch is the only red square"),
+    count(brokenRow, /class="bad"/g) === 1, text(brokenRow));
+  check(label("the failure reason is on the square, not just a count"),
+    /title="2026-09-01T17:00:00Z · http_404"/.test(brokenRow), brokenRow);
+  check(label("the summary counts fetches, not rebuilds"),
+    brokenRow.includes(`failed 1 of the last ${2 + drawnRuns.length} fetches`), text(brokenRow));
+  check(label("a source the rebuild never blamed stays clean"),
+    count(healthyRow, /class="bad"/g) === 0
+    && healthyRow.includes(`healthy in the last ${2 + drawnRuns.length} fetches`),
+    text(healthyRow));
+  check(label("the injected page still has no undefined or NaN"),
+    !/undefined|NaN/.test(health), text(health));
 }
 
 if (failures) {

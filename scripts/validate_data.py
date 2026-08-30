@@ -117,6 +117,20 @@ for metric in metrics:
     for field in ("success_rate", "critical_rate", "high_rate", "noise_rate", "other_tag_rate", "translation_rate"):
         if field in metric and not 0 <= metric[field] <= 1:
             fail(f"metrics {metric.get('at')}: {field} outside 0..1")
+    # Two answers to "which sources were down" would be worse than one: the
+    # snapshot names them and accounts_ok counts them, so they have to agree.
+    # Older rows predate the field and are left alone rather than guessed at.
+    failing = metric.get("failing")
+    if failing is None:
+        continue
+    expected = metric.get("accounts_total", 0) - metric.get("accounts_ok", 0)
+    if not isinstance(failing, dict) or not all(isinstance(v, str) for v in failing.values()):
+        fail(f"metrics {metric.get('at')}: failing must map handle to status string")
+    elif len(failing) != expected:
+        fail(f"metrics {metric.get('at')}: failing names {len(failing)} source(s) but "
+             f"accounts_ok implies {expected}")
+    elif any(str(status).startswith("ok") for status in failing.values()):
+        fail(f"metrics {metric.get('at')}: failing lists a source whose status is ok")
 if metrics:
     latest = metrics[-1]
     if latest.get("total") != len(posts):

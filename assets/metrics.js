@@ -49,7 +49,13 @@ const TEXT = {
       stale_history: "超過 120 天", account_cap: "超出每來源 40 則上限",
       thread_cap: "超出自家討論串 8 則上限", total_cap: "超出總量上限",
     },
-    ok: "正常", fail: "失敗", consecutive: "連續失敗", labeled: "已標註", coverage: "覆蓋率", pending: "待人工標註",
+    ok: "正常", fail: "失敗", retired: "已停止收錄", consecutive: "連續失敗",
+    runsClean: n => `最近 ${n} 次抓取都正常`,
+    runsBroken: (b, n) => `最近 ${n} 次抓取失敗 ${b} 次`,
+    noRunHistory: "尚無逐次紀錄",
+    healthNote: "每個方塊是一次排程抓取,左舊右新。只畫有記錄各來源狀態的執行:" +
+      "更早的快照沒有記,就不畫,不會補成正常。重建不算,它沒有連線,狀態是沿用上一次抓取的。",
+    labeled: "已標註", coverage: "覆蓋率", pending: "待人工標註",
     sampleScope: "本月樣本", corpusScope: "累積語料庫", activeScope: "累積語料庫(僅現役來源)",
     corpusNote: n => `${n} 則已標註貼文;台灣警示為全站普查而非抽樣估計`,
     activeNote: (n, gone) => `${n} 則,已排除 ${gone} 則來自已停止收錄來源的貼文。` +
@@ -83,7 +89,15 @@ const TEXT = {
       stale_history: "Older than 120 days", account_cap: "Over the 40-per-source cap",
       thread_cap: "Over the 8-per-thread cap", total_cap: "Over the corpus cap",
     },
-    ok: "Healthy", fail: "Failed", consecutive: "consecutive failures", labeled: "Labeled", coverage: "Coverage", pending: "Awaiting human labels",
+    ok: "Healthy", fail: "Failed", retired: "Retired", consecutive: "consecutive failures",
+    runsClean: n => `healthy in the last ${n} fetches`,
+    runsBroken: (b, n) => `failed ${b} of the last ${n} fetches`,
+    noRunHistory: "No per-run history yet",
+    healthNote: "Each square is one scheduled fetch, oldest on the left. Only runs that " +
+      "recorded per-source status are drawn: an earlier snapshot did not record it, and is " +
+      "left out rather than filled in as healthy. Rebuilds do not count — they reach no " +
+      "network and carry the previous fetch's status.",
+    labeled: "Labeled", coverage: "Coverage", pending: "Awaiting human labels",
     sampleScope: "This month's sample", corpusScope: "Cumulative corpus",
     activeScope: "Cumulative corpus (active sources only)",
     corpusNote: n => `${n} labelled posts; the Taiwan alert is a census of the feed, not an estimate`,
@@ -161,17 +175,62 @@ function renderChart() {
     `<text class="axis-date" text-anchor="end" x="${width - right}" y="${height - 8}">${esc(last)}</text></svg>`;
 }
 
+/* Runs that recorded which sources failed, oldest first.
+
+   Snapshots written before `failing` existed are excluded rather than drawn as
+   healthy. Thirty-eight of the first fifty-two are degraded -- including nine
+   days in August when ten of twelve sources were dead -- and a green square for
+   any of them would be a claim the file never made.
+
+   Rebuilds are excluded too: a rebuild reaches no network and copies the last
+   fetch's account_status, so counting them reports one outage as several. */
+const HEALTH_RUNS = 24;
+const healthHistory = () => state.metrics.filter(
+  m => m.kind !== "rule_rebuild" && m.failing && typeof m.failing === "object"
+).slice(-HEALTH_RUNS);
+
+function runStrip(handle, runs) {
+  if (!runs.length) return `<span class="runs none">${esc(t().noRunHistory)}</span>`;
+  const broken = runs.filter(m => m.failing[handle]).length;
+  const summary = broken ? t().runsBroken(broken, runs.length) : t().runsClean(runs.length);
+  const squares = runs.map(m => {
+    const why = m.failing[handle];
+    return `<i class="${why ? "bad" : "good"}" title="${esc(m.at || "")} · ` +
+      `${esc(why || t().ok)}"></i>`;
+  }).join("");
+  return `<span class="runs"><span class="run-strip" aria-hidden="true">${squares}</span>` +
+    `<b>${esc(summary)}</b></span>`;
+}
+
 function renderHealth() {
   const statuses = state.feed.account_status || {};
   const failures = state.feed.account_failures || {};
-  const handles = Object.keys(state.feed.categories || statuses).sort();
-  $("health-list").innerHTML = handles.map(handle => {
+  const retired = new Set(state.feed.retired || []);
+  /* Live sources first: this panel is read to find out whether the feed is
+     working, and six of the fourteen handles are answers to a different
+     question. */
+  const handles = Object.keys(state.feed.categories || statuses)
+    .sort((a, b) => (retired.has(a) - retired.has(b)) || a.localeCompare(b));
+  const runs = healthHistory();
+  const rows = handles.map(handle => {
+    /* A retired source is not a failing one. Nothing fetches it, so it has no
+       account_status, and this list rendered all six as a red "Failed ·
+       unknown" while the feed page reported 8 of 8 healthy -- two answers to
+       one question, and the louder one was wrong. Its cells are emitted empty
+       rather than omitted so the grid columns stay aligned. */
+    const off = retired.has(handle);
     const status = statuses[handle] || "unknown";
-    const healthy = status.startsWith("ok");
-    return `<div class="health-row"><span class="health-dot ${healthy ? "ok" : "fail"}">●</span>` +
-      `<strong>@${esc(handle)}</strong><span>${esc(healthy ? t().ok : t().fail)} · ${esc(status)}</span>` +
-      `<em>${esc(failures[handle] || 0)} ${esc(t().consecutive)}</em></div>`;
-  }).join("") || `<p>${esc(t().noData)}</p>`;
+    const healthy = !off && status.startsWith("ok");
+    return `<div class="health-row"><span class="health-dot ${off ? "off" : healthy ? "ok" : "fail"}">●</span>` +
+      `<strong>@${esc(handle)}</strong>` +
+      `<span>${off ? esc(t().retired)
+                   : `${esc(healthy ? t().ok : t().fail)} · ${esc(status)}`}</span>` +
+      `<em>${off ? "" : `${esc(failures[handle] || 0)} ${esc(t().consecutive)}`}</em>` +
+      `${off ? `<span class="runs"></span>` : runStrip(handle, runs)}</div>`;
+  }).join("");
+  $("health-list").innerHTML = rows
+    ? rows + `<p class="health-note">${esc(t().healthNote)}</p>`
+    : `<p>${esc(t().noData)}</p>`;
 }
 
 function renderHuman() {

@@ -460,8 +460,14 @@ footer .foot-line .dot-blue{color:var(--blue)}
 .trend-chart{min-height:250px;display:grid;place-items:center;color:var(--muted);overflow-x:auto}
 .trend-chart svg{display:block;width:100%;min-width:620px;height:auto}.trend-chart line{stroke:var(--line);stroke-width:1}.trend-chart text{fill:var(--muted);font:11px var(--mono)}
 .trend-series polyline{fill:none;stroke:var(--series);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.trend-series circle{fill:var(--surface);stroke:var(--series);stroke-width:2}
-.health-row{display:grid;grid-template-columns:auto minmax(110px,1fr) 1.3fr auto;gap:.5rem;align-items:center;padding:.42rem 0;border-bottom:1px solid var(--line);font-size:.73rem}
-.health-row:last-child{border-bottom:0}.health-row strong{font-family:var(--mono)}.health-row span:not(.health-dot),.health-row em{color:var(--muted);font-style:normal}.health-dot.ok{color:var(--mint)}.health-dot.fail{color:var(--red)}
+.health-row{display:grid;grid-template-columns:auto minmax(110px,1fr) 1.1fr auto minmax(150px,auto);gap:.5rem;align-items:center;padding:.42rem 0;border-bottom:1px solid var(--line);font-size:.73rem}
+.health-row:last-of-type{border-bottom:0}.health-row strong{font-family:var(--mono)}.health-row span:not(.health-dot),.health-row em{color:var(--muted);font-style:normal}.health-dot.ok{color:var(--mint)}.health-dot.fail{color:var(--red)}.health-dot.off{color:var(--line)}
+/* one square per fetch; grey means the run recorded no per-source status, so
+   the strip simply ends rather than claiming those runs were healthy */
+.runs{display:flex;align-items:center;gap:.4rem;justify-content:flex-end}.runs.none{font-size:.62rem;font-style:italic}
+.run-strip{display:flex;gap:1px}.run-strip i{width:4px;height:11px;border-radius:1px;background:var(--mint)}.run-strip i.bad{background:var(--red)}
+.runs b{font-family:var(--mono);font-size:.6rem;font-weight:500;color:var(--muted);white-space:nowrap}
+.health-note{margin:.7rem 0 0;font-size:.66rem;line-height:1.5;color:var(--muted)}
 .human-summary{display:flex;gap:.7rem;flex-wrap:wrap}.human-summary>*{background:var(--surface2);border-radius:999px;padding:.25rem .65rem;font-family:var(--mono);font-size:.7rem}
 .pending-note{color:var(--orange);font-size:.78rem}.task-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.8rem}
 .task-grid>div{background:var(--surface2);border-radius:10px;padding:.6rem;display:grid;gap:.2rem}.task-grid span{font-size:.68rem;color:var(--muted)}.task-grid b{font-family:var(--mono);font-size:.72rem}.task-grid em{font-family:var(--mono);font-size:.62rem;color:var(--muted);font-style:normal}
@@ -560,6 +566,7 @@ footer .foot-line .dot-blue{color:var(--blue)}
   footer{padding:1.1rem .95rem 1.8rem;font-size:.74rem}
   .metric-page{padding:1.5rem .95rem 2rem}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.task-grid{grid-template-columns:1fr}
   .health-row{grid-template-columns:auto 1fr}.health-row span:not(.health-dot),.health-row em{grid-column:2}
+  .runs{justify-content:flex-start}
 }
 
 /* phone screens forced into desktop-site mode (~980px viewport):

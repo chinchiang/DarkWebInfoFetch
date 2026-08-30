@@ -1,6 +1,7 @@
 import ast
 import collections
 import json
+import os
 import pathlib
 import random
 import re
@@ -998,6 +999,92 @@ class StalenessAlertTests(unittest.TestCase):
         self.assertIn("not updated for", body)
         self.assertEqual(unhealthy, [])
 
+    def _reported(self, feed_payload):
+        """Run main() against a payload and report whether anyone would see it."""
+        sent = []
+        with unittest.mock.patch.object(self.health, "load_feed",
+                                        return_value=feed_payload), \
+             unittest.mock.patch.object(self.health, "create_or_update_issue",
+                                        lambda *a: sent.append(a) or True), \
+             unittest.mock.patch.dict(os.environ, {"GITHUB_TOKEN": "test-token"}):
+            self.assertEqual(self.health.main(), 0)
+        return sent
+
+    def test_a_stale_feed_is_reported_even_when_every_account_is_healthy(self):
+        """The gap this closes: build_report set the alert, main() gated on the
+        per-account list, and that list is empty in exactly the case the stale
+        check was written for -- a file nobody has updated for three days
+        records the accounts as healthy, because they were healthy when it was
+        written. The alert was built and dropped on the floor. The unit test
+        above passed throughout; nothing tested the caller."""
+        sent = self._reported(self._feed(89))
+        self.assertTrue(sent, "a three-day-old feed produced no notification")
+        self.assertIn("not updated for", sent[0][1])
+        self.assertTrue(sent[0][2], "a dead pipeline is not a low-priority issue")
+
+    def test_a_healthy_feed_is_not_reported(self):
+        """The other half: an alert that fires when nothing is wrong is an
+        alert that gets filtered to a folder nobody opens."""
+        self.assertEqual(self._reported(self._feed(6)), [])
+
+
+class SeverityIsSplitByRemedyTests(unittest.TestCase):
+    """A source that answers and publishes nothing and a source that cannot be
+    reached at all shared one table whose advice was "check the URL, then
+    retry". For stale_feed that advice is wrong in both halves: the URL is fine
+    and retrying it will keep being fine, twice a day, for ever."""
+
+    def setUp(self):
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "scripts"))
+        import notify_health
+        self.health = notify_health
+
+    def _report(self, statuses):
+        fresh = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        return self.health.build_report({
+            "generated_at": fresh, "source": "feeds",
+            "account_status": statuses,
+            "account_failures": {h: self.health.WARN_THRESHOLD for h in statuses},
+        })[0]
+
+    def test_a_frozen_publisher_is_not_filed_under_cannot_be_fetched(self):
+        body = self._report({"quiet": "stale_feed"})
+        self.assertIn("publishing nothing", body)
+        self.assertNotIn("Cannot be fetched", body)
+        self.assertIn("a retry will not fix them", body)
+
+    def test_an_unreachable_source_is_not_told_to_retire(self):
+        body = self._report({"gone": "http_404"})
+        self.assertIn("Cannot be fetched", body)
+        self.assertNotIn("publishing nothing", body)
+        self.assertNotIn("a retry will not fix them", body)
+
+    def test_both_kinds_at_once_get_their_own_section_and_advice(self):
+        body = self._report({"quiet": "stale_feed", "gone": "error", "silent": "empty"})
+        self.assertIn("Cannot be fetched", body)
+        self.assertIn("publishing nothing", body)
+        # Each handle is named once, in its own table, not repeated in both.
+        for handle in ("quiet", "gone", "silent"):
+            with self.subTest(handle=handle):
+                self.assertEqual(body.count(f"`@{handle}`"), 1)
+        self.assertLess(body.index("gone"), body.index("quiet"),
+                        "the section with something to fix should come first")
+
+    def test_the_split_covers_every_status_the_fetcher_can_write(self):
+        """PUBLISHER_QUIET is a hardcoded set, so a status added to the fetcher
+        lands in the outage table by default. That default is the safe one --
+        it says "go and look" -- but it should be a decision, not a surprise,
+        so the failure vocabulary is pinned to the file that produces it."""
+        source = (pathlib.Path(__file__).resolve().parents[1]
+                  / "scripts" / "fetch_feed.py").read_text(encoding="utf-8")
+        written = set(re.findall(r'status\[handle\] = f?"(\w+)', source))
+        written |= set(re.findall(r'"handle"\]: "(\w+)"', source))
+        failures = {name for name in written if not name.startswith("ok")}
+        self.assertTrue(failures, "found no failure statuses; the regex has rotted")
+        self.assertEqual(failures & self.health.PUBLISHER_QUIET, {"stale_feed", "empty"})
+        self.assertTrue(failures - self.health.PUBLISHER_QUIET,
+                        "every failure counts as publisher-quiet; the split does nothing")
+
 
 class SourceHealthTests(unittest.TestCase):
     """A run that reaches 2 of 12 accounts still writes a fresh generated_at
@@ -1038,6 +1125,79 @@ class SourceHealthTests(unittest.TestCase):
         self.assertEqual(feed.count_ok(stale_status), 0)
         stale_status[feed.ACCOUNTS[0]["handle"]] = "ok"
         self.assertEqual(feed.count_ok(stale_status), 1)
+
+
+class FailingSourceHistoryTests(unittest.TestCase):
+    """accounts_ok answers "how many", and for the nine days in August when ten
+    of twelve sources were dead that is every word the history has to offer.
+    Which ten is not recoverable from any file in the repo, so the snapshot
+    records it from now on."""
+
+    def setUp(self):
+        self.original = feed.ACCOUNTS
+        feed.ACCOUNTS = [{"handle": h, "category": "core"} for h in "abcd"]
+
+    def tearDown(self):
+        feed.ACCOUNTS = self.original
+
+    def test_a_failing_source_is_named_with_its_reason(self):
+        self.assertEqual(
+            feed.failing_sources({"a": "ok", "b": "http_404", "c": "ok_mastodon",
+                                  "d": "stale_feed"}),
+            {"b": "http_404", "d": "stale_feed"})
+
+    def test_a_healthy_run_records_an_empty_map_not_a_missing_one(self):
+        """`{}` says "this run checked and found nothing wrong". A missing key
+        says "this run did not record it", which is what all fifty-two earlier
+        snapshots say, and the renderer has to be able to tell those apart or
+        it will paint the August outage green."""
+        self.assertEqual(feed.failing_sources({h: "ok" for h in "abcd"}), {})
+
+    def test_a_handle_the_run_never_reached_is_unknown_not_invented(self):
+        """A fetch always writes a status, even "error", so an absent handle
+        means this is a rebuild of a file written before that source joined
+        the roster. It has no failure to report and is not claimed to."""
+        self.assertEqual(feed.failing_sources({"a": "ok"}),
+                         {"b": "unknown", "c": "unknown", "d": "unknown"})
+        self.assertEqual(feed.failing_sources(None),
+                         {h: "unknown" for h in "abcd"})
+
+    def test_a_retired_source_is_not_recorded_as_failing(self):
+        """The same reason count_ok ignores them: a source dropped from the
+        roster would otherwise be reported broken in every future snapshot."""
+        feed.ACCOUNTS = [{"handle": "a", "category": "core"}]
+        self.assertEqual(feed.failing_sources({"a": "ok", "gone": "error"}), {})
+
+    def test_the_count_and_the_names_cannot_disagree(self):
+        """The invariant validate_data.py enforces on every snapshot: two
+        answers to "which sources are down" would be worse than one."""
+        for status in ({h: "ok" for h in "abcd"},
+                       {"a": "ok", "b": "error", "c": "empty", "d": "ok_x"},
+                       {"a": "error", "b": "error", "c": "error", "d": "error"},
+                       {}):
+            with self.subTest(status=status):
+                self.assertEqual(len(feed.failing_sources(status)),
+                                 len(feed.ACCOUNTS) - feed.count_ok(status))
+
+    def test_the_snapshot_carries_the_names_the_page_will_plot(self):
+        payload = {"generated_at": "2026-08-30T00:00:00Z", "posts": [],
+                   "account_status": {"a": "ok", "b": "stale_feed"}}
+        metrics = feed.build_metrics(payload)
+        self.assertEqual(metrics["failing"],
+                         {"b": "stale_feed", "c": "unknown", "d": "unknown"})
+        self.assertEqual(len(metrics["failing"]),
+                         metrics["accounts_total"] - metrics["accounts_ok"])
+
+    def test_a_healthy_run_is_still_written_down_as_a_run(self):
+        """The empty map has to survive as far as the file. Dropped or nulled
+        on the way out it becomes indistinguishable from a snapshot that never
+        recorded anything, and the page would stop plotting every run that
+        worked -- leaving a history made only of outages."""
+        payload = {"generated_at": "2026-08-30T00:00:00Z", "posts": [],
+                   "account_status": {h: "ok" for h in "abcd"}}
+        metrics = feed.build_metrics(payload)
+        self.assertIn("failing", metrics)
+        self.assertEqual(metrics["failing"], {})
 
 
 class EvaluationPredictionTests(unittest.TestCase):

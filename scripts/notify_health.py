@@ -10,8 +10,12 @@ Thresholds (consecutive failed runs, ~2 runs/day):
   ALERT = 10  (~5 days)    → treated as high-priority in the report
 
 Behaviour:
-  - No account at WARN or above  → exit silently (or update issue to "all clear")
-  - Any account at WARN+         → create or update the persistent health issue
+  - No account at WARN+ and a fresh feed → exit silently
+  - Any account at WARN+                 → create or update the persistent health issue
+  - A feed older than STALE_AFTER_HOURS  → likewise, even with every account healthy:
+    the accounts were healthy when the file was written, which is the point
+  - Sources that answer but publish nothing are reported apart from sources that
+    cannot be fetched, because only one of the two is fixed by a retry
   - Uses a fixed issue title so the same issue is reused across runs
   - Requires GITHUB_TOKEN with issues:write (provided by Actions)
 """
@@ -38,6 +42,15 @@ ALERT_THRESHOLD = 10
 # this, the pipeline itself is broken -- an outage the per-account report
 # cannot see, because it reads the very file that stopped updating.
 STALE_AFTER_HOURS = 26
+
+# A source that answers and publishes nothing needs a different fix from one
+# that cannot be reached, so they do not share a table under one remedy. These
+# two statuses mean the transport worked: the feed parsed, and either its newest
+# item is already past the retention window or it has no items at all. Retrying
+# those is free and useless; the answer is retirement, or patience. Every other
+# failure -- an HTTP status, a TLS or DNS error, no response at all -- is a fetch
+# that never got a body, and there the URL list is the thing to go and check.
+PUBLISHER_QUIET = {"stale_feed", "empty"}
 
 # GitHub identity — resolve from GITHUB_REPOSITORY env (set by Actions) so
 # forks work without editing; falls back to the canonical repo for local runs.
@@ -182,49 +195,88 @@ def build_report(feed: dict) -> tuple[str, list[tuple[str, int, str]], bool]:
 
     if not unhealthy:
         lines += ["_All accounts are within the healthy threshold._", ""]
+        lines += _footer()
         return "\n".join(lines), [], has_alert
 
-    lines += [
-        f"### Unhealthy accounts (consecutive failures ≥ {WARN_THRESHOLD})",
-        "",
-        "| Account | Failures | Current status | Severity |",
-        "|---------|----------|----------------|----------|",
-    ]
-    for handle, count, st in unhealthy:
-        severity = "🔴 ALERT" if count >= ALERT_THRESHOLD else "🟡 WARN"
-        lines.append(f"| `@{handle}` | **{count}** | `{st}` | {severity} |")
+    quiet = [row for row in unhealthy if row[2] in PUBLISHER_QUIET]
+    unreachable = [row for row in unhealthy if row[2] not in PUBLISHER_QUIET]
+
+    if unreachable:
+        lines += [
+            f"### 🔌 Cannot be fetched (consecutive failures ≥ {WARN_THRESHOLD})",
+            "",
+            "The fetch never got a usable body from any of the source's mirrors.",
+            "",
+        ] + _table(unreachable) + [
+            "",
+            "**What to do**",
+            "",
+            "1. Open the feed URLs listed for that source in `ACCOUNTS` (`scripts/fetch_feed.py`)"
+            " in a browser, and check whether the publisher still offers a feed at all.",
+            "2. If it moved, update that source's `feeds` list — sources are tried in order,"
+            " so a replacement can be added ahead of the old URL.",
+            "3. Common causes: the publisher moved or retired its feed, a TLS/DNS failure on the"
+            " runner, rate limiting, or the site serving an HTML error page instead of XML.",
+            "",
+        ]
+
+    if quiet:
+        lines += [
+            f"### 🕯 Answering, publishing nothing (consecutive failures ≥ {WARN_THRESHOLD})",
+            "",
+            "These are not outages. The feed was reached and parsed; there is simply nothing in"
+            " it that can reach the page, so **a retry will not fix them** and the failure"
+            " counter will keep climbing until someone decides.",
+            "",
+        ] + _table(quiet) + [
+            "",
+            "- `stale_feed` — the feed parsed, but its newest item is already older than the"
+            " retention window, so every post it offers is dropped. The publisher has stopped."
+            " The fix is retirement.",
+            "- `empty` — the feed parsed and contained no items at all. For a low-volume source"
+            " that can be normal for a few days; past ALERT it is the same conclusion.",
+            "",
+            "**What to do**",
+            "",
+            "1. Check the source's own site for a newer post than the feed admits to — some"
+            " publishers keep serving a frozen feed long after they move.",
+            "2. Otherwise move the entry from `ACCOUNTS` to `RETIRED_ACCOUNTS` with a `reason`."
+            " Do not delete it: retired handles stay in `ALL_ACCOUNTS`, which is what keeps"
+            " their already-collected posts on the site until they age out, and drops them"
+            " from `accounts_total` so a permanently dead source cannot hold `source_health`"
+            " at degraded for ever.",
+            "",
+        ]
 
     lines += [
-        "",
         "### Notes",
         "",
         "- Failures are counted across scheduled runs (normally 2×/day).",
         f"- **WARN** (≥ {WARN_THRESHOLD}) ≈ 2–3 days of continuous failure.",
         f"- **ALERT** (≥ {ALERT_THRESHOLD}) ≈ 5 days — consider temporary removal or investigation.",
-        "- Common causes: the publisher moved or retired its feed, a TLS/DNS failure on the runner,"
-        " rate limiting, or the site serving an HTML error page instead of XML.",
-        "- `stale_feed` is not an outage: the feed parsed fine, but its newest item is already past"
-        " the retention window, so nothing it publishes can reach the page. That source has stopped"
-        " publishing, and the fix is retirement, not a retry.",
         "- Historical posts are retained even when a source is failing.",
+        "- After a fix, the next successful fetch resets that source's counter to 0. Which sources"
+        " were failing on any past run is recorded per snapshot in `data/metrics.jsonl`"
+        " (`failing`), because the counter resets and therefore cannot show a source that"
+        " alternates between working and not.",
         "",
-        "### Suggested actions",
-        "",
-        "1. Open the feed URLs listed for that source in `ACCOUNTS` (`scripts/fetch_feed.py`)"
-        " in a browser, and check whether the publisher still offers a feed at all.",
-        "2. If it moved, update that source's `feeds` list — sources are tried in order,"
-        " so a replacement can be added ahead of the old URL.",
-        "3. If the publisher has stopped offering a feed, move the entry from `ACCOUNTS` to"
-        " `RETIRED_ACCOUNTS` with a `reason`. Do not delete it: retired handles stay in"
-        " `ALL_ACCOUNTS`, which is what keeps their already-collected posts on the site until"
-        " they age out, and drops them from `accounts_total` so a permanently dead source"
-        " cannot hold `source_health` at degraded for ever.",
-        "4. After fixing, the next successful fetch will reset the failure counter to 0.",
-        "",
-        "---",
-        f"_Automatically updated by `scripts/notify_health.py` at {iso_now()}_",
-    ]
+    ] + _footer()
     return "\n".join(lines), unhealthy, has_alert
+
+
+def _table(rows: list[tuple[str, int, str]]) -> list[str]:
+    out = [
+        "| Account | Failures | Current status | Severity |",
+        "|---------|----------|----------------|----------|",
+    ]
+    for handle, count, st in rows:
+        severity = "🔴 ALERT" if count >= ALERT_THRESHOLD else "🟡 WARN"
+        out.append(f"| `@{handle}` | **{count}** | `{st}` | {severity} |")
+    return out
+
+
+def _footer() -> list[str]:
+    return ["---", f"_Automatically updated by `scripts/notify_health.py` at {iso_now()}_"]
 
 
 def create_or_update_issue(token: str, body: str, has_alert: bool) -> bool:
@@ -272,16 +324,25 @@ def main() -> int:
 
     body, unhealthy, has_alert = build_report(feed)
 
-    if not unhealthy:
-        log("[health] all accounts healthy — no issue action required")
+    # `has_alert`, not just `unhealthy`: the stale-feed check exists precisely
+    # because a dead pipeline is invisible to the per-account table, and gating
+    # on that table threw the alert away. Every account can be healthy in a file
+    # that stopped being written three days ago -- the accounts were healthy when
+    # it was written. build_report was right and unit-tested; nothing tested the
+    # one line that decided whether anyone would ever see what it built.
+    if not unhealthy and not has_alert:
+        log("[health] all accounts healthy and the feed is fresh — no issue action required")
         # Optionally close an existing issue; for safety we leave it open
         # and only update when problems exist.
         return 0
 
-    log(f"[health] {len(unhealthy)} account(s) at or above WARN threshold")
-    for handle, count, st in unhealthy:
-        level = "ALERT" if count >= ALERT_THRESHOLD else "WARN"
-        log(f"  [{level}] @{handle}: {count} consecutive failures (status={st})")
+    if unhealthy:
+        log(f"[health] {len(unhealthy)} account(s) at or above WARN threshold")
+        for handle, count, st in unhealthy:
+            level = "ALERT" if count >= ALERT_THRESHOLD else "WARN"
+            log(f"  [{level}] @{handle}: {count} consecutive failures (status={st})")
+    else:
+        log("[health] accounts are within threshold but the feed itself is stale")
 
     token = os.environ.get("GITHUB_TOKEN", "").strip()
     if not token:

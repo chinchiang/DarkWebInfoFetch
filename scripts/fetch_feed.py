@@ -1478,6 +1478,35 @@ def count_ok(status):
                if handle in live and str(state).startswith("ok"))
 
 
+def failing_sources(status):
+    """Which roster sources did not report this run, and what they said.
+
+    accounts_ok answers "how many" and until now nothing answered "which".
+    Thirty-eight of the fifty-two snapshots written before this field existed
+    are degraded, including nine days in August when ten of twelve sources were
+    dead, and not one of those rows can name a single one of the ten. The same
+    gap hides the more expensive case: 9/12, 10/12, 9/12, 10/12 on consecutive
+    runs is either one source flapping or two alternating, and the counts cannot
+    tell them apart.
+
+    Deliberately not backfilled from the git history of data/feed.json, which
+    does still hold every past account_status: a metrics line is worth reading
+    because it is what that run saw, and filling old rows with figures
+    reconstructed elsewhere would cost more than the nine days are worth.
+
+    A fetch always writes a status, even "error", so a handle absent from it was
+    never attempted: it was added to the roster after the last fetch and this is
+    a rebuild reading that fetch's file. Reported as "unknown", the word both
+    renderers already use for it, rather than as a failure it did not have.
+    Handles outside the current roster are ignored for the same reason count_ok
+    ignores them, which keeps len(failing) == accounts_total - accounts_ok.
+    """
+    status = status or {}
+    return {a["handle"]: str(status.get(a["handle"]) or "unknown")
+            for a in sorted(ACCOUNTS, key=lambda a: a["handle"])
+            if not str(status.get(a["handle"], "")).startswith("ok")}
+
+
 def build_metrics(feed, fetched=0, kind="fetch", dropped=None):
     posts = [p for p in feed.get("posts", []) if not p.get("sample")]
     total = len(posts)
@@ -1497,6 +1526,7 @@ def build_metrics(feed, fetched=0, kind="fetch", dropped=None):
         "accounts_ok": accounts_ok,
         "accounts_total": accounts_total,
         "success_rate": rate(accounts_ok, accounts_total),
+        "failing": failing_sources(feed.get("account_status")),
         "fetched": fetched,
         "new": feed.get("new_count", 0),
         "total": total,
