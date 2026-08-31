@@ -607,6 +607,29 @@ class LabelledSampleRegressions(unittest.TestCase):
         self.assertEqual(feed.score_post("Join our upcoming live session. Grab your spot! #ThreatVision"), 0)
         self.assertGreater(feed.score_post("【軟硬體漏洞資訊】Apple 緊急修復 2 個 0-day 漏洞 訂閱電子報"), 0)
 
+    def test_a_citation_is_read_for_what_it_says_not_for_who_published_it(self):
+        # The two posts the citation rule moves, and they move in opposite
+        # directions -- which is the point: the path is a claim, the host is a
+        # masthead.
+        #
+        # A remark on someone else's link, whose only security words were the
+        # publisher's domain and a 30-character slice of a Mastodon status id.
+        self.assertEqual(feed.score_post(
+            "RE: https://infosec.exchange/@BleepingComputer/117121120169040130 "
+            "Focus on cyber resilience, not AI marketing."), 0)
+        # A post whose prose says "hacked" once and whose citation says what was
+        # used to do it. Reads HIGH, and carries the tag its link earns.
+        encrochat = ("Interesting research into #EncroChat and how French authorities apparently "
+                     "hacked the service. https://www.computerweekly.com/news/366649396/"
+                     "Revealed-Cyber-spies-used-malware-from-GitHub-to-hack-EncroChat-cryptophone-network")
+        self.assertGreaterEqual(feed.score_post(encrochat), feed.HIGH_SCORE)
+        self.assertIn("malware", feed.classify(encrochat))
+        # And the host stays out: databreaches.net had been tagging a post about
+        # ShinyHunters "breach" on the strength of its own name.
+        self.assertNotIn("breach", feed.classify(
+            "The ShinyHunters group claimed they hacked security firm ReliaQuest. No proof yet. "
+            "https://databreaches.net/2026/08/23/shinyhunters-claims-hack-of-reliaquest/"))
+
 
 class CriticalPinningTests(unittest.TestCase):
     """The pin was tuned on prose and broke on headlines.
@@ -1226,6 +1249,74 @@ class FeedParsingTests(unittest.TestCase):
         self.assertEqual(post["created_at"], "2026-08-14T00:00:00Z")
 
 
+class SplitTokenTests(unittest.TestCase):
+    """A <span> boundary is not a word break.
+
+    Mastodon writes a link as three spans so a browser can shorten it, a hashtag
+    as `#<span>tag</span>` and a mention as `@<span>name</span>`. strip_html()
+    turned every tag into a space, so it invented word breaks inside single
+    tokens and every rule that reads a token read the wrong one. 24 of the
+    feed's 75 Mastodon posts carried a split URL, 4 a split hashtag and 2 a
+    split mention.
+
+    Asserted through parse_feed() and not strip_html() alone, because the escape
+    and the tag stripping happen in that order and only the parser does both.
+    """
+
+    @staticmethod
+    def mastodon(html):
+        body = html.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        return ('<rss><channel><item>'
+                f'<description>{body}</description>'
+                '<link>https://infosec.exchange/@a/114600000000000001</link>'
+                '<pubDate>Fri, 14 Aug 2026 00:00:00 GMT</pubDate>'
+                '</item></channel></rss>').encode()
+
+    def text_of(self, html):
+        return feed.parse_feed(self.mastodon(html), "a", "mastodon")[0]["text"]
+
+    def test_a_shortened_link_comes_back_as_one_url(self):
+        # The exact shape Mastodon publishes: an invisible scheme, 30 visible
+        # characters, then an invisible tail.
+        text = self.text_of(
+            '<p>Focus on cyber resilience, not AI marketing. '
+            '<a href="https://infosec.exchange/@BleepingComputer/117121120169040130">'
+            '<span class="invisible">https://</span>'
+            '<span class="ellipsis">infosec.exchange/@BleepingComp</span>'
+            '<span class="invisible">uter/117121120169040130</span></a></p>')
+        self.assertIn("https://infosec.exchange/@BleepingComputer/117121120169040130", text)
+        # And the payoff: a whole URL is a citation the scorer can account for,
+        # where a split one left the host and a 30-character slice of the slug
+        # sitting in the prose.
+        self.assertNotIn("infosec.exchange", feed.scoreable_text(text))
+
+    def test_a_hashtag_comes_back_as_a_hashtag(self):
+        # HASHTAG_RX is `#\w+`, so `# threatintel` matched nothing and the
+        # "signal only in hashtags" gate had never fired on a Mastodon source.
+        text = self.text_of(
+            '<p>Statement from Xploitrs ransomware group on TeamPCP arrests '
+            '<a href="https://infosec.exchange/tags/threatintel" class="mention hashtag"'
+            ' rel="tag">#<span>threatintel</span></a></p>')
+        self.assertIn("#threatintel", text)
+        self.assertRegex(text, feed.HASHTAG_RX)
+
+    def test_a_mention_comes_back_as_a_mention(self):
+        # Same for MENTION_RX, which is what keeps a credit from being scored
+        # as prose.
+        text = self.text_of(
+            '<p>ShieldBreak appears to be CVE-2026-69414 ht '
+            '<span class="h-card" translate="no">'
+            '<a href="https://infosec.exchange/@wdormann" class="u-url mention">'
+            '@<span>wdormann</span></a></span></p>')
+        self.assertIn("@wdormann", text)
+        self.assertNotIn("wdormann", feed.scoreable_text(text))
+
+    def test_a_paragraph_break_is_still_a_word_break(self):
+        # The other half of the rule: only <span> is inside a token.
+        self.assertEqual(self.text_of("<p>first</p><p>second</p>"), "first second")
+        self.assertEqual(self.text_of("one<br>two"), "one two")
+
+
 class StalenessAlertTests(unittest.TestCase):
     """A pipeline outage is invisible to a report that reads the file the
     pipeline stopped writing, so age is checked explicitly."""
@@ -1759,6 +1850,14 @@ class LabellingLoopTests(unittest.TestCase):
         # bought this post by showing posts that merely mention a mirror, and
         # SIGNAL_RULES records those measurements. What shipped is narrower than
         # the post and wider than its name: the legal demand, not the target.
+        #
+        # Nothing moves for the citation reader (CITATION_RX, and strip_html no
+        # longer splitting a Mastodon link across three <span>s), and that is the
+        # honest entry: full precision 0.8908 -> 0.8937 and active 0.9506 ->
+        # 0.9547, recall identical in both scopes, so both precision floors stay
+        # where they are because neither number reaches the next hundredth. The
+        # floors are the guarantee, not the score, and rounding a 0.29-point gain
+        # up to a new one would make the next real regression invisible.
         floors = {
             "": {"priority": (1.0, 1.0), "visibility": (0.89, 0.98), "taiwan_alert": (1.0, 1.0)},
             "active_sources": {"priority": (1.0, 1.0), "visibility": (0.95, 0.97),
@@ -1775,10 +1874,10 @@ class LabellingLoopTests(unittest.TestCase):
     def test_the_corpus_is_scored_again_over_active_sources_only(self):
         """A third of the labelled corpus can never be fetched again.
 
-        155 of the 469 posts come from MonThreat, vxunderground, DailyDarkWeb and
-        TeamT5_Official, and the census sharpened what the split is worth: those
-        four carry 31 of the 50 visibility false positives and none of the 8
-        remaining false negatives. The junk on the site is disproportionately
+        155 of the 469 posts come from the six handles in RETIRED_HANDLES, and the
+        census sharpened what the split is worth: those six carry 26 of the 37
+        visibility false positives and none of the 6 remaining false negatives.
+        The junk on the site is disproportionately
         posted by sources that cannot post again; the intel this feed still
         buries is entirely the live roster's. Both scopes are
         reported, because a retired source's posts are still on the site and
@@ -2500,18 +2599,43 @@ class ShadowedConstantTests(unittest.TestCase):
     def test_the_two_url_patterns_are_named_for_the_job_they_do(self):
         # The split is real and not a rename: these two must not be the same
         # object, because collapsing them is how the bug comes back.
-        self.assertIsNot(feed.STRIP_URL_RX, feed.IOC_URL_RX)
+        self.assertIsNot(feed.CITATION_RX, feed.IOC_URL_RX)
 
-    def test_the_scoring_stripper_erases_the_whole_url(self):
+    def test_the_scoring_reader_keeps_a_citations_path_and_drops_its_host(self):
         # A URL ending in a quote is where the two patterns part company, and a
-        # partial erase is the failure that matters: the leftover would be read
-        # as prose and scored.
-        text = 'Analysis here: https://example.com/ransomware-"leak"-report and that is all'
-        stripped = feed.scoreable_text(text)
-        for word in ("ransomware", "leak", "example.com"):
-            with self.subTest(word=word):
-                self.assertNotIn(word, stripped)
-        self.assertIn("Analysis here", stripped, "the stripper ate the prose too")
+        # partial consume is the failure that matters: whatever CITATION_RX
+        # leaves behind is read as prose, so it has to leave behind the whole
+        # path and none of the host.
+        text = 'Analysis here: https://example.com/ransomware-"leak"-report?utm_campaign=x and that is all'
+        body = feed.scoreable_text(text)
+        for word in ("ransomware", "leak"):
+            with self.subTest(kept=word):
+                self.assertIn(word, body, "the path is what the publisher said")
+        for word in ("example.com", "utm_campaign"):
+            with self.subTest(dropped=word):
+                self.assertNotIn(word, body)
+        self.assertIn("Analysis here", body, "the reader ate the prose too")
+        self.assertIn("and that is all", body, "the reader ran past the URL")
+
+    def test_a_slug_keeps_the_hyphens_two_weight_three_rules_are_spelled_with(self):
+        # `/` and `.` are separators in a path; `-` is how a slug spells a
+        # phrase, and erasing it would stop these two rules reading their own
+        # vocabulary out of a citation.
+        body = feed.scoreable_text(
+            "fix: https://msrc.example.com/guide/vulnerability/CVE-2026-69414-zero-day/")
+        self.assertRegex(body, r"CVE-2026-69414")
+        for weight, rx in feed.SIGNAL_RULES:
+            if weight == 3:
+                self.assertRegex(body, rx, "a weight-3 rule stopped reading the slug")
+
+    def test_only_countries_refuse_to_read_a_citation(self):
+        # The one documented axis of scoreable_text, and the "about-us" case
+        # that decided it: `\bUSA?\b` would file an Australian leak under the
+        # United States off the back of a privacy-policy link.
+        text = "Australia: DFAT database offered for sale https://www.dfat.gov.au/about-us/corporate/privacy"
+        self.assertIn("about-us", feed.scoreable_text(text))
+        self.assertNotIn("about-us", feed.scoreable_text(text, citations=False))
+        self.assertEqual(feed.classify_countries(text, 3, "acct"), ["australia"])
 
     def test_the_observable_extractor_stops_at_markup_and_quoting(self):
         # The opposite requirement: this pattern publishes what it matched, so a

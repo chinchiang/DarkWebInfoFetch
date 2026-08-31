@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data" / "feed.json"
 METRICS_FILE = ROOT / "data" / "metrics.jsonl"
 RSS_FILE = ROOT / "feed.xml"
-RULES_VERSION = "2026-08-31.1"
+RULES_VERSION = "2026-08-31.2"
 SCHEMA_VERSION = 2
 
 # Dark-web-focused roster. category: core = 高度推薦(暗網專門),
@@ -736,10 +736,10 @@ MENTION_RX = re.compile(r"@\w+")
 HASHTAG_RX = re.compile(r"#\w+")
 # Two jobs, two patterns, and they are deliberately not the same one.
 #
-# This one erases a URL so the words inside it stop being read as prose, and it
-# runs to the next whitespace precisely because a partial erase is the failure
-# mode: leaving "malware" behind out of ".../malware-report" would score the
-# post on its own citation. Nothing downstream looks at what it removed.
+# This one rewrites a citation into the words a reader would count, and it must
+# consume the URL to the next whitespace precisely because a partial consume is
+# the failure mode -- see the split-link bug documented at SPAN_TAG, which is
+# how a 30-character slice of a slug came to be scored as prose.
 #
 # IOC_URL_RX below has the opposite requirement -- it publishes what it matched,
 # so it must stop at markup and quoting rather than swallow it.
@@ -751,13 +751,82 @@ HASHTAG_RX = re.compile(r"#\w+")
 # not live. It is the same bug class as the browser's duplicate scoring engine
 # -- one rule with two definitions, one of which is a lie -- and
 # ShadowedConstantTests now fails on any module-level name declared twice.
-STRIP_URL_RX = re.compile(r"https?://\S+", re.I)
+#
+# The host, the query and the fragment are dropped; the path is kept. Splitting
+# the URL that way is the whole rule, and each third was measured:
+#
+#   * the host is the publisher's name, not a claim. classify() priced this
+#     already: of 20 posts once tagged from inside a link, 17 were the string
+#     "darkwebinformer.com" read as the topic "darkweb" -- the publisher's own
+#     domain tagging its every post, including "No onion. 😭". The last commit
+#     rejected scoring source and mirror hostnames for the same reason: a post
+#     that names a site says it mentions the site, not that the site is the news.
+#   * the path is what the publisher said about the thing, and it is the other
+#     3 of those 20 -- "malware" out of a Europol press-release slug that
+#     announced the takedown of the SocGholish, Amadey and StealC malware
+#     networks, and out of the slug of a Computer Weekly piece on malware used
+#     to hack EncroChat. Both readings are right; they were rejected as
+#     collateral when host and path were one decision.
+#   * the query is machine parameters. It measures zero today and is dropped as
+#     a restraint with a named failure: `?utm_campaign=` would otherwise score
+#     as `\bcampaigns?\b`, a weight-1 signal, on any shared marketing link.
+#
+# Hyphens survive the rewrite while `/`, `_` and `.` become spaces, because a
+# hyphen is how a slug spells a phrase and two of this file's weight-3 rules
+# are spelled with one: `zero.?day` reads "zero-day" out of
+# ".../defender-patch-for-shieldbreak-zero-day/", and `\bcve-\d{4}-\d+` would
+# stop reading "cve-2026-0075" the moment it became "cve 2026 0075". Word
+# boundaries still land where they should, because a hyphen is a non-word
+# character: `patch(es|ed)?\b` matches the "patch" in "patch-for".
+CITATION_RX = re.compile(r"https?://[^/\s]*(/[^\s?#]*)?\S*", re.I)
+SLUG_SEPARATOR_RX = re.compile(r"[_/.]+")
 
 
-def scoreable_text(text):
-    """Handles and URLs carry words like "malware" or "underground"
-    without being about them, so they are removed before scoring."""
-    return STRIP_URL_RX.sub(" ", MENTION_RX.sub(" ", text or ""))
+def citation_words(match):
+    """A citation's path, spaced out; its host, query and fragment dropped."""
+    return " " + SLUG_SEPARATOR_RX.sub(" ", match.group(1) or "") + " "
+
+
+def scoreable_text(text, citations=True):
+    """The words of a post, as opposed to the machinery around them.
+
+    An @handle carries words like "malware" or "underground" without being
+    about them, and so does the host half of a citation, so both are removed.
+    What a link's path says is kept: see CITATION_RX for which third of a URL
+    counts as content and why.
+
+    One function with one documented axis, rather than each caller writing its
+    own reading of "the words of this post" -- that divergence is what had
+    classify() tagging a post from its publisher's domain name while score_post()
+    did not, and what had classify_countries() erasing whole URLs while keeping
+    @handles.
+
+    citations=False drops a link's path along with its host, and only
+    classify_countries() asks for it, because a country is the one thing a slug
+    is measurably no better than the prose at naming. Over the 430-post feed,
+    country rules find 8 matches inside citation paths and 6 of them change
+    nothing -- the post's own words already named Australia, Britain, the UK and
+    China. The decision is therefore worth exactly two country lists, one each
+    way:
+      * won: a DOJ quote about "QScan" and "QTRouter" names only U.S. victims in
+        prose, while its citation reads
+        ".../seize-platforms-operated-and-used-china-state-sponsored-hackers".
+      * lost: `\\bUSA?\\b` reads the "us" of ".../about-us/corporate/privacy" and
+        files an Australian government leak under the United States too.
+    A tie goes to the restraint, because the two sides do not recur at the same
+    rate. The win needs a publisher to spell a country in a slug and not in the
+    headline; the loss needs a URL to contain "us", and "/about-us/", "/en-us/",
+    "/us-news/" and an embedded handle like "x.com/RFJ_USA/status/..." are
+    furniture every publisher ships. A two-letter initialism cannot survive
+    contact with a slug, and it has to stay, because "the US had to approve
+    private contractor hacking ops" is prose.
+
+    Countries are also the one output where a wrong answer costs more than a
+    missing one: they are what fires the Taiwan alert, whose precision this
+    corpus reports at 1.0.
+    """
+    body = MENTION_RX.sub(" ", text or "")
+    return CITATION_RX.sub(citation_words if citations else " ", body)
 
 
 FIRST_PERSON_RX = re.compile(r"\b(?:I|I['’](?:m|ve|d|ll)|me|my|myself)\b")
@@ -996,7 +1065,7 @@ def tier_for_score(score, critical=False):
 
 
 # The only observable pattern carrying a prefix, because it is the only one
-# something else in this file also needs a URL for. See STRIP_URL_RX above.
+# something else in this file also needs a URL for. See CITATION_RX above.
 IOC_URL_RX = re.compile(r"https?://[^\s<>\"']+", re.I)
 CVE_RX = re.compile(r"\bCVE-\d{4}-\d{4,7}\b", re.I)
 ONION_RX = re.compile(r"\b(?:[a-z2-7]{16}|[a-z2-7]{56})\.onion\b", re.I)
@@ -1231,7 +1300,12 @@ def classify_countries(text, score, handle=""):
     threshold = 2 if ACCOUNT_CATEGORY.get(handle) == "zhtw" else 1
     if score < threshold:
         return []
-    body = STRIP_URL_RX.sub(" ", text or "")
+    # scoreable_text() rather than a third reading of the post written here --
+    # this line used to erase whole URLs and keep @handles, so it was the only
+    # place in the file where a mention could name a country. Citations are the
+    # one thing it drops that the scorer keeps, and see there for the "about-us"
+    # measurement that decided it.
+    body = scoreable_text(text, citations=False)
     found = {name for name, rules in COUNTRY_RULES.items() if any(rx.search(body) for rx in rules)}
     if handle in SOURCE_COUNTRY:
         found.add(SOURCE_COUNTRY[handle])
@@ -1443,11 +1517,36 @@ def fetch_via_x_api(token):
 # --------------------------------------------------------- publisher feeds
 
 HTML_TAG = re.compile(r"<[^>]+>")
+# A tag becomes a space because `<p>a</p><p>b</p>` is two words -- except for
+# <span>, which in Mastodon's markup sits *inside* a single token. Mastodon
+# renders a link as three spans so the browser can shorten it:
+#
+#   <a href="https://infosec.exchange/@BleepingComputer/117121120169040130"
+#     ><span class="invisible">https://</span
+#     ><span class="ellipsis">infosec.exchange/@BleepingComp</span
+#     ><span class="invisible">uter/117121120169040130</span></a>
+#
+# and it writes a hashtag as `#<span>threatintel</span>` and a mention as
+# `@<span>name</span>`. Turning those boundaries into spaces invented word
+# breaks the author never typed, and every rule downstream that reads a token
+# read the wrong one:
+#   * `https:// infosec.exchange/@BleepingComp uter/117121...` -- the space
+#     after `://` means CITATION_RX cannot match at all, so the publisher's
+#     domain and a 30-character slice of its slug were scored as prose. That
+#     is where the "breach" tag on a post about ReliaQuest came from: the
+#     citation was databreaches.net.
+#   * `# threatintel` -- HASHTAG_RX is `#\w+`, so it matched nothing, and the
+#     "signal only in hashtags" gate had never once fired on a Mastodon source.
+#   * `@ wdormann` -- MENTION_RX likewise, so a credit was scored as prose.
+# 24 of the feed's 75 Mastodon posts carried a split URL, 4 a split hashtag
+# and 2 a split mention. Users cannot write raw spans -- Mastodon sanitises
+# post HTML -- so joining across one is never joining two real words.
+SPAN_TAG = re.compile(r"</?span\b[^>]*>", re.I)
 ATOM = "{http://www.w3.org/2005/Atom}"
 
 
 def strip_html(markup):
-    return re.sub(r"\s+", " ", HTML_TAG.sub(" ", markup)).strip()
+    return re.sub(r"\s+", " ", HTML_TAG.sub(" ", SPAN_TAG.sub("", markup))).strip()
 
 
 def first_text(item, *paths):
