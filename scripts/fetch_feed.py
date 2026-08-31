@@ -275,7 +275,7 @@ TAG_RULES = [
                           r"\b(offered|advertised|sold|selling|sells|priced|available)\s+(for|at)\s+"
                           r"(?:[$€£]\s?\d|\d[\d,.]*\s*(?:euros?|usd|dollars?|btc|xmr|bitcoin|eth)\b)|"
                           r"one[- ]time sale|地下論壇|販售|出售", re.I)),
-    ("malware", re.compile(r"malware|stealer|botnet|trojan|\brat\b|loader|backdoor|infostealer|spyware|"
+    ("malware", re.compile(r"malware|stealer|botnet|trojan|\brat\b|loader|backdoor|spyware|"
                            # "ToxC2" has no word boundary before the c2, so the
                            # framework's own name missed; the phrase does not.
                            r"command[- ]and[- ]control|command channel|\bc2\b|\bc&c\b|"
@@ -301,14 +301,14 @@ TAG_RULES = [
     # PhaaS contains neither "phish" nor "as a service" spelled out; it is
     # standard vendor-research shorthand and was matching nothing.
     ("phishing", re.compile(r"phish|smishing|vishing|credential harvest|fake login|\bphaas\b|"
-                            r"釣魚|網路釣魚|簡訊釣魚|語音釣魚|偽造登入", re.I)),
+                            r"釣魚|偽造登入", re.I)),
     ("apt", re.compile(r"\bapt(?:-?\d+)?\b|advanced persistent|nation[- ]state|state[- ]sponsored|"
                        # "China-nexus operation", "shared TTPs" -- how threat-intel
                        # research names a state-aligned actor without saying "APT"
                        r"\bttps?\b|tactics,? techniques|[a-z]+-nexus\b|state[- ](linked|aligned|backed)|"
                        r"進階持續性威脅|國家級|國家支持|駭客組織", re.I)),
-    ("ddos", re.compile(r"\bddos\b|distributed denial|denial.of.service|booter|stresser|分散式阻斷服務|阻斷服務", re.I)),
-    ("credential", re.compile(r"credential|password|login data|combo list|account(s)?.{0,20}(sale|sold|leak)|帳密|帳號密碼|密碼|登入資料", re.I)),
+    ("ddos", re.compile(r"\bddos\b|distributed denial|denial.of.service|booter|stresser|阻斷服務", re.I)),
+    ("credential", re.compile(r"credential|password|login data|combo list|account(s)?.{0,20}(sale|sold|leak)|帳密|密碼|登入資料", re.I)),
     # "the sale of RDP and VPN access" is an access-broker listing that matched
     # nothing here: the verb and the noun are separated by the protocol names, so
     # "selling access" cannot reach it. Naming the protocol is what makes this
@@ -322,7 +322,7 @@ TAG_RULES = [
                           r"加密貨幣|虛擬貨幣|錢包", re.I)),
     ("incident", re.compile(r"cyber ?attack|security incident|compromis|hacked|data wiper|disrupt(ed|ion)|unauthorized access|資安事件|遭駭|未授權存取|入侵|攻擊", re.I)),
     ("supplychain", re.compile(r"supply chain|dependency confusion|malicious package|\bnpm\b|\bpypi\b|software package|供應鏈|惡意套件", re.I)),
-    ("ai", re.compile(r"AI security|artificial intelligence|\bLLM\b|language model|AI model|AI agent|model.{0,20}sandbox|人工智慧|大型語言模型|語言模型", re.I)),
+    ("ai", re.compile(r"AI security|artificial intelligence|\bLLM\b|language model|AI model|AI agent|model.{0,20}sandbox|人工智慧|語言模型", re.I)),
     ("fraud", re.compile(r"scam|carding|fraud|money mule|romance scheme|investment scheme|詐騙|洗錢|人頭帳戶|投資騙局", re.I)),
     # Arrests, takedowns, indictments and sanctions were a category the tag set
     # simply did not have, so Operation Endgame server seizures and the charging
@@ -427,12 +427,12 @@ SIGNAL_RULES = [
                    r"(?:[$€£]\s?\d|\d[\d,.]*\s*(?:euros?|usd|dollars?|btc|xmr|bitcoin|eth)\b)|"
                    r"勒索|外洩|洩漏|竊取|受害者|暗網|零時差|資料庫.{0,6}(販售|出售|外流)", re.I)),
     (2, re.compile(r"exploit|malware|stealer|botnet|breach|leak(ed|s|age)?\b|dark ?web|darknet|threat actor|"
-                   r"credential|infostealer|compromis|defac|drain(ed|ing)?\b|"
+                   r"credential|compromis|defac|drain(ed|ing)?\b|"
                    r"crypto\w*.{0,30}(theft|stolen|heist)|for sale|selling access|intrusion|"
                    # was "data (sold|dump)": a dump is a dump whether or not the
                    # word "data" precedes it. "the TeamPCP LiteLLM dump" did not.
                    r"data sold|\bdump(ed|s)?\b|"
-                   r"persistence|indicators? of compromise|actively exploited|"
+                   r"persistence|"
                    r"funds .{0,20}stolen|may have been stolen|"
                    # A named flaw class means an actual advisory rather than
                    # commentary, so it sits above the generic "vulnerab" at 1.
@@ -472,7 +472,10 @@ SIGNAL_RULES = [
                    # Chinese pair is needed -- 攻擊 and 駭侵 already score 2, so
                    # 攻擊行動 was covered before this line existed.
                    r"\bcampaigns?\b|"
-                   r"資安|修補|更新程式|釣魚|威脅|風險|通報|警訊|防護|逮捕|起訴|查扣|制裁|資訊洩漏", re.I)),
+                   # No 逮捕/起訴/查扣/制裁 here: LAW_ENFORCEMENT_SRC is composed
+                   # into this same pattern above and brings all four in. They
+                   # were written out here as well until DeadAlternativeTests.
+                   r"資安|修補|更新程式|釣魚|威脅|風險|通報|警訊|防護|資訊洩漏", re.I)),
 ]
 
 # CRITICAL is decided on the post's lead, not the whole body. These sources
@@ -590,18 +593,33 @@ CRITICAL_RULES = [
 #     Budgets", a real leak listing for a company whose name starts with a
 #     number. Marketing also vetoes is_critical(), so that would not have
 #     demoted the post, it would have taken it out of the pin set.
+#
+# Four alternatives were removed for matching nothing the rest of the pattern
+# did not already match, which is the same "recovers nothing is upkeep" call as
+# \bretainer\b above -- except these recovered nothing by construction, not by
+# measurement: 立即報名, 會議報名 and 報名連結 all contain 報名, which is an
+# alternative on its own, and "our latest (podcast|blog)" restated the "podcast"
+# of "our (latest|new) (podcast|episode|report)". Its "blog" was the only part
+# that earned its place and moved into that group, which is why the group now
+# reads (podcast|episode|report|blog) and now also admits "our new blog". Zero
+# outcome changes over all 430 feed posts and all 469 corpus posts -- score,
+# gate, is_critical, tags and countries compared one by one. The same sweep found
+# fifteen more in SIGNAL_RULES, TAG_RULES and COUNTRY_RULES, and
+# DeadAlternativeTests now keeps every pattern in this file clear of them: an
+# alternative that matches only what its neighbours match is a second definition
+# of one rule, and this pattern alone is 50 rules in one string.
 MARKETING_RX = re.compile(
     r"#threatvision|our (platform|solution|report)|learn more|register now|"
     r"webinar|summit|book a demo|contact us|actionable intelligence|"
     r"visibility, context|stay (informed|secured)|訂閱|報名|研討會|白皮書|"
-    r"立即報名|歡迎參加|高峰會|講座|工作坊|感謝(蒞臨|參觀)|活動現場|"
-    r"攤位|展位|會議報名|報名連結|早鳥優惠|\bcfp\b|call for papers|"
+    r"歡迎參加|高峰會|講座|工作坊|感謝(蒞臨|參觀)|活動現場|"
+    r"攤位|展位|早鳥優惠|\bcfp\b|call for papers|"
     r"submit now|register start|registration (?:for .{0,40})?(?:is )?(?:open|opens|now)|"
     r"event registration|participation fee|countdown|don't miss|"
     r"join .{0,30}session|meet teamt5|exhibiting|visit (us|our booth)|we're curious|"
-    r"our latest (podcast|blog)|thank you|see you at|hear from the front lines|"
+    r"thank you|see you at|hear from the front lines|"
     r"grab your spot|live session|upcoming (live |web)?session|save your seat|"
-    r"our (latest|new) (podcast|episode|report)|listen (now|here)|read more at|"
+    r"our (latest|new) (podcast|episode|report|blog)|listen (now|here)|read more at|"
     r"\b\d{1,2}\s+(?:[a-z][\w-]*\s+){0,2}"
     r"(?:signals|priorities|ways|reasons|steps|tips|lessons|trends|predictions|"
     r"takeaways|myths|questions|mistakes|best practices)\b|"
@@ -1134,7 +1152,7 @@ COUNTRY_RULES = {
     "singapore": [re.compile(p, re.I) for p in ["🇸🇬", "singapore(?:an)?", "新加坡"]],
     "usa": [re.compile(p, re.I) for p in ["🇺🇸", r"united states|u\.s\.a?|american?\b", r"\bUSA?\b", "美國"]],
     "uk": [re.compile(p, re.I) for p in ["🇬🇧", "united kingdom|britain|british", r"\bUK\b", "英國"]],
-    "germany": [re.compile(p, re.I) for p in ["🇩🇪", "germany?|german", "德國"]],
+    "germany": [re.compile(p, re.I) for p in ["🇩🇪", "germany?", "德國"]],
     "australia": [re.compile(p, re.I) for p in ["🇦🇺", "australian?", "澳洲|澳大利亞"]],
 }
 # Retired handles are included: their posts are still scored and rendered, so

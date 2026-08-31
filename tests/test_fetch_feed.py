@@ -1,5 +1,6 @@
 import ast
 import collections
+import itertools
 import json
 import os
 import pathlib
@@ -2495,6 +2496,221 @@ class ShadowedConstantTests(unittest.TestCase):
         # caller whose output reaches the page.
         urls = feed.extract_iocs('see <a href="https://evil.example.com/panel">here</a>')["urls"]
         self.assertEqual(urls, ["https://evil.example.com/panel"])
+
+
+class DeadAlternativeTests(unittest.TestCase):
+    """`ShadowedConstantTests` one level down: inside a pattern.
+
+    An alternation is a list of rules in one string, and `a|ab` is two
+    definitions of one of them -- `ab` can never match, because `a` matched
+    first. Nineteen of these had accumulated:
+
+    * `germany?|german`, where the optional y already covered both spellings.
+    * `stealer|...|infostealer` in two patterns, `compromis|...|indicators? of
+      compromise` and `exploit|...|actively exploited` in a third.
+    * `釣魚|網路釣魚|簡訊釣魚|語音釣魚`, `阻斷服務|分散式阻斷服務`,
+      `密碼|帳號密碼`, `語言模型|大型語言模型` -- a compound listed beside the
+      word it contains.
+    * `逮捕|起訴|查扣|制裁` written by hand at the end of the weight-1 signal
+      pattern, two lines after LAW_ENFORCEMENT_SRC is composed into the same
+      pattern and brings all four in. The shared string was the newer half.
+    * `MARKETING_RX`'s `立即報名`/`會議報名`/`報名連結` against the bare `報名`,
+      and `our latest (podcast|blog)` against `our (latest|new) (podcast|
+      episode|report)` -- only "blog" earned its place there, so it moved.
+
+    Deleting them changed nothing: score, gate, is_critical, tags and countries
+    compared post by post over all 430 feed posts and all 469 corpus posts, 0
+    differences. That is the point rather than a reassurance -- dead pattern
+    text costs nothing today and misleads permanently, because it reads as the
+    rule that is catching those words when something else is.
+
+    Not asserted about MARKETING_RX, or about any list by name: over every
+    compiled pattern reachable from the module, because the next one will be
+    somewhere else. Alternatives that do not reduce to literals (`.{0,30}`,
+    `\\w`, a character class) are skipped and counted -- so `indicators? of
+    compromise` was invisible until the expansion learned `?`, and the number
+    below is how much of the module this can actually see.
+    """
+
+    CAP = 128
+
+    @staticmethod
+    def top_level(pattern):
+        """Split on | that is not inside a group."""
+        parts, depth, buf, i = [], 0, "", 0
+        while i < len(pattern):
+            ch = pattern[i]
+            if ch == "\\":
+                buf += pattern[i:i + 2]
+                i += 2
+                continue
+            if ch == "(":
+                depth += 1
+            elif ch == ")":
+                depth -= 1
+            if ch == "|" and depth == 0:
+                parts.append(buf)
+                buf = ""
+            else:
+                buf += ch
+            i += 1
+        parts.append(buf)
+        return parts
+
+    @staticmethod
+    def group_end(pattern, start):
+        depth, i = 0, start
+        while i < len(pattern):
+            if pattern[i] == "\\":
+                i += 2
+                continue
+            if pattern[i] == "(":
+                depth += 1
+            elif pattern[i] == ")":
+                depth -= 1
+                if depth == 0:
+                    return i
+            i += 1
+        raise ValueError(f"unbalanced group in {pattern!r}")
+
+    @classmethod
+    def choices(cls, alt):
+        """Choice lists whose product is every string `alt` matches, or None if
+        it uses anything that does not reduce to literals."""
+        out, i = [], 0
+        while i < len(alt):
+            ch = alt[i]
+            if ch == "\\":
+                nxt = alt[i + 1]
+                if nxt in "bB":            # a boundary matches the empty string
+                    i += 2
+                    continue
+                if nxt.isalnum():          # \w \s \d \1: not a literal
+                    return None
+                out.append([nxt])          # an escaped punctuation character
+                i += 2
+                continue
+            if ch == "(":
+                end = cls.group_end(alt, i)
+                inner = alt[i + 1:end]
+                inner = inner[2:] if inner.startswith("?:") else inner
+                if inner.startswith("?"):  # lookaround, named group, inline flags
+                    return None
+                branches = []
+                for branch in cls.top_level(inner):
+                    sub = cls.choices(branch)
+                    if sub is None:
+                        return None
+                    branches.extend("".join(c) for c in itertools.product(*sub))
+                i = end + 1
+                if i < len(alt) and alt[i] == "?":
+                    branches.append("")
+                    i += 1
+                elif i < len(alt) and alt[i] in "*+{":
+                    return None
+                out.append(branches)
+                continue
+            if ch in ".[{*+":
+                return None
+            if i + 1 < len(alt) and alt[i + 1] == "?":
+                out.append([ch, ""])       # an optional single character
+                i += 2
+                continue
+            out.append([ch])
+            i += 1
+        return out
+
+    @classmethod
+    def samples(cls, alt):
+        sets = cls.choices(alt)
+        if sets is None:
+            return None
+        total = 1
+        for choices in sets:
+            total *= len(choices)
+            if total > cls.CAP:
+                return None
+        return ["".join(c) for c in itertools.product(*sets)]
+
+    @classmethod
+    def patterns(cls):
+        """Every compiled pattern reachable from the module, however it is held:
+        a global, an element of a rule tuple, a value in a country dict."""
+        found = []
+
+        def walk(value, label):
+            if isinstance(value, re.Pattern) and isinstance(value.pattern, str):
+                found.append((label, value))
+            elif isinstance(value, (list, tuple)):
+                for index, item in enumerate(value):
+                    walk(item, f"{label}[{index}]")
+            elif isinstance(value, dict):
+                for key, item in value.items():
+                    walk(item, f"{label}[{key!r}]")
+
+        for name in sorted(dir(feed)):
+            if not name.startswith("__"):
+                walk(getattr(feed, name), name)
+        return found
+
+    def test_no_alternative_only_matches_what_its_neighbours_match(self):
+        found = self.patterns()
+        self.assertGreaterEqual(len(found), 40, "found almost no patterns to check")
+        checked = skipped = 0
+        for label, rx in found:
+            alts = self.top_level(rx.pattern)
+            if len(alts) < 2:
+                continue
+            for index, alt in enumerate(alts):
+                got = self.samples(alt)
+                if not got:
+                    skipped += 1
+                    continue
+                checked += 1
+                others = re.compile(
+                    "|".join(a for j, a in enumerate(alts) if j != index), rx.flags)
+                covered = {s: others.search(s) for s in got}
+                if all(covered.values()):
+                    self.fail(
+                        f"{label}: the alternative {alt!r} matches nothing the rest of "
+                        f"the pattern misses -- " +
+                        ", ".join(f"{s!r} is already caught as {m.group(0)!r}"
+                                  for s, m in covered.items()))
+        # The expansion is the part that can quietly stop working: every
+        # alternative becoming unexpandable would make this pass while reading
+        # nothing. 380 reduce to literals today.
+        self.assertGreaterEqual(checked, 300,
+                                f"only {checked} alternatives reduced to literals")
+        self.assertLess(skipped, checked, "most of the module is now invisible here")
+
+    def test_the_expansion_reads_the_constructs_this_module_actually_uses(self):
+        """A self-probe, because the assertion above is only as good as this.
+        Each case is a shape that exists in fetch_feed.py, and the last two are
+        the ones it must refuse rather than guess at."""
+        cases = [
+            ("leak(ed|s|age)?\\b", {"leak", "leaked", "leaks", "leakage"}),
+            ("germany?", {"german", "germany"}),
+            ("crypto ?(mining|jacking)",
+             {"crypto mining", "cryptomining", "crypto jacking", "cryptojacking"}),
+            ("跨站(腳本|指令碼|請求偽造)", {"跨站腳本", "跨站指令碼", "跨站請求偽造"}),
+            ("\\bc2\\b", {"c2"}),
+            ("indicators? of compromise", {"indicator of compromise",
+                                           "indicators of compromise"}),
+            ("charge[sd]?", None),                        # a character class
+            ("crypto\\w*.{0,30}(theft|stolen|heist)", None),
+        ]
+        for pattern, expected in cases:
+            with self.subTest(pattern=pattern):
+                got = self.samples(pattern)
+                if expected is None:
+                    self.assertIsNone(got, "reduced to literals a construct it "
+                                           f"cannot read, and got {got}")
+                    continue
+                self.assertEqual(set(got), expected)
+                for sample in got:
+                    self.assertRegex(sample, f"^(?:{pattern})$",
+                                     "the expansion produced a string the "
+                                     "pattern itself does not match")
 
 
 class ThirdPartyCodeTests(unittest.TestCase):

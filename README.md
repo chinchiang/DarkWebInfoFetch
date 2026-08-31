@@ -241,6 +241,38 @@ assets/style.css, app.js      兩頁共用的樣式與程式
   placeholder 會回 `["taiwan"]`(那個來源在 roster 上就綁著國家),貼進去會讓冷啟動
   第一眼顯示「台灣警訊 1」。分數標錯只是 placeholder 上的標籤錯了,警示數字錯是
   一則不存在的警報。
+
+  **同一件事的最小尺度:一個字串裡的兩份定義 / One rule, twice, inside one
+  pattern**:`a|ab` 是兩份定義,而 `ab` 永遠不會生效 —— `a` 先比中了。這種東西
+  累積了 19 個:`germany?|german`(可選的 y 早就把兩種拼法都吃了)、
+  `stealer|…|infostealer`(兩個 pattern 各一份)、
+  `compromis|…|indicators? of compromise`、`exploit|…|actively exploited`、
+  `釣魚|網路釣魚|簡訊釣魚|語音釣魚`、`阻斷服務|分散式阻斷服務`、`密碼|帳號密碼`、
+  `語言模型|大型語言模型` —— 複合詞排在它自己包含的那個詞旁邊;
+  以及 weight-1 訊號規則結尾手寫的 `逮捕|起訴|查扣|制裁`,而兩行之上
+  `LAW_ENFORCEMENT_SRC` 已經被組進同一個 pattern、四個詞全都帶進來了(共用字串
+  是後來才有的那一半,所以留下的是它)。`MARKETING_RX` 那邊是
+  `立即報名`/`會議報名`/`報名連結` 對上光禿禿的 `報名`,以及
+  `our latest (podcast|blog)` 對上 `our (latest|new) (podcast|episode|report)` ——
+  後者只有 `blog` 撐得起自己的位置,所以 `blog` 併進那個 group(順帶也開始收
+  「our new blog」)。
+  刪掉這 19 個之後**什麼都沒有改變**:430 則 feed 加 469 則 corpus,
+  score、gate、`is_critical`、tags、countries 逐則比對,**0 筆不同**;
+  被刪掉的每一個詞也逐一探測過仍然被認得(`infostealer` 仍然 score 2、
+  `網路釣魚` 仍然掛 phishing、`German`/`Germany` 仍然判德國)。
+  「沒有改變」正是重點而不是安慰 —— 死掉的 pattern 文字今天不花任何成本,
+  卻永久誤導:它讀起來像是那個規則在抓那些詞,實際上抓到的是別人。
+  `DeadAlternativeTests` 不是對 `MARKETING_RX` 斷言,也不對任何一張表點名,
+  而是走遍**這個模組裡拿得到的每一個 compiled pattern**(全域變數、規則 tuple
+  裡的元素、國別 dict 的值),因為下一個一定長在別的地方。做法是把每個
+  alternative 展開成它能比中的字面字串,再問「把它拿掉之後,pattern 還會比中嗎」;
+  展不開的(`.{0,30}`、`\w`、字元類)會被跳過並計數 ——
+  `indicators? of compromise` 就是在展開學會 `?` 之後才現形的,
+  所以測試裡那個「今天有 380 個展得開」的下限就是它實際看得見多少。
+  14 次故意改壞全部抓到,其中一次抓到我自己寫壞的測試:
+  self-probe 裡「這個構造必須拒絕展開」的案例原本寫成
+  `assertEqual(None if expected is None else set(got), expected)` ——
+  在 `expected is None` 時兩邊都是 `None`,那幾個案例等於什麼都沒測。
 - **主題分類 / Topic tagging**:17 個主題標籤(含 `lawenforcement` 執法行動 ——
   逮捕、起訴、查扣、制裁與 takedown 原本沒有任何分類可以落腳)。分類規則只
   存在 Python(同上);`app.js` 只有顏色與中英文標籤對照表,`validate_data.py` 的
