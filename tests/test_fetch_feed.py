@@ -591,6 +591,18 @@ class LabelledSampleRegressions(unittest.TestCase):
         self.assertGreater(feed.score_post(
             "customers were told their cryptocurrency may have been stolen"), 0)
 
+    def test_a_legal_demand_is_visible_but_naming_a_mirror_is_not(self):
+        # Legal action against the front-ends this feed reads through is
+        # operational news; SIGNAL_RULES scores the demand itself, and the
+        # boundary is the rule that was measured and rejected in its place --
+        # a post that merely names a mirror is a post that mentions a mirror.
+        self.assertGreater(feed.score_post(
+            "Both Xcancel and Nitter have had cease and desist letter from Twitter"), 0)
+        self.assertEqual(feed.score_post(
+            "My mastodon server is a UK sausage fest, we need more people"), 0)
+        self.assertEqual(feed.score_post(
+            "Nitter is back up again, use the xcancel mirror if it is slow"), 0)
+
     def test_contentless_marketing_is_noise_but_advisories_survive(self):
         self.assertEqual(feed.score_post("Join our upcoming live session. Grab your spot! #ThreatVision"), 0)
         self.assertGreater(feed.score_post("【軟硬體漏洞資訊】Apple 緊急修復 2 個 0-day 漏洞 訂閱電子報"), 0)
@@ -1735,8 +1747,20 @@ class LabellingLoopTests(unittest.TestCase):
         # floor as the real one here -- 5 of the 8 posts it recovers are
         # @vxunderground, retired, so the live gain is 3 posts on @GossiTheDog,
         # who is also the source carrying 3 of the 7 remaining false negatives.
+        #
+        # The full recall floor moves 0.97 -> 0.98 from one of those three: "cease
+        # and desist" at weight 1 in SIGNAL_RULES takes full recall 0.9779 ->
+        # 0.9811 and active 0.9706 -> 0.9748, precision up a hair in both scopes,
+        # and the only post it newly shows in 899 rows is the one post the census
+        # wanted shown. The active recall floor stays at 0.97 because 0.9748 does
+        # not reach 0.98; six false negatives remain. This one was declined twice
+        # before, because every candidate that generalised it -- the names of the
+        # platforms this feed reads through, the names of the mirrors alone --
+        # bought this post by showing posts that merely mention a mirror, and
+        # SIGNAL_RULES records those measurements. What shipped is narrower than
+        # the post and wider than its name: the legal demand, not the target.
         floors = {
-            "": {"priority": (1.0, 1.0), "visibility": (0.89, 0.97), "taiwan_alert": (1.0, 1.0)},
+            "": {"priority": (1.0, 1.0), "visibility": (0.89, 0.98), "taiwan_alert": (1.0, 1.0)},
             "active_sources": {"priority": (1.0, 1.0), "visibility": (0.95, 0.97),
                                "taiwan_alert": (1.0, 1.0)},
         }

@@ -983,6 +983,51 @@ assets/style.css, app.js      兩頁共用的樣式與程式
    `IndustryCommentaryTests` 用一句中文評論把這個界線釘住,並記下為什麼不能
    只加一個「我」了事:`names_something()` 沒有中文的答案,加了「我」會把每一則
    用中文寫出受害者名字的公告一起關掉。
+   ### 一則貼文要多罕見才不值得寫一條規則 / How rare is too rare
+
+   剩下的 7 個 fn 裡,有一則被**刻意留著不修**兩次:「Both Xcancel and Nitter
+   have had cease and desist letter from Twitter」—— 人工標記說要顯示(「不是情資,
+   但對 OSINT 分析師來說是真的『收集管道』新聞」),規則給 0 分。這一次修好了,
+   加的是 `cease and desist` 一個字、weight 1:
+
+   | 顯示/隱藏 | precision | recall |
+   |---|---|---|
+   | 全語料庫 | 89.08% → **89.11%** | 97.79% → **98.11%**(fn 7 → 6) |
+   | 僅現役來源 | 95.06% → **95.08%** | 97.06% → **97.48%**(fn 7 → 6) |
+
+   899 列裡它**只讓一則貼文從隱藏變顯示**,而那一則正是人工要的那一則。
+
+   會拖到現在,是因為每個「一般化」的寫法都更貴,而且都量過了:把這個 feed
+   讀取的每個平台名字都算分(`SOURCE_DOMAINS` 加 nitter/mastodon/twitter),
+   現役 precision 掉到 **93.17%**,多冒出 9 則人工說要隱藏的 Mastodon 閒聊;
+   只算鏡像站的名字(`nitter|xcancel|lightbrd|bird.makeup`)掉到 **94.69%**、
+   多冒 2 則 —— 因為**一則貼文提到某個來源,只代表它提到那個來源,不代表那個
+   來源出事了**。`\bdmca\b`、court order、injunction、legal notice 則是一位
+   都不動:它們在 899 列裡什麼都沒配到,收下就是沒有東西撐著的維護成本。
+
+   真正卡住這件事的,是這個檔案自己寫下的一條標準:**「一條只配到一則貼文的
+   規則,就是那則貼文的名字用更長的寫法拼出來」**——當年就是用它退掉 `toolset`
+   與 `web skimming` 的。`cease and desist` 在 556 則不重複貼文裡也只配到一則,
+   所以先去量了那條標準本身:同一個 weight-1 pattern 裡的 58 個選項,`europol`、
+   `interpol`、`\bdoj\b`、`indict`、`justice department`、`charge[sd]?` 也都
+   各只配到**一則**,而**其中 25 個配到零則** —— 整個中文那一半、大半的查緝詞彙,
+   全都是零。所以**次數從來就不是這個檔案實際在用的標準**:那些字在這裡是為了
+   feed **將來會遇到**的東西,不是它已經遇到的東西。
+
+   真正把 `cease and desist` 和 `toolset` 分開的是**語域**:廠商會寫「our
+   toolset」講自己,但沒有人會用「cease and desist」講法律要求以外的事;而它
+   也不像威脅者名字會過期。它放在 weight 1 而不是併進 `LAW_ENFORCEMENT_SRC`,
+   是因為那個常數同時決定 `lawenforcement` 標籤,而**一家公司的律師函不是執法**。
+
+   `LabelledSampleRegressions` 把這條規則連同它的邊界一起釘住:法律要求要顯示,
+   而只是提到鏡像站的兩句話(「Nitter is back up again…」)還是 0 分 —— 被退掉的
+   那個寫法一旦有人再加回來,這個測試就會紅。
+
+   順手也把「標籤與分數的落差」量掉了:讓每個賺到標籤的字也拿 1 分聽起來像
+   對稱性,但語料庫的答案很清楚 —— 12 則「有真標籤卻被隱藏」的貼文裡,人工要
+   **隱藏 11 則、只要顯示 1 則**。那個落差不是 bug,是「標籤錯了讀者只多看一眼、
+   訊號錯了貼文就上架」這個不對稱在做它該做的事,做了十二次。
+
 3. **使用者回饋**:每張卡片的「回報誤判」會開啟 GitHub Issue,預填公開貼文鍵、
    現行分級與來源 URL;請勿提交憑證、個資或非公開暗網存取資訊。
 

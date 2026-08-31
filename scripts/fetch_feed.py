@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data" / "feed.json"
 METRICS_FILE = ROOT / "data" / "metrics.jsonl"
 RSS_FILE = ROOT / "feed.xml"
-RULES_VERSION = "2026-08-30.4"
+RULES_VERSION = "2026-08-31.1"
 SCHEMA_VERSION = 2
 
 # Dark-web-focused roster. category: core = 高度推薦(暗網專門),
@@ -362,6 +362,12 @@ TAG_ORDER = [tag for tag, _ in TAG_RULES]
 # same word be right in TAG_RULES and wrong here. The post that prompted the look
 # is fixed instead by the critical floor in score_post().
 #
+# Closing that gap wholesale -- every word that earns a tag also scoring 1 -- was
+# measured once the gap was noticed again, and the census answered it. Of the 12
+# hidden posts carrying a real tag, the human wanted 11 of them hidden and 1
+# shown, so the sweep trades 11 true negatives for 1 true positive. The gap is
+# not a bug; it is this asymmetry doing its job twelve times.
+#
 # A list of threat-actor and malware-family names is the fifth, and the reason it
 # was rejected is worth more than the list would have been. Three of the eight
 # remaining visibility false negatives are named-threat headlines -- GroupIB's
@@ -457,6 +463,42 @@ SIGNAL_RULES = [
                    # Takedowns, arrests and sanctions are reporting on the threat
                    # actor rather than the threat, and were scoring nothing.
                    + LAW_ENFORCEMENT_SRC + r"|cybercrime|"
+                   # The same act by a private party's lawyer rather than a
+                   # state, which is why it is here and not in
+                   # LAW_ENFORCEMENT_SRC: that constant also decides the
+                   # lawenforcement tag, and a company's letter is not policing.
+                   # It scores because of what such letters are aimed at here --
+                   # "Both Xcancel and Nitter have had cease and desist letter
+                   # from Twitter" is this feed's own collection notice, and
+                   # Nitter dying already took nine sources out of ACCOUNTS.
+                   # Full recall 0.9779 -> 0.9811, active 0.9706 -> 0.9748,
+                   # precision up a hair in both scopes, and the one post it
+                   # newly shows is the one the census wanted shown.
+                   #
+                   # It fires on 1 of 556 distinct posts, which is what the
+                   # comment above rejected "toolset" and "web skimming" for.
+                   # That count is not what disqualified them: europol,
+                   # interpol, \bdoj\b, indict, justice department and
+                   # charge[sd]? each fire on exactly 1 too, and 25 of the 58
+                   # alternatives in this pattern -- the whole Chinese half,
+                   # most of the takedown vocabulary -- fire on 0. They are
+                   # here for what the feed will meet, not what it has met.
+                   # What separates this phrase from "toolset" is the register:
+                   # a vendor writes "our toolset" about itself, while nobody
+                   # writes "cease and desist" about anything but a legal
+                   # demand, and unlike a threat-actor name it does not go stale.
+                   #
+                   # Measured and rejected in its place: every platform this
+                   # feed reads through (SOURCE_DOMAINS plus nitter/mastodon/
+                   # twitter) costs active precision 0.9506 -> 0.9317 and newly
+                   # shows 9 posts the human hid, all of it Mastodon chatter;
+                   # the mirror names alone (nitter|xcancel|lightbrd|bird.makeup)
+                   # cost 0.9469 and 2 such posts, because a source's name in a
+                   # post says the post mentions the source, not that the source
+                   # is in trouble. \bdmca\b, court order, injunction and legal
+                   # notice change no figure at all -- they match nothing in 899
+                   # rows, so they would be upkeep with nothing behind it.
+                   r"cease and desist|"
                    # threat-intel shorthand that carries the whole meaning of a
                    # vendor research headline
                    # "missing authentication" is deliberately absent: the named
