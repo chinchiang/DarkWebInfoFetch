@@ -2683,6 +2683,61 @@ class ContentSecurityPolicyTests(unittest.TestCase):
         self.assertGreaterEqual(checked, 4, "found no remote subresources to check")
 
 
+class PageResourceTests(unittest.TestCase):
+    """`rel="icon"` was an inline data: URI on index.html and archive.html and
+    simply absent from metrics.html and label.html.
+
+    Nothing about those two pages looked wrong: a page with no icon does not
+    fail, it silently asks for /favicon.ico and takes the 404. The reason it
+    happened is that the icon was a 500-character payload pasted into the page,
+    so adding a page meant remembering to paste it again -- the same shape as
+    the CSP above, which is why the assertions here are shaped like those: the
+    resource every page shares is stored once and every page names it.
+
+    The existence check is the other half. Once the payload becomes a path, a
+    typo in that path is the 404 coming back by another route, and it is
+    invisible in every browser too.
+    """
+
+    ROOT = pathlib.Path(__file__).resolve().parents[1]
+    PAGES = ("index.html", "archive.html", "metrics.html", "label.html")
+    REF_RX = re.compile(r'<(?:link|script|img|source)\b[^>]*\b(?:href|src)="([^"]+)"', re.I)
+
+    @classmethod
+    def setUpClass(cls):
+        cls.sources = {n: (cls.ROOT / n).read_text(encoding="utf-8") for n in cls.PAGES}
+
+    def test_every_local_file_the_pages_reference_exists(self):
+        checked = 0
+        for name, source in self.sources.items():
+            for ref in self.REF_RX.findall(source):
+                if re.match(r"(?:[a-z]+:|//|#)", ref, re.I):
+                    continue
+                checked += 1
+                target = ref.split("?")[0].split("#")[0]
+                with self.subTest(page=name, ref=target):
+                    self.assertTrue((self.ROOT / target).is_file(),
+                                    f"{name} references {target}, which is not in the repository")
+        self.assertGreaterEqual(checked, 8, "found almost no local references to check")
+
+    def test_every_page_names_the_same_icon_and_stores_it_once(self):
+        """A page without this line is not broken in any way a person or a test
+        run can see -- it just costs a 404 on every first visit."""
+        icons = {}
+        for name, source in self.sources.items():
+            found = re.findall(r'<link\b[^>]*\brel="icon"[^>]*>', source, re.I)
+            self.assertEqual(len(found), 1, f"{name} declares {len(found)} icons, expected 1")
+            icons[name] = re.search(r'href="([^"]+)"', found[0]).group(1)
+        self.assertEqual(len(set(icons.values())), 1,
+                         "the pages point at different icons:\n" +
+                         "\n".join(f"  {n}: {h[:60]}" for n, h in sorted(icons.items())))
+        href = next(iter(icons.values()))
+        # A payload pasted into four pages satisfies "the same icon" and is
+        # still four copies, which is how two of them came to be missing it.
+        self.assertNotIn(":", href,
+                         "the icon is inlined into every page instead of living in one file")
+
+
 class DataWriteBackTests(unittest.TestCase):
     """Two workflows are the only things that write generated data back to the
     branch, and both did it with a bare `git push`.

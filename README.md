@@ -288,6 +288,17 @@ assets/style.css, app.js      兩頁共用的樣式與程式
   來源都必須被對應的 directive 允許 —— `fonts.googleapis.com` 的 CSS 屬
   `style-src`,它接著抓的 `fonts.gstatic.com` 字型檔屬 `font-src`,少掉任何
   一邊單獨看都像無害的清理。
+- **四頁共用的東西只放一份 / One copy of what every page shares**:網站圖示
+  (`rel="icon"`)原本是一段 500 字元的 `data:` URI,直接貼在 `index.html` 與
+  `archive.html` 裡,而 `metrics.html`、`label.html` 根本沒有這一行 —— 這兩頁
+  每次首次載入都去要 `/favicon.ico` 然後吃一個 404。這種缺漏在瀏覽器裡看不出來
+  (沒有圖示不會壞,只會安靜地少一個),而它會發生的原因就是那段 payload 是
+  「貼」進頁面的:多一頁就要記得再貼一次。現在改成 `assets/favicon.svg` 一個檔案、
+  四頁各指一行。`PageResourceTests` 測兩件事,都不是「metrics.html 有沒有 icon」:
+  每一頁都要宣告 icon、四頁必須指向同一個,而且那個位址不能是內嵌 payload
+  (四份一模一樣的 payload 仍然是四份,正是它會漏掉兩頁的原因);以及頁面引用的
+  每一個本地檔案都必須真的存在 —— payload 換成路徑之後,路徑打錯就是同一個 404
+  換一條路回來,而且一樣在任何瀏覽器裡都看不出來。
 - **第三方程式碼 / Third-party code**:抓取端只用 Python 標準函式庫、前端是三個
   手寫的 `.js`,所以這個 repo 的第三方程式碼就是 `.github/workflows/` 裡的兩個
   action。它們都釘在 commit SHA 上、後面用註解寫版本
