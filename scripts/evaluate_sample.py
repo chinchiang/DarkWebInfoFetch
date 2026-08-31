@@ -223,6 +223,14 @@ def apply_labels(labelled_by="unspecified"):
     on posts the monthly sample already had fully labelled. labelled_by and
     labelled_via therefore describe the most recent pass over a post, not every
     label on it.
+
+    Which is why the sample is only stamped when the pass actually reached it.
+    Extending the census over the 87 posts that arrived after 2026-08-29 touched
+    none of the 2026-08 sample's 30 posts and still overwrote its labeled_by,
+    replacing the record of who answered those 30 with the name of a pass that
+    never read them. The sample file's whole job is provenance -- it is the only
+    record of what the reader saw that month -- so a pass over zero of its posts
+    has nothing to say about it.
     """
     sheet = load_json(WORKSHEET_FILE)
     items = [i for i in sheet.get("items", []) if labelled_fields(i.get("labels", {}))]
@@ -251,7 +259,7 @@ def apply_labels(labelled_by="unspecified"):
             record["human"]["notes"] = notes
         record["labelled_by"] = labelled_by
         record["labelled_via"] = sheet.get("scope")
-    if sample.get("items"):
+    if in_sample:
         sample["labeled_by"] = labelled_by
         SAMPLE_FILE.write_text(json.dumps(sample, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     corpus["items"] = sorted(corpus_by_key.values(), key=lambda r: r["post_key"])
@@ -354,22 +362,34 @@ def score_corpus():
     is what the site is serving today: a retired source's posts stay visible
     until the 120-day window expires, so its mistakes are mistakes a reader can
     still see. The active-sources scope is what the rules will score next month,
-    and 155 of the 469 labelled posts -- a third of the corpus -- come from four
-    handles that will never post again (MonThreat 44, vxunderground 43,
-    DailyDarkWeb 42, TeamT5_Official 26). Once every feed post was labelled the
-    split got sharper, not blurrier: those four carry 31 of the 50 visibility
-    false positives and none of the false negatives -- 16 of them at the census,
-    8 after SOURCE_ALERT and two words of signal vocabulary. The junk on the site
-    is mostly posted by sources that cannot post again; the intel this feed still
-    buries belongs entirely to the live roster. Tuning a threshold against the
-    first number is fitting to a dead source; the second number is the one worth
-    working on.
+    and 155 of the 556 labelled posts come from four handles that will never post
+    again (MonThreat 44, vxunderground 43, DailyDarkWeb 42, TeamT5_Official 26 --
+    the other two in RETIRED_HANDLES retired before they were ever labelled).
+    Once every feed post was labelled the split got sharper, not blurrier: those
+    four carry 26 of the 37 visibility false positives and none of the 6 false
+    negatives. The junk on the site is mostly posted by sources that cannot post
+    again; the intel this feed still buries belongs entirely to the live roster.
+    Tuning a threshold against the first number is fitting to a dead source; the
+    second number is the one worth working on.
 
     Retiring a source does not flatter this. DailyDarkWeb's 8 labelled
     visibility posts were all graded correctly, so dropping it took the active
     scope from 44 labels to 36 and recall from 0.9730 to 0.9667 while precision
     stayed at 1.0: a smaller denominator is a weaker measurement, not a better
     score.
+
+    The same sentence read backwards is the trap, and 2026-08-31 walked into it.
+    Extending the census over the 87 posts that had arrived since it was taken
+    moved full precision 0.8937 -> 0.9142 and active 0.9547 -> 0.9663 with the
+    rules untouched and **every false positive and false negative unchanged**
+    (37/6 and 11/6): 80 of the 87 were leak-site victim rows from the two
+    trackers whose every previous row the census had already answered "show" the
+    same way, so the gain is 83 easy true positives in the denominator and no new
+    information at all. A bigger denominator of easy posts is a better score
+    without being a better measurement, which is why the floors in
+    LabelledSampleRegressions did not move for it. The number to watch across a
+    corpus that grows is the false positive and false negative count, and the
+    ratio only once the corpus is held still.
 
     Reported side by side rather than replacing one with the other, for the same
     reason the sample and the corpus are both reported: one scope silently

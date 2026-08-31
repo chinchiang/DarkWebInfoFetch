@@ -1705,6 +1705,34 @@ class LabellingLoopTests(unittest.TestCase):
         self.assertTrue(corpus["items"][0]["human"]["should_taiwan_alert"])
         self.assertNotIn("should_show", corpus["items"][0]["human"])
 
+    def test_a_pass_that_missed_the_sample_does_not_sign_it(self):
+        """The sample file is the only record of what the reader saw that month,
+        and labeled_by is who answered those 30 posts. Extending the census over
+        the 87 posts that arrived after it was taken reached none of them and
+        still renamed the labeller, so the stamp is now conditional on having
+        actually read something in there."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = pathlib.Path(tmp)
+            (tmp / "ws.json").write_text(json.dumps({"scope": "all posts", "items": [
+                {"post_key": "ransomlook:new", "handle": "ransomlook", "text": "Acme By qilin",
+                 "labels": {"should_show": True, "should_pin": None,
+                            "should_taiwan_alert": False, "notes": ""}}]}), encoding="utf-8")
+            (tmp / "sample.json").write_text(json.dumps({
+                "period": "2026-08", "labeled_by": "whoever read these thirty",
+                "items": [{"post_key": "darkwebinformer:1", "handle": "DarkWebInformer",
+                           "text": "post 1", "human": {"should_show": True}}]}), encoding="utf-8")
+            with unittest.mock.patch.object(self.evaluator, "WORKSHEET_FILE", tmp / "ws.json"), \
+                 unittest.mock.patch.object(self.evaluator, "SAMPLE_FILE", tmp / "sample.json"), \
+                 unittest.mock.patch.object(self.evaluator, "CORPUS_FILE", tmp / "corpus.json"):
+                self.evaluator.apply_labels("a pass over posts the sample never held")
+                sample = json.loads((tmp / "sample.json").read_text(encoding="utf-8"))
+                corpus = json.loads((tmp / "corpus.json").read_text(encoding="utf-8"))
+        self.assertEqual(sample["labeled_by"], "whoever read these thirty")
+        # The corpus is where a pass that missed the sample belongs, and it does
+        # land there -- this is about which file gets to claim the credit.
+        self.assertEqual(corpus["items"][0]["labelled_by"],
+                         "a pass over posts the sample never held")
+
     def test_merging_the_sample_does_not_blank_the_census_answer(self):
         """merge_corpus assigned the sample's human dict wholesale, so scoring
         right after a census wiped should_taiwan_alert off exactly the 30 posts
@@ -1763,7 +1791,7 @@ class LabellingLoopTests(unittest.TestCase):
         self.assertEqual(results["tasks"]["priority"]["fn"], 0)
 
     def test_the_corpus_is_used_as_a_regression_gate(self):
-        """The point of paying for 469 labels is that the next rule change is
+        """The point of paying for 556 labels is that the next rule change is
         graded against them before it ships, not a month afterwards.
 
         Asserted as "no worse than the shipped numbers" rather than "equal to
@@ -1858,6 +1886,15 @@ class LabellingLoopTests(unittest.TestCase):
         # where they are because neither number reaches the next hundredth. The
         # floors are the guarantee, not the score, and rounding a 0.29-point gain
         # up to a new one would make the next real regression invisible.
+        #
+        # They do not move for the census extension either, and that one is worth
+        # refusing out loud: labelling the 87 posts that arrived after the census
+        # took full precision to 0.9142 and active to 0.9663 while leaving every
+        # false positive and false negative exactly where it was, because 80 of
+        # the 87 were leak-site victim rows the census had already answered the
+        # same way 81 times. Floors set on that number would be met by labelling
+        # more easy posts, which is the one way of passing this test that improves
+        # nothing. See score_corpus() in scripts/evaluate_sample.py.
         floors = {
             "": {"priority": (1.0, 1.0), "visibility": (0.89, 0.98), "taiwan_alert": (1.0, 1.0)},
             "active_sources": {"priority": (1.0, 1.0), "visibility": (0.95, 0.97),
@@ -1874,8 +1911,9 @@ class LabellingLoopTests(unittest.TestCase):
     def test_the_corpus_is_scored_again_over_active_sources_only(self):
         """A third of the labelled corpus can never be fetched again.
 
-        155 of the 469 posts come from the six handles in RETIRED_HANDLES, and the
-        census sharpened what the split is worth: those six carry 26 of the 37
+        155 of the 556 posts come from four of the six handles in RETIRED_HANDLES
+        (the other two retired before they were ever labelled), and the census
+        sharpened what the split is worth: those four carry 26 of the 37
         visibility false positives and none of the 6 remaining false negatives.
         The junk on the site is disproportionately
         posted by sources that cannot post again; the intel this feed still
