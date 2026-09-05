@@ -1,10 +1,10 @@
 {
  "schema_version": 2,
  "rules_version": "2026-08-31.2",
- "generated_at": "2026-09-05T08:28:04Z",
+ "generated_at": "2026-09-05T22:07:48Z",
  "source": "feeds",
- "new_count": 515,
- "accounts_ok": 8,
+ "new_count": 198,
+ "accounts_ok": 7,
  "accounts_total": 8,
  "source_health": "ok",
  "account_status": {
@@ -13,7 +13,7 @@
   "ransomlook": "ok",
   "campuscodi": "ok",
   "GossiTheDog": "ok_mastodon",
-  "GroupIB_TI": "ok",
+  "GroupIB_TI": "error",
   "Gi7w0rm": "ok_mastodon",
   "twcertcc": "ok"
  },
@@ -23,11 +23,13 @@
   "ransomlook": 0,
   "campuscodi": 0,
   "GossiTheDog": 0,
-  "GroupIB_TI": 0,
+  "GroupIB_TI": 1,
   "Gi7w0rm": 0,
   "twcertcc": 0
  },
- "account_failing_since": {},
+ "account_failing_since": {
+  "GroupIB_TI": "2026-09-05T22:07:48Z"
+ },
  "categories": {
   "DarkWebInformer": "core",
   "ransomwarelive": "core",
@@ -70,40 +72,12 @@
  ],
  "posts": [
   {
-   "id": "2d038b25f9a2b8344c9bb2637d5249b57c10271fa97ca049b2b724f1040a9fad",
-   "handle": "ransomlook",
-   "name": "ransomlook",
-   "text": "Hochschule Heilbronn Bildungscampus By panzer",
-   "url": "https://www.ransomlook.io//group/panzer",
-   "created_at": "2026-09-05T06:36:02Z",
-   "tags": [
-    "ransomware",
-    "breach",
-    "fraud"
-   ],
-   "ingest_source": "site",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "text_zh": "海爾布隆大學教育校園 作者：panzer",
-   "countries": []
-  },
-  {
-   "id": "https://www.ransomware.live/group/BlackLocks?4b88a3c521f4cd959cfc616b9285989e",
+   "id": "https://www.ransomware.live/group/direwolf?8d05a732420a42fdb35eef1c691d9422",
    "handle": "ransomwarelive",
    "name": "ransomwarelive",
-   "text": "🏴‍☠️ Blacklocks has just published a new victim : 광명산업(주)",
-   "url": "https://www.ransomware.live/id/6rSR66qF7IKw7JeFKOyjvClAQmxhY2tMb2Nrcw==",
-   "created_at": "2026-09-05T06:33:13Z",
+   "text": "🏴‍☠️ Direwolf has just published a new victim : Mission Pet Health",
+   "url": "https://www.ransomware.live/id/TWlzc2lvbiBQZXQgSGVhbHRoQGRpcmV3b2xm",
+   "created_at": "2026-09-05T21:54:20Z",
    "tags": [
     "ransomware",
     "breach"
@@ -121,16 +95,45 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🏴‍☠️ Blacklocks 剛剛公佈了新的受害者：光明工業有限公司。",
+   "text_zh": "🏴 ☠️ Direwolf 剛剛發布了一個新的受害者：Mission Pet Health",
    "countries": []
   },
   {
-   "id": "md-117216944242504103",
+   "id": "https://www.ransomware.live/group/kazu?04e6664f253adfeb5a4dde5a4e1f82ae",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Kazu has just published a new victim : Spirit Cultural Exchange - US",
+   "url": "https://www.ransomware.live/id/U3Bpcml0IEN1bHR1cmFsIEV4Y2hhbmdlIC0gVVNAa2F6dQ==",
+   "created_at": "2026-09-05T21:29:42Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "🏴‍☠️ Kazu 剛剛發布了一個新的受害者：精神文化交流 - 美國",
+   "countries": [
+    "usa"
+   ]
+  },
+  {
+   "id": "md-117220140554138461",
    "handle": "GossiTheDog",
    "name": "GossiTheDog",
-   "text": "RE: https://mastodon.social/@eff/117215319335459732 I suspect a lot of people should transform their EFF donations to $0.",
-   "url": "https://cyberplace.social/@GossiTheDog/117216944242504103",
-   "created_at": "2026-09-05T06:10:26Z",
+   "text": "JLR have announced £1.7bn in cuts over two years. This apparently includes around 4k jobs in the UK. The cut figure is cost they allocated for the cyber incident this thread documented. From what I’ve been able to find out, they haven’t yet been able to convince any of their insurance providers to pay out. https://www.bbc.co.uk/news/articles/c4gkr3p0ql7o",
+   "url": "https://cyberplace.social/@GossiTheDog/117220140554138461",
+   "created_at": "2026-09-05T19:43:18Z",
    "tags": [
     "other"
    ],
@@ -145,11 +148,821 @@
     "ips": [],
     "hashes": [],
     "urls": [
+     "https://www.bbc.co.uk/news/articles/c4gkr3p0ql7o"
+    ]
+   },
+   "self_reply": false,
+   "text_zh": "捷豹路虎宣布兩年內削減 17 億英鎊。這顯然包括英國約 4000 個工作機會。削減的數字是他們為該帖子記錄的網路事件分配的成本。據我所知，他們還無法說服任何保險公司支付費用。 https://www.bbc.co.uk/news/articles/c4gkr3p0ql7o",
+   "countries": []
+  },
+  {
+   "id": "md-117220118613417109",
+   "handle": "GossiTheDog",
+   "name": "GossiTheDog",
+   "text": "Better Late Than Single on Netflix continues to deliver, if you like Korean reality dating shows. Although I’m not sure they’ll top the season one moment of the guy jumping literally into a bush to avoid talking to a woman.",
+   "url": "https://cyberplace.social/@GossiTheDog/117220118613417109",
+   "created_at": "2026-09-05T19:37:43Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "mastodon",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "如果您喜歡韓國真人秀約會節目，Netflix 上的《遲到勝過單身》將繼續為您提供精彩內容。儘管我不確定他們是否會在這個男人跳進灌木叢以避免與女人交談的那一刻達到頂峰。",
+   "countries": []
+  },
+  {
+   "id": "767aea4cf4aa82eff583a4dd2f14f9a885252200fa75a24b8a9ff885da881354",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "Lider Aviacao By the gentlemen",
+   "url": "https://www.ransomlook.io//group/the%20gentlemen",
+   "created_at": "2026-09-05T18:50:34Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "Lider Aviacao 先生們",
+   "countries": []
+  },
+  {
+   "id": "1632eb3f7b94f45d91f908f488d502200584c0d54b050cdff67798660d050b21",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "Philippine Ports Authority By qilin",
+   "url": "https://www.ransomlook.io//group/qilin",
+   "created_at": "2026-09-05T18:45:15Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "菲律賓港口管理局 作者：qilin",
+   "countries": []
+  },
+  {
+   "id": "1b06c6e778a184419511f73ccf576db0ac504887e94f4c6c6a7aeb4fa425e263",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "Bauman Law Group By qilin",
+   "url": "https://www.ransomlook.io//group/qilin",
+   "created_at": "2026-09-05T18:45:14Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "鮑曼法律集團 by qilin",
+   "countries": []
+  },
+  {
+   "id": "3ac8953a33ccaeec31e55f6750eb419b4946cabb47197fad81d534496dc7b604",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "CitizensPay By dysphor1a",
+   "url": "https://www.ransomlook.io//group/dysphor1a",
+   "created_at": "2026-09-05T18:44:45Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "CitizensPay 透過 Dysphor1a",
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/thegentlemen?ff87b2b5feb3aecf54c066d2b92869c9",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Thegentlemen has just published a new victim : Leo Schachter Diamonds",
+   "url": "https://www.ransomware.live/id/TGVvIFNjaGFjaHRlciBEaWFtb25kc0B0aGVnZW50bGVtZW4=",
+   "created_at": "2026-09-05T18:30:24Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "🏴‍☠️ Thegentlemen 剛剛發布了新受害者：Leo Schachter Diamonds",
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/thegentlemen?7bc3de814dd38442b84b82fcc4ab0c97",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Thegentlemen has just published a new victim : Zdrowit",
+   "url": "https://www.ransomware.live/id/WmRyb3dpdEB0aGVnZW50bGVtZW4=",
+   "created_at": "2026-09-05T18:30:11Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "🏴‍☠️ Thegentlemen 剛剛發布了一個新受害者：Zdrowit",
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/thegentlemen?beb4955e19be8f9698a2d6af23b93046",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Thegentlemen has just published a new victim : Veradigm",
+   "url": "https://www.ransomware.live/id/VmVyYWRpZ21AdGhlZ2VudGxlbWVu",
+   "created_at": "2026-09-05T18:29:58Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "🏴‍☠️ Thegentlemen 剛剛發布了一個新受害者：Veradigm",
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/thegentlemen?73a6f64441342de8b93a4ed94bfd1899",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Thegentlemen has just published a new victim : Lider Aviacao",
+   "url": "https://www.ransomware.live/id/TGlkZXIgQXZpYWNhb0B0aGVnZW50bGVtZW4=",
+   "created_at": "2026-09-05T18:29:44Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "🏴‍☠️ Thegentlemen 剛剛發布了一個新受害者：Lider Aviacao",
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/Vexy Ransomware?67f0400fbd216c0ca83eaefde9603f20",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Vexy ransomware has just published a new victim : Mega Velocity",
+   "url": "https://www.ransomware.live/id/TWVnYSBWZWxvY2l0eUBWZXh5IFJhbnNvbXdhcmU=",
+   "created_at": "2026-09-05T17:22:03Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "🏴‍☠️ Vexy 勒索軟體剛剛發布了一個新受害者：Mega Velocity",
+   "countries": []
+  },
+  {
+   "id": "md-117219505429591499",
+   "handle": "GossiTheDog",
+   "name": "GossiTheDog",
+   "text": "The Witcher 3.5 aka The Blood of Dawnwalker. 12 hours in, started at 6am, is good.",
+   "url": "https://cyberplace.social/@GossiTheDog/117219505429591499",
+   "created_at": "2026-09-05T17:01:47Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "mastodon",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "《巫師 3.5》又名《黎明行者之血》。早上6點開始，12小時，很好。",
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/DYSPHOR1A?64a182183b96bc824a406f63c6fe2cdb",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Dysphor1a has just published a new victim : CitizensPay",
+   "url": "https://www.ransomware.live/id/Q2l0aXplbnNQYXlARFlTUEhPUjFB",
+   "created_at": "2026-09-05T15:50:36Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "🏴‍☠️ Dysphor1a 剛剛發布了一個新受害者：CitizensPay",
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/qilin?1bb8316dd616388ad62f2e7467f74475",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Qilin has just published a new victim : Philippine Ports Authority",
+   "url": "https://www.ransomware.live/id/UGhpbGlwcGluZSBQb3J0cyBBdXRob3JpdHlAcWlsaW4=",
+   "created_at": "2026-09-05T13:46:22Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "🏴‍☠️ 麒麟剛剛公佈了新的受害者：菲律賓港務局",
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/qilin?ef6f49be954d1374af655d54af89d2ae",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Qilin has just published a new victim : Bauman Law Group",
+   "url": "https://www.ransomware.live/id/QmF1bWFuIExhdyBHcm91cEBxaWxpbg==",
+   "created_at": "2026-09-05T13:45:42Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "🏴‍☠️ 麒麟剛剛公佈了新的受害者：Bauman Law Group",
+   "countries": []
+  },
+  {
+   "id": "6603460b3c8aa239b76bed00e17b612850d236cc7f9ed15f4354d15f6cbfff9b",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "Jouvet SAS By qilin",
+   "url": "https://www.ransomlook.io//group/qilin",
+   "created_at": "2026-09-05T13:44:14Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "Jouvet SAS 來自 麒麟",
+   "countries": []
+  },
+  {
+   "id": "1c3832e2a4c475c01907d3095a1ed652fe303bb64b6abbd48c288f71a14c783a",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "G&S Technologies By qilin",
+   "url": "https://www.ransomlook.io//group/qilin",
+   "created_at": "2026-09-05T13:44:13Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "G&S Technologies 作者： qilin",
+   "countries": []
+  },
+  {
+   "id": "4a821fbbfa45e97459bb7b82999051f51ee80ba500dc51fe6e6115390978ea9c",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "Nolan Consulting Group By qilin",
+   "url": "https://www.ransomlook.io//group/qilin",
+   "created_at": "2026-09-05T13:44:12Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "諾蘭顧問團 By qilin",
+   "countries": []
+  },
+  {
+   "id": "65bfa322182e230569663bcb385913f8beb9f33d4eef63400972d071726dbe80",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "Colonial Hyundai By qilin",
+   "url": "https://www.ransomlook.io//group/qilin",
+   "created_at": "2026-09-05T13:44:11Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "現代殖民風格 來自 qilin",
+   "countries": []
+  },
+  {
+   "id": "b697b4e821fe966084c012b9497935b06d95099d1fda47eae792552d6fb04028",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "The Big Table By qilin",
+   "url": "https://www.ransomlook.io//group/qilin",
+   "created_at": "2026-09-05T13:44:09Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "麒麟大桌子",
+   "countries": []
+  },
+  {
+   "id": "5b3aa4f03524e4f0e4a5b35a9f6756da5502d9f828bf8fbc8b4dcfc508c358a8",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "D-MAX Engineering, Inc By space bears",
+   "url": "https://www.ransomlook.io//group/space%20bears",
+   "created_at": "2026-09-05T12:37:01Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "D-MAX Engineering, Inc 由太空熊設計",
+   "countries": []
+  },
+  {
+   "id": "9a63ff56157dc9272dd0a8b0266220d64a4cb63ca9e1bab598ad1349a853e9d5",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "Metrea LLC/Commuter Air Technology, Inc. By aurora",
+   "url": "https://www.ransomlook.io//group/aurora",
+   "created_at": "2026-09-05T12:36:16Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "Metrea LLC/Commuter Air Technology, Inc. 作者：aurora",
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/qilin?64fca2c6c4f5c6aa3080016ba645ad7b",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Qilin has just published a new victim : Jouvet SAS",
+   "url": "https://www.ransomware.live/id/Sm91dmV0IFNBU0BxaWxpbg==",
+   "created_at": "2026-09-05T11:30:41Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "🏴‍☠️ 麒麟剛剛發布了一個新的受害者：Jouvet SAS",
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/qilin?08d3a088ff63cfe161cf59783ffc4fa0",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Qilin has just published a new victim : G&S Technologies",
+   "url": "https://www.ransomware.live/id/RyZTIFRlY2hub2xvZ2llc0BxaWxpbg==",
+   "created_at": "2026-09-05T11:30:09Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "🏴‍☠️ 麒麟剛剛發布了新的受害者：G&S Technologies",
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/qilin?94591393d1fbb5339ff7fd4af89a9b50",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Qilin has just published a new victim : Nolan Consulting Group",
+   "url": "https://www.ransomware.live/id/Tm9sYW4gQ29uc3VsdGluZyBHcm91cEBxaWxpbg==",
+   "created_at": "2026-09-05T11:29:38Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "🏴‍☠️ 麒麟剛剛公佈了新的受害者：諾蘭諮詢集團",
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/qilin?06e7b61fc2394b9d8ed1415b66069059",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Qilin has just published a new victim : Colonial Hyundai",
+   "url": "https://www.ransomware.live/id/Q29sb25pYWwgSHl1bmRhaUBxaWxpbg==",
+   "created_at": "2026-09-05T11:29:05Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "🏴‍☠️ 麒麟剛剛發布了新的受害者：Colonial Hyundai",
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/qilin?bcf839728584da22261b659234fadb94",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Qilin has just published a new victim : The Big Table",
+   "url": "https://www.ransomware.live/id/VGhlIEJpZyBUYWJsZUBxaWxpbg==",
+   "created_at": "2026-09-05T11:28:34Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "🏴‍☠️ Qilin 剛剛發布了一個新的受害者：The Big Table",
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/aurora?ee56dec97779abb90c941ec5ca2794b9",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Aurora has just published a new victim : Metrea LLC/Commuter Air Technology, Inc.",
+   "url": "https://www.ransomware.live/id/TWV0cmVhIExMQy9Db21tdXRlciBBaXIgVGVjaG5vbG9neSwgSW5jLkBhdXJvcmE=",
+   "created_at": "2026-09-05T09:53:15Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "🏴‍☠️ Aurora 剛剛發布了一個新受害者：Metrea LLC/Commuter Air Technology, Inc.",
+   "countries": []
+  },
+  {
+   "id": "2d038b25f9a2b8344c9bb2637d5249b57c10271fa97ca049b2b724f1040a9fad",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "Hochschule Heilbronn Bildungscampus By panzer",
+   "url": "https://www.ransomlook.io//group/panzer",
+   "created_at": "2026-09-05T06:36:02Z",
+   "tags": [
+    "ransomware",
+    "breach",
+    "fraud"
+   ],
+   "ingest_source": "site",
+   "text_zh": "海爾布隆大學教育校園 作者：panzer",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/BlackLocks?4b88a3c521f4cd959cfc616b9285989e",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Blacklocks has just published a new victim : 광명산업(주)",
+   "url": "https://www.ransomware.live/id/6rSR66qF7IKw7JeFKOyjvClAQmxhY2tMb2Nrcw==",
+   "created_at": "2026-09-05T06:33:13Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
+   "text_zh": "🏴‍☠️ Blacklocks 剛剛公佈了新的受害者：光明工業有限公司。",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "md-117216944242504103",
+   "handle": "GossiTheDog",
+   "name": "GossiTheDog",
+   "text": "RE: https://mastodon.social/@eff/117215319335459732 I suspect a lot of people should transform their EFF donations to $0.",
+   "url": "https://cyberplace.social/@GossiTheDog/117216944242504103",
+   "created_at": "2026-09-05T06:10:26Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "mastodon",
+   "text_zh": "RE: https://mastodon.social/@eff/117215319335459732 我懷疑很多人應該將他們的 EFF 捐款變成 0 美元。",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": [
      "https://mastodon.social/@eff/117215319335459732"
     ]
    },
    "self_reply": false,
-   "text_zh": "RE: https://mastodon.social/@eff/117215319335459732 我懷疑很多人應該將他們的 EFF 捐款變成 0 美元。",
    "countries": []
   },
   {
@@ -164,6 +977,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "🏴‍☠️ Pear 剛剛發布了一個新受害者：EdgeChem Jamaica Limited",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -176,7 +990,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🏴‍☠️ Pear 剛剛發布了一個新受害者：EdgeChem Jamaica Limited",
    "countries": []
   },
   {
@@ -191,6 +1004,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "🏴‍☠️ Pear 剛剛發布了一個新受害者：Kovo Healthtech Corp",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -203,7 +1017,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🏴‍☠️ Pear 剛剛發布了一個新受害者：Kovo Healthtech Corp",
    "countries": []
   },
   {
@@ -218,6 +1031,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "🏴‍☠️ Spacebears 剛剛發布了一個新受害者：D-MAX Engineering, Inc",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -230,7 +1044,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🏴‍☠️ Spacebears 剛剛發布了一個新受害者：D-MAX Engineering, Inc",
    "countries": []
   },
   {
@@ -240,6 +1053,33 @@
    "text": "🏴‍☠️ Emperador has just published a new victim : Judicial Branch of the Province of Jujuy",
    "url": "https://www.ransomware.live/id/SnVkaWNpYWwgQnJhbmNoIG9mIHRoZSBQcm92aW5jZSBvZiBKdWp1eUBlbXBlcmFkb3I=",
    "created_at": "2026-09-05T02:50:45Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
+   "text_zh": "🏴‍☠️ Emperador 剛剛公佈了一個新受害者：胡胡伊省司法部門",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "237ae859cf039c9c956478711f10c1a5953e071c95d818a98e5a9c58b015435b",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "Judicial Branch of the Province of Jujuy By emperador",
+   "url": "https://www.ransomlook.io//group/emperador",
+   "created_at": "2026-09-05T01:47:00Z",
    "tags": [
     "ransomware",
     "breach"
@@ -257,7 +1097,7 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🏴‍☠️ Emperador 剛剛公佈了一個新受害者：胡胡伊省司法部門",
+   "text_zh": "胡胡伊省司法部門 Emperador",
    "countries": []
   },
   {
@@ -326,6 +1166,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "🏴‍☠️ Lockbit5 剛剛發布了一個新受害者：pscindustries.com",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -340,7 +1181,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🏴‍☠️ Lockbit5 剛剛發布了一個新受害者：pscindustries.com",
    "countries": []
   },
   {
@@ -577,6 +1417,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "Sancity 柔軟觸感 來自 vexy",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -589,7 +1430,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "Sancity 柔軟觸感 來自 vexy",
    "countries": []
   },
   {
@@ -633,6 +1473,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "huisartsencentrumkleiniterson.nl 作者：lockbit5",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -647,7 +1488,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "huisartsencentrumkleiniterson.nl 作者：lockbit5",
    "countries": []
   },
   {
@@ -769,6 +1609,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "🏴‍☠️ Direwolf 剛剛發布了一個新的受害者：Wolfram Research",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -781,7 +1622,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🏴‍☠️ Direwolf 剛剛發布了一個新的受害者：Wolfram Research",
    "countries": []
   },
   {
@@ -877,6 +1717,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "🏴‍☠️ Spacebears 剛剛發布了一個新受害者：Sports Endeavors",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -889,7 +1730,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🏴‍☠️ Spacebears 剛剛發布了一個新受害者：Sports Endeavors",
    "countries": []
   },
   {
@@ -1012,6 +1852,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "沃雷爾 作者：akira",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -1024,7 +1865,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "沃雷爾 作者：akira",
    "countries": []
   },
   {
@@ -1093,6 +1933,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "🏴‍☠️ Vexy 勒索軟體剛剛發布了一個新受害者：Sancity Soft Touch",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -1105,7 +1946,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🏴‍☠️ Vexy 勒索軟體剛剛發布了一個新受害者：Sancity Soft Touch",
    "countries": []
   },
   {
@@ -1203,6 +2043,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "🏴‍☠️ 麒麟剛剛公佈了新的受害者：AP CAPITAL PARTNERS LIMITED",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -1215,7 +2056,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🏴‍☠️ 麒麟剛剛公佈了新的受害者：AP CAPITAL PARTNERS LIMITED",
    "countries": []
   },
   {
@@ -1476,6 +2316,7 @@
     "access"
    ],
    "ingest_source": "site",
+   "text_zh": "諾伍德律師事務所 作者：dragonforce",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -1488,7 +2329,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "諾伍德律師事務所 作者：dragonforce",
    "countries": []
   },
   {
@@ -1733,33 +2573,6 @@
    "countries": []
   },
   {
-   "id": "https://www.ransomware.live/group/AuditTeam?28aa12d5f424149b1486eec3e6eb3f12",
-   "handle": "ransomwarelive",
-   "name": "ransomwarelive",
-   "text": "🏴‍☠️ Auditteam has just published a new victim : PIT.local",
-   "url": "https://www.ransomware.live/id/UElULmxvY2FsQEF1ZGl0VGVhbQ==",
-   "created_at": "2026-09-04T03:20:27Z",
-   "tags": [
-    "ransomware",
-    "breach"
-   ],
-   "ingest_source": "site",
-   "text_zh": "🏴‍☠️ Auditteam 剛剛發布了一個新受害者：PIT.local",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
    "id": "6a99e0615489ff0001d9b10e",
    "handle": "campuscodi",
    "name": "campuscodi",
@@ -1812,33 +2625,6 @@
    "countries": [
     "taiwan"
    ]
-  },
-  {
-   "id": "https://www.ransomware.live/group/qilin?68db4e72ca467edad488454cd0164baa",
-   "handle": "ransomwarelive",
-   "name": "ransomwarelive",
-   "text": "🏴‍☠️ Qilin has just published a new victim : Complete Packaging Solutions",
-   "url": "https://www.ransomware.live/id/Q29tcGxldGUgUGFja2FnaW5nIFNvbHV0aW9uc0BxaWxpbg==",
-   "created_at": "2026-09-04T01:31:29Z",
-   "tags": [
-    "ransomware",
-    "breach"
-   ],
-   "ingest_source": "site",
-   "text_zh": "🏴‍☠️ 麒麟剛剛發布了新的受害者：Complete Packaging Solutions",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
   },
   {
    "id": "4482190de053f83b4927f355171fe2c538d6a14248b192e71766add6611e3c5e",
@@ -1895,115 +2681,6 @@
    "countries": []
   },
   {
-   "id": "https://www.ransomware.live/group/qilin?a79386f036e3d669b446fecefae42002",
-   "handle": "ransomwarelive",
-   "name": "ransomwarelive",
-   "text": "🏴‍☠️ Qilin has just published a new victim : Tanner",
-   "url": "https://www.ransomware.live/id/VGFubmVyQHFpbGlu",
-   "created_at": "2026-09-04T01:30:43Z",
-   "tags": [
-    "ransomware",
-    "breach"
-   ],
-   "ingest_source": "site",
-   "text_zh": "🏴‍☠️ Qilin 剛剛發布了新受害者：Tanner",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "https://www.ransomware.live/group/Panzer?0475ed5e4a3470ee98a161aa801f7de7",
-   "handle": "ransomwarelive",
-   "name": "ransomwarelive",
-   "text": "🏴‍☠️ Panzer has just published a new victim : Hochschule Heilbronn Bildungscampus",
-   "url": "https://www.ransomware.live/id/SG9jaHNjaHVsZSBIZWlsYnJvbm4gQmlsZHVuZ3NjYW1wdXNAUGFuemVy",
-   "created_at": "2026-09-04T00:51:09Z",
-   "tags": [
-    "ransomware",
-    "breach",
-    "fraud"
-   ],
-   "ingest_source": "site",
-   "text_zh": "🏴‍☠️ Panzer 剛剛發布了新的受害者：海爾布隆大學教育校區",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "https://www.ransomware.live/group/spacebears?83b6423c2d1ec16d7fe15a8682410d1c",
-   "handle": "ransomwarelive",
-   "name": "ransomwarelive",
-   "text": "🏴‍☠️ Spacebears has just published a new victim : Schwartz, Giannini, Lantsberger & Adamson (SGLA)",
-   "url": "https://www.ransomware.live/id/U2Nod2FydHosIEdpYW5uaW5pLCBMYW50c2JlcmdlciAmIEFkYW1zb24gKFNHTEEpQHNwYWNlYmVhcnM=",
-   "created_at": "2026-09-04T00:03:09Z",
-   "tags": [
-    "ransomware",
-    "breach"
-   ],
-   "ingest_source": "site",
-   "text_zh": "🏴‍☠️ Spacebears 剛剛發布了新受害者：Schwartz、Giannini、Lantsberger 和 Adamson (SGLA)",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "https://www.ransomware.live/group/spacebears?fc552f66126f2dd0dae69ee8569e20e2",
-   "handle": "ransomwarelive",
-   "name": "ransomwarelive",
-   "text": "🏴‍☠️ Spacebears has just published a new victim : Studio Oculistico Ciraci",
-   "url": "https://www.ransomware.live/id/U3R1ZGlvIE9jdWxpc3RpY28gQ2lyYWNpQHNwYWNlYmVhcnM=",
-   "created_at": "2026-09-03T22:59:43Z",
-   "tags": [
-    "ransomware",
-    "breach"
-   ],
-   "ingest_source": "site",
-   "text_zh": "🏴‍☠️ Spacebears 剛剛發布了一個新受害者：Studio Oculistico Ciraci",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
    "id": "e41386eb4185ebe100db1acec15d52af57fb3c70fd6bc919d73da55972f2241b",
    "handle": "ransomlook",
    "name": "ransomlook",
@@ -2031,282 +2708,6 @@
    "countries": []
   },
   {
-   "id": "f03b66a7dcf0338b85c2feb47bc8919a306528d972ad44dfb82aa95d4dcfc06a",
-   "handle": "ransomlook",
-   "name": "ransomlook",
-   "text": "A...en By leakeddata",
-   "url": "https://www.ransomlook.io//group/leakeddata",
-   "created_at": "2026-09-03T22:33:32Z",
-   "tags": [
-    "ransomware",
-    "breach"
-   ],
-   "ingest_source": "site",
-   "text_zh": "A...en 作者：leakeddata",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "c2f51edae45b43ef62b00fcbc626b918505b8728a249592b596aaf8772b30bed",
-   "handle": "ransomlook",
-   "name": "ransomlook",
-   "text": "myglobal.com By inc ransom",
-   "url": "https://www.ransomlook.io//group/inc%20ransom",
-   "created_at": "2026-09-03T20:31:59Z",
-   "tags": [
-    "ransomware",
-    "breach"
-   ],
-   "ingest_source": "site",
-   "text_zh": "myglobal.com 透過公司贖金",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "myglobal.com"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "https://www.ransomware.live/group/SilentRansomGroup?1a479acef2e201239698e98e5e113cb4",
-   "handle": "ransomwarelive",
-   "name": "ransomwarelive",
-   "text": "🏴‍☠️ Silentransomgroup has just published a new victim : Katten Muchin Rosenman",
-   "url": "https://www.ransomware.live/id/S2F0dGVuIE11Y2hpbiBSb3Nlbm1hbkBTaWxlbnRSYW5zb21Hcm91cA==",
-   "created_at": "2026-09-03T20:23:46Z",
-   "tags": [
-    "ransomware",
-    "breach"
-   ],
-   "ingest_source": "site",
-   "text_zh": "🏴‍☠️ Silentransomgroup 剛剛發布了一個新受害者：Katten Muchin Rosenman",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "https://www.ransomware.live/group/SilentRansomGroup?61de1146e2bd42558d967e30769166a9",
-   "handle": "ransomwarelive",
-   "name": "ransomwarelive",
-   "text": "🏴‍☠️ Silentransomgroup has just published a new victim : P... S...",
-   "url": "https://www.ransomware.live/id/UC4uLiBTLi4uQFNpbGVudFJhbnNvbUdyb3Vw",
-   "created_at": "2026-09-03T20:23:20Z",
-   "tags": [
-    "ransomware",
-    "breach"
-   ],
-   "ingest_source": "site",
-   "text_zh": "🏴‍☠️ Silentransomgroup 剛剛發布了一個新受害者：P...S...",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "https://www.ransomware.live/group/SilentRansomGroup?1d080bcf227b8bdb91bd657025b300f5",
-   "handle": "ransomwarelive",
-   "name": "ransomwarelive",
-   "text": "🏴‍☠️ Silentransomgroup has just published a new victim : A...en",
-   "url": "https://www.ransomware.live/id/QS4uLmVuQFNpbGVudFJhbnNvbUdyb3Vw",
-   "created_at": "2026-09-03T20:22:13Z",
-   "tags": [
-    "ransomware",
-    "breach"
-   ],
-   "ingest_source": "site",
-   "text_zh": "🏴‍☠️ Silentransomgroup 剛剛發布了一個新受害者：A...en",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "802066df2022933abd27437c4e2f16ce11063e420ebdc61cb54ef550fa33c706",
-   "handle": "ransomlook",
-   "name": "ransomlook",
-   "text": "Se... By leakeddata",
-   "url": "https://www.ransomlook.io//group/leakeddata",
-   "created_at": "2026-09-03T19:24:04Z",
-   "tags": [
-    "ransomware",
-    "breach"
-   ],
-   "ingest_source": "site",
-   "text_zh": "Se... 作者：leakeddata",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "d1b1cc66c207ca5f5d65e81a9c0574be43976fa5d2f77bd72fd40040f0997ad0",
-   "handle": "ransomlook",
-   "name": "ransomlook",
-   "text": "Katten Muchin Rosenman By leakeddata",
-   "url": "https://www.ransomlook.io//group/leakeddata",
-   "created_at": "2026-09-03T19:24:01Z",
-   "tags": [
-    "ransomware",
-    "breach"
-   ],
-   "ingest_source": "site",
-   "text_zh": "卡滕·穆欽·羅森曼（Katten Muchin Rosenman）",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "https://www.ransomware.live/group/incransom?7a7a76dfa19fae128ef6fc5152c17003",
-   "handle": "ransomwarelive",
-   "name": "ransomwarelive",
-   "text": "🏴‍☠️ Incransom has just published a new victim : myglobal.com",
-   "url": "https://www.ransomware.live/id/bXlnbG9iYWwuY29tQGluY3JhbnNvbQ==",
-   "created_at": "2026-09-03T18:25:31Z",
-   "tags": [
-    "ransomware",
-    "breach"
-   ],
-   "ingest_source": "site",
-   "text_zh": "🏴‍☠️ Incransom 剛剛發布了一個新受害者：myglobal.com",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "myglobal.com"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "41f957524988c8bb4811d21cadf97f22f0e9d2127a43321983b7d20be3ec1285",
-   "handle": "ransomlook",
-   "name": "ransomlook",
-   "text": "NeoGen Corporation By shinyhunters",
-   "url": "https://www.ransomlook.io//group/shinyhunters",
-   "created_at": "2026-09-03T17:23:42Z",
-   "tags": [
-    "ransomware",
-    "breach"
-   ],
-   "ingest_source": "site",
-   "text_zh": "NeoGen 公司 作者：shinyhunters",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "https://www.ransomware.live/group/settra?788156634ee3a555575883e0154a2adf",
-   "handle": "ransomwarelive",
-   "name": "ransomwarelive",
-   "text": "🏴‍☠️ Settra has just published a new victim : ialegre.com",
-   "url": "https://www.ransomware.live/id/aWFsZWdyZS5jb21Ac2V0dHJh",
-   "created_at": "2026-09-03T16:59:44Z",
-   "tags": [
-    "ransomware",
-    "breach"
-   ],
-   "ingest_source": "site",
-   "text_zh": "🏴‍☠️ Settra 剛剛發布了一個新受害者：ialegre.com",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "ialegre.com"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
    "id": "6a99a1cdc553490001141289",
    "handle": "DarkWebInformer",
    "name": "DarkWebInformer",
@@ -2322,62 +2723,6 @@
    "score": 3,
    "critical": true,
    "tier": "critical",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "569de4f8fb4a6dc969836ebc6b4827d33734ba59e006bf462ae622e8c90efb96",
-   "handle": "ransomlook",
-   "name": "ransomlook",
-   "text": "America’s Food Basket By wallstreet",
-   "url": "https://www.ransomlook.io//group/wallstreet",
-   "created_at": "2026-09-03T16:32:34Z",
-   "tags": [
-    "ransomware",
-    "breach"
-   ],
-   "ingest_source": "site",
-   "text_zh": "美國的食品籃 作者：wallstreet",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": [
-    "usa"
-   ]
-  },
-  {
-   "id": "9b571fe6c3fa4bb72156a36a28e4e4f1ab9e8c19b9773607ab99f48e5e675783",
-   "handle": "ransomlook",
-   "name": "ransomlook",
-   "text": "Maglin, Miskiv & Associates By insomnia",
-   "url": "https://www.ransomlook.io//group/insomnia",
-   "created_at": "2026-09-03T16:32:03Z",
-   "tags": [
-    "ransomware",
-    "breach"
-   ],
-   "ingest_source": "site",
-   "text_zh": "Maglin, Miskiv & Associates 作者：失眠",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
    "iocs": {
     "cves": [],
     "onions": [],
@@ -2443,62 +2788,6 @@
    "countries": []
   },
   {
-   "id": "57fabb3a06ed85016379f01d8436284fc5707b5b3efb032b6fdf9469de34f348",
-   "handle": "ransomlook",
-   "name": "ransomlook",
-   "text": "Dinas Komunikasi dan Informatika By panzer",
-   "url": "https://www.ransomlook.io//group/panzer",
-   "created_at": "2026-09-03T15:25:30Z",
-   "tags": [
-    "ransomware",
-    "breach"
-   ],
-   "ingest_source": "site",
-   "text_zh": "Panzer 的通訊與資訊服務",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "a11de69d2370a727cf8192e82b27e98f642d62711f8de38b4b56e1ef461cfc58",
-   "handle": "ransomlook",
-   "name": "ransomlook",
-   "text": "ligacancerguate.org By krybit",
-   "url": "https://www.ransomlook.io//group/krybit",
-   "created_at": "2026-09-03T15:25:07Z",
-   "tags": [
-    "ransomware",
-    "breach"
-   ],
-   "ingest_source": "site",
-   "text_zh": "由 krybit 提供",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "ligacancerguate.org"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
    "id": "6a99882bc553490001141247",
    "handle": "DarkWebInformer",
    "name": "DarkWebInformer",
@@ -2517,89 +2806,6 @@
     "cves": [],
     "onions": [],
     "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "b9d3f1a101a5ca2392be40f0a06a8850ac400619f4cbcdbdce1fbebcfbe648ad",
-   "handle": "ransomlook",
-   "name": "ransomlook",
-   "text": "McDonald's Ecuador By vexy",
-   "url": "https://www.ransomlook.io//group/vexy",
-   "created_at": "2026-09-03T14:45:56Z",
-   "tags": [
-    "ransomware",
-    "breach"
-   ],
-   "ingest_source": "site",
-   "text_zh": "厄瓜多麥當勞 由 vexy 提供",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "47f67baff7709c414194d28535570da7da06365122a2df75bf9adf9928a666f6",
-   "handle": "ransomlook",
-   "name": "ransomlook",
-   "text": "EdgeChem Jamaica Limited By pear",
-   "url": "https://www.ransomlook.io//group/pear",
-   "created_at": "2026-09-03T14:38:22Z",
-   "tags": [
-    "ransomware",
-    "breach"
-   ],
-   "ingest_source": "site",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "text_zh": "EdgeChem 牙買加有限公司 By pear",
-   "countries": []
-  },
-  {
-   "id": "ab419180b3d15b52239702a38449d38467770efb2da2057c6a5250e663f9e1f4",
-   "handle": "ransomlook",
-   "name": "ransomlook",
-   "text": "incan.org.gt By krybit",
-   "url": "https://www.ransomlook.io//group/krybit",
-   "created_at": "2026-09-03T14:37:58Z",
-   "tags": [
-    "ransomware",
-    "breach"
-   ],
-   "ingest_source": "site",
-   "text_zh": "由 krybit 提供",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "incan.org.gt"
-    ],
     "ips": [],
     "hashes": [],
     "urls": []
@@ -2666,33 +2872,6 @@
    "countries": []
   },
   {
-   "id": "https://www.ransomware.live/group/insomnia?f1de53658b602b8ce5dade28967a89b3",
-   "handle": "ransomwarelive",
-   "name": "ransomwarelive",
-   "text": "🏴‍☠️ Insomnia has just published a new victim : Maglin, Miskiv & Associates",
-   "url": "https://www.ransomware.live/id/TWFnbGluLCBNaXNraXYgJiBBc3NvY2lhdGVzQGluc29tbmlh",
-   "created_at": "2026-09-03T14:27:12Z",
-   "tags": [
-    "ransomware",
-    "breach"
-   ],
-   "ingest_source": "site",
-   "text_zh": "🏴‍☠️ Insomnia 剛剛發布了一個新受害者：Maglin、Miskiv & Associates",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
    "id": "md-117207252408909491",
    "handle": "GossiTheDog",
    "name": "GossiTheDog",
@@ -2711,120 +2890,6 @@
     "cves": [],
     "onions": [],
     "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "https://www.ransomware.live/group/krybit?540674c59c59f201b0ed45672d1f0730",
-   "handle": "ransomwarelive",
-   "name": "ransomwarelive",
-   "text": "🏴‍☠️ Krybit has just published a new victim : ligacancerguate.org",
-   "url": "https://www.ransomware.live/id/bGlnYWNhbmNlcmd1YXRlLm9yZ0BrcnliaXQ=",
-   "created_at": "2026-09-03T12:54:58Z",
-   "tags": [
-    "ransomware",
-    "breach"
-   ],
-   "ingest_source": "site",
-   "text_zh": "🏴‍☠️ Krybit 剛剛發布了一個新受害者：ligacancerguate.org",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "ligacancerguate.org"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "https://www.ransomware.live/group/Vexy Ransomware?74b1d6059930f4de40f89684046c47ba",
-   "handle": "ransomwarelive",
-   "name": "ransomwarelive",
-   "text": "🏴‍☠️ Vexy ransomware has just published a new victim : McDonald's Ecuador",
-   "url": "https://www.ransomware.live/id/TWNEb25hbGQncyBFY3VhZG9yQFZleHkgUmFuc29td2FyZQ==",
-   "created_at": "2026-09-03T12:51:32Z",
-   "tags": [
-    "ransomware",
-    "breach"
-   ],
-   "ingest_source": "site",
-   "text_zh": "🏴‍☠️ Vexy 勒索軟體剛剛發布了一個新受害者：厄瓜多爾麥當勞",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "https://www.ransomware.live/group/settra?8630fd2ed5e5d29b3100ab1da930e305",
-   "handle": "ransomwarelive",
-   "name": "ransomwarelive",
-   "text": "🏴‍☠️ Settra has just published a new victim : verveportraits.com.au",
-   "url": "https://www.ransomware.live/id/dmVydmVwb3J0cmFpdHMuY29tLmF1QHNldHRyYQ==",
-   "created_at": "2026-09-03T12:03:29Z",
-   "tags": [
-    "ransomware",
-    "breach"
-   ],
-   "ingest_source": "site",
-   "text_zh": "🏴‍☠️ Settra 剛剛發布了一個新受害者：verveportraits.com.au",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "verveportraits.com.au"
-    ],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "https://www.ransomware.live/group/settra?925050a3ad09d4d77fa9ac0f620446b0",
-   "handle": "ransomwarelive",
-   "name": "ransomwarelive",
-   "text": "🏴‍☠️ Settra has just published a new victim : int.diasorin.com",
-   "url": "https://www.ransomware.live/id/aW50LmRpYXNvcmluLmNvbUBzZXR0cmE=",
-   "created_at": "2026-09-03T12:02:56Z",
-   "tags": [
-    "ransomware",
-    "breach"
-   ],
-   "ingest_source": "site",
-   "text_zh": "🏴‍☠️ Settra 剛剛發布了一個新受害者：int.diasorin.com",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [
-     "int.diasorin.com"
-    ],
     "ips": [],
     "hashes": [],
     "urls": []
@@ -5281,32 +5346,6 @@
    "countries": []
   },
   {
-   "id": "md-117146624097210751",
-   "handle": "GossiTheDog",
-   "name": "GossiTheDog",
-   "text": "It’s taken me 13 years but I finally finished GTA 5. My original save from 2013 too. I actually took 2 weeks off work at launch but I got so sidetracked doing random stuff I never actually completed it, only got half way.",
-   "url": "https://cyberplace.social/@GossiTheDog/117146624097210751",
-   "created_at": "2026-08-23T20:07:06Z",
-   "tags": [
-    "other"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "我花了 13 年終於完成了《GTA 5》。我的原始存檔也是 2013 年的。事实上，我在发布时请了两周的假，但我因为做一些随机的事情而分心，所以我从未真正完成它，只完成了一半。",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
    "id": "md-117145688461700611",
    "handle": "campuscodi",
    "name": "campuscodi",
@@ -5390,32 +5429,6 @@
     "urls": [
      "https://securelist.com/android-head-unit-malware/121106/"
     ]
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "md-117134921152803148",
-   "handle": "GossiTheDog",
-   "name": "GossiTheDog",
-   "text": "Cyber insurers Resilience, At-Bay, Cowbell Cyber and Root Evidence are all saying now they've had zero pay outs for Generative AI cyber incidents. All are saying payouts have been from incidents caused by foundational issues. Verizons DBIR and their follow-up insurance report, the Breach Impact Study, also say the same. It's also the same if you look at good DFIR vendors yearly reports. Are you doing cybersecurity, or are you chasing budget by crying wolf?",
-   "url": "https://cyberplace.social/@GossiTheDog/117134921152803148",
-   "created_at": "2026-08-21T18:30:53Z",
-   "tags": [
-    "breach"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "網路保險公司 Resilience、At-Bay、Cowbell Cyber​​ 和 Root Evidence 都表示，他們現在對 Generative AI 網路事件的賠償為零。所有人都说，支出是由基本问题引起的事件造成的。 Verizon 的 DBIR 及其后续保险报告《违规影响研究》也给出了同样的说法。如果您查看优秀的 DFIR 供应商的年度报告，也会发现同样的情况。您是在做网络安全，还是在“狼来了”来追逐预算？",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
    },
    "self_reply": false,
    "countries": []
@@ -5537,32 +5550,6 @@
    "countries": [
     "china"
    ]
-  },
-  {
-   "id": "md-117129213344668390",
-   "handle": "GossiTheDog",
-   "name": "GossiTheDog",
-   "text": "The so what of this is - expect a whole bunch of downstream incidents. Big orgs who haven’t even rotated AWS secret keys. Shit happens and happening.",
-   "url": "https://cyberplace.social/@GossiTheDog/117129213344668390",
-   "created_at": "2026-08-20T18:19:19Z",
-   "tags": [
-    "other"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "那麼這又是什麼呢——預計會發生一大堆下游事件。甚至沒有輪換 AWS 金鑰的大型組織。糟糕的事情不斷發生。",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
   },
   {
    "id": "md-117128483839144888",
