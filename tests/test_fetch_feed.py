@@ -15,6 +15,7 @@ from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
 
 from scripts import fetch_feed as feed
+from scripts import notify_health as health
 
 LIVE_FEED = pathlib.Path(__file__).resolve().parents[1] / "data" / "feed.json"
 
@@ -3573,6 +3574,93 @@ class AccessibleNameTests(unittest.TestCase):
                                     "hidden text that nothing names and nothing "
                                     "announces is text nobody can reach")
         self.assertGreaterEqual(checked, 3, "found almost no hidden text to check")
+
+
+class HealthIssueLifecycleTests(unittest.TestCase):
+    """The health issue has to be able to close, not just to open.
+
+    Nothing covered notify_health's main() before, and both times it went wrong
+    it went wrong on the branch that decides whether a human ever sees the
+    report -- once by never publishing it, once by never retracting it.
+    """
+
+    FRESH = {
+        "generated_at": None,  # filled per test
+        "source": "feeds",
+        "account_failures": {"DarkWebInformer": 0, "twcertcc": 0},
+        "account_status": {"DarkWebInformer": "ok", "twcertcc": "ok"},
+    }
+
+    def feed_now(self, **overrides):
+        payload = dict(self.FRESH)
+        payload["generated_at"] = health.iso_now()
+        payload.update(overrides)
+        return payload
+
+    def run_main(self, payload, existing_issue):
+        """Run main() against a stubbed API, returning the calls it made."""
+        calls = []
+
+        def fake_request(method, path, token, body=None):
+            calls.append({"method": method, "path": path, "body": body})
+            if method == "GET":
+                return [existing_issue] if existing_issue else []
+            return {"number": 32}
+
+        with unittest.mock.patch.object(health, "load_feed", return_value=payload), \
+             unittest.mock.patch.object(health, "github_request", side_effect=fake_request), \
+             unittest.mock.patch.dict(os.environ, {"GITHUB_TOKEN": "t"}, clear=False):
+            self.assertEqual(health.main(), 0)
+        return calls
+
+    def open_issue(self):
+        return {"number": 32, "title": health.ISSUE_TITLE, "body": "19 failures"}
+
+    def test_recovery_closes_the_open_issue(self):
+        calls = self.run_main(self.feed_now(), self.open_issue())
+        patches = [c for c in calls if c["method"] == "PATCH"]
+        self.assertEqual(len(patches), 1, "recovery must write to the issue exactly once")
+        self.assertEqual(patches[0]["path"], "/issues/32")
+        self.assertEqual(patches[0]["body"]["state"], "closed",
+                         "an alert that never clears is one nobody reads")
+        self.assertIn("all clear", patches[0]["body"]["body"].lower())
+
+    def test_recovery_opens_nothing_when_no_issue_exists(self):
+        calls = self.run_main(self.feed_now(), None)
+        self.assertEqual([c["method"] for c in calls], ["GET"],
+                         "recovery is not news; it must not create an issue")
+
+    def test_unhealthy_account_still_opens_and_keeps_the_issue_open(self):
+        payload = self.feed_now(
+            account_failures={"DarkWebInformer": health.ALERT_THRESHOLD},
+            account_status={"DarkWebInformer": "stale_feed"},
+        )
+        calls = self.run_main(payload, self.open_issue())
+        patches = [c for c in calls if c["method"] == "PATCH"]
+        self.assertEqual(len(patches), 1)
+        self.assertEqual(patches[0]["body"]["state"], "open")
+
+    def test_stale_feed_keeps_the_issue_open_even_with_healthy_accounts(self):
+        old = datetime.now(timezone.utc) - timedelta(hours=health.STALE_AFTER_HOURS + 2)
+        payload = self.feed_now(generated_at=old.strftime("%Y-%m-%dT%H:%M:%SZ"))
+        calls = self.run_main(payload, self.open_issue())
+        patches = [c for c in calls if c["method"] == "PATCH"]
+        self.assertEqual(len(patches), 1)
+        self.assertEqual(patches[0]["body"]["state"], "open",
+                         "a pipeline that stopped writing is not a recovery")
+
+    def test_retired_handles_carry_no_failure_counter(self):
+        """A retired source must not be able to hold the alert open for ever.
+
+        Retirement only silences the alert because fetch_feed stops counting the
+        handle. If a retired handle ever kept a counter, it would sit above the
+        threshold permanently and no recovery could close the issue.
+        """
+        counted = set(json.loads(LIVE_FEED.read_text(encoding="utf-8"))
+                      .get("account_failures", {}))
+        self.assertTrue(counted, "the live feed records no failure counters at all")
+        self.assertEqual(counted & feed.RETIRED_HANDLES, set(),
+                         "a retired handle is still being counted as a live source")
 
 
 if __name__ == "__main__":

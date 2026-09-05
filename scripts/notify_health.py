@@ -10,7 +10,8 @@ Thresholds (consecutive failed runs, ~2 runs/day):
   ALERT = 10  (~5 days)    → treated as high-priority in the report
 
 Behaviour:
-  - No account at WARN+ and a fresh feed → exit silently
+  - No account at WARN+ and a fresh feed → close the health issue if one is open,
+    otherwise do nothing; an alert that cannot clear itself stops being an alert
   - Any account at WARN+                 → create or update the persistent health issue
   - A feed older than STALE_AFTER_HOURS  → likewise, even with every account healthy:
     the accounts were healthy when the file was written, which is the point
@@ -189,8 +190,10 @@ def build_report(feed: dict) -> tuple[str, list[tuple[str, int, str]], bool]:
             f"All {len(failures) or 'tracked'} accounts are within the healthy threshold "
             f"(consecutive failures < {WARN_THRESHOLD}).",
             "",
-            "_This issue can be closed if no longer needed._",
-        ]
+            "_Resolved: this issue is closed automatically. The next source "
+            "that crosses the threshold opens a new one._",
+            "",
+        ] + _footer()
         return "\n".join(lines), [], False
 
     if not unhealthy:
@@ -317,6 +320,29 @@ def create_or_update_issue(token: str, body: str, has_alert: bool) -> bool:
     return False
 
 
+def resolve_health_issue(token: str, body: str) -> bool:
+    """Write the all-clear report over an open health issue and close it.
+
+    Only ever touches an issue that already exists: recovery is not news, so a
+    repository that has never had a health problem stays free of an issue
+    announcing that fact.
+    """
+    existing = find_open_health_issue(token)
+    if not existing:
+        log("[health] nothing to resolve — no open health issue")
+        return True
+
+    number = existing["number"]
+    log(f"[health] closing resolved health issue #{number}")
+    result = github_request(
+        "PATCH",
+        f"/issues/{number}",
+        token,
+        {"body": body, "state": "closed", "state_reason": "completed"},
+    )
+    return result is not None
+
+
 def main() -> int:
     feed = load_feed()
     if not feed:
@@ -331,9 +357,21 @@ def main() -> int:
     # it was written. build_report was right and unit-tested; nothing tested the
     # one line that decided whether anyone would ever see what it built.
     if not unhealthy and not has_alert:
-        log("[health] all accounts healthy and the feed is fresh — no issue action required")
-        # Optionally close an existing issue; for safety we leave it open
-        # and only update when problems exist.
+        log("[health] all accounts healthy and the feed is fresh")
+        # Leaving the issue untouched was the cautious-looking choice and it is
+        # the wrong one: the issue is not a log, it is the alert, and an alert
+        # that never clears is one nobody reads. #32 sat at "@DailyDarkWeb, 19
+        # failures, 🔴 ALERT" from 2026-08-29 onward -- a source retired the day
+        # before, so the count could not fall and nothing would ever have
+        # rewritten the page. Close it on recovery; the next problem opens a new
+        # one, and the closed issue keeps the history.
+        token = os.environ.get("GITHUB_TOKEN", "").strip()
+        if not token:
+            log("[health] GITHUB_TOKEN not set — printing report only (local run)")
+            print(body)
+            return 0
+        if not resolve_health_issue(token, body):
+            log("[health] failed to close the resolved health issue")
         return 0
 
     if unhealthy:
