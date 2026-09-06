@@ -64,15 +64,27 @@ jobs:
         if: steps.commit.outputs.created == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PERIOD: ${{ github.run_started_at }}
+          PAGES_OWNER: ${{ github.repository_owner }}
+          PAGES_REPO: ${{ github.event.repository.name }}
         run: |
+          # The label must exist before `gh issue create --label` will accept it;
+          # 2026-09's run silently skipped the issue because it did not.
+          gh label create evaluation \
+            --description "Monthly evaluation sample waiting for labels" \
+            --color 0E8A16 2>/dev/null || echo "label already exists"
+          # Single-quoted heredoc: no shell expansion, so the backticks survive.
+          cat > /tmp/reminder.md <<'EOF'
+          A fresh stratified 30-post sample is ready.
+
+          Open the labelling workbench: https://PAGES_OWNER.github.io/PAGES_REPO/label.html
+
+          Answer three questions per post (roughly 20 minutes), then download the JSON, replace `data/evaluation-sample.json` and commit. Scores and the permanent corpus recompute automatically.
+
+          Without labels, precision and recall stay null and rule changes cannot be judged.
+          EOF
+          sed -i "s#PAGES_OWNER#${PAGES_OWNER}#; s#PAGES_REPO#${PAGES_REPO}#" /tmp/reminder.md
+          # Fail loudly: a missing reminder means a month without labels.
           gh issue create \
             --title "Label the $(date -u +%Y-%m) evaluation sample" \
-            --body "A fresh stratified 30-post sample is ready.
-
-          Open the labelling workbench: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/label.html
-
-          Answer three questions per post (roughly 20 minutes), then download the JSON, replace \\`data/evaluation-sample.json\\` and commit. Scores and the permanent corpus recompute automatically.
-
-          Without labels, precision and recall stay null and rule changes cannot be judged." \
-            --label evaluation || echo "issue creation skipped"
+            --body-file /tmp/reminder.md \
+            --label evaluation
