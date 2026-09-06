@@ -1,9 +1,9 @@
 # DARK//WATCH — 暗網威脅情資監控 / Dark Web Threat Intel Feed
 
-每日約 05:00 與 13:00(台北時間,UTC+8)自動從精選的暗網/資安威脅情資
+每日兩次(台北時間 04:23 與 12:30 觸發;GitHub 排程常延遲,實際約 06:00–07:00 與 16:30–17:30 完成)自動從精選的暗網/資安威脅情資
 來源抓取最新貼文,並以中/英雙語互動網站呈現。
 Automatically fetches the latest posts from curated dark-web threat-intel
-sources twice daily around 05:00 and 13:00 Taipei time (UTC+8), and
+sources twice daily (cron at 04:23 and 12:30 Taipei time, UTC+8; GitHub scheduling lag usually lands the refresh around 06:00–07:00 and 16:30–17:30), and
 presents them on an interactive bilingual (繁中/EN) website.
 
 ## 追蹤來源 / Tracked sources(8,以暗網為主 dark-web-focused)

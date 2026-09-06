@@ -161,12 +161,12 @@ def build_report(feed: dict) -> tuple[str, list[tuple[str, int, str]], bool]:
         has_alert = True
 
     lines = [
-        f"## Source health report",
-        f"",
+        "## Source health report",
+        "",
         f"- **Generated**: `{generated}` (UTC)",
         f"- **Fetch source**: `{source}`",
         f"- **Rules version**: `{feed.get('rules_version', '—')}`",
-        f"",
+        "",
     ]
 
     if stale:
@@ -283,22 +283,25 @@ def _footer() -> list[str]:
 
 
 def create_or_update_issue(token: str, body: str, has_alert: bool) -> bool:
+    labels = ["source-health"]
+    if has_alert:
+        labels.append("priority")
+
     existing = find_open_health_issue(token)
     if existing:
         number = existing["number"]
         log(f"[health] updating existing issue #{number}")
+        # Send labels too, so a WARN issue that escalates to ALERT gains
+        # (and one that de-escalates loses) the priority label.
         result = github_request(
             "PATCH",
             f"/issues/{number}",
             token,
-            {"body": body, "state": "open"},
+            {"body": body, "state": "open", "labels": labels},
         )
         return result is not None
 
     # Create new
-    labels = ["source-health"]
-    if has_alert:
-        labels.append("priority")
     payload = {
         "title": ISSUE_TITLE,
         "body": body,
