@@ -1,10 +1,10 @@
 {
  "schema_version": 2,
  "rules_version": "2026-08-31.2",
- "generated_at": "2026-09-05T22:07:48Z",
+ "generated_at": "2026-09-06T08:45:43Z",
  "source": "feeds",
- "new_count": 198,
- "accounts_ok": 7,
+ "new_count": 518,
+ "accounts_ok": 8,
  "accounts_total": 8,
  "source_health": "ok",
  "account_status": {
@@ -13,7 +13,7 @@
   "ransomlook": "ok",
   "campuscodi": "ok",
   "GossiTheDog": "ok_mastodon",
-  "GroupIB_TI": "error",
+  "GroupIB_TI": "ok",
   "Gi7w0rm": "ok_mastodon",
   "twcertcc": "ok"
  },
@@ -23,13 +23,11 @@
   "ransomlook": 0,
   "campuscodi": 0,
   "GossiTheDog": 0,
-  "GroupIB_TI": 1,
+  "GroupIB_TI": 0,
   "Gi7w0rm": 0,
   "twcertcc": 0
  },
- "account_failing_since": {
-  "GroupIB_TI": "2026-09-05T22:07:48Z"
- },
+ "account_failing_since": {},
  "categories": {
   "DarkWebInformer": "core",
   "ransomwarelive": "core",
@@ -72,12 +70,12 @@
  ],
  "posts": [
   {
-   "id": "https://www.ransomware.live/group/direwolf?8d05a732420a42fdb35eef1c691d9422",
+   "id": "https://www.ransomware.live/group/Vexy Ransomware?fcb846e40e0da3d3d9bccf6b07faafe7",
    "handle": "ransomwarelive",
    "name": "ransomwarelive",
-   "text": "🏴‍☠️ Direwolf has just published a new victim : Mission Pet Health",
-   "url": "https://www.ransomware.live/id/TWlzc2lvbiBQZXQgSGVhbHRoQGRpcmV3b2xm",
-   "created_at": "2026-09-05T21:54:20Z",
+   "text": "🏴‍☠️ Vexy ransomware has just published a new victim : McDonalds Ecuador",
+   "url": "https://www.ransomware.live/id/TWNEb25hbGRzIEVjdWFkb3JAVmV4eSBSYW5zb213YXJl",
+   "created_at": "2026-09-06T08:21:33Z",
    "tags": [
     "ransomware",
     "breach"
@@ -95,7 +93,193 @@
     "urls": []
    },
    "self_reply": false,
+   "text_zh": "🏴‍☠️ Vexy 勒索軟體剛剛發布了一個新受害者：厄瓜多爾麥當勞",
+   "countries": []
+  },
+  {
+   "id": "md-117223004061767546",
+   "handle": "GossiTheDog",
+   "name": "GossiTheDog",
+   "text": "RE: https://cyberplace.social/@GossiTheDog/112479974357074203 I'd love a tell all interview one day about what happened with this one, they somehow got the Microsoft CEO himself to unveil something that barely functions and hadn't been through proper security reviews to tier 0 outlets media. It's pretty wild watching back the interviews a few years later as Satya appears to think he's unveiling one of the biggest computer features ever made - and it just faceplanted from minute one.",
+   "url": "https://cyberplace.social/@GossiTheDog/117223004061767546",
+   "created_at": "2026-09-06T07:51:32Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "mastodon",
+   "score": 1,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "https://cyberplace.social/@GossiTheDog/112479974357074203"
+    ]
+   },
+   "self_reply": false,
+   "text_zh": "回覆：https://cyberplace.social/@GossiTheDog/112479974357074203 我希望有一天能接受一次關於這件事的全部採訪，他們以某種方式讓微軟首席執行官親自揭開了一些幾乎無法運行且尚未通過 0 級媒體媒體適當安全審查的東西。幾年後回顧這些採訪真是太瘋狂了，因為薩蒂亞似乎認為他正在揭曉有史以來最偉大的電腦功能之一——而且它從第一分鐘就被植入了。",
+   "countries": []
+  },
+  {
+   "id": "md-117222995425161047",
+   "handle": "GossiTheDog",
+   "name": "GossiTheDog",
+   "text": "Here's an example. Sometimes it stops saving screenshots entirely. It doesn't tell you this, the systray icon just changes. When you investigate it says this... assuming a user knows what updating models means. You have to go and fix it yourself.",
+   "url": "https://cyberplace.social/@GossiTheDog/117222995425161047",
+   "created_at": "2026-09-06T07:49:20Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "mastodon",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "這是一個例子。有時它會完全停止儲存螢幕截圖。它不會告訴您這一點，系統托盤圖示只是發生了變化。當您調查時，它會這樣說...假設用戶知道更新模型意味著什麼。你必須自己去解決它。",
+   "countries": []
+  },
+  {
+   "id": "md-117222986378304443",
+   "handle": "GossiTheDog",
+   "name": "GossiTheDog",
+   "text": "For reference I'm using the non-Insider general release version. About a year ago they added nag prompts to use it even when enabled, which was a sign people didn't actually use it, but now it's degraded in updates to the point it, for me at least, across multiple systems, essentially doesn't work. I haven't dug into the code but I am wondering if they've tried to vibe code it or something.",
+   "url": "https://cyberplace.social/@GossiTheDog/117222986378304443",
+   "created_at": "2026-09-06T07:47:02Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "mastodon",
+   "score": 0,
+   "critical": false,
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": []
+  },
+  {
+   "id": "md-117222967212667695",
+   "handle": "GossiTheDog",
+   "name": "GossiTheDog",
+   "text": "I don't know what the deal is with Microsoft Recall, but usage wise it appears to have fallen apart over the last year. I still have it enabled on multiple systems from the security testing a few years ago, and it's gone from having a range of UI issues (e.g. being unusable due to having tutorial video get stuck, database needing reinitialising etc) to getting stuck in Windows Hello loops and UI issues. It was supposed to be the flagship feature of Copilot+ PCs but it's barely functional.",
+   "url": "https://cyberplace.social/@GossiTheDog/117222967212667695",
+   "created_at": "2026-09-06T07:42:09Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "mastodon",
+   "score": 1,
+   "critical": false,
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "我不知道微軟召回的交易是什麼，但從使用情況來看，它似乎在去年崩潰了。我仍然在幾年前的安全測試中在多個系統上啟用了它，並且它已經從出現一系列 UI 問題（例如，由於教程視頻卡住而無法使用、數據庫需要重新初始化等）變成陷入 Windows Hello 循環和 UI 問題。它本來應該是 Copilot+ PC 的旗艦功能，但幾乎沒有任何功能。",
+   "countries": []
+  },
+  {
+   "id": "2af3d74f2fd84eb462e4bb3766dbc54eb1819a9b618e51d14f9e15fdbe266706",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "Mega Velocity By vexy",
+   "url": "https://www.ransomlook.io//group/vexy",
+   "created_at": "2026-09-06T02:38:05Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "超級速度 來自 vexy",
+   "countries": []
+  },
+  {
+   "id": "bc7e472f3f91e2fea2a62d1049ae7fb3a7df4d49b86f365368b4a96a0c6e64c0",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "Will the Katecho,LLC be able to handle the hack and prevent a data breach in time? By leaknet",
+   "url": "https://www.ransomlook.io//group/leaknet",
+   "created_at": "2026-09-06T01:41:57Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
+   "score": 5,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "Katecho,LLC 能否及時處理駭客攻擊並防止資料外洩？透過洩漏網",
+   "countries": []
+  },
+  {
+   "id": "https://www.ransomware.live/group/direwolf?8d05a732420a42fdb35eef1c691d9422",
+   "handle": "ransomwarelive",
+   "name": "ransomwarelive",
+   "text": "🏴‍☠️ Direwolf has just published a new victim : Mission Pet Health",
+   "url": "https://www.ransomware.live/id/TWlzc2lvbiBQZXQgSGVhbHRoQGRpcmV3b2xm",
+   "created_at": "2026-09-05T21:54:20Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
    "text_zh": "🏴 ☠️ Direwolf 剛剛發布了一個新的受害者：Mission Pet Health",
+   "score": 3,
+   "critical": false,
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
    "countries": []
   },
   {
@@ -110,6 +294,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "🏴‍☠️ Kazu 剛剛發布了一個新的受害者：精神文化交流 - 美國",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -122,7 +307,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🏴‍☠️ Kazu 剛剛發布了一個新的受害者：精神文化交流 - 美國",
    "countries": [
     "usa"
    ]
@@ -138,6 +322,7 @@
     "other"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "捷豹路虎宣布兩年內削減 17 億英鎊。這顯然包括英國約 4000 個工作機會。削減的數字是他們為該帖子記錄的網路事件分配的成本。據我所知，他們還無法說服任何保險公司支付費用。 https://www.bbc.co.uk/news/articles/c4gkr3p0ql7o",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -152,7 +337,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "捷豹路虎宣布兩年內削減 17 億英鎊。這顯然包括英國約 4000 個工作機會。削減的數字是他們為該帖子記錄的網路事件分配的成本。據我所知，他們還無法說服任何保險公司支付費用。 https://www.bbc.co.uk/news/articles/c4gkr3p0ql7o",
    "countries": []
   },
   {
@@ -166,6 +350,7 @@
     "other"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "如果您喜歡韓國真人秀約會節目，Netflix 上的《遲到勝過單身》將繼續為您提供精彩內容。儘管我不確定他們是否會在這個男人跳進灌木叢以避免與女人交談的那一刻達到頂峰。",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -178,7 +363,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "如果您喜歡韓國真人秀約會節目，Netflix 上的《遲到勝過單身》將繼續為您提供精彩內容。儘管我不確定他們是否會在這個男人跳進灌木叢以避免與女人交談的那一刻達到頂峰。",
    "countries": []
   },
   {
@@ -193,6 +377,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "Lider Aviacao 先生們",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -205,7 +390,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "Lider Aviacao 先生們",
    "countries": []
   },
   {
@@ -220,6 +404,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "菲律賓港口管理局 作者：qilin",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -232,7 +417,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "菲律賓港口管理局 作者：qilin",
    "countries": []
   },
   {
@@ -247,6 +431,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "鮑曼法律集團 by qilin",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -259,7 +444,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "鮑曼法律集團 by qilin",
    "countries": []
   },
   {
@@ -274,6 +458,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "CitizensPay 透過 Dysphor1a",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -286,7 +471,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "CitizensPay 透過 Dysphor1a",
    "countries": []
   },
   {
@@ -301,6 +485,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "🏴‍☠️ Thegentlemen 剛剛發布了新受害者：Leo Schachter Diamonds",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -313,7 +498,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🏴‍☠️ Thegentlemen 剛剛發布了新受害者：Leo Schachter Diamonds",
    "countries": []
   },
   {
@@ -328,6 +512,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "🏴‍☠️ Thegentlemen 剛剛發布了一個新受害者：Zdrowit",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -340,7 +525,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🏴‍☠️ Thegentlemen 剛剛發布了一個新受害者：Zdrowit",
    "countries": []
   },
   {
@@ -355,6 +539,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "🏴‍☠️ Thegentlemen 剛剛發布了一個新受害者：Veradigm",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -367,7 +552,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🏴‍☠️ Thegentlemen 剛剛發布了一個新受害者：Veradigm",
    "countries": []
   },
   {
@@ -382,6 +566,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "🏴‍☠️ Thegentlemen 剛剛發布了一個新受害者：Lider Aviacao",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -394,7 +579,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🏴‍☠️ Thegentlemen 剛剛發布了一個新受害者：Lider Aviacao",
    "countries": []
   },
   {
@@ -409,6 +593,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "🏴‍☠️ Vexy 勒索軟體剛剛發布了一個新受害者：Mega Velocity",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -421,7 +606,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🏴‍☠️ Vexy 勒索軟體剛剛發布了一個新受害者：Mega Velocity",
    "countries": []
   },
   {
@@ -435,6 +619,7 @@
     "other"
    ],
    "ingest_source": "mastodon",
+   "text_zh": "《巫師 3.5》又名《黎明行者之血》。早上6點開始，12小時，很好。",
    "score": 0,
    "critical": false,
    "tier": "noise",
@@ -447,7 +632,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "《巫師 3.5》又名《黎明行者之血》。早上6點開始，12小時，很好。",
    "countries": []
   },
   {
@@ -462,6 +646,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "🏴‍☠️ Dysphor1a 剛剛發布了一個新受害者：CitizensPay",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -474,7 +659,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🏴‍☠️ Dysphor1a 剛剛發布了一個新受害者：CitizensPay",
    "countries": []
   },
   {
@@ -489,6 +673,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "🏴‍☠️ 麒麟剛剛公佈了新的受害者：菲律賓港務局",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -501,7 +686,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🏴‍☠️ 麒麟剛剛公佈了新的受害者：菲律賓港務局",
    "countries": []
   },
   {
@@ -516,6 +700,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "🏴‍☠️ 麒麟剛剛公佈了新的受害者：Bauman Law Group",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -528,7 +713,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🏴‍☠️ 麒麟剛剛公佈了新的受害者：Bauman Law Group",
    "countries": []
   },
   {
@@ -543,6 +727,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "Jouvet SAS 來自 麒麟",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -555,7 +740,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "Jouvet SAS 來自 麒麟",
    "countries": []
   },
   {
@@ -570,6 +754,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "G&S Technologies 作者： qilin",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -582,7 +767,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "G&S Technologies 作者： qilin",
    "countries": []
   },
   {
@@ -597,6 +781,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "諾蘭顧問團 By qilin",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -609,7 +794,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "諾蘭顧問團 By qilin",
    "countries": []
   },
   {
@@ -624,6 +808,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "現代殖民風格 來自 qilin",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -636,7 +821,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "現代殖民風格 來自 qilin",
    "countries": []
   },
   {
@@ -651,6 +835,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "麒麟大桌子",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -663,7 +848,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "麒麟大桌子",
    "countries": []
   },
   {
@@ -678,6 +862,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "D-MAX Engineering, Inc 由太空熊設計",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -690,7 +875,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "D-MAX Engineering, Inc 由太空熊設計",
    "countries": []
   },
   {
@@ -705,6 +889,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "Metrea LLC/Commuter Air Technology, Inc. 作者：aurora",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -717,7 +902,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "Metrea LLC/Commuter Air Technology, Inc. 作者：aurora",
    "countries": []
   },
   {
@@ -732,6 +916,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "🏴‍☠️ 麒麟剛剛發布了一個新的受害者：Jouvet SAS",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -744,7 +929,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🏴‍☠️ 麒麟剛剛發布了一個新的受害者：Jouvet SAS",
    "countries": []
   },
   {
@@ -759,6 +943,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "🏴‍☠️ 麒麟剛剛發布了新的受害者：G&S Technologies",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -771,7 +956,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🏴‍☠️ 麒麟剛剛發布了新的受害者：G&S Technologies",
    "countries": []
   },
   {
@@ -786,6 +970,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "🏴‍☠️ 麒麟剛剛公佈了新的受害者：諾蘭諮詢集團",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -798,7 +983,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🏴‍☠️ 麒麟剛剛公佈了新的受害者：諾蘭諮詢集團",
    "countries": []
   },
   {
@@ -813,6 +997,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "🏴‍☠️ 麒麟剛剛發布了新的受害者：Colonial Hyundai",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -825,7 +1010,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🏴‍☠️ 麒麟剛剛發布了新的受害者：Colonial Hyundai",
    "countries": []
   },
   {
@@ -840,6 +1024,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "🏴‍☠️ Qilin 剛剛發布了一個新的受害者：The Big Table",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -852,7 +1037,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🏴‍☠️ Qilin 剛剛發布了一個新的受害者：The Big Table",
    "countries": []
   },
   {
@@ -867,6 +1051,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "🏴‍☠️ Aurora 剛剛發布了一個新受害者：Metrea LLC/Commuter Air Technology, Inc.",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -879,7 +1064,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🏴‍☠️ Aurora 剛剛發布了一個新受害者：Metrea LLC/Commuter Air Technology, Inc.",
    "countries": []
   },
   {
@@ -1085,6 +1269,7 @@
     "breach"
    ],
    "ingest_source": "site",
+   "text_zh": "胡胡伊省司法部門 Emperador",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -1097,7 +1282,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "胡胡伊省司法部門 Emperador",
    "countries": []
   },
   {
@@ -2546,33 +2730,6 @@
    "countries": []
   },
   {
-   "id": "https://www.ransomware.live/group/AuditTeam?b9205b9bc971f740abdeafe0e206775c",
-   "handle": "ransomwarelive",
-   "name": "ransomwarelive",
-   "text": "🏴‍☠️ Auditteam has just published a new victim : mansurovogroup",
-   "url": "https://www.ransomware.live/id/bWFuc3Vyb3ZvZ3JvdXBAQXVkaXRUZWFt",
-   "created_at": "2026-09-04T03:21:04Z",
-   "tags": [
-    "ransomware",
-    "breach"
-   ],
-   "ingest_source": "site",
-   "text_zh": "🏴‍☠️ Auditteam 剛剛發布了一個新受害者：mansurovogroup",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
    "id": "6a99e0615489ff0001d9b10e",
    "handle": "campuscodi",
    "name": "campuscodi",
@@ -2639,60 +2796,6 @@
    ],
    "ingest_source": "site",
    "text_zh": "Ciraci 眼科診所 太空熊",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "64a93dd971d5537f38d5b7b62337e39d3a4e36de39300482983e9be767ef8713",
-   "handle": "ransomlook",
-   "name": "ransomlook",
-   "text": "Schwartz, Giannini, Lantsberger & Adamson (SGLA) By space bears",
-   "url": "https://www.ransomlook.io//group/space%20bears",
-   "created_at": "2026-09-04T01:31:05Z",
-   "tags": [
-    "ransomware",
-    "breach"
-   ],
-   "ingest_source": "site",
-   "text_zh": "Schwartz、Giannini、Lantsberger & Adamson (SGLA) 作者：太空熊",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "e41386eb4185ebe100db1acec15d52af57fb3c70fd6bc919d73da55972f2241b",
-   "handle": "ransomlook",
-   "name": "ransomlook",
-   "text": "P... S... By leakeddata",
-   "url": "https://www.ransomlook.io//group/leakeddata",
-   "created_at": "2026-09-03T22:33:33Z",
-   "tags": [
-    "ransomware",
-    "breach"
-   ],
-   "ingest_source": "site",
-   "text_zh": "P...S...來自leakeddata",
    "score": 3,
    "critical": false,
    "tier": "high",
@@ -5226,114 +5329,6 @@
    "score": 1,
    "critical": false,
    "tier": "normal",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "md-117147094904414736",
-   "handle": "GossiTheDog",
-   "name": "GossiTheDog",
-   "text": "Some other reading: https://protonvpn.com/blog/windows-is-spyware?srsltid=AfmBOooNoXxXDns11mWSvQspSGf7cP9n97eMwjaKrVR6tXlIM-JKKXLR",
-   "url": "https://cyberplace.social/@GossiTheDog/117147094904414736",
-   "created_at": "2026-08-23T22:06:50Z",
-   "tags": [
-    "malware"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "其他一些閱讀：https://protonvpn.com/blog/windows-is-spyware?srsltid=AfmBOooNoXxXDns11mWSvQspSGf7cP9n97eMwjaKrVR6tXlIM-JKKXLR",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "https://protonvpn.com/blog/windows-is-spyware?srsltid=AfmBOooNoXxXDns11mWSvQspSGf7cP9n97eMwjaKrVR6tXlIM-JKKXLR"
-    ]
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "md-117147091126547546",
-   "handle": "GossiTheDog",
-   "name": "GossiTheDog",
-   "text": "Some background reading: https://web.archive.org/web/20220512072122/https://twitter.com/gossithedog/status/1476130079617040384",
-   "url": "https://cyberplace.social/@GossiTheDog/117147091126547546",
-   "created_at": "2026-08-23T22:05:52Z",
-   "tags": [
-    "other"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "一些背景閱讀：https://web.archive.org/web/2022051207 2122/https://twitter.com/gossithedog/status/1476130079617040384",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "https://web.archive.org/web/20220512072122/https://twitter.com/gossithedog/status/1476130079617040384"
-    ]
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "md-117147075368709482",
-   "handle": "GossiTheDog",
-   "name": "GossiTheDog",
-   "text": "For anybody the media covering the privacy beat, you might want to have a look at the Take2 court orders to Microsoft over the Grand Theft Auto 6 leaks. There’s a big story. I’ll give you some hints - MachineGuid and MSA device identifiers.",
-   "url": "https://cyberplace.social/@GossiTheDog/117147075368709482",
-   "created_at": "2026-08-23T22:01:52Z",
-   "tags": [
-    "breach"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "對於任何媒體報道隱私問題的人，您可能想看看 Take2 法院就俠盜獵車手 6 洩密事件向微軟發出的命令。有一個大故事。我會給您一些提示 - MachineGuid 和 MSA 設備標識符。",
-   "score": 2,
-   "critical": false,
-   "tier": "normal",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": []
-  },
-  {
-   "id": "md-117146628711480627",
-   "handle": "GossiTheDog",
-   "name": "GossiTheDog",
-   "text": "It gives you a psyche report at the end. Here’s 13 years of my life.",
-   "url": "https://cyberplace.social/@GossiTheDog/117146628711480627",
-   "created_at": "2026-08-23T20:08:16Z",
-   "tags": [
-    "other"
-   ],
-   "ingest_source": "mastodon",
-   "text_zh": "最後會給你一份心理報告。這是我13年的人生。",
-   "score": 0,
-   "critical": false,
-   "tier": "noise",
    "iocs": {
     "cves": [],
     "onions": [],
