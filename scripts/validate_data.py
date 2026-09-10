@@ -10,7 +10,9 @@ from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 
-from fetch_feed import (COUNTRY_RULES, RULES_VERSION, TAG_RULES, count_ok,
+from fetch_feed import (COUNTRY_RULES, MAX_PER_ACCOUNT,
+                        MAX_RECENT_PER_ACCOUNT, MAX_SELF_REPLIES_PER_ACCOUNT,
+                        MAX_TOTAL_POSTS, RULES_VERSION, TAG_RULES, count_ok,
                         is_critical, is_indicator_domain, junk_reason,
                         post_key, source_health, tier_for_score)
 
@@ -96,13 +98,23 @@ for index, post in enumerate(posts):
     if urllib.parse.urlsplit(url).scheme not in {"http", "https"}:
         fail(f"{label}: unsafe or missing source URL")
 
-if len(posts) > 800:
-    fail("feed exceeds the 800-post rendering cap")
+# These bounds are imported, never retyped. A second copy of "40" lived here
+# and outlasted the fetcher's own cap by exactly one run: the retention change
+# landed, the fetch backfilled correctly, and this file rejected the result and
+# threw the whole run away. A guard that has to be edited in two places is a
+# guard that will disagree with itself.
+if len(posts) > MAX_TOTAL_POSTS:
+    fail(f"feed exceeds the {MAX_TOTAL_POSTS}-post rendering cap")
+# Retention is two-tier, but a post admitted under the recent quota keeps
+# ageing after it is written, so it drifts out of the window between fetches
+# without being re-capped. Checking each tier separately would fail on that
+# drift alone. The sum is the bound that actually holds at every moment.
+per_account_ceiling = MAX_RECENT_PER_ACCOUNT + MAX_PER_ACCOUNT
 for handle, count in account_counts.items():
-    if count > 40:
-        fail(f"{handle}: exceeds 40-post account cap")
-    if thread_counts[handle] > 8:
-        fail(f"{handle}: exceeds 8-post self-thread cap")
+    if count > per_account_ceiling:
+        fail(f"{handle}: exceeds the {per_account_ceiling}-post account ceiling")
+    if thread_counts[handle] > MAX_SELF_REPLIES_PER_ACCOUNT:
+        fail(f"{handle}: exceeds {MAX_SELF_REPLIES_PER_ACCOUNT}-post self-thread cap")
 
 metric_lines = (ROOT / "data" / "metrics.jsonl").read_text(encoding="utf-8").splitlines()
 metrics = []

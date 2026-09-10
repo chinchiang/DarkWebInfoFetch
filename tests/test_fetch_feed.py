@@ -2662,6 +2662,37 @@ class ShadowedConstantTests(unittest.TestCase):
                 self.assertEqual({name: n for name, n in counts.items() if n > 1}, {},
                                  "declared twice; the later definition silently wins")
 
+    def test_no_script_restates_a_retention_bound_as_a_literal(self):
+        """The same failure as a shadowed name, spread across two files.
+
+        `validate_data.py` carried its own `> 40` and `> 800` rather than
+        importing the fetcher's caps, and the copies outlasted the originals by
+        exactly one run: retention was widened, the scheduled fetch backfilled
+        correctly, and the validator rejected its own project's data and threw
+        the run away. Nothing was mis-typed -- the numbers were simply written
+        down twice, and only one copy got edited.
+
+        Compared against the values rather than the names, because a copy is by
+        definition not spelled with the name.
+        """
+        bounds = {feed.MAX_PER_ACCOUNT, feed.MAX_RECENT_PER_ACCOUNT,
+                  feed.MAX_TOTAL_POSTS, feed.MAX_SELF_REPLIES_PER_ACCOUNT,
+                  feed.RECENT_WINDOW_DAYS, feed.MAX_POST_AGE_DAYS}
+        scripts = sorted(p for p in (self.ROOT / "scripts").glob("*.py")
+                         if p.name != "fetch_feed.py")
+        self.assertGreaterEqual(len(scripts), 3, "scripts/ did not resolve")
+        for path in scripts:
+            tree = ast.parse(path.read_text(encoding="utf-8"))
+            for node in ast.walk(tree):
+                if not isinstance(node, ast.Compare):
+                    continue
+                for operand in [node.left, *node.comparators]:
+                    if isinstance(operand, ast.Constant) and operand.value in bounds:
+                        self.fail(
+                            f"{path.name}:{operand.lineno} compares against "
+                            f"{operand.value!r}, a retention bound fetch_feed "
+                            f"already defines; import it instead of copying it")
+
     def test_the_two_url_patterns_are_named_for_the_job_they_do(self):
         # The split is real and not a rename: these two must not be the same
         # object, because collapsing them is how the bug comes back.
