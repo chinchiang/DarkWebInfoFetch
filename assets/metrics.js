@@ -46,7 +46,8 @@ const TEXT = {
     reasons: {
       empty: "內容空白", media_stub: "只有媒體、沒有文字", short_stub: "過短殘句",
       external_reply: "對他人討論串的回覆", stale_pinned: "過期的置頂貼文",
-      stale_history: "超過 120 天", account_cap: "超出每來源 40 則上限",
+      stale_history: "超過 120 天", account_cap: "超出每來源封存上限(7 天窗外)",
+      recent_cap: "7 天內超出單一來源上限",
       thread_cap: "超出自家討論串 8 則上限", total_cap: "超出總量上限",
     },
     ok: "正常", fail: "失敗", retired: "已停止收錄", consecutive: "連續失敗",
@@ -90,7 +91,8 @@ const TEXT = {
     reasons: {
       empty: "Empty text", media_stub: "Media only, no text", short_stub: "Too short to be intel",
       external_reply: "Reply to someone else's thread", stale_pinned: "Stale pinned post",
-      stale_history: "Older than 120 days", account_cap: "Over the 40-per-source cap",
+      stale_history: "Older than 120 days", account_cap: "Over the per-source archive cap (outside 7 days)",
+      recent_cap: "Over the per-source cap inside the 7-day window",
       thread_cap: "Over the 8-per-thread cap", total_cap: "Over the corpus cap",
     },
     ok: "Healthy", fail: "Failed", retired: "Retired", consecutive: "consecutive failures",

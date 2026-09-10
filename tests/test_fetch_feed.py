@@ -476,8 +476,35 @@ class QualityTests(unittest.TestCase):
             posts.append({"id": str(i), "handle": "GroupIB_TI", "text": "Standalone security threat report long enough", "created_at": f"2026-08-09T{i%24:02d}:00:00Z"})
         capped, dropped = feed.clean_and_cap(posts, self.NOW)
         self.assertLessEqual(sum(feed.is_self_reply(p) for p in capped), feed.MAX_SELF_REPLIES_PER_ACCOUNT)
-        self.assertLessEqual(len(capped), feed.MAX_PER_ACCOUNT)
+        self.assertLessEqual(len(capped), feed.MAX_RECENT_PER_ACCOUNT)
         self.assertGreater(dropped.get("thread_cap", 0), 0)
+
+    def test_recent_window_keeps_more_than_the_archive_cap(self):
+        """A leak-site tracker publishes one post per victim; ransomlook alone
+        runs at ~79/day, so a flat 40-per-source cap retained under a day of
+        history and a victim listed yesterday was evicted before the country
+        alert could ever match it. The window the site promises is the
+        guarantee, so inside it the source keeps far more than the archive cap."""
+        posts = [{"id": str(i), "handle": "ransomlook",
+                  "text": f"Victim {i} listed on a ransomware leak site",
+                  "created_at": f"2026-08-{9 - i // 80:02d}T{i % 24:02d}:{i % 60:02d}:00Z"}
+                 for i in range(240)]
+        capped, dropped = feed.clean_and_cap(posts, self.NOW)
+        self.assertGreater(len(capped), feed.MAX_PER_ACCOUNT)
+        self.assertEqual(len(capped), 240)
+        self.assertNotIn("recent_cap", dropped)
+        self.assertNotIn("account_cap", dropped)
+
+    def test_archive_cap_still_bounds_posts_beyond_the_window(self):
+        """Beyond the promised window the flat cap governs archive depth, so a
+        source cannot grow without limit once its posts stop being recent."""
+        posts = [{"id": str(i), "handle": "ransomlook",
+                  "text": f"Victim {i} listed on a ransomware leak site",
+                  "created_at": f"2026-07-{10 + i % 20:02d}T{i % 24:02d}:{i % 60:02d}:00Z"}
+                 for i in range(120)]
+        capped, dropped = feed.clean_and_cap(posts, self.NOW)
+        self.assertEqual(len(capped), feed.MAX_PER_ACCOUNT)
+        self.assertEqual(dropped.get("account_cap"), 120 - feed.MAX_PER_ACCOUNT)
 
 
 class IocTests(unittest.TestCase):

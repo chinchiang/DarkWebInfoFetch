@@ -1358,12 +1358,18 @@ def is_self_reply(post):
     match = REPLY_RX.match((post.get("text") or "").strip())
     return bool(match and match.group(1).lower() == post.get("handle", "").lower())
 
-# Keep history for the archive page without letting feed.json grow
-# unbounded now that 15 accounts are tracked. Thread replies are retained,
-# but capped separately so they cannot consume an account's entire quota.
-MAX_PER_ACCOUNT = 40
+# Retention has to cover the window the site promises, not a flat number of
+# posts. A leak-site tracker publishes one item per victim -- ransomlook
+# runs at ~79/day -- so a flat 40 left it with less than a day of history,
+# and a Taiwanese company listed yesterday had already been evicted before
+# the country alert could ever see it. The alert can only match what is
+# retained, so the recent window is a guarantee and the flat cap now only
+# governs archive depth beyond it.
+RECENT_WINDOW_DAYS = 7          # the window index.html shows
+MAX_RECENT_PER_ACCOUNT = 400    # safety ceiling inside that window
+MAX_PER_ACCOUNT = 40            # archive depth beyond the window
 MAX_SELF_REPLIES_PER_ACCOUNT = 8
-MAX_TOTAL_POSTS = 800
+MAX_TOTAL_POSTS = 1200
 
 # Keyless Google Translate endpoint used to cache a zh-TW rendition of
 # each post (text_zh). Translations are incremental: only posts that
@@ -1751,17 +1757,28 @@ def clean_and_cap(posts, now=None):
             continue
         cleaned.append(post)
 
-    capped, per_account, per_account_threads = [], {}, {}
+    # Posts arrive newest first, so quota is spent on the newest first and
+    # the total cap below trims the oldest tail.
+    recent_cutoff = iso(now - timedelta(days=RECENT_WINDOW_DAYS))
+    capped, per_account, per_recent, per_account_threads = [], {}, {}, {}
     for post in cleaned:
         handle = post.get("handle", "")
-        if per_account.get(handle, 0) >= MAX_PER_ACCOUNT:
+        in_window = (post.get("created_at") or "") >= recent_cutoff
+        if in_window:
+            if per_recent.get(handle, 0) >= MAX_RECENT_PER_ACCOUNT:
+                dropped["recent_cap"] = dropped.get("recent_cap", 0) + 1
+                continue
+        elif per_account.get(handle, 0) >= MAX_PER_ACCOUNT:
             dropped["account_cap"] = dropped.get("account_cap", 0) + 1
             continue
         if is_self_reply(post) and per_account_threads.get(handle, 0) >= MAX_SELF_REPLIES_PER_ACCOUNT:
             dropped["thread_cap"] = dropped.get("thread_cap", 0) + 1
             continue
         capped.append(post)
-        per_account[handle] = per_account.get(handle, 0) + 1
+        if in_window:
+            per_recent[handle] = per_recent.get(handle, 0) + 1
+        else:
+            per_account[handle] = per_account.get(handle, 0) + 1
         if is_self_reply(post):
             per_account_threads[handle] = per_account_threads.get(handle, 0) + 1
         if len(capped) >= MAX_TOTAL_POSTS:
@@ -2005,8 +2022,12 @@ def run_fetch():
 
     existing = load_existing()
     existing_ids = {post_key(p) for p in existing.get("posts", []) if not p.get("sample")}
-    fresh_count = len({post_key(p) for p in new_posts} - existing_ids)
     posts, dropped = prepare_posts(existing.get("posts", []), new_posts)
+    # Count what the reader actually gained. Counting fetched-but-unseen
+    # items instead reported "+539 new" on a page holding 432 posts in
+    # total, because the publisher feeds re-serve a long archive every run
+    # and retention discards most of it.
+    fresh_count = len({post_key(p) for p in posts if not p.get("sample")} - existing_ids)
     if dropped:
         log(f"[clean] dropped {sum(dropped.values())} posts: {dropped}")
 
