@@ -84,7 +84,16 @@ const liveMetrics = fs.readFileSync(path.join(ROOT, "data/metrics.jsonl"), "utf8
    copied from the assertion: only runs that recorded per-source status, and no
    rebuilds, because a rebuild carries the previous fetch's status. */
 const recordedRuns = liveMetrics.filter(m => m.failing && typeof m.failing === "object");
-const drawnRuns = recordedRuns.filter(m => m.kind !== "rule_rebuild").slice(-24);
+/* renderHealth caps the strip at HEALTH_RUNS squares. The live page shows the
+   last 24 recorded fetches; the injected page below appends INJECTED_RUNS more
+   and is capped the same way, so its expected count is the smaller of the cap
+   and everything available. The old assertion added 2 to a full 24 and passed
+   only while the live file was short: once it grew past 22 recorded fetches
+   the strip truncated and the expectation did not. */
+const HEALTH_RUNS = 24;
+const INJECTED_RUNS = 2;
+const drawnRuns = recordedRuns.filter(m => m.kind !== "rule_rebuild").slice(-HEALTH_RUNS);
+const injectedDrawn = Math.min(HEALTH_RUNS, INJECTED_RUNS + drawnRuns.length);
 
 for (const lang of ["zh", "en"]) {
   const page = loadDashboard(lang);
@@ -267,17 +276,17 @@ for (const lang of ["zh", "en"]) {
   check(label(`a row is found for @${broken} and @${healthy}`),
     brokenRow && healthyRow, `${text(brokenRow)} / ${text(healthyRow)}`);
   check(label("the rebuild is not drawn as a run of its own"),
-    count(brokenRow, /<i class=/g) === 2 + drawnRuns.length,
-    `${count(brokenRow, /<i class=/g)} squares, expected ${2 + drawnRuns.length}`);
+    count(brokenRow, /<i class=/g) === injectedDrawn,
+    `${count(brokenRow, /<i class=/g)} squares, expected ${injectedDrawn}`);
   check(label("the failing fetch is the only red square"),
     count(brokenRow, /class="bad"/g) === 1, text(brokenRow));
   check(label("the failure reason is on the square, not just a count"),
     /title="2026-09-01T17:00:00Z · http_404"/.test(brokenRow), brokenRow);
   check(label("the summary counts fetches, not rebuilds"),
-    brokenRow.includes(`failed 1 of the last ${2 + drawnRuns.length} fetches`), text(brokenRow));
+    brokenRow.includes(`failed 1 of the last ${injectedDrawn} fetches`), text(brokenRow));
   check(label("a source the rebuild never blamed stays clean"),
     count(healthyRow, /class="bad"/g) === 0
-    && healthyRow.includes(`healthy in the last ${2 + drawnRuns.length} fetches`),
+    && healthyRow.includes(`healthy in the last ${injectedDrawn} fetches`),
     text(healthyRow));
   check(label("the injected page still has no undefined or NaN"),
     !/undefined|NaN/.test(health), text(health));
