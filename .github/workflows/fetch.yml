@@ -34,18 +34,29 @@ jobs:
           X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
         run: python scripts/fetch_feed.py
 
+      - name: Enrich official advisories and CVEs with daily caches
+        run: python scripts/enrich_feed.py --refresh
+
+      - name: Build conservative event assessments
+        run: python scripts/build_events.py
+
       - name: Validate generated artifacts
         run: |
           python -m unittest discover -s tests -v
           python scripts/validate_data.py
+          node --check assets/events.js
+          node tests/test_phase2_browser.mjs
           node --check assets/app.js
           node --check assets/metrics.js
+          node --check assets/label.js
+          node tests/test_phase0_browser.mjs
+          node tests/test_phase1_browser.mjs
 
       - name: Commit updated feed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/feed.json data/metrics.jsonl feed.xml
+          git add data/events.json data/feed.json data/metrics.jsonl data/enrichment-cache.json data/source-registry.json feed.xml
           if git diff --cached --quiet; then
             echo "No feed changes to commit."
           else

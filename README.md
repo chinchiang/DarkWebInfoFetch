@@ -1,5 +1,7 @@
 # DARK//WATCH — 暗網威脅情資監控 / Dark Web Threat Intel Feed
 
+2026-09-20 升級：已加入來源／聲稱版本、每來源新鮮度、TWCERT 正文欄位、CISA KEV／FIRST EPSS 快取，以及驗證後才發布的獨立產物。操作、資料契約與部署限制見 [階段 1 紀錄](docs/review-2026-09-20/phase-1-implementation.zh-TW.md)。下方歷史說明中的 Ransomware.live 現因再發布權限暫停；公開網站應改用白名單發布包，不再直接部署整個 repository。
+
 每日兩次(台北時間 04:23 與 12:30 觸發;GitHub 排程常延遲,實際約 06:00–07:00 與 16:30–17:30 完成)自動從精選的暗網/資安威脅情資
 來源抓取最新貼文,並以中/英雙語互動網站呈現。
 Automatically fetches the latest posts from curated dark-web threat-intel
@@ -1244,3 +1246,7 @@ python -m http.server 8000            # 然後開啟 http://localhost:8000
 引用前請自行查證原始來源。
 This project aggregates public posts for defensive threat-intelligence
 awareness only; content belongs to the original authors.
+
+### 階段 2：事件分流
+
+新增 [事件分流頁](events.html) 與[人工決策／驗收說明](docs/review-2026-09-20/phase-2-implementation.zh-TW.md)。更新來源或補充資料後執行 `python scripts/build_events.py`，再執行 `python scripts/validate_data.py`。目前僅產生候選關聯，自動合併關閉；人工審查資料請保存在 `.local/`。

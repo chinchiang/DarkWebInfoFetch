@@ -112,10 +112,14 @@ def generate(period=None, force=False, sample_size=30):
     if existing.get("period") == period and not force:
         print(f"Sample {period} already exists; keeping human labels.")
         return existing
+    # Persist human decisions before replacing the monthly sampling frame.
+    if existing.get("items"):
+        merge_corpus(existing)
     rng = random.Random(f"darkwatch:{period}:{feed.get('rules_version', 'legacy')}")
     selected = stratified_sample(posts, sample_size, rng)
     sample = {
         "schema_version": 1,
+        "parser_version": rules.PARSER_VERSION,
         "period": period,
         "generated_at": now_iso(),
         "rules_version": feed.get("rules_version", "legacy"),
@@ -264,6 +268,8 @@ def apply_labels(labelled_by="unspecified"):
         SAMPLE_FILE.write_text(json.dumps(sample, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     corpus["items"] = sorted(corpus_by_key.values(), key=lambda r: r["post_key"])
     corpus["updated_at"] = now_iso()
+    corpus["parser_version"] = rules.PARSER_VERSION
+    corpus["rules_version"] = rules.RULES_VERSION
     corpus["size"] = len(corpus["items"])
     CORPUS_FILE.write_text(json.dumps(corpus, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Applied {len(items)} labelled posts ({in_sample} of them in the sample); "
@@ -319,6 +325,8 @@ def merge_corpus(sample):
         record["labelled_period"] = sample.get("period")
     corpus["items"] = sorted(by_key.values(), key=lambda r: r["post_key"])
     corpus["updated_at"] = now_iso()
+    corpus["parser_version"] = rules.PARSER_VERSION
+    corpus["rules_version"] = rules.RULES_VERSION
     corpus["size"] = len(corpus["items"])
     CORPUS_FILE.write_text(json.dumps(corpus, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return corpus
@@ -437,6 +445,7 @@ def score():
               for item in items]
     results = {
         "schema_version": 1,
+        "parser_version": rules.PARSER_VERSION,
         "period": sample.get("period"),
         "scored_at": now_iso(),
         # Two different versions, and conflating them mislabels every score on

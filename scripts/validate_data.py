@@ -2,6 +2,7 @@
 """Fail CI when DARK//WATCH data and generated artifacts drift."""
 
 import json
+import hashlib
 import re
 import sys
 import urllib.parse
@@ -14,7 +15,11 @@ from fetch_feed import (COUNTRY_RULES, MAX_PER_ACCOUNT,
                         MAX_RECENT_PER_ACCOUNT, MAX_SELF_REPLIES_PER_ACCOUNT,
                         MAX_TOTAL_POSTS, RULES_VERSION, TAG_RULES, count_ok,
                         is_critical, is_indicator_domain, junk_reason,
-                        post_key, source_health, tier_for_score)
+                        post_key, source_health, tier_for_score, derive_post, parse_iso)
+from fetch_feed import ACCOUNTS
+from evidence import validate as validate_evidence
+from enrich_feed import validate_enrichment
+from build_events import validate as validate_events
 
 ROOT = Path(__file__).resolve().parent.parent
 errors = []
@@ -34,12 +39,27 @@ def load_json(path):
 
 feed = load_json(ROOT / "data" / "feed.json")
 posts = feed.get("posts", [])
+try:
+    event_data = load_json(ROOT / "data/events.json")
+    validate_events(event_data, feed)
+    if event_data.get("feed_file_hash") != hashlib.sha256((ROOT / "data/feed.json").read_text(encoding="utf-8").encode("utf-8")).hexdigest():
+        fail("event feed_file_hash differs from feed bytes")
+except (ValueError, KeyError, TypeError) as exc:
+    fail("event validation: " + str(exc))
 if feed.get("schema_version") != 2:
     fail("feed schema_version must be 2")
 if feed.get("rules_version") != RULES_VERSION:
     fail("feed rules_version differs from fetcher")
 if not posts:
     fail("feed has no posts")
+for error in validate_evidence(feed):
+    fail(error)
+for error in validate_enrichment(feed):
+    fail(error)
+for field in ("generated_at", "fetched_at", "last_successful_fetch_at", "rebuilt_at", "published_at"):
+    if field == "generated_at" or feed.get(field) is not None:
+        if not parse_iso(feed.get(field)):
+            fail(f"feed {field} must be a timezone-aware timestamp")
 
 # The reader-facing degradation banner is driven entirely by these fields,
 # so a feed that omits or contradicts them silently reports full health.
@@ -66,6 +86,13 @@ for index, post in enumerate(posts):
     if key in keys:
         fail(f"{label}: duplicate composite ID")
     keys.add(key)
+    if post.get("handle") in {a["handle"] for a in ACCOUNTS if a.get("publication_hold")}:
+        fail(f"{label}: source is on publication hold")
+    if not post.get("sample"):
+        expected = derive_post(dict(post), include_countries=True)
+        for field in ("score", "critical", "tier", "tags", "countries", "iocs", "self_reply", "evidence_status"):
+            if post.get(field) != expected.get(field):
+                fail(f"{label}: {field} differs from current derivation")
     account_counts[post.get("handle", "")] += 1
     thread_counts[post.get("handle", "")] += int(bool(post.get("self_reply")))
     if junk_reason(post):
@@ -190,7 +217,7 @@ class HtmlInventory(HTMLParser):
             self.local_assets.append(value.split("?", 1)[0])
 
 
-for filename in ("index.html", "archive.html", "metrics.html"):
+for filename in ("index.html", "archive.html", "metrics.html", "events.html"):
     path = ROOT / filename
     if not path.is_file():
         continue

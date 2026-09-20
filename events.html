@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>DARK//WATCH — 事件分流</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/events.css">
+</head><body>
+<header class="topbar"><a class="brand" href="index.html">DARK//WATCH</a><nav aria-label="主導覽"><a href="archive.html">所有觀測</a> · <a href="metrics.html">來源健康</a></nav></header>
+<main class="events-shell">
+<h1>事件分流</h1>
+<p>企業資安與供應鏈監看。五維判定與來源證據並列；未比對私人資產或供應商清單。</p>
+<p class="event-notice">候選關聯僅供人工審查，不自動合併。多個聚合站轉載不等於獨立證實；共同 CVE 不等於同一事故。公開來源的聲稱不代表已確認受害。</p>
+<p id="event-status" role="status">載入事件資料…</p>
+<form id="event-filters" role="search"><label>搜尋事件、實體或 CVE <input id="event-search" type="search" placeholder="名稱 / CVE / 事件編號"></label><label>分流優先序 <select id="event-priority"><option value="">全部</option><option value="immediate">立即處理</option><option value="today_verify">今日查證</option><option value="track">持續追蹤</option><option value="reference">參考</option></select></label></form>
+<div class="event-layout"><section aria-label="事件清單"><h2>事件</h2><p id="event-count"></p><div id="event-list"></div><button id="event-more" type="button" hidden>顯示更多</button></section><section id="event-detail" aria-label="事件詳情" tabindex="-1"><h2>選擇事件以檢視證據</h2></section></div>
+</main><script src="assets/events.js" defer></script></body></html>

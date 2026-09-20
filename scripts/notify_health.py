@@ -131,10 +131,12 @@ def find_open_health_issue(token: str) -> dict | None:
 
 
 def feed_age_hours(feed: dict) -> float | None:
-    stamp = feed.get("generated_at") or feed.get("rebuilt_at")
+    stamp = feed.get("last_successful_fetch_at") or feed.get("fetched_at") or feed.get("generated_at")
     try:
         built = datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
     except (TypeError, ValueError):
+        return None
+    if built.tzinfo is None:
         return None
     return (datetime.now(timezone.utc) - built).total_seconds() / 3600
 
@@ -146,7 +148,7 @@ def build_report(feed: dict) -> tuple[str, list[tuple[str, int, str]], bool]:
     """
     failures = feed.get("account_failures") or {}
     status = feed.get("account_status") or {}
-    generated = feed.get("generated_at") or feed.get("rebuilt_at") or "unknown"
+    generated = feed.get("last_successful_fetch_at") or feed.get("fetched_at") or feed.get("generated_at") or "unknown"
     source = feed.get("source", "unknown")
 
     unhealthy: list[tuple[str, int, str]] = []
@@ -173,7 +175,7 @@ def build_report(feed: dict) -> tuple[str, list[tuple[str, int, str]], bool]:
         lines += [
             f"### 🔴 ALERT: the feed has not updated for {age:.0f} hours",
             "",
-            f"`data/feed.json` was last written at `{generated}`, more than "
+            f"`data/feed.json` records its last fetch freshness at `{generated}`, more than "
             f"{STALE_AFTER_HOURS}h ago. Scheduled fetches run twice a day, so the "
             "pipeline itself is failing -- check the most recent runs of "
             "`Fetch threat intel feed` in the Actions tab.",

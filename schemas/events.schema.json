@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DARKWATCH phase 2 event artifact",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "assessment_version",
+    "feed_hash",
+    "feed_file_hash",
+    "automatic_merge_enabled",
+    "events",
+    "candidates",
+    "evaluation"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "assessment_version": {
+      "type": "string"
+    },
+    "feed_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "feed_file_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "automatic_merge_enabled": {
+      "const": false
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "event_id",
+          "version",
+          "source_item_ids",
+          "assessment",
+          "entities",
+          "country_roles",
+          "timeline",
+          "history"
+        ],
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "pattern": "^evt-[a-f0-9]{24}$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "source_item_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "assessment": {
+            "type": "object",
+            "required": [
+              "assessment_version",
+              "relevance",
+              "evidence_status",
+              "impact",
+              "urgency",
+              "priority",
+              "reason_codes",
+              "source_item_ids",
+              "human_override",
+              "independent_confirmation_count"
+            ],
+            "properties": {
+              "priority": {
+                "enum": [
+                  "immediate",
+                  "today_verify",
+                  "track",
+                  "reference"
+                ]
+              },
+              "independent_confirmation_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "human_override": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "pair_id",
+          "source_item_ids",
+          "reasons",
+          "recommendation",
+          "auto_merged"
+        ],
+        "properties": {
+          "source_item_ids": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "auto_merged": {
+            "const": false
+          },
+          "recommendation": {
+            "enum": [
+              "related_only",
+              "review_merge"
+            ]
+          }
+        }
+      }
+    },
+    "evaluation": {
+      "type": "object"
+    }
+  }
+}

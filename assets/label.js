@@ -26,7 +26,7 @@ const I18N = {
     hint: "完成後下載或複製 JSON,覆蓋 repo 的 data/evaluation-sample.json 並提交,月度評分就會自動重算。",
     qShow: "這則該出現在情資流嗎?",
     qPin: "這則值得列為「極重要」置頂嗎?",
-    qAlert: "這則是真正與該國相關的威脅事件嗎?",
+    qAlert: "台灣組織、產品或人員是否為具體資安事件的受影響方或明確目標？（僅報導者在台灣、國家清單、地緣背景及行銷均選否）",
     yes: "是", no: "否", skip: "未答",
     predicted: "系統判定",
     stratum: "抽樣層",
@@ -57,7 +57,7 @@ const I18N = {
     hint: "When you are done, download or copy the JSON, replace data/evaluation-sample.json in the repo and commit — the monthly score recomputes automatically.",
     qShow: "Should this post appear in the feed?",
     qPin: "Does this deserve CRITICAL pinning?",
-    qAlert: "Is this a genuine country-related threat event?",
+    qAlert: "Is a Taiwanese organisation, product or person affected or explicitly targeted by a concrete security event? Exclude reporting vendors, country lists, geopolitical background and marketing.",
     yes: "Yes", no: "No", skip: "Unanswered",
     predicted: "Rules said",
     stratum: "Stratum",
@@ -150,12 +150,12 @@ function renderItems() {
          the question they answer is a sibling <span> that nothing points at. */
       const groupId = `q-${field.key}-${index}`;
       return `<div class="label-q">
-        <span class="label-q-text" id="${groupId}">${escapeHtml(L[field.question])}</span>
+        <span class="label-q-text" id="${groupId}" title="${escapeHtml(state.sample?.label_instructions?.[field.key] || "")}">${escapeHtml(L[field.question])}</span>
         <span class="label-choice" role="group" aria-labelledby="${groupId}">
           <button type="button" class="label-btn${value === true ? " on-yes" : ""}" aria-pressed="${value === true}" data-key="${escapeHtml(item.post_key)}" data-field="${field.key}" data-value="1">${escapeHtml(L.yes)}</button>
           <button type="button" class="label-btn${value === false ? " on-no" : ""}" aria-pressed="${value === false}" data-key="${escapeHtml(item.post_key)}" data-field="${field.key}" data-value="0">${escapeHtml(L.no)}</button>
         </span>
-        <span class="label-pred">${typeof value === "boolean"
+        <span class="label-pred">${answered(item.post_key)
           ? `${escapeHtml(L.predicted)}: <b>${escapeHtml(predicted ? L.yes : L.no)}</b> ${mark}`
           : `<i>${escapeHtml(L.hidden)}</i>`}</span>
       </div>`;

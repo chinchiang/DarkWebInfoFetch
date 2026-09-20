@@ -1,0 +1,51 @@
+name: Publish validated public release
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: [Fetch threat intel feed]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: darkwatch-pages-publish
+  cancel-in-progress: false
+jobs:
+  build:
+    if: vars.ENABLE_PAGES_DEPLOYMENT == 'true' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: Verify code and browser contracts
+        run: |
+          python -m unittest discover -s tests
+          node tests/test_metrics_dashboard.mjs
+          node tests/test_phase0_browser.mjs
+          node tests/test_phase1_browser.mjs
+          node --check assets/events.js
+          node tests/test_phase2_browser.mjs
+      - name: Build allowlisted release
+        id: release
+        run: python scripts/build_release.py
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: ${{ steps.release.outputs.path }}
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy only a validated artifact
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

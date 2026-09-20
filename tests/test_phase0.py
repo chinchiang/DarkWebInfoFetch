@@ -1,0 +1,97 @@
+"""Regression coverage for the phase-0 operational contracts; no network."""
+import json
+import sys
+import tempfile
+import unittest
+from contextlib import ExitStack
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import fetch_feed as feed
+import evaluate_sample as evaluation
+import notify_health as health
+
+
+class PhaseZeroTests(unittest.TestCase):
+    def test_publication_hold_skips_network_and_public_feed(self):
+        account = next(a for a in feed.ACCOUNTS if a["handle"] == "ransomwarelive")
+        with patch.object(feed, "http_get") as request:
+            posts, status = feed.fetch_via_feeds([account])
+        request.assert_not_called()
+        self.assertEqual(posts, [])
+        self.assertEqual(status["ransomwarelive"], "policy_hold")
+        post = {"id": "held", "handle": "ransomwarelive", "text": "A claimed ransomware victim", "created_at": feed.iso(datetime.now(timezone.utc))}
+        posts, dropped = feed.prepare_posts([post], [], translate=False)
+        self.assertEqual(posts, [])
+        self.assertEqual(dropped["policy_hold"], 1)
+
+    def test_month_rollover_preserves_partial_labels(self):
+        with tempfile.TemporaryDirectory() as folder, ExitStack() as stack:
+            root = Path(folder)
+            for name in ("FEED_FILE", "SAMPLE_FILE", "CORPUS_FILE", "RESULT_FILE"):
+                stack.enter_context(patch.object(evaluation, name, root / (name + ".json")))
+            evaluation.FEED_FILE.write_text(json.dumps({"posts": [{"id": "new", "handle": "test", "text": "new security report", "tier": "normal"}]}), encoding="utf-8")
+            evaluation.SAMPLE_FILE.write_text(json.dumps({"period": "2026-08", "items": [{"post_key": "test:old", "text": "old text", "human": {"should_show": False, "should_pin": None, "notes": "human decision"}}]}), encoding="utf-8")
+            evaluation.generate(period="2026-09", sample_size=1)
+            corpus = json.loads(evaluation.CORPUS_FILE.read_text(encoding="utf-8"))
+            self.assertIs(corpus["items"][0]["human"]["should_show"], False)
+            self.assertEqual(corpus["items"][0]["human"]["notes"], "human decision")
+            sample = json.loads(evaluation.SAMPLE_FILE.read_text(encoding="utf-8"))
+            sample["items"][0]["human"].update(should_show=True, should_pin=False, should_taiwan_alert=False)
+            evaluation.SAMPLE_FILE.write_text(json.dumps(sample), encoding="utf-8")
+            result = evaluation.score()
+            self.assertEqual(result["labeled"], 1)
+            self.assertEqual(result["corpus_size"], 2)
+            self.assertEqual(json.loads(evaluation.RESULT_FILE.read_text(encoding="utf-8"))["labeled"], 1)
+
+    def test_partial_x_failure_falls_back_only_for_failed_accounts(self):
+        successful, failed = [a["handle"] for a in feed.x_accounts()]
+        with patch.object(feed, "fetch_via_x_api", return_value=([{"id": "one"}], {successful: "ok", failed: "http_429"})), \
+             patch.object(feed, "fetch_via_feeds", return_value=([], {failed: "ok"})) as fallback, \
+             patch.object(feed, "load_existing", return_value={}), \
+             patch.object(feed, "prepare_posts", return_value=([], {})), \
+             patch.object(feed, "write_feed"), patch.object(feed, "append_metrics"), \
+             patch.dict(feed.os.environ, {"X_BEARER_TOKEN": "fake"}):
+            feed.run_fetch()
+        handles = {a["handle"] for a in fallback.call_args.args[0]}
+        self.assertIn(failed, handles)
+        self.assertNotIn(successful, handles)
+        self.assertTrue({a["handle"] for a in feed.feed_only_accounts()} <= handles)
+
+    def test_rebuild_does_not_refresh_three_day_old_feed(self):
+        old = feed.iso(datetime.now(timezone.utc) - timedelta(days=3))
+        existing = {"generated_at": old, "posts": [{"id": "one"}]}
+        with patch.object(feed, "load_existing", return_value=existing), \
+             patch.object(feed, "prepare_posts", return_value=([], {})), \
+             patch.object(feed, "append_metrics"), patch.object(feed, "write_feed") as write:
+            feed.run_rebuild()
+        rebuilt = write.call_args.args[0]
+        self.assertEqual(rebuilt["generated_at"], old)
+        self.assertEqual(rebuilt["fetched_at"], old)
+        self.assertIsNone(rebuilt["published_at"])
+        self.assertGreater(health.feed_age_hours(rebuilt), 71)
+
+    def test_bad_timestamps_and_timezone_ordering(self):
+        now = datetime(2026, 9, 20, 12, tzinfo=timezone.utc)
+        base = {"id": "a", "handle": "test", "text": "A security report with sufficient detail"}
+        for value in (None, "bad", "2026-09-20", "2026-09-20T00:00:00"):
+            self.assertEqual(feed.junk_reason({**base, "created_at": value}, now), "invalid_timestamp")
+        self.assertEqual(feed.junk_reason({**base, "created_at": "2026-09-21T00:00:00Z"}, now), "future_timestamp")
+        posts, _ = feed.clean_and_cap([{**base, "created_at": "2026-09-20T12:00:00+08:00"}, {**base, "id": "b", "created_at": "2026-09-20T05:00:00Z"}], now)
+        self.assertEqual([p["id"] for p in posts], ["b", "a"])
+        self.assertEqual(posts[1]["created_at"], "2026-09-20T04:00:00Z")
+
+    def test_denial_history_and_unverified_claim_are_distinct(self):
+        for text, expected in (("Company denies data breach of 50000 users", "disputed"), ("Previously leaked database of 50000 users resurfaced", "historical")):
+            self.assertEqual(feed.evidence_status(text), expected)
+            self.assertFalse(feed.is_critical(text))
+        self.assertEqual(feed.evidence_status("Example victim", "ransomlook"), "unverified_claim")
+        self.assertEqual(feed.evidence_status("Security advisory"), "needs_verification")
+
+    def test_translation_cache_is_invalidated_when_original_changes(self):
+        old = {"id": "one", "handle": "test", "text": "old", "text_zh": "cached"}
+        updated = {"id": "one", "handle": "test", "text": "corrected"}
+        self.assertNotIn("text_zh", feed.merge([old], [updated])[0])
+        self.assertEqual(feed.merge([old], [{"id": "one", "handle": "test", "text": "old"}])[0]["text_zh"], "cached")

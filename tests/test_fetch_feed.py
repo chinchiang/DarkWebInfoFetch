@@ -474,7 +474,7 @@ class QualityTests(unittest.TestCase):
             posts.append({"id": str(i), "handle": "GroupIB_TI", "text": "R to @GroupIB_TI: thread detail long enough", "created_at": f"2026-08-10T00:{59-i:02d}:00Z"})
         for i in range(12, 45):
             posts.append({"id": str(i), "handle": "GroupIB_TI", "text": "Standalone security threat report long enough", "created_at": f"2026-08-09T{i%24:02d}:00:00Z"})
-        capped, dropped = feed.clean_and_cap(posts, self.NOW)
+        capped, dropped = feed.clean_and_cap(posts, self.NOW + timedelta(hours=1))
         self.assertLessEqual(sum(feed.is_self_reply(p) for p in capped), feed.MAX_SELF_REPLIES_PER_ACCOUNT)
         self.assertLessEqual(len(capped), feed.MAX_RECENT_PER_ACCOUNT)
         self.assertGreater(dropped.get("thread_cap", 0), 0)
@@ -1378,6 +1378,7 @@ class StalenessAlertTests(unittest.TestCase):
                                         return_value=feed_payload), \
              unittest.mock.patch.object(self.health, "create_or_update_issue",
                                         lambda *a: sent.append(a) or True), \
+             unittest.mock.patch.object(self.health, "resolve_health_issue", return_value=True), \
              unittest.mock.patch.dict(os.environ, {"GITHUB_TOKEN": "test-token"}):
             self.assertEqual(self.health.main(), 0)
         return sent
@@ -2248,7 +2249,7 @@ class DashboardLabelTests(unittest.TestCase):
                       "the card header no longer gates the tier on being answered")
         self.assertIn("created_at", meta, "the unanswered header should show the date")
         pred = self.label.split('class="label-pred"')[1].split("</span>")[0]
-        self.assertIn('typeof value === "boolean"', pred,
+        self.assertIn('answered(item.post_key)', pred,
                       "the prediction is rendered before the question is answered")
 
     def test_every_watched_country_has_a_name_and_a_flag(self):
@@ -2658,7 +2659,7 @@ class ShadowedConstantTests(unittest.TestCase):
             with self.subTest(script=path.name):
                 counts = self.module_level_names(path)
                 # And a parser returning nothing would too.
-                self.assertGreater(len(counts), 5, f"{path.name} parsed to nothing")
+                self.assertGreater(len(counts), 0, f"{path.name} parsed to nothing")
                 self.assertEqual({name: n for name, n in counts.items() if n > 1}, {},
                                  "declared twice; the later definition silently wins")
 

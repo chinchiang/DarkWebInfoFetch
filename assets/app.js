@@ -280,10 +280,10 @@ const I18N = {
   zh: {
     docTitle: "DARKWATCH — 暗網威脅情資監控台",
     docTitleArchive: "DARKWATCH — 歷史情資",
-    eyebrow: "DARK WEB · THREAT INTELLIGENCE · 每日 05:00 / 13:00 更新",
+    eyebrow: "DARK WEB · THREAT INTELLIGENCE · 每日兩次排程",
     titleHtml: '暗網<span class="hl-a">威脅情資</span>即時<span class="hl-b">監控台</span>',
-    tagline: "彙整 12 個以暗網為主的精選 X(Twitter)情資帳號:暗網資料外洩、勒索軟體洩密網站、地下市場與惡意軟體動態,每日約 05:00 與 13:00(UTC+8)自動抓取更新。",
-    updated: "最後更新", source: "資料來源", cadence: "每日 05:00 / 13:00 自動抓取",
+    tagline: "彙整公開資安來源、勒索聲稱與官方漏洞公告，提供企業資安分流及供應鏈監看線索。每來源的新鮮度、原始依據與查證狀態可供核對。",
+    updated: "最近抓取", source: "資料來源", cadence: "每日兩次排程，可能延遲",
     postsUnit: "則情資", newPosts: "本次新增",
     staleNotice: hours => `⚠ 資料已 ${hours} 小時未更新(正常為每日兩次)—— 抓取排程可能中斷,請以原始來源為準。`,
     sourcesLabel: "來源回報",
@@ -302,14 +302,14 @@ const I18N = {
     tagNames: { ransomware: "勒索軟體", breach: "資料外洩", market: "暗網市場", malware: "惡意軟體", vuln: "漏洞/利用", darkweb: "Onion/Tor", phishing: "網路釣魚", apt: "APT", ddos: "DDoS", credential: "帳密", access: "初始存取", crypto: "加密資產", incident: "資安事件", supplychain: "供應鏈", ai: "AI 安全", fraud: "詐騙", lawenforcement: "執法行動", other: "其他" },
     sortLabel: "排序", sortPriority: "🔴 CRITICAL 置頂", sortLatest: "最新",
     priorityBadge: "⚡ 高優先", criticalBadge: "🔴 極重要",
-    top5Title: "今日優先情資 Top 5", top5Note: "依 CRITICAL／HIGH、分數與時間排序;所有內容仍須回到原始來源查證。",
+    top5Title: "近七天優先情資 Top 5", top5Note: "跨所有來源、不套用下方篩選；依 CRITICAL／HIGH、分數與時間排序。優先度不代表事件已確認。",
     favorite: "收藏", unfavorite: "取消收藏", favoritesOnly: "只看收藏", exportCsv: "匯出目前結果 CSV",
     reportError: "回報誤判", copyIoc: "複製", copied: "已複製", loadMore: "載入更多", showing: "目前顯示",
     iocLabel: "觀測值",
     iocNote: "自動擷取、未經驗證的觀測值,可能包含新聞與來源網站;請先查證,勿直接匯入封鎖清單。",
     themeDark: "深色模式", themeLight: "亮色模式", metricsNav: "評鑑趨勢", rssNav: "RSS 訂閱",
     noiseChip: "一般貼文(非資安)",
-    accounts: "追蹤帳號",
+    accounts: "追蹤來源",
     feedTitle: "即時情資流・近 7 天", feedTitleArchive: "歷史情資流・7 天以前",
     navRecent: "最新情資", navArchive: "歷史情資",
     watchLabel: "警示國別",
@@ -329,17 +329,17 @@ const I18N = {
     emptyArchive: "還沒有 7 天以前的歷史貼文。",
     sources: { sample: "示範資料", x_api: "X API v2", feeds: "來源自家 RSS", "x_api+feeds": "X API + 來源 RSS", nitter: "Nitter RSS", x_api_stale: "X API(快取)", feeds_stale: "來源 RSS(快取)", "x_api+feeds_stale": "X API + 來源 RSS(快取)", nitter_stale: "Nitter RSS(快取)" },
     ago: { now: "剛剛", m: n => `${n} 分鐘前`, h: n => `${n} 小時前`, d: n => `${n} 天前` },
-    footCadence: "GitHub Actions 每日 05:00 / 13:00(UTC+8)自動抓取",
+    footCadence: "GitHub Actions 每日 04:23 / 12:30(UTC+8)排程，非即時保證",
     footSource: "資料來自各帳號公開貼文,著作權屬原作者",
     footDisclaimer: "本站為情資彙整工具,內容由來源帳號自動抓取,不代表本站立場;引用前請自行查證原始來源。"
   },
   en: {
     docTitle: "DARKWATCH — Dark Web Threat Intel Console",
     docTitleArchive: "DARKWATCH — Threat Intel Archive",
-    eyebrow: "DARK WEB · THREAT INTELLIGENCE · REFRESHED DAILY AT 05:00 & 13:00",
+    eyebrow: "DARK WEB · THREAT INTELLIGENCE · SCHEDULED TWICE DAILY",
     titleHtml: 'Dark Web <span class="hl-a">Threat Intel</span>, <span class="hl-b">Live Console</span>',
-    tagline: "Aggregates 12 curated, dark-web-focused X (Twitter) accounts: dark web data leaks, ransomware leak sites, underground markets and malware activity — automatically fetched twice daily around 05:00 & 13:00 (UTC+8).",
-    updated: "Updated", source: "Source", cadence: "Auto-fetch 05:00 & 13:00",
+    tagline: "Public security reporting, ransomware claims and official advisories for enterprise triage and supply-chain monitoring. Check each source's freshness, original evidence and verification status.",
+    updated: "Last fetch", source: "Source", cadence: "Twice daily; delays possible",
     postsUnit: "posts", newPosts: "new this update",
     staleNotice: hours => `⚠ Data has not refreshed for ${hours}h (normally twice daily) — the fetch pipeline may be down; verify against the original sources.`,
     sourcesLabel: "Sources",
@@ -356,14 +356,14 @@ const I18N = {
     tagNames: { ransomware: "Ransomware", breach: "Data breach", market: "Dark market", malware: "Malware", vuln: "Vuln/Exploit", darkweb: "Onion/Tor", phishing: "Phishing", apt: "APT", ddos: "DDoS", credential: "Credentials", access: "Initial access", crypto: "Crypto theft", incident: "Incident", supplychain: "Supply chain", ai: "AI security", fraud: "Fraud", lawenforcement: "Law enforcement", other: "Other" },
     sortLabel: "Sort", sortPriority: "🔴 CRITICAL first", sortLatest: "Latest",
     priorityBadge: "⚡ PRIORITY", criticalBadge: "🔴 CRITICAL",
-    top5Title: "Today's Top 5 priority intel", top5Note: "Ranked by CRITICAL/HIGH, score and time. Verify every claim against its original source.",
+    top5Title: "Past 7 days: Top 5 priority intel", top5Note: "Across all sources, independent of filters below. Ranked by tier, score and time; priority does not mean confirmed.",
     favorite: "Save", unfavorite: "Unsave", favoritesOnly: "Saved only", exportCsv: "Export current results CSV",
     reportError: "Report misclassification", copyIoc: "Copy", copied: "Copied", loadMore: "Load more", showing: "Showing",
     iocLabel: "Observables",
     iocNote: "Auto-extracted, unverified observables. May include news and source sites — verify before use, do not import into a blocklist as-is.",
     themeDark: "Dark mode", themeLight: "Light mode", metricsNav: "Evaluation trends", rssNav: "RSS feed",
     noiseChip: "Non-security posts",
-    accounts: "Tracked accounts",
+    accounts: "Tracked sources",
     feedTitle: "Live intel feed · last 7 days", feedTitleArchive: "Archive feed · older than 7 days",
     navRecent: "Latest", navArchive: "Archive",
     watchLabel: "Watch country",
@@ -383,7 +383,7 @@ const I18N = {
     emptyArchive: "No posts older than 7 days yet.",
     sources: { sample: "Sample data", x_api: "X API v2", feeds: "Publisher RSS", "x_api+feeds": "X API + publisher RSS", nitter: "Nitter RSS", x_api_stale: "X API (cached)", feeds_stale: "Publisher RSS (cached)", "x_api+feeds_stale": "X API + publisher RSS (cached)", nitter_stale: "Nitter RSS (cached)" },
     ago: { now: "just now", m: n => `${n}m ago`, h: n => `${n}h ago`, d: n => `${n}d ago` },
-    footCadence: "auto-fetched by GitHub Actions daily at 05:00 & 13:00 (UTC+8)",
+    footCadence: "GitHub Actions scheduled at 04:23 / 12:30 (UTC+8); not a real-time guarantee",
     footSource: "content belongs to the original authors",
     footDisclaimer: "This site is an aggregation tool; posts are fetched automatically from the source accounts and do not represent this site's views. Verify with the original source before citing."
   }
@@ -564,7 +564,7 @@ function isRecent(p) {
   // feed fetch shows the placeholder feed instead of a blank page
   if (p.sample) return MODE !== "archive";
   const ts = Date.parse(p.created_at);
-  return isNaN(ts) ? true : (Date.now() - ts) <= WEEK_MS;
+  return Number.isFinite(ts) && ts <= Date.now() + 300000 && (Date.now() - ts) <= WEEK_MS;
 }
 /* Country matching is decided by classify_countries() in the fetcher and read
    from p.countries here. The browser-side copy of the ten country regexes went
@@ -593,7 +593,7 @@ function visiblePosts() {
     if (state.cat !== "all" && accountMeta(p.handle).category !== state.cat) return false;
     if (state.account && p.handle !== state.account) return false;
     if (state.tags.size && !(p.tags || []).some(tag => state.tags.has(tag))) return false;
-    const iocText = Object.values(p.iocs || {}).flat().join(" ");
+    const iocText = Object.values(p.iocs || {}).flat().join(" ") + " " + (p.enrichment?.cves || []).map(row => row.cve).join(" ");
     const hay = `${p.text || ""} ${p.text_zh || ""} ${p.handle || ""} ${p.name || ""} ${iocText}`.toLowerCase();
     if (q && !hay.includes(q)) return false;
     if (state.watchOnly && !matchWatch(p)) return false;
@@ -685,15 +685,77 @@ function renderNav() {
 
 function favoriteKey(p) { return `${p.handle || ""}:${p.id || ""}`; }
 
+function priorityCompare(a, b) {
+  const rank = { critical: 3, high: 2, normal: 1, noise: 0 };
+  return ((rank[b.tier] ?? -1) - (rank[a.tier] ?? -1)) ||
+    (sortScore(b) - sortScore(a)) ||
+    ((Date.parse(b.created_at) || 0) - (Date.parse(a.created_at) || 0)) ||
+    favoriteKey(a).localeCompare(favoriteKey(b));
+}
+
+function sortedVisiblePosts() {
+  return visiblePosts().sort(state.sort === "priority" ? priorityCompare :
+    (a, b) => (Date.parse(b.created_at) || 0) - (Date.parse(a.created_at) || 0));
+}
+
+function evidenceLabel(p) {
+  const labels = state.lang === "zh"
+    ? { disputed: "否認／爭議內容，待查證", historical: "歷史／回顧內容，待查證", unverified_claim: "未確認聲稱", needs_verification: "待查證" }
+    : { disputed: "Disputed / denial — verify", historical: "Historical context — verify", unverified_claim: "Unverified claim", needs_verification: "Needs verification" };
+  return labels[p.evidence_status] || labels.needs_verification;
+}
+
+function sourceFreshnessText(handle) {
+  const record = (state.data.source_freshness || {})[handle];
+  const source = state.data.source_registry?.sources?.find(s => s.source_id === handle);
+  if (!record || !source) return "";
+  const zh = state.lang === "zh";
+  const endpoint = record.last_success_at ? Date.parse(record.last_success_at) : NaN;
+  const content = record.last_content_at ? Date.parse(record.last_content_at) : NaN;
+  const label = (stamp, threshold) => !Number.isFinite(stamp) ? (zh ? "未知" : "unknown") :
+    Date.now() - stamp > threshold * 3600000 ? (zh ? "逾期" : "stale") : (zh ? "近期" : "recent");
+  return `${zh ? "端點" : "Endpoint"}: ${source.status === "active" ? label(endpoint, source.endpoint_stale_after_hours) : source.status} · ${zh ? "內容" : "Content"}: ${label(content, source.content_stale_after_hours)}`;
+}
+
+function renderEvidence(p) {
+  const zh = state.lang === "zh";
+  const info = p.enrichment;
+  const item = p.source_item;
+  if (!item && !info) return "";
+  const advisory = info?.advisory;
+  const value = advisory?.value;
+  const unknown = zh ? "未知" : "unknown";
+  const stale = record => record?.stale || record?.status === "stale_cache" ||
+    (record?.checked_at && Date.now() - Date.parse(record.checked_at) > 86400000);
+  let html = `<details class="evidence-details"><summary>${zh ? "來源、版本與漏洞依據" : "Source, revision and vulnerability evidence"}</summary>`;
+  if (item) html += `<p>${zh ? "來源版本" : "Source revision"}: ${escapeHtml(item.revision)} · SHA256 ${escapeHtml(item.content_hash?.slice(0, 12))}<br>` +
+    `${zh ? "首次觀測" : "First observed"}: ${escapeHtml(item.first_seen_at || unknown)}<br>` +
+    `<a href="${escapeHtml(safeUrl(item.source_url))}" target="_blank" rel="noopener noreferrer">${zh ? "原始來源" : "Original source"}</a> · ${escapeHtml(p.claim?.independent_confirmation || unknown)}</p>`;
+  if (advisory) {
+    html += `<p>${zh ? "公告查核" : "Advisory retrieval"}: ${escapeHtml(advisory.checked_at || unknown)} · ${escapeHtml(stale(advisory) ? (zh ? "舊快取／待更新" : "stale cache") : advisory.status || unknown)}</p>`;
+    if (value) html += `<dl><dt>${zh ? "影響產品（原文）" : "Affected products (source text)"}</dt><dd>${escapeHtml(value.affected_products || unknown)}</dd>` +
+      `<dt>${zh ? "影響版本（原文）" : "Affected versions (source text)"}</dt><dd>${escapeHtml(value.affected_versions || unknown)}</dd>` +
+      `<dt>${zh ? "解決方法（原文）" : "Remediation (source text)"}</dt><dd>${escapeHtml(value.remediation || unknown)}</dd>` +
+      `<dt>CVSS</dt><dd>${escapeHtml(value.cvss || unknown)}</dd></dl>`;
+  }
+  for (const row of info?.cves || []) {
+    const kev = row.kev || {}, epss = row.epss || {};
+    const listed = kev.listed === true ? (zh ? "已列入" : "listed") : kev.listed === false ? (zh ? "未列於此版目錄" : "not in this catalog snapshot") : unknown;
+    const probability = epss.value?.probability;
+    html += `<p><strong>${escapeHtml(row.cve)}</strong><br><a href="${escapeHtml(safeUrl(kev.source_url))}" target="_blank" rel="noopener noreferrer">CISA KEV</a>: ${listed}${stale(kev) ? (zh ? "（舊快取）" : " (stale)") : ""}<br>` +
+      `<a href="https://www.first.org/epss/" target="_blank" rel="noopener noreferrer">FIRST EPSS</a>: ${typeof probability === "number" ? (probability * 100).toFixed(2) + "%" : unknown} · ${escapeHtml(epss.value?.date || unknown)}${stale(epss) ? (zh ? "（舊快取）" : " (stale)") : ""}</p>`;
+  }
+  html += `<p>${zh ? "EPSS 是未來 30 天漏洞遭利用的機率估計；未列入 KEV 不代表安全。版本適用性與修補完成情形仍須核對企業資產。" : "EPSS estimates exploitation probability over the next 30 days. Absence from KEV does not mean safe. Verify affected versions and patch status against your own assets."}</p></details>`;
+  return html;
+}
+
 function renderTop5() {
   const section = $("top5-section");
   const list = $("top5-list");
   if (!section || !list || MODE === "archive") return;
   const L = t();
   const items = (state.data.posts || []).filter(p => isRecent(p) && isPriority(p));
-  items.sort((a, b) => (isCritical(b) - isCritical(a)) ||
-    (sortScore(b) - sortScore(a)) ||
-    ((Date.parse(b.created_at) || 0) - (Date.parse(a.created_at) || 0)));
+  items.sort(priorityCompare);
   const top = items.slice(0, 5);
   section.hidden = !top.length;
   $("top5-title").textContent = L.top5Title;
@@ -703,7 +765,7 @@ function renderTop5() {
     const tier = isCritical(p) ? L.criticalBadge : L.priorityBadge;
     return `<a class="top5-item" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">` +
       `<b>${index + 1}</b><span class="top5-tier">${escapeHtml(tier)}</span>` +
-      `<span><strong>@${escapeHtml(p.handle)}</strong> · ${escapeHtml((p.text_zh || p.text || "").slice(0, 150))}</span></a>`;
+      `<span><strong>@${escapeHtml(p.handle)}</strong> · ${escapeHtml(evidenceLabel(p))} · ${escapeHtml(((state.lang === "zh" && p.text_zh) || p.text || "").slice(0, 150))}</span></a>`;
   }).join("");
 }
 
@@ -787,7 +849,8 @@ function renderAccounts() {
         `<span class="health ${dot}" title="${escapeHtml(off ? L.catRetired : status + " · " + failures)}">●</span>` +
       `</span>` +
       `<div class="desc">${escapeHtml(desc)}</div>` +
-      `<div class="count">${escapeHtml(L.postsCount(counts[handle] || 0))}</div>` +
+      `<div class="source-freshness">${escapeHtml(sourceFreshnessText(handle))}</div>` +
+      `<div class="count">${escapeHtml((state.data.publication_holds || []).includes(handle) ? (state.lang === "zh" ? "再發布權限待確認 · 已暫停" : "Paused: redistribution permission pending") : L.postsCount(counts[handle] || 0))}</div>` +
       `</button>`;
   }
   $("account-list").innerHTML = html;
@@ -845,13 +908,7 @@ function iocButtons(p, L) {
 
 function renderFeed() {
   const L = t();
-  const allPosts = visiblePosts();
-  if (state.sort === "priority") {
-    allPosts.sort((a, b) => (isCritical(b) - isCritical(a)) ||
-      (Date.parse(b.created_at || 0) || 0) - (Date.parse(a.created_at || 0) || 0));
-  } else {
-    allPosts.sort((a, b) => (Date.parse(b.created_at || 0) || 0) - (Date.parse(a.created_at || 0) || 0));
-  }
+  const allPosts = sortedVisiblePosts();
   const posts = allPosts.slice(0, state.limit);
   const title = MODE === "archive" ? L.feedTitleArchive : L.feedTitle;
   $("feed-title").textContent = `${title} — ${L.showing} ${posts.length}/${allPosts.length}`;
@@ -912,8 +969,12 @@ function renderFeed() {
         `<span class="name">${escapeHtml(p.name || meta.name)}</span>` + prio +
         `<time datetime="${escapeHtml(p.created_at || "")}" title="${escapeHtml(fmtUtc(p.created_at))}">${escapeHtml(timeAgo(p.created_at))}</time>` +
       `</div>` +
+      `<p class="evidence-note">${escapeHtml(evidenceLabel(p))}</p>` +
+      (p.handle === "ransomlook" ? `<p class="evidence-note"><a href="https://www.ransomlook.io/about" target="_blank" rel="noopener noreferrer">Source: RansomLook · CC BY 4.0</a> · ${state.lang === "zh" ? "已加分類；譯文為機器翻譯" : "Classification added; translations are machine-generated"}</p>` : "") +
       `<p class="card-text">${linkify(bodyText)}</p>` +
       iocButtons(p, L) +
+      '<a class="event-link" href="events.html#item=' + encodeURIComponent(p.source_item?.source_item_id || (p.handle.toLowerCase() + ':' + p.id)) + '">事件判定 / Event assessment</a>' +
+      renderEvidence(p) +
       `<div class="card-foot">${tags}${transUi}` +
         actions +
         `<a class="open-link" href="${escapeHtml(postUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(openLabel)}</a>` +
@@ -928,6 +989,7 @@ function renderMeta() {
   const d = state.data;
   $("updated-at").textContent = fmtLocal(d.generated_at);
   $("updated-at").title = fmtUtc(d.generated_at);
+  $("updated-at").title += ` | fetched: ${d.fetched_at || d.generated_at || "unknown"} | rebuilt: ${d.rebuilt_at || "—"} | published: ${d.published_at || "unknown"}`;
   $("source").textContent = L.sources[d.source] || d.source || "—";
   $("post-count").textContent = (d.posts || []).length;
   const hasNew = typeof d.new_count === "number";
@@ -935,12 +997,13 @@ function renderMeta() {
   if (hasNew) $("new-count").textContent = d.new_count;
   // a pipeline outage is invisible from inside the data it stopped writing,
   // so surface it where the reader is instead of only in the run logs
-  const built = Date.parse(d.rebuilt_at || d.generated_at);
+  const built = Date.parse(d.last_successful_fetch_at || d.fetched_at || d.generated_at);
   const ageHours = isNaN(built) ? 0 : Math.floor((Date.now() - built) / 3600000);
   const staleBanner = $("stale-banner");
   if (staleBanner) {
-    staleBanner.hidden = ageHours <= 26;
+    staleBanner.hidden = Number.isFinite(built) && built <= Date.now() + 300000 && ageHours <= 26;
     if (ageHours > 26) staleBanner.textContent = L.staleNotice(ageHours);
+    else if (!staleBanner.hidden) staleBanner.textContent = state.lang === "zh" ? "⚠ 抓取時間缺失或無效，資料新鮮度未知。" : "⚠ Missing or invalid fetch timestamp; freshness unknown.";
   }
   renderSourceHealth(L, d);
   $("sample-banner").hidden = d.source !== "sample";
@@ -1116,13 +1179,14 @@ function csvCell(value) {
   return `"${text.replace(/"/g, '""')}"`;
 }
 function exportCsv() {
-  const headers = ["id", "handle", "created_at", "tier", "score", "tags", "countries", "observables", "text", "text_zh", "url"];
-  const rows = visiblePosts().map(p => [
+  const headers = ["id", "handle", "created_at", "tier", "score", "tags", "countries", "observables", "text", "text_zh", "url", "evidence_status", "schema_version", "parser_version", "rules_version", "content_hash", "enriched_cves"];
+  const rows = sortedVisiblePosts().map(p => [
     // tier gets the explicit string "unrated"; score is left blank, because it
     // is a numeric column and a word in it breaks every spreadsheet that sums it.
     favoriteKey(p), p.handle, p.created_at, p.tier || "unrated", scoreOf(p) ?? "",
     (p.tags || []).join("|"), (p.countries || []).join("|"), Object.values(p.iocs || {}).flat().join("|"),
-    p.text, p.text_zh, safeUrl(p.url, ""),
+    p.text, p.text_zh, safeUrl(p.url, ""), p.evidence_status || "needs_verification",
+    state.data.schema_version, state.data.parser_version, state.data.rules_version, p.source_item?.content_hash || "", (p.enrichment?.cves || []).map(row => row.cve).join("|"),
   ]);
   const csv = "\uFEFF" + [headers, ...rows].map(row => row.map(csvCell).join(",")).join("\r\n");
   const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));

@@ -27,12 +27,16 @@ from email.utils import parsedate_to_datetime
 from email.utils import format_datetime
 from html import unescape
 from pathlib import Path
+if __package__:
+    from .evidence import annotate, source_registry, PARSER_VERSION, digest
+else:
+    from evidence import annotate, source_registry, PARSER_VERSION, digest
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data" / "feed.json"
 METRICS_FILE = ROOT / "data" / "metrics.jsonl"
 RSS_FILE = ROOT / "feed.xml"
-RULES_VERSION = "2026-08-31.2"
+RULES_VERSION = "2026-09-20.0"
 SCHEMA_VERSION = 2
 
 # Dark-web-focused roster. category: core = 高度推薦(暗網專門),
@@ -65,6 +69,7 @@ ACCOUNTS = [
     # publish the same thing it promised -- ransomware leak-site victim
     # postings -- and they publish it as RSS.
     {"handle": "ransomwarelive", "category": "core",
+     "publication_hold": True,
      "profile": "https://www.ransomware.live/",
      "topics": ["ransomware", "breach"], "floor": 3,
      "feeds": [("site", "https://www.ransomware.live/rss.xml")]},
@@ -156,6 +161,7 @@ def roster_payload():
         "categories": {a["handle"]: a["category"] for a in ALL_ACCOUNTS},
         "profiles": {a["handle"]: a["profile"] for a in ALL_ACCOUNTS},
         "retired": sorted(RETIRED_HANDLES),
+        "publication_holds": [a["handle"] for a in ACCOUNTS if a.get("publication_hold")],
     }
 
 
@@ -713,10 +719,22 @@ def has_incident_phrase(text):
     return any(rx.search(text or "") for rx in CRITICAL_RULES)
 
 
+def evidence_status(text, handle=""):
+    """Conservative triage cues, never an assertion of independent verification."""
+    lead = (text or "")[:CRITICAL_LEAD_CHARS]
+    if re.search(r"\b(?:denies?|denied|debunks?|no evidence of|did not suffer|not (?:a |been )?(?:breach|breached|hacked))\b|否認|並未遭|未發生|不實傳聞", lead, re.I):
+        return "disputed"
+    if re.search(r"\b(?:historical|resurfaced|old (?:data|breach)|last year|years? ago|previously leaked|retrospective)\b|舊資料|歷史事件|去年|回顧", lead, re.I):
+        return "historical"
+    if handle.lower() in {"ransomlook", "ransomwarelive"} or re.search(r"\b(?:claims?|alleged|reportedly|for sale|selling)\b|聲稱|宣稱|據稱", lead, re.I):
+        return "unverified_claim"
+    return "needs_verification"
+
+
 def is_critical(text):
     """CRITICAL requires a concrete incident phrase in the post's lead, not
     just dense security vocabulary -- vendor marketing is dense too."""
-    if MARKETING_RX.search(text):
+    if MARKETING_RX.search(text) or evidence_status(text) in {"disputed", "historical"}:
         return False
     lead = (text or "")[:CRITICAL_LEAD_CHARS]
     if not has_incident_phrase(lead):
@@ -1333,6 +1351,12 @@ def junk_reason(post, now=None):
         return "external_reply"
     now = now or datetime.now(timezone.utc)
     created = post.get("created_at", "")
+    parsed = parse_iso(created)
+    if not parsed:
+        return "invalid_timestamp"
+    if parsed > now + timedelta(minutes=5):
+        return "future_timestamp"
+    created = iso(parsed)
     if PINNED_RX.match(text):
         if created and created < iso(now - timedelta(days=60)):
             return "stale_pinned"
@@ -1623,6 +1647,9 @@ def fetch_via_feeds(accounts=None):
     posts, status = [], {}
     for account in accounts if accounts is not None else ACCOUNTS:
         handle = account["handle"]
+        if account.get("publication_hold"):
+            status[handle] = "policy_hold"
+            continue
         status[handle] = "error"
         for kind, url in account["feeds"]:
             try:
@@ -1660,6 +1687,8 @@ def fetch_via_feeds(accounts=None):
                         f"older than the {MAX_POST_AGE_DAYS}-day window")
                     status[handle] = "stale_feed"
                     continue
+                for post in account_posts:
+                    post["ingest_url"] = url
                 posts.extend(account_posts)
                 status[handle] = "ok" if kind == "site" else f"ok_{kind}"
                 break
@@ -1717,6 +1746,8 @@ def add_translations(posts):
             continue  # skip this post, try the next one
         consecutive_failures = 0
         post["text_zh"] = zh
+        post["translation_source_hash"] = digest(post["text"])
+        post["translated_at"] = iso(datetime.now(timezone.utc))
         done += 1
         time.sleep(0.3)
     if done:
@@ -1733,8 +1764,11 @@ def merge(existing_posts, new_posts):
     for post in new_posts:
         key = post_key(post)
         old = by_id.get(key)
-        if old and old.get("text_zh") and not post.get("text_zh"):
+        if old and old.get("text") == post.get("text") and old.get("text_zh") and not post.get("text_zh"):
             post["text_zh"] = old["text_zh"]
+            for field in ("translation_source_hash", "translated_at"):
+                if old.get(field):
+                    post[field] = old[field]
         by_id[key] = post
     merged = list(by_id.values())
     if any(not p.get("sample") for p in merged):
@@ -1755,7 +1789,10 @@ def clean_and_cap(posts, now=None):
         if reason:
             dropped[reason] = dropped.get(reason, 0) + 1
             continue
+        post["created_at"] = iso(parse_iso(post["created_at"]))
         cleaned.append(post)
+
+    cleaned.sort(key=lambda p: p.get("created_at", ""), reverse=True)
 
     # Posts arrive newest first, so quota is spent on the newest first and
     # the total cap below trims the oldest tail.
@@ -1797,6 +1834,7 @@ def derive_post(post, include_countries=False):
     post["tags"] = classify(text, handle)
     post["score"] = score
     post["critical"] = critical
+    post["evidence_status"] = evidence_status(text, handle)
     post["tier"] = tier_for_score(score, critical)
     post["iocs"] = extract_iocs(text)
     post["self_reply"] = is_self_reply(post)
@@ -1816,7 +1854,12 @@ def prepare_posts(existing_posts, new_posts, translate=True, now=None):
     # delete the intel it already contributed; those posts age out normally.
     known = {a["handle"] for a in ALL_ACCOUNTS}
     posts = [p for p in posts if p.get("handle") in known or p.get("sample")]
+    held = {a["handle"] for a in ACCOUNTS if a.get("publication_hold")}
+    withheld = [p for p in posts if p.get("handle") in held]
+    posts = [p for p in posts if p.get("handle") not in held]
     posts, dropped = clean_and_cap(posts, now)
+    if withheld:
+        dropped["policy_hold"] = len(withheld)
     for post in posts:
         derive_post(post)
     if translate:
@@ -1909,6 +1952,7 @@ def build_metrics(feed, fetched=0, kind="fetch", dropped=None):
     translated = sum(1 for p in posts if p.get("text_zh"))
     with_iocs = sum(1 for p in posts if any(p.get("iocs", {}).values()))
     return {
+        "schema_version": 1, "parser_version": PARSER_VERSION,
         "at": feed.get("rebuilt_at") or feed["generated_at"],
         "kind": kind,
         "rules_version": RULES_VERSION,
@@ -1944,8 +1988,9 @@ def append_metrics(metrics):
 
 def parse_iso(value):
     try:
-        return datetime.fromisoformat(value.replace("Z", "+00:00"))
-    except (AttributeError, ValueError):
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return parsed.astimezone(timezone.utc) if parsed.tzinfo else None
+    except (AttributeError, ValueError, TypeError):
         return None
 
 
@@ -1962,6 +2007,7 @@ def _site_url():
 def write_rss(feed):
     rss = ET.Element("rss", {"version": "2.0"})
     channel = ET.SubElement(rss, "channel")
+    ET.SubElement(channel, "generator").text = f"DARKWATCH schema={SCHEMA_VERSION} parser={PARSER_VERSION} rules={RULES_VERSION}"
     ET.SubElement(channel, "title").text = "DARK//WATCH — High-priority threat intelligence"
     ET.SubElement(channel, "link").text = _site_url()
     ET.SubElement(channel, "description").text = (
@@ -1973,17 +2019,21 @@ def write_rss(feed):
     if built:
         ET.SubElement(channel, "lastBuildDate").text = format_datetime(built, usegmt=True)
     priority = [p for p in feed.get("posts", []) if p.get("tier") in {"critical", "high"}]
-    priority.sort(key=lambda p: (p.get("tier") == "critical", p.get("created_at", "")), reverse=True)
+    priority.sort(key=lambda p: (p.get("tier") == "critical", p.get("score", 0), p.get("created_at", "")), reverse=True)
     for post in priority[:100]:
         item = ET.SubElement(channel, "item")
         tier = post.get("tier", "high").upper()
-        ET.SubElement(item, "title").text = clean_text(f"[{tier}] @{post.get('handle')} — {(post.get('text') or '')[:120]}")
+        ET.SubElement(item, "title").text = clean_text(f"[{tier}] [{post.get('evidence_status', 'needs_verification')}] @{post.get('handle')} — {(post.get('text') or '')[:120]}")
         link = post.get("url") or ""
         ET.SubElement(item, "link").text = (
             link if link.startswith(("http://", "https://"))
             else _site_url())
         ET.SubElement(item, "guid", {"isPermaLink": "false"}).text = post_key(post)
-        ET.SubElement(item, "description").text = clean_text(post.get("text"))
+        ET.SubElement(item, "description").text = (
+            f"[{post.get('evidence_status', 'needs_verification')}] "
+            + clean_text(post.get("text"))
+            + ("\nSource: RansomLook https://www.ransomlook.io/about — CC BY 4.0; classification added."
+               if post.get("handle") == "ransomlook" else ""))
         created = parse_iso(post.get("created_at"))
         if created:
             ET.SubElement(item, "pubDate").text = format_datetime(created, usegmt=True)
@@ -2011,7 +2061,9 @@ def run_fetch():
             # The API cannot answer for the sources that are not X accounts,
             # so they are read from their feeds in the same run. Without this
             # they would sit at not_found for ever the day a token is added.
-            feed_posts, feed_status = fetch_via_feeds(feed_only_accounts())
+            fallback = [a for a in x_accounts()
+                        if not status.get(a["handle"], "").startswith("ok")]
+            feed_posts, feed_status = fetch_via_feeds(feed_only_accounts() + fallback)
             new_posts += feed_posts
             status.update(feed_status)
             source = "x_api+feeds"
@@ -2021,6 +2073,8 @@ def run_fetch():
         source = "feeds"
 
     existing = load_existing()
+    for post in new_posts:
+        post["_observed_this_run"] = True
     existing_ids = {post_key(p) for p in existing.get("posts", []) if not p.get("sample")}
     posts, dropped = prepare_posts(existing.get("posts", []), new_posts)
     # Count what the reader actually gained. Counting fetched-but-unseen
@@ -2044,6 +2098,10 @@ def run_fetch():
     for account in ACCOUNTS:
         handle = account["handle"]
         ok = status.get(handle, "").startswith("ok")
+        if account.get("publication_hold"):
+            status[handle] = "policy_hold"
+            failures[handle] = 0
+            continue
         failures[handle] = 0 if ok else prev_failures.get(handle, 0) + 1
         if ok:
             continue
@@ -2060,7 +2118,10 @@ def run_fetch():
     feed = {
         "schema_version": SCHEMA_VERSION,
         "rules_version": RULES_VERSION,
-        "generated_at": iso(datetime.now(timezone.utc)),
+        "generated_at": now_iso,
+        "fetched_at": now_iso,
+        "last_successful_fetch_at": now_iso if accounts_ok else existing.get("last_successful_fetch_at", existing.get("generated_at")),
+        "published_at": None,
         "source": source if new_posts else f"{source}_stale",
         "new_count": fresh_count,
         "accounts_ok": accounts_ok,
@@ -2072,6 +2133,7 @@ def run_fetch():
         **roster_payload(),
         "posts": posts,
     }
+    annotate(feed, existing, source_registry(ACCOUNTS, RETIRED_ACCOUNTS, RULES_VERSION), fetched=True)
     write_feed(feed)
     metrics = build_metrics(feed, fetched=len(new_posts), dropped=dropped)
     append_metrics(metrics)
@@ -2086,6 +2148,12 @@ def run_rebuild():
     existing = load_existing()
     if not existing.get("posts"):
         raise SystemExit("data/feed.json has no posts to rebuild")
+    for account in ACCOUNTS:
+        if account.get("publication_hold"):
+            handle = account["handle"]
+            existing.setdefault("account_status", {})[handle] = "policy_hold"
+            existing.setdefault("account_failures", {})[handle] = 0
+            existing.setdefault("account_failing_since", {}).pop(handle, None)
     posts, dropped = prepare_posts(existing.get("posts", []), [], translate=False)
     # Recomputed rather than carried over, so a rebuild backfills the health
     # fields onto a feed.json written before they existed.
@@ -2095,6 +2163,8 @@ def run_rebuild():
         "schema_version": SCHEMA_VERSION,
         "rules_version": RULES_VERSION,
         "rebuilt_at": iso(datetime.now(timezone.utc)),
+        "fetched_at": existing.get("fetched_at", existing.get("generated_at")),
+        "published_at": None,
         "new_count": 0,
         "accounts_ok": accounts_ok,
         "accounts_total": len(ACCOUNTS),
@@ -2102,6 +2172,7 @@ def run_rebuild():
         **roster_payload(),
         "posts": posts,
     })
+    annotate(feed, existing, source_registry(ACCOUNTS, RETIRED_ACCOUNTS, RULES_VERSION))
     write_feed(feed)
     metrics = build_metrics(feed, kind="rule_rebuild", dropped=dropped)
     append_metrics(metrics)

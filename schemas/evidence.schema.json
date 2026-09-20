@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:darkwatch:evidence:1",
+  "title": "DARKWATCH source item and claim (schema 1)",
+  "type": "object",
+  "required": ["source_item", "claim"],
+  "properties": {
+    "source_item": { "$ref": "#/$defs/SourceItem" },
+    "claim": { "$ref": "#/$defs/Claim" }
+  },
+  "$defs": {
+    "SourceItem": {
+      "type": "object",
+      "required": ["schema_version", "parser_version", "rules_version", "source_item_id", "source_id", "source_url", "content_hash", "revision", "revisions", "translation"],
+      "properties": {
+        "schema_version": { "const": 1 },
+        "parser_version": { "type": "string" },
+        "rules_version": { "type": "string" },
+        "source_item_id": { "type": "string", "minLength": 1 },
+        "source_id": { "type": "string", "minLength": 1 },
+        "source_url": { "type": "string", "format": "uri" },
+        "channel_url": { "type": ["string", "null"] },
+        "reference_urls": { "type": "array", "items": { "type": "string", "format": "uri" } },
+        "first_seen_at": { "type": ["string", "null"], "format": "date-time" },
+        "last_seen_at": { "type": ["string", "null"], "format": "date-time" },
+        "published_at": { "type": ["string", "null"], "format": "date-time" },
+        "content_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "revision": { "type": "integer", "minimum": 1 },
+        "revisions": { "type": "array" },
+        "translation": { "type": ["object", "null"] }
+      }
+    },
+    "Claim": {
+      "type": "object",
+      "required": ["schema_version", "parser_version", "rules_version", "claim_id", "source_item_ids", "status", "independent_confirmation", "subject", "basis"],
+      "properties": {
+        "schema_version": { "const": 1 },
+        "parser_version": { "type": "string" },
+        "rules_version": { "type": "string" },
+        "claim_id": { "type": "string", "pattern": "^[0-9a-f]{24}$" },
+        "source_item_ids": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "status": { "enum": ["disputed", "historical", "unverified_claim", "needs_verification"] },
+        "independent_confirmation": { "const": "unknown" },
+        "subject": { "type": "null" },
+        "basis": { "type": "string" }
+      }
+    }
+  }
+}
