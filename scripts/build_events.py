@@ -257,7 +257,7 @@ def build(feed, previous=None, decisions=None):
         if event.get("content_signature") and event["content_signature"] != signature:
             event["version"] += 1
             event.pop("reviewed_assessment", None)
-            event["history"].append({"action": "content_changed", "version": event["version"], "reason_code": "REASSESSMENT_REQUIRED"})
+            event["history"].append({"action": "content_changed", "at": datetime.now(timezone.utc).isoformat(), "version": event["version"], "reason_code": "REASSESSMENT_REQUIRED"})
         event["content_signature"] = signature
     applied = dict(previous.get("applied_decisions", {}))
     for decision in decisions or []:
@@ -365,6 +365,11 @@ def main():
     temporary = target.with_suffix(".tmp")
     temporary.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     temporary.replace(target)
+    if __package__:
+        from .build_reader import write as write_reader
+    else:
+        from build_reader import write as write_reader
+    write_reader(feed, result)
     print(f"Events: {len(result['events'])}; candidate pairs: {result['candidate_total']}; automatic merging disabled")
 
 

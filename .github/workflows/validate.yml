@@ -22,6 +22,9 @@ jobs:
         run: |
           python -m unittest discover -s tests -v
           python scripts/validate_data.py
+          node --check private_app/app.js
+          node --check assets/reader.js
+          node tests/test_phase3_browser.mjs
           node --check assets/events.js
           node tests/test_phase2_browser.mjs
           node --check assets/app.js

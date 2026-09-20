@@ -20,6 +20,7 @@ from fetch_feed import ACCOUNTS
 from evidence import validate as validate_evidence
 from enrich_feed import validate_enrichment
 from build_events import validate as validate_events
+from build_reader import validate as validate_reader
 
 ROOT = Path(__file__).resolve().parent.parent
 errors = []
@@ -42,9 +43,10 @@ posts = feed.get("posts", [])
 try:
     event_data = load_json(ROOT / "data/events.json")
     validate_events(event_data, feed)
+    validate_reader(ROOT, feed, event_data)
     if event_data.get("feed_file_hash") != hashlib.sha256((ROOT / "data/feed.json").read_text(encoding="utf-8").encode("utf-8")).hexdigest():
         fail("event feed_file_hash differs from feed bytes")
-except (ValueError, KeyError, TypeError) as exc:
+except (OSError, ValueError, KeyError, TypeError) as exc:
     fail("event validation: " + str(exc))
 if feed.get("schema_version") != 2:
     fail("feed schema_version must be 2")

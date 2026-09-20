@@ -74,8 +74,17 @@ const I18N = {
   },
 };
 
+let labelStorageBlocked = false;
+function labelStorageWarning() {
+  labelStorageBlocked = true;
+  const notice=document.getElementById('label-storage-warning');
+  notice.hidden=false;
+  notice.textContent='本機儲存不可用或已損壞；請下載標註備份，避免關閉後遺失。 / Storage unavailable or corrupt; download labels before closing.';
+}
+function labelRead(key) {try{return localStorage.getItem(key);}catch{labelStorageWarning();return null;}}
+function labelWrite(key,value) {if(labelStorageBlocked)return;try{localStorage.setItem(key,value);}catch{labelStorageWarning();}}
 const state = {
-  lang: localStorage.getItem("dw-lang") === "en" ? "en" : "zh",
+  lang: labelRead("dw-lang") === "en" ? "en" : "zh",
   sample: null,
   answers: {},
 };
@@ -90,11 +99,12 @@ const storeKey = () => STORE_PREFIX + (state.sample?.period || "unknown");
 
 function loadAnswers() {
   try {
-    state.answers = JSON.parse(localStorage.getItem(storeKey()) || "{}");
-  } catch (e) { state.answers = {}; }
+    state.answers = JSON.parse(labelRead(storeKey()) || "{}");
+    if(!state.answers || typeof state.answers !== 'object' || Array.isArray(state.answers) || Object.values(state.answers).some(a=>!a||typeof a!=='object'||Array.isArray(a))) throw new Error('Invalid answers');
+  } catch (e) { state.answers = {}; labelStorageWarning(); }
 }
 function saveAnswers() {
-  try { localStorage.setItem(storeKey(), JSON.stringify(state.answers)); } catch (e) { /* quota */ }
+  try { labelWrite(storeKey(), JSON.stringify(state.answers)); } catch (e) { /* quota */ }
 }
 
 const FIELDS = [
@@ -215,6 +225,8 @@ document.addEventListener("click", ev => {
     saveAnswers();
     renderProgress();
     renderItems();
+    const restored=Array.from(document.querySelectorAll('.label-btn')).find(el=>el.dataset.key===key&&el.dataset.field===field&&el.dataset.value===value);
+    restored?.focus();
     return;
   }
   if (ev.target.id === "download-json") {
@@ -239,6 +251,7 @@ document.addEventListener("click", ev => {
   if (ev.target.id === "reset-labels") {
     if (window.confirm(t().resetConfirm)) {
       state.answers = {};
+      labelStorageBlocked = false;
       saveAnswers();
       renderProgress();
       renderItems();
@@ -247,7 +260,7 @@ document.addEventListener("click", ev => {
   }
   if (ev.target.id === "label-zh" || ev.target.id === "label-en") {
     state.lang = ev.target.id === "label-en" ? "en" : "zh";
-    localStorage.setItem("dw-lang", state.lang);
+    labelWrite("dw-lang", state.lang);
     renderAll();
   }
 });
@@ -273,15 +286,17 @@ function renderTheme() {
 $("label-theme").addEventListener("click", () => {
   const dark = document.documentElement.dataset.theme === "dark";
   document.documentElement.dataset.theme = dark ? "light" : "dark";
-  localStorage.setItem("dw-theme", dark ? "light" : "dark");
+  labelWrite("dw-theme", dark ? "light" : "dark");
   renderTheme();
 });
-if (localStorage.getItem("dw-theme") === "dark") document.documentElement.dataset.theme = "dark";
+if (labelRead("dw-theme") === "dark") document.documentElement.dataset.theme = "dark";
 renderTheme();
 
+$("label-retry").addEventListener("click",()=>location.reload());
 fetch("data/evaluation-sample.json", { cache: "no-store" })
   .then(r => (r.ok ? r.json() : Promise.reject(new Error("no sample"))))
   .then(sample => {
+    $("label-loading").hidden = true;
     state.sample = sample;
     loadAnswers();
     // seed from any labels already committed to the repository
@@ -296,6 +311,8 @@ fetch("data/evaluation-sample.json", { cache: "no-store" })
     renderAll();
   })
   .catch(() => {
+    $("label-loading").hidden = true;
+    $("label-retry").hidden = false;
     renderStatic();
     $("label-status").hidden = true;
     $("label-empty").hidden = false;

@@ -2,3 +2,10 @@ __pycache__/
 *.pyc
 build/
 .local/
+
+# Private collaboration runtime and backups never belong in Git.
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*

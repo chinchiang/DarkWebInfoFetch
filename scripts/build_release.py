@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -20,6 +21,8 @@ else:
     from check_freshness import check as check_freshness
 
 ROOT = Path(__file__).resolve().parents[1]
+PUBLIC_ASSETS = {"app.js", "events.js", "events.css", "reader.js", "metrics.js", "style.css", "favicon.svg", "mascot.png"}
+PRIVATE_KEYS = {"password", "salt", "csrf", "owner", "notes", "private_notes", "watch_id", "reviewer", "recipient", "webhook_url", "session_token"}
 PUBLIC_FILES = ("events.html", "data/events.json", "index.html", "archive.html", "metrics.html", "feed.xml",
                 "data/feed.json", "data/metrics.jsonl", "data/evaluation-results.json", "data/source-registry.json")
 
@@ -45,6 +48,34 @@ def verify(path):
     return manifest
 
 
+def scan_public(stage, strict=True):
+    def scan(value, path):
+        if isinstance(value, dict):
+            if PRIVATE_KEYS.intersection(value):
+                raise ValueError("Private collaboration fields in public artifact: " + path)
+            for nested in value.values():
+                scan(nested, path)
+        elif isinstance(value, list):
+            for nested in value:
+                scan(nested, path)
+    for file in stage.rglob("*"):
+        if not file.is_file():
+            continue
+        name = file.relative_to(stage).as_posix()
+        permitted = name in PUBLIC_FILES or name in {"label.html", "manifest.json"} or name.startswith("assets/") and file.name in PUBLIC_ASSETS or re.fullmatch(r"data/reader/(?:index\.json|latest\.xml|detail-[a-f0-9]{24}\.json)", name)
+        if not permitted:
+            raise ValueError("Unapproved public artifact: " + name)
+        if file.suffix in {".json", ".jsonl"}:
+            try:
+                values = [json.loads(line) for line in file.read_text(encoding="utf-8").splitlines() if line.strip()] if file.suffix == ".jsonl" else [json.loads(file.read_text(encoding="utf-8"))]
+            except ValueError:
+                if strict:
+                    raise
+                continue
+            for value in values:
+                scan(value, name)
+
+
 def build(root=ROOT, output=None, validate=True):
     root = Path(root).resolve()
     output = Path(output or root / "build").resolve()
@@ -59,10 +90,24 @@ def build(root=ROOT, output=None, validate=True):
             target = stage / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(root / name, target)
+        reader = root / "data/reader/index.json"
+        if reader.exists():
+            metadata = json.loads(reader.read_text(encoding="utf-8"))
+            for name in ["index.json", *metadata["files"]]:
+                if name != "index.json" and name != "latest.xml" and not re.fullmatch(r"detail-[a-f0-9]{24}\.json", name):
+                    raise ValueError("Invalid reader artifact name")
+                source = reader.parent / name
+                if source.is_symlink():
+                    raise ValueError("Reader artifact cannot be a symlink")
+                target = stage / "data/reader" / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(source, target)
+        elif validate:
+            raise ValueError("Missing reader artifacts")
         assets = stage / "assets"
         assets.mkdir()
         for file in (root / "assets").iterdir():
-            if file.is_file() and not file.is_symlink() and file.suffix in {".js", ".css", ".png", ".svg", ".ico", ".webp"} and file.name != "label.js":
+            if file.is_file() and not file.is_symlink() and file.name in PUBLIC_ASSETS:
                 shutil.copyfile(file, assets / file.name)
         # Evaluation source text remains internal; never deploy the repository root.
         (stage / "label.html").write_text('<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>內部標註工作台</title><h1>標註資料僅供內部使用</h1><p>公開發布包不包含人工樣本或永久語料。請在受控的本機工作區開啟標註工作台。</p><a href="index.html">返回情資列表</a></html>', encoding="utf-8")
@@ -75,6 +120,7 @@ def build(root=ROOT, output=None, validate=True):
         held = set(feed.get("publication_holds", []))
         if any(p.get("handle") in held for p in feed["posts"]):
             raise ValueError("Held source in release")
+        scan_public(stage, strict=validate)
         files = {p.relative_to(stage).as_posix(): sha(p) for p in sorted(stage.rglob("*")) if p.is_file()}
         release_id = hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()[:24]
         manifest = {"schema_version": 1, "parser_version": feed["parser_version"], "rules_version": feed["rules_version"],

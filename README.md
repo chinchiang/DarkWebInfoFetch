@@ -1250,3 +1250,11 @@ awareness only; content belongs to the original authors.
 ### 階段 2：事件分流
 
 新增 [事件分流頁](events.html) 與[人工決策／驗收說明](docs/review-2026-09-20/phase-2-implementation.zh-TW.md)。更新來源或補充資料後執行 `python scripts/build_events.py`，再執行 `python scripts/validate_data.py`。目前僅產生候選關聯，自動合併關閉；人工審查資料請保存在 `.local/`。
+
+### 階段 3：單人閱讀工作台
+
+[今日事件分流](events.html) 提供雙語篩選、收藏、版本化處理狀態、保存搜尋及同版本 CSV／RSS 匯出。個人狀態只保存在瀏覽器，可自行備份。[操作、測試與待驗收事項](docs/review-2026-09-20/phase-3-implementation.zh-TW.md)。
+
+### 階段 4：本機私有團隊試行
+
+新增個別帳號、角色權限、共享筆記／負責人／修訂歷史、通知 dry-run 及雙人標註裁決。私有 SQLite 必須位於 repo 外；服務僅監聽本機，沒有實際通知發送。[啟動、備份與兩週驗收說明](docs/review-2026-09-20/phase-4-implementation.zh-TW.md)。

@@ -44,6 +44,9 @@ jobs:
         run: |
           python -m unittest discover -s tests -v
           python scripts/validate_data.py
+          node --check private_app/app.js
+          node --check assets/reader.js
+          node tests/test_phase3_browser.mjs
           node --check assets/events.js
           node tests/test_phase2_browser.mjs
           node --check assets/app.js
@@ -56,7 +59,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/events.json data/feed.json data/metrics.jsonl data/enrichment-cache.json data/source-registry.json feed.xml
+          git add data/reader data/events.json data/feed.json data/metrics.jsonl data/enrichment-cache.json data/source-registry.json feed.xml
           if git diff --cached --quiet; then
             echo "No feed changes to commit."
           else

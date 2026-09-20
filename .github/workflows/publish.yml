@@ -28,6 +28,9 @@ jobs:
           node tests/test_metrics_dashboard.mjs
           node tests/test_phase0_browser.mjs
           node tests/test_phase1_browser.mjs
+          node --check private_app/app.js
+          node --check assets/reader.js
+          node tests/test_phase3_browser.mjs
           node --check assets/events.js
           node tests/test_phase2_browser.mjs
       - name: Build allowlisted release
