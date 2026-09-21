@@ -21,7 +21,7 @@ from evidence import validate as validate_evidence
 from enrich_feed import validate_enrichment
 from build_events import validate as validate_events
 from build_reader import validate as validate_reader
-from record_publication import PUBLICATION_FILE, validate_record
+from record_publication import PUBLICATION_FILE, feed_publication_errors, validate_record
 
 ROOT = Path(__file__).resolve().parent.parent
 errors = []
@@ -74,14 +74,15 @@ if PUBLICATION_FILE.exists():
         publication = None
         fail(f"publication.json is not valid JSON: {exc}")
     if publication is not None:
-        for error in validate_record(publication):
+        record_errors = validate_record(publication)
+        for error in record_errors:
             fail(error)
-        if not validate_record(publication) and feed.get("published_at") is not None:
-            latest = publication["latest"]
-            if latest["feed_fetched_at"] != feed.get("fetched_at") or latest["published_at"] != feed["published_at"]:
-                fail("feed published_at does not match the recorded publication of this fetch")
-elif feed.get("published_at") is not None:
-    fail("feed claims published_at but no publication record exists")
+        if not record_errors:
+            for error in feed_publication_errors(feed, publication):
+                fail(error)
+else:
+    for error in feed_publication_errors(feed, None):
+        fail(error)
 
 # The reader-facing degradation banner is driven entirely by these fields,
 # so a feed that omits or contradicts them silently reports full health.

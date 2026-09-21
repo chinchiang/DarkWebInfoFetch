@@ -68,6 +68,30 @@ class RecordTests(unittest.TestCase):
             path.write_text("{not json", encoding="utf-8")
             self.assertIsNone(publication.published_at_for("2026-09-21T04:41:30Z", path=path))
 
+    def test_a_fetch_published_twice_keeps_its_first_publication_and_validates_against_any(self):
+        """A rebuild republishes the same fetch under a new release id. The
+        feed's published_at is when that content first went live, and the
+        validator must accept any recorded deploy of the fetch -- the first
+        version compared against the newest and failed the record job."""
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "publication.json"
+            first = entry()
+            publication.record(first, path=path, now=NOW)
+            again = entry(published_at="2026-09-21T14:36:40Z", release_id="d7a7be32", head_sha="8da0661b")
+            doc = publication.record(again, path=path, now=NOW + timedelta(hours=9))
+            self.assertEqual(doc["latest"], again)
+            self.assertEqual(publication.published_at_for("2026-09-21T04:41:30Z", path=path), first["published_at"])
+            feed_rebuilt_after_first = {"fetched_at": "2026-09-21T04:41:30Z", "published_at": first["published_at"]}
+            feed_rebuilt_after_second = {"fetched_at": "2026-09-21T04:41:30Z", "published_at": again["published_at"]}
+            feed_wrong = {"fetched_at": "2026-09-21T04:41:30Z", "published_at": "2026-09-21T09:00:00Z"}
+            feed_other_fetch = {"fetched_at": "2026-09-21T12:00:00Z", "published_at": first["published_at"]}
+            self.assertEqual(publication.feed_publication_errors(feed_rebuilt_after_first, doc), [])
+            self.assertEqual(publication.feed_publication_errors(feed_rebuilt_after_second, doc), [])
+            self.assertTrue(publication.feed_publication_errors(feed_wrong, doc))
+            self.assertTrue(publication.feed_publication_errors(feed_other_fetch, doc))
+            self.assertTrue(publication.feed_publication_errors({"fetched_at": "x", "published_at": "2026-09-21T05:04:22Z"}, None))
+            self.assertEqual(publication.feed_publication_errors({"fetched_at": "x", "published_at": None}, None), [])
+
     def test_cli_writes_the_record(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "publication.json"
