@@ -14,11 +14,18 @@ from pathlib import Path
 
 if __package__:
     from .evidence import digest, timestamp, PARSER_VERSION
+    from .enrich_feed import advisory_content
 else:
     from evidence import digest, timestamp, PARSER_VERSION
+    from enrich_feed import advisory_content
 
 ROOT = Path(__file__).resolve().parents[1]
 EVENT_VERSION = "2026-09-20.2"
+# Bumped whenever material_signature changes what it hashes. Signatures from
+# another formula are not comparable, so a build reading them must not read
+# "different" as "the content changed": that would bump every event's version
+# and revoke every override for a change in this file, not in any source.
+SIGNATURE_VERSION = 2
 PRIORITIES = {"immediate", "today_verify", "track", "reference"}
 EVIDENCE_STATES = {"needs_verification", "unverified_claim", "disputed", "historical", "withdrawn", "corroborated", "confirmed"}
 MAX_CANDIDATES = 5000
@@ -126,10 +133,20 @@ def assess(posts):
 
 
 def material_signature(posts):
+    """What a reader would call a substantive change to the event's sources.
+
+    The advisory enters as its extracted fields only (advisory_content): the
+    page hash that used to ride along changed for all 28 TWCERT advisories on
+    2026-09-21 without a single field changing, and would have re-versioned
+    every advisory event and revoked their overrides.
+    """
+    def advisory(p):
+        value = (p.get("enrichment", {}).get("advisory") or {}).get("value")
+        return advisory_content(value) if value else None
     return digest(json.dumps([{
         "id": item_id(p), "text": p.get("text"), "status": p.get("evidence_status"),
         "published": p.get("created_at"), "url": p.get("url"),
-        "advisory": (p.get("enrichment", {}).get("advisory") or {}).get("value"),
+        "advisory": advisory(p),
         "kev": [(r["cve"], r.get("kev", {}).get("listed"), r.get("kev", {}).get("stale")) for r in p.get("enrichment", {}).get("cves", [])]
     } for p in sorted(posts, key=item_id)], sort_keys=True, ensure_ascii=False))
 
@@ -252,9 +269,11 @@ def build(feed, previous=None, decisions=None):
     for key in sorted(set(posts) - assigned):
         eid = "evt-" + digest(key)[:24]
         events[eid] = {"event_id": eid, "version": 1, "source_item_ids": [key], "history": []}
+    # Only signatures written by this formula can say whether content changed.
+    comparable = previous.get("signature_version") == SIGNATURE_VERSION
     for event in events.values():
         signature = material_signature([posts[k] for k in event["source_item_ids"]])
-        if event.get("content_signature") and event["content_signature"] != signature:
+        if comparable and event.get("content_signature") and event["content_signature"] != signature:
             event["version"] += 1
             event.pop("reviewed_assessment", None)
             event["history"].append({"action": "content_changed", "at": datetime.now(timezone.utc).isoformat(), "version": event["version"], "reason_code": "REASSESSMENT_REQUIRED"})
@@ -294,6 +313,7 @@ def build(feed, previous=None, decisions=None):
         event["cves"] = sorted({r["cve"] for p in items for r in p.get("enrichment", {}).get("cves", [])})
     pairs, total = candidates(list(posts.values()))
     return {"schema_version": 1, "parser_version": PARSER_VERSION, "rules_version": feed["rules_version"], "assessment_version": EVENT_VERSION,
+            "signature_version": SIGNATURE_VERSION,
             "feed_hash": digest(json.dumps(feed, sort_keys=True, ensure_ascii=False)), "generated_at": datetime.now(timezone.utc).isoformat(),
             "mode": "shadow_candidates_manual_merge_only", "automatic_merge_enabled": False,
             "events": sorted(events.values(), key=lambda e: e["event_id"]), "candidates": pairs, "candidate_total": total,
