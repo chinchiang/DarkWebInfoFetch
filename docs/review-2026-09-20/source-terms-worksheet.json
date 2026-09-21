@@ -1,0 +1,424 @@
+{
+  "schema_version": 1,
+  "purpose": "DW-03：逐來源核對再發布條款。precheck 為模型讀取條款後的判讀，不是法律意見，也不是維護者決定；human_review 空白待簽核。簽核後把 data_license / license_url / reviewed_at 寫回來源登錄（目前寫死在 scripts/evidence.py:15-17，建議改為 fetch_feed.ACCOUNTS 逐帳號欄位）。",
+  "precheck_at": "2026-09-21T14:30:00Z",
+  "what_we_republish_note": "統計來自 data/feed.json（2026-09-21T04:41:30Z）：則數、原文平均／最大字元數、是否附機器譯文。公開站、feed.xml、CSV、events/reader 全部包含原文與譯文。",
+  "sources": [
+    {
+      "source_id": "DarkWebInformer",
+      "status": "active",
+      "republished": {
+        "posts": 115,
+        "mean_chars": 402,
+        "max_chars": 1642,
+        "translated": 114,
+        "content": "RSS／Mastodon 全文（含其行銷句）＋機器譯文＋連結"
+      },
+      "terms": [
+        {
+          "title": "Terms of Service",
+          "url": "https://darkwebinformer.com/terms-of-service/",
+          "effective": "2026-07-17",
+          "fetched_at": "2026-09-21T14:30:00Z"
+        },
+        {
+          "title": "Infosec.Exchange Terms of Service（Mastodon 鏡像所在站）",
+          "url": "https://infosec.exchange/terms-of-service",
+          "effective": "2025-03-14",
+          "fetched_at": "2026-09-21T14:30:00Z"
+        }
+      ],
+      "key_clauses": [
+        {
+          "ref": "§09 Intellectual Property",
+          "quote": "All content on Dark Web Informer, including text, software, graphics, images, screenshots, threat intelligence data, curated analysis, and visual media, is protected by intellectual property laws and remains the exclusive property of Dark Web Informer unless otherwise stated. Unauthorized reproduction, redistribution, or commercial use of any content is strictly prohibited and may result in legal consequences. Partnerships or licensing agreements are available upon request by contacting Dark Web Informer directly."
+        },
+        {
+          "ref": "§10 Commercial Use",
+          "quote": "All content published by Dark Web Informer is intended for personal, non-commercial use only unless explicitly authorized. Commercial use includes, but is not limited to: Incorporating Dark Web Informer content into paid products, reports, or services … Redistributing, syndicating, or reselling content to third parties … Embedding content in commercial dashboards, tools, or SaaS products …"
+        },
+        {
+          "ref": "§02 Prohibited Use",
+          "quote": "Using bots, scrapers, spiders, or automated scripts to harvest data in bulk"
+        },
+        {
+          "ref": "§28 Data Exports",
+          "quote": "Without separate written authorization, you may not resell, sublicense, republish, redistribute, or syndicate exported data, nor use it to build, train, or improve a competing dataset, feed, product, or service."
+        }
+      ],
+      "precheck": {
+        "risk": "high",
+        "reading": "條款明文禁止未經授權的重製與再散布，並把「redistributing / syndicating to third parties」列為商業使用；本站把全文＋譯文公開在 GitHub Pages、RSS、CSV，性質與 Ransomware.live 案相同。公開 RSS 的存在不等於再散布授權。條款同時提供「licensing agreements available upon request」。",
+        "proposed_data_license": "permission_required",
+        "proposed_license_url": "https://darkwebinformer.com/terms-of-service/",
+        "proposed_action": "與 Ransomware.live 同等處理：設 publication_hold 直到取得書面授權；或先去信詢問（條款表明可談授權）。若只保留標題＋連結（不存全文、不譯），風險降低但條款字面仍涵蓋『content』，仍建議取得同意。",
+        "note": "Infosec.Exchange 鏡像的 ToS 禁止自動化工具存取（RSS 讀取是否屬例外未明），但內容權利屬 DarkWebInformer，以其 ToS 為準。"
+      },
+      "human_review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "data_license": null,
+        "license_url": null,
+        "notes": ""
+      }
+    },
+    {
+      "source_id": "GroupIB_TI",
+      "status": "active",
+      "republished": {
+        "posts": 44,
+        "mean_chars": 177,
+        "max_chars": 563,
+        "translated": 44,
+        "content": "部落格 RSS 標題／摘要與舊 X 貼文＋機器譯文＋連結"
+      },
+      "terms": [
+        {
+          "title": "Terms of Use",
+          "url": "https://www.group-ib.com/terms-of-use/",
+          "effective": null,
+          "fetched_at": "2026-09-21T14:30:00Z",
+          "governing_law": "Singapore"
+        }
+      ],
+      "key_clauses": [
+        {
+          "ref": "§2.1",
+          "quote": "Group-IB is the owner of exclusive rights and rights of use regarding the Website in general as well as any results of intellectual activity posted on the Website … texts (including research reports), press releases, various publications …"
+        },
+        {
+          "ref": "§3.1",
+          "quote": "Group-IB grants Users the right to use the Website Content anywhere in the world, including by reviewing Content and quoting articles, analytical materials, reports, and other types of literary works posted on the Website, to the extent justified by the legitimate purpose of quoting. In such cases, links to the Website must be indicated as sources and authors and copyright holders must be clearly mentioned."
+        },
+        {
+          "ref": "§3.2",
+          "quote": "Users are prohibited from: using the Content by any means not listed in clause 3.1 …, including by making any changes to the Content and using the Content without the written consent of Group-IB …; quoting the Content in a manner and for purposes contrary to Article 10 of the Berne Convention …, including non-compliance with quoting volumes"
+        }
+      ],
+      "precheck": {
+        "risk": "medium",
+        "reading": "§3.1 明文允許「引用」並要求連結＋標示作者／權利人；本站存的是標題／摘要級短文（平均 177 字元）與連結，屬引用範圍。機器譯文可能落入 §3.2 的「making any changes」；標題級翻譯風險低，全文翻譯則超出。",
+        "proposed_data_license": "quotation_with_attribution (ToU §3.1)",
+        "proposed_license_url": "https://www.group-ib.com/terms-of-use/",
+        "proposed_action": "保留。卡片與 RSS 明確標示「Group-IB」為來源與權利人（現只有 handle）；限制儲存內容為 RSS 標題＋摘要，不擴充為全文；譯文標示為機器翻譯（已有）。"
+      },
+      "human_review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "data_license": null,
+        "license_url": null,
+        "notes": ""
+      }
+    },
+    {
+      "source_id": "campuscodi",
+      "status": "active",
+      "republished": {
+        "posts": 41,
+        "mean_chars": 227,
+        "max_chars": 582,
+        "translated": 41,
+        "content": "mastodon.social 貼文＋ news.risky.biz RSS 標題／摘要＋機器譯文＋連結"
+      },
+      "terms": [
+        {
+          "title": "Risky Business Media — About（僅版權聲明）",
+          "url": "https://risky.biz/about/",
+          "effective": null,
+          "fetched_at": "2026-09-21T14:30:00Z"
+        },
+        {
+          "title": "mastodon.social Terms of Service",
+          "url": "https://mastodon.social/terms-of-service",
+          "effective": "2026-08-31",
+          "fetched_at": "2026-09-21T14:30:00Z"
+        }
+      ],
+      "key_clauses": [
+        {
+          "ref": "risky.biz footer",
+          "quote": "© Risky Business Media 2007–2026. All rights reserved."
+        },
+        {
+          "ref": "mastodon.social ToS · How we manage your Content",
+          "quote": "Nothing in these terms gives us ownership of your Content. Whoever owns the Content retains ownership. … you automatically grant us a non-exclusive, royalty-free licence solely to operate and maintain the Service … making it available in different formats (e.g. JSON, XML) and via different interfaces (e.g. via the web, via one or more APIs for application access, via RSS) … Making your Content available to, and transmitting your Content to, other users and other servers"
+        }
+      ],
+      "precheck": {
+        "risk": "low-medium",
+        "reading": "沒有任何再利用授權；作者（Risky Business Media／Catalin Cimpanu）保留全部權利。Mastodon 站的授權只給站方營運用，不及於第三方。本站存的是短貼文與新聞摘要（平均 227 字元）＋連結，接近新聞標題引用；聯邦宇宙公開貼文本就設計為被轉發，但這是技術現實不是授權。",
+        "proposed_data_license": "all_rights_reserved; short-post quotation with link",
+        "proposed_license_url": "https://risky.biz/about/",
+        "proposed_action": "保留，維持只存 RSS／貼文原文不擴充；來信 editorial@risky.biz 告知用途取得口頭／書面同意可把風險降到低。"
+      },
+      "human_review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "data_license": null,
+        "license_url": null,
+        "notes": ""
+      }
+    },
+    {
+      "source_id": "GossiTheDog",
+      "status": "active",
+      "republished": {
+        "posts": 53,
+        "mean_chars": 252,
+        "max_chars": 713,
+        "translated": 53,
+        "content": "cyberplace.social 貼文全文＋機器譯文＋連結"
+      },
+      "terms": [
+        {
+          "title": "Cyberplace Terms of Service",
+          "url": "https://cyberplace.social/terms-of-service",
+          "effective": "2026-08-31",
+          "fetched_at": "2026-09-21T14:30:00Z"
+        },
+        {
+          "title": "Cyberplace rules",
+          "url": "https://cyberplace.social/about",
+          "effective": null,
+          "fetched_at": "2026-09-21T14:30:00Z"
+        }
+      ],
+      "key_clauses": [
+        {
+          "ref": "ToS · Ownership is unchanged",
+          "quote": "Nothing in these terms gives us ownership of your Content. Whoever owns the Content retains ownership. Your licence to us … non-exclusive, royalty-free licence solely to operate and maintain the Service … via RSS …"
+        },
+        {
+          "ref": "rules",
+          "quote": "No posting identifiable personal information from data breaches."
+        }
+      ],
+      "precheck": {
+        "risk": "low-medium",
+        "reading": "作者（Kevin Beaumont）保留貼文著作權；站方授權不及第三方。短貼文＋連結，性質同 campuscodi。站規禁止張貼外洩個資——本站轉載其貼文時同樣不得含個資（目前 iocs 抽取只留網域／雜湊，無個資）。",
+        "proposed_data_license": "author_copyright; short-post quotation with link",
+        "proposed_license_url": "https://cyberplace.social/terms-of-service",
+        "proposed_action": "保留；卡片標示作者與原始連結（已有 URL）。"
+      },
+      "human_review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "data_license": null,
+        "license_url": null,
+        "notes": ""
+      }
+    },
+    {
+      "source_id": "Gi7w0rm",
+      "status": "active",
+      "republished": {
+        "posts": 23,
+        "mean_chars": 257,
+        "max_chars": 669,
+        "translated": 23,
+        "content": "infosec.exchange 貼文全文＋機器譯文＋連結"
+      },
+      "terms": [
+        {
+          "title": "Infosec.Exchange Terms of Service",
+          "url": "https://infosec.exchange/terms-of-service",
+          "effective": "2025-03-14",
+          "fetched_at": "2026-09-21T14:30:00Z"
+        },
+        {
+          "title": "Infosec.Exchange Privacy Policy",
+          "url": "https://infosec.exchange/privacy-policy",
+          "effective": null,
+          "fetched_at": "2026-09-21T14:30:00Z"
+        }
+      ],
+      "key_clauses": [
+        {
+          "ref": "ToS · Intellectual Property",
+          "quote": "you keep rights you have in the Content that you submit to the Instance, but you grant us a limited, non-exclusive, irrevocable, transferable, royalty-free, perpetual license to use, copy, store, display, share, distribute …"
+        },
+        {
+          "ref": "ToS · prohibited",
+          "quote": "Use, launch, develop, or distribute any automated system, including without limitation, any spider, robot, cheat utility, scraper, offline reader, or any data mining or similar data gathering extraction tools to access the Instance, except in each case as may be the result of standard search engine or Internet browser and local caching or for human review and interaction with Content"
+        },
+        {
+          "ref": "Privacy Policy",
+          "quote": "Due to the open nature of fediverse software such as Mastodon …, 3rd parties may be able to scrape or collect publicly available information from APIs available APIs."
+        }
+      ],
+      "precheck": {
+        "risk": "low-medium",
+        "reading": "作者保留權利。站方 ToS 對「自動化工具存取本站」有限制，RSS 訂閱（Mastodon 官方功能）是否屬例外未明；本站每日兩次讀取單一 RSS，負載極低。內容為短貼文＋連結。",
+        "proposed_data_license": "author_copyright; short-post quotation with link",
+        "proposed_license_url": "https://infosec.exchange/terms-of-service",
+        "proposed_action": "保留；抓取頻率維持每日兩次；若要完全避開自動化條款疑慮，可改用 Mastodon 公開 API 並帶識別 User-Agent（同一疑慮）。DarkWebInformer 的 Mastodon 鏡像也在此站，但以 DWI 自身 ToS 為準。"
+      },
+      "human_review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "data_license": null,
+        "license_url": null,
+        "notes": ""
+      }
+    },
+    {
+      "source_id": "twcertcc",
+      "status": "active",
+      "republished": {
+        "posts": 28,
+        "mean_chars": 36,
+        "max_chars": 58,
+        "translated": 28,
+        "content": "RSS 標題（廠商｜產品 - 漏洞類型）＋標題機器譯文＋連結；enrichment 逐字擷取官方頁的影響產品、解決方法、CVSS"
+      },
+      "terms": [
+        {
+          "title": "TWCERT/CC 使用說明（著作權聲明）",
+          "url": "https://www.twcert.org.tw/tw/cp-39-470-19dcd-1.html",
+          "effective": "2019-03-22",
+          "fetched_at": "2026-09-21T14:30:00Z"
+        },
+        {
+          "title": "RSS channel copyright",
+          "url": "https://www.twcert.org.tw/tw/rss-132-1.xml",
+          "effective": null,
+          "fetched_at": "2026-09-21T14:30:00Z"
+        }
+      ],
+      "key_clauses": [
+        {
+          "ref": "使用說明",
+          "quote": "本網站中的所有內容，如文字、圖像、影音及程式等之智慧財產權，除特別指明外，均屬TWCERT/CC所有，或已獲得智慧財產權人授權使用。除法律規定或特別指明外，任何人士不得未經資料智慧財產權人的同意，以任何方式抄襲、更改、出版本網站內的資料及材料。為了尊重授權使用之智慧財產權，如需引用該等資料，引用人請向本網站洽詢。"
+        },
+        {
+          "ref": "RSS <copyright>",
+          "quote": "TWCERT/CC"
+        },
+        {
+          "ref": "頁尾",
+          "quote": "Copyright © TWCERT/CC 台灣電腦網路危機處理暨協調中心 1998-2025"
+        }
+      ],
+      "precheck": {
+        "risk": "medium",
+        "reading": "沒有開放授權（TWCERT/CC 由 TWNIC 營運，非政府機關，政府資料開放授權條款不自動適用），且聲明「如需引用請洽詢」。標題與 CVE／版本等事實不受著作權保護，但 enrichment 逐字複製的「解決方法」「影響產品」敘述是其文字。公告本身以公開傳播為目的，取得同意的可能性高。",
+        "proposed_data_license": "permission_pending (使用說明要求引用前洽詢)",
+        "proposed_license_url": "https://www.twcert.org.tw/tw/cp-39-470-19dcd-1.html",
+        "proposed_action": "去信 cert_service@cert.org.tw 說明用途（防禦性、非商業、附來源連結、逐字引用公告欄位），取得同意後記錄日期；未取得前維持現狀但不擴充為全文。"
+      },
+      "human_review": {
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": null,
+        "data_license": null,
+        "license_url": null,
+        "notes": ""
+      }
+    },
+    {
+      "source_id": "ransomlook",
+      "status": "active",
+      "republished": {
+        "posts": 198,
+        "mean_chars": 30,
+        "max_chars": 78,
+        "translated": 198,
+        "content": "受害者一行（名稱 By 團體）＋連結"
+      },
+      "terms": [
+        {
+          "title": "RansomLook About（CC BY 4.0）",
+          "url": "https://www.ransomlook.io/about",
+          "effective": null,
+          "fetched_at": "2026-09-20"
+        }
+      ],
+      "key_clauses": [
+        {
+          "ref": "About",
+          "quote": "網站、API、資料集列為 CC BY 4.0（階段 0 已核）"
+        }
+      ],
+      "precheck": {
+        "risk": "low",
+        "reading": "已於 2026-09-20 核定，網站與 RSS 已附「RansomLook / CC BY 4.0」。",
+        "proposed_data_license": "CC-BY-4.0",
+        "proposed_license_url": "https://www.ransomlook.io/about",
+        "proposed_action": "維持。"
+      },
+      "human_review": {
+        "reviewer": "maintainer (phase 0)",
+        "reviewed_at": "2026-09-20",
+        "decision": "keep",
+        "data_license": "CC-BY-4.0",
+        "license_url": "https://www.ransomlook.io/about",
+        "notes": "階段 0 已核定"
+      }
+    },
+    {
+      "source_id": "ransomwarelive",
+      "status": "held",
+      "republished": {
+        "posts": 0,
+        "mean_chars": 0,
+        "max_chars": 0,
+        "translated": 0,
+        "content": "已暫停；舊資料仍在 Git 歷史與人工樣本"
+      },
+      "terms": [
+        {
+          "title": "Ransomware.live Terms & Conditions",
+          "url": "https://ransomware.live/t&c",
+          "effective": "2026-08-19",
+          "fetched_at": "2026-09-20"
+        }
+      ],
+      "key_clauses": [
+        {
+          "ref": "§4 / §5",
+          "quote": "限制未經書面許可的 API/feed 再提供與原始資料發布；另有商業用途限制（階段 0 紀錄）"
+        }
+      ],
+      "precheck": {
+        "risk": "high",
+        "reading": "階段 0 已設 publication_hold。",
+        "proposed_data_license": "permission_required",
+        "proposed_license_url": "https://ransomware.live/t&c",
+        "proposed_action": "維持 hold；取得書面許可後再解除。"
+      },
+      "human_review": {
+        "reviewer": "maintainer (phase 0)",
+        "reviewed_at": "2026-09-20",
+        "decision": "hold",
+        "data_license": "permission_required",
+        "license_url": "https://ransomware.live/t&c",
+        "notes": "階段 0 已核定"
+      }
+    }
+  ],
+  "retired_sources_still_displayed": {
+    "note": "已停止抓取但貼文在 120 天內仍公開：DailyDarkWeb 40 則（平均 1,317 字元）、MonThreat 40（1,147）、vxunderground 40（339）、TeamT5_Official 26（375）——皆為經 Nitter 取得的 X 貼文全文＋譯文。X 的服務條款禁止未經授權的爬取，作者保留貼文著作權。不再新增，但長貼文全文（尤其 DailyDarkWeb／MonThreat）在到期前仍是再散布。",
+    "proposed_action": "可考慮提前把 retired 來源從公開發布包排除（build_release 增加 retired 過濾），或接受在 120 天內自然到期。"
+  },
+  "enrichment_sources": [
+    {
+      "source_id": "CISA KEV",
+      "data_license": "CC0-1.0",
+      "license_url": "https://github.com/cisagov/kev-data",
+      "precheck": "階段 1 已記錄；無需處理。"
+    },
+    {
+      "source_id": "FIRST EPSS",
+      "data_license": "free; attribution requested",
+      "license_url": "https://www.first.org/epss/faq",
+      "fetched_at": "2026-09-21T14:30:00Z",
+      "quote": "Is EPSS free to use? Yes. EPSS scores are published freely via CSV download and API with no registration required. Attribution is requested when EPSS data is used in publications or products.",
+      "proposed_action": "來源登錄的 data_license 由 unknown 改為 free_with_attribution；卡片 EPSS 區塊已標示來源 URL，建議加「FIRST EPSS」字樣。"
+    }
+  ]
+}
