@@ -16,14 +16,18 @@ presents them on an interactive bilingual (繁中/EN) website.
 
 | 分類 Category | 來源 Source | Feed |
 |---|---|---|
-| 高度推薦(暗網專門)Top picks | @DarkWebInformer | `darkwebinformer.com/rss/` + `infosec.exchange/@DarkWebInformer.rss` |
-| | Ransomware.live(`ransomwarelive`) | `ransomware.live/rss.xml` |
+| 高度推薦(暗網專門)Top picks | @DarkWebInformer — **暫停發布**(2026-09-21,其 ToS 禁止再散布,待書面授權) | `darkwebinformer.com/rss/` + `infosec.exchange/@DarkWebInformer.rss` |
+| | Ransomware.live(`ransomwarelive`)— **暫停發布**(2026-09-20,條款限制,待書面授權) | `ransomware.live/rss.xml` |
 | | RansomLook(`ransomlook`) | `ransomlook.io/rss.xml` |
 | 強力推薦 Strong | @campuscodi | `news.risky.biz/rss/` + `mastodon.social/@campuscodi.rss` |
 | | @GossiTheDog | `cyberplace.social/@GossiTheDog.rss` |
 | | Group-IB(`GroupIB_TI`) | `group-ib.com/blog/rss.xml` |
 | 補充推薦 Extra | @Gi7w0rm | `infosec.exchange/@Gi7w0rm.rss` |
 | 中文情資 Chinese | TWCERT/CC(`twcertcc`) | `twcert.org.tw/tw/rss-132-1.xml` |
+
+暫停發布 / Publication hold(`publication_hold`):不抓取、不進 feed/RSS/CSV/網站,
+來源面板顯示暫停原因;不列入 `accounts_total`,也不算失敗。各來源的再發布條款核對見
+`docs/review-2026-09-20/source-terms-precheck.zh-TW.md`。
 
 已停止收錄 / Retired(`RETIRED_ACCOUNTS`):已抓到的貼文仍會顯示到自然過期
 (120 天),但不再抓取、也不列入 `accounts_total`,以免永久失效的來源長期

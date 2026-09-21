@@ -32,10 +32,15 @@ def source_registry(accounts, retired, rules_version):
             "poll_interval_hours": 12, "endpoint_stale_after_hours": 26,
             "content_stale_after_hours": 168 if account["category"] == "zhtw" else 72,
             "cadence_basis": "operator hypothesis; no publisher SLA",
-            "data_license": "CC-BY-4.0" if handle == "ransomlook" else "permission_required" if account.get("publication_hold") else "unknown",
-            "license_url": "https://www.ransomlook.io/about" if handle == "ransomlook" else "https://ransomware.live/t&c" if account.get("publication_hold") else None,
-            "reviewed_at": "2026-09-20" if handle in {"ransomlook", "ransomwarelive"} else None,
-            "attribution": handle, "reliability": "not_assessed",
+            # Carried on the roster entry, reviewed per source (see
+            # docs/review-2026-09-20/source-terms-worksheet.json). Until this
+            # was data it was a chain of handle checks here, and the second
+            # source ever put on hold would have inherited the first one's
+            # terms URL. "unknown" means nobody has reviewed it, not "free".
+            "data_license": account.get("data_license", "unknown"),
+            "license_url": account.get("license_url"),
+            "reviewed_at": account.get("reviewed_at"),
+            "attribution": account.get("attribution", handle), "reliability": account.get("reliability", "not_assessed"),
         })
     return {"schema_version": EVIDENCE_SCHEMA, "parser_version": PARSER_VERSION,
             "rules_version": rules_version, "sources": records,
@@ -44,7 +49,11 @@ def source_registry(accounts, retired, rules_version):
                  "documentation_url": "https://github.com/cisagov/kev-data", "data_license": "CC0-1.0", "cache_hours": 24,
                  "meaning": "catalog membership; not organisation-specific exposure"},
                 {"source_id": "first_epss", "publisher_url": "https://www.first.org/epss/",
-                 "documentation_url": "https://api.first.org/epss/", "data_license": "unknown", "cache_hours": 24,
+                 "documentation_url": "https://api.first.org/epss/",
+                 # FIRST EPSS FAQ: "EPSS scores are published freely via CSV download
+                 # and API with no registration required. Attribution is requested".
+                 "data_license": "free_with_attribution", "license_url": "https://www.first.org/epss/faq",
+                 "reviewed_at": "2026-09-21", "cache_hours": 24,
                  "meaning": "30-day exploitation probability; not incident confirmation"}
             ]}
 
