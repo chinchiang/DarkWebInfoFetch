@@ -82,20 +82,50 @@ def load(path=None):
     return doc
 
 
+def publications_of(doc, fetched_at):
+    """Every recorded deploy of the fetch made at `fetched_at`, newest first.
+
+    One fetch can go live more than once: a rebuild (a rules change, a
+    source put on hold) republishes the same fetched_at under a new release
+    id. The first attempt to validate that case demanded the feed's
+    published_at equal the *latest* record and failed the record job the
+    moment a fetch was published a second time.
+    """
+    if not doc or not fetched_at:
+        return []
+    return [e for e in doc["history"] if e["feed_fetched_at"] == fetched_at]
+
+
 def published_at_for(fetched_at, path=None):
-    """When the feed fetched at `fetched_at` went live, or None if no record says so.
+    """When the feed fetched at `fetched_at` first went live, or None.
 
     A record for a different fetch is not evidence about this one: a rebuild
-    of newer data has not been deployed just because older data was.
+    of newer data has not been deployed just because older data was. Of
+    several deploys of the same fetch the earliest is the answer to "when
+    was this content published"; later ones are re-releases of it.
     """
     try:
         doc = load(path)
     except (ValueError, OSError):
         return None
-    if doc is None or not fetched_at:
-        return None
-    latest = doc["latest"]
-    return latest["published_at"] if latest["feed_fetched_at"] == fetched_at else None
+    matches = publications_of(doc, fetched_at)
+    return matches[-1]["published_at"] if matches else None
+
+
+def feed_publication_errors(feed, doc):
+    """Why the feed's published_at disagrees with the record, if it does.
+
+    A feed may claim published_at only for a deploy the record actually
+    holds for that exact fetch -- any of them, not just the newest.
+    """
+    claimed = feed.get("published_at")
+    if claimed is None:
+        return []
+    if doc is None:
+        return ["feed claims published_at but no publication record exists"]
+    if claimed not in {e["published_at"] for e in publications_of(doc, feed.get("fetched_at"))}:
+        return ["feed published_at does not match any recorded publication of this fetch"]
+    return []
 
 
 def record(entry, path=None, now=None):
