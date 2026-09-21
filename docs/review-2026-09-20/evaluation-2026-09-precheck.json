@@ -1,0 +1,699 @@
+{
+  "schema_version": 1,
+  "period": "2026-09",
+  "sample_generated_at": "2026-09-01T05:10:34Z",
+  "sample_rules_version": "2026-08-31.2",
+  "precheck_at": "2026-09-21T06:20:00Z",
+  "method": "Claude 以盲讀方式（只看 post_key、來源、日期、原文、URL，不看 prediction/stratum/tier/score）依樣本內 label_instructions 回答三題，之後才與規則預測比對。這是第二位標註者的替代品，不是人工 ground truth；不寫入 data/evaluation-sample.json 的 human 欄位。",
+  "summary": {
+    "items": 30,
+    "agree_should_show": 30,
+    "agree_should_pin": 24,
+    "agree_should_taiwan_alert": 30,
+    "precheck_counts": {
+      "show": 25,
+      "pin": 1,
+      "taiwan": 6
+    },
+    "rules_counts": {
+      "show": 25,
+      "pin": 5,
+      "taiwan": 6
+    },
+    "policy_question": "should_pin：規則把「未證實的大規模暗網聲稱」置頂（#6 #9 #17 #25 #27），預檢認為未證實聲稱不應置頂；#4 已報導的關鍵基礎設施中斷預檢認為應置頂而規則給 1 分。六筆分歧全部來自這一個政策問題，由人工標註者裁定。"
+  },
+  "items": [
+    {
+      "n": 1,
+      "post_key": "groupib_ti:2074412416558055823",
+      "handle": "GroupIB_TI",
+      "created_at": "2026-07-07T08:37:15Z",
+      "url": "https://x.com/GroupIB_TI/status/2074412416558055823",
+      "stratum": "normal",
+      "rules_tier": "normal",
+      "rules_score": 1,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [],
+      "precheck_reason": "Scattered Spider 結構分析，研究型情資，非噪音。"
+    },
+    {
+      "n": 2,
+      "post_key": "darkwebinformer:2090110356798537740",
+      "handle": "DarkWebInformer",
+      "created_at": "2026-08-19T16:15:16Z",
+      "url": "https://x.com/DarkWebInformer/status/2090110356798537740",
+      "stratum": "country_alert",
+      "rules_tier": "high",
+      "rules_score": 6,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [],
+      "precheck_reason": "新 RaaS 招募，未證實、無受害者；值得看不值得置頂。"
+    },
+    {
+      "n": 3,
+      "post_key": "campuscodi:md-117168199996132760",
+      "handle": "campuscodi",
+      "created_at": "2026-08-27T15:34:08Z",
+      "url": "https://mastodon.social/@campuscodi/117168199996132760",
+      "stratum": "country_alert",
+      "rules_tier": "normal",
+      "rules_score": 1,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [],
+      "precheck_reason": "ZBT 路由器兩個後門（VulnCheck）；研究發現，非事故。"
+    },
+    {
+      "n": 4,
+      "post_key": "campuscodi:md-117145544277454724",
+      "handle": "campuscodi",
+      "created_at": "2026-08-23T15:32:29Z",
+      "url": "https://mastodon.social/@campuscodi/117145544277454724",
+      "stratum": "country_alert",
+      "rules_tier": "normal",
+      "rules_score": 1,
+      "precheck": {
+        "should_show": true,
+        "should_pin": true,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [
+        "should_pin"
+      ],
+      "precheck_reason": "伊朗使英國電廠停擺四天，關鍵基礎設施營運中斷，媒體報導層級為當週最重大；若視為單一新聞轉述可爭議。"
+    },
+    {
+      "n": 5,
+      "post_key": "vxunderground:2089549558078439866",
+      "handle": "vxunderground",
+      "created_at": "2026-08-18T03:06:51Z",
+      "url": "https://x.com/vxunderground/status/2089549558078439866",
+      "stratum": "noise",
+      "rules_tier": "noise",
+      "rules_score": 0,
+      "precheck": {
+        "should_show": false,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": false,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [],
+      "precheck_reason": "個人近況／AI 抱怨，無情資。"
+    },
+    {
+      "n": 6,
+      "post_key": "monthreat:2085827812213084539",
+      "handle": "MonThreat",
+      "created_at": "2026-08-07T20:37:57Z",
+      "url": "https://x.com/MonThreat/status/2085827812213084539",
+      "stratum": "critical",
+      "rules_tier": "critical",
+      "rules_score": 3,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": true,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [
+        "should_pin"
+      ],
+      "precheck_reason": "1.6M 美國貸款商紀錄含 SSN 待售；受害者未具名、未證實 → 顯示但不置頂。置頂政策（規模 vs 證實）待人工決定。"
+    },
+    {
+      "n": 7,
+      "post_key": "ransomwarelive:https://www.ransomware.live/group/incransom?31ad920254f04072f6613adf9ab92e46",
+      "handle": "ransomwarelive",
+      "created_at": "2026-08-31T14:55:58Z",
+      "url": "https://www.ransomware.live/id/TmV3IENlbnR1cnkgT3BodGhhbG1vbG9neSBHcm91cEBpbmNyYW5zb20=",
+      "stratum": "high",
+      "rules_tier": "high",
+      "rules_score": 3,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [],
+      "precheck_reason": "勒索站受害者列表，核心內容；單一美國眼科診所。"
+    },
+    {
+      "n": 8,
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11072-3a4d4-1.html",
+      "handle": "twcertcc",
+      "created_at": "2026-07-31T05:41:00Z",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11072-3a4d4-1.html",
+      "stratum": "taiwan_alert",
+      "rules_tier": "normal",
+      "rules_score": 2,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true
+      },
+      "disagreement": [],
+      "precheck_reason": "台灣廠商產品（盛源 DMS+）硬編碼憑證，官方 CVSS 10；有更新版本。rubric 寫『unpatched』但精神是台灣產品漏洞公告 → 建議 true；置頂視政策（公告→追蹤）。"
+    },
+    {
+      "n": 9,
+      "post_key": "darkwebinformer:2090115789651091798",
+      "handle": "DarkWebInformer",
+      "created_at": "2026-08-19T16:36:51Z",
+      "url": "https://x.com/DarkWebInformer/status/2090115789651091798",
+      "stratum": "critical",
+      "rules_tier": "critical",
+      "rules_score": 6,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": true,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [
+        "should_pin"
+      ],
+      "precheck_reason": "克羅埃西亞退休保險機構 105K 筆，聲稱未證實。"
+    },
+    {
+      "n": 10,
+      "post_key": "vxunderground:2087203218862350580",
+      "handle": "vxunderground",
+      "created_at": "2026-08-11T15:43:20Z",
+      "url": "https://x.com/vxunderground/status/2087203218862350580",
+      "stratum": "noise",
+      "rules_tier": "noise",
+      "rules_score": 0,
+      "precheck": {
+        "should_show": false,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": false,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [],
+      "precheck_reason": "玩笑貼文。"
+    },
+    {
+      "n": 11,
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11119-25dfc-1.html",
+      "handle": "twcertcc",
+      "created_at": "2026-08-24T02:06:00Z",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11119-25dfc-1.html",
+      "stratum": "taiwan_alert",
+      "rules_tier": "normal",
+      "rules_score": 2,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true
+      },
+      "disagreement": [],
+      "precheck_reason": "台灣廠商 4MOSAn 任意檔案讀取（7.5），有修補版本。"
+    },
+    {
+      "n": 12,
+      "post_key": "teamt5_official:2072123024560869426",
+      "handle": "TeamT5_Official",
+      "created_at": "2026-07-01T01:00:01Z",
+      "url": "https://x.com/TeamT5_Official/status/2072123024560869426",
+      "stratum": "noise",
+      "rules_tier": "noise",
+      "rules_score": 0,
+      "precheck": {
+        "should_show": false,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": false,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [],
+      "precheck_reason": "網路研討會倒數，行銷文；rubric 明定行銷為 false。"
+    },
+    {
+      "n": 13,
+      "post_key": "vxunderground:2087998501208674631",
+      "handle": "vxunderground",
+      "created_at": "2026-08-13T20:23:30Z",
+      "url": "https://x.com/vxunderground/status/2087998501208674631",
+      "stratum": "noise",
+      "rules_tier": "noise",
+      "rules_score": 0,
+      "precheck": {
+        "should_show": false,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": false,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [],
+      "precheck_reason": "玩笑貼文。"
+    },
+    {
+      "n": 14,
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11100-407c5-1.html",
+      "handle": "twcertcc",
+      "created_at": "2026-08-12T06:41:00Z",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11100-407c5-1.html",
+      "stratum": "taiwan_alert",
+      "rules_tier": "normal",
+      "rules_score": 2,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true
+      },
+      "disagreement": [],
+      "precheck_reason": "台灣廠商葆光 POS 缺少身分鑑別（8.2），修補為聯繫廠商。"
+    },
+    {
+      "n": 15,
+      "post_key": "ransomwarelive:https://www.ransomware.live/group/settra?6a2f86a6a07a339bbbd790c79202f85c",
+      "handle": "ransomwarelive",
+      "created_at": "2026-08-31T16:01:46Z",
+      "url": "https://www.ransomware.live/id/bWFuaGF0dGFubG9mdC5jby51a0BzZXR0cmE=",
+      "stratum": "country_alert",
+      "rules_tier": "high",
+      "rules_score": 3,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [],
+      "precheck_reason": "勒索站受害者列表（英國小型公司）。"
+    },
+    {
+      "n": 16,
+      "post_key": "campuscodi:md-117173003320864745",
+      "handle": "campuscodi",
+      "created_at": "2026-08-28T11:55:41Z",
+      "url": "https://mastodon.social/@campuscodi/117173003320864745",
+      "stratum": "country_alert",
+      "rules_tier": "normal",
+      "rules_score": 2,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [],
+      "precheck_reason": "新聞摘要清單（含美國水務軟體商外洩、Moobot 原始碼外流），分析人員可用。"
+    },
+    {
+      "n": 17,
+      "post_key": "gossithedog:md-117129154873648408",
+      "handle": "GossiTheDog",
+      "created_at": "2026-08-20T18:04:27Z",
+      "url": "https://cyberplace.social/@GossiTheDog/117129154873648408",
+      "stratum": "critical",
+      "rules_tier": "critical",
+      "rules_score": 3,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": true,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [
+        "should_pin"
+      ],
+      "precheck_reason": "TeamPCP 宣稱竊取 Alation 73GB，聲稱未證實。"
+    },
+    {
+      "n": 18,
+      "post_key": "groupib_ti:2079109660448342113",
+      "handle": "GroupIB_TI",
+      "created_at": "2026-07-20T07:42:25Z",
+      "url": "https://x.com/GroupIB_TI/status/2079109660448342113",
+      "stratum": "normal",
+      "rules_tier": "normal",
+      "rules_score": 1,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [],
+      "precheck_reason": "HOLLOWGRAPH 植入程式 TTP 與獵捕線索。"
+    },
+    {
+      "n": 19,
+      "post_key": "dailydarkweb:2090083626998251693",
+      "handle": "DailyDarkWeb",
+      "created_at": "2026-08-19T14:29:03Z",
+      "url": "https://x.com/DailyDarkWeb/status/2090083626998251693",
+      "stratum": "high",
+      "rules_tier": "high",
+      "rules_score": 3,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [],
+      "precheck_reason": "ZSTORE Firebase 2,589 筆曝露，小規模但為具體事件。"
+    },
+    {
+      "n": 20,
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11117-4f503-1.html",
+      "handle": "twcertcc",
+      "created_at": "2026-08-24T01:57:00Z",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11117-4f503-1.html",
+      "stratum": "taiwan_alert",
+      "rules_tier": "normal",
+      "rules_score": 2,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true
+      },
+      "disagreement": [],
+      "precheck_reason": "台灣廠商網韻 NSS 校園網站缺少身分鑑別（5.3），修補為聯繫廠商。"
+    },
+    {
+      "n": 21,
+      "post_key": "vxunderground:2088438601872761076",
+      "handle": "vxunderground",
+      "created_at": "2026-08-15T01:32:18Z",
+      "url": "https://x.com/vxunderground/status/2088438601872761076",
+      "stratum": "country_alert",
+      "rules_tier": "high",
+      "rules_score": 3,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [],
+      "precheck_reason": "針對惡意程式分析師的 XRed 活動，含網域與 SHA256 IOC；口語但有實質內容。"
+    },
+    {
+      "n": 22,
+      "post_key": "dailydarkweb:2090155103693029608",
+      "handle": "DailyDarkWeb",
+      "created_at": "2026-08-19T19:13:04Z",
+      "url": "https://x.com/DailyDarkWeb/status/2090155103693029608",
+      "stratum": "country_alert",
+      "rules_tier": "high",
+      "rules_score": 6,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [],
+      "precheck_reason": "Moondancer 招募（與 #2 同一事件之轉述）。"
+    },
+    {
+      "n": 23,
+      "post_key": "groupib_ti:https://www.group-ib.com/blog/connecting-scattered-spider/",
+      "handle": "GroupIB_TI",
+      "created_at": "2026-07-07T08:26:29Z",
+      "url": "https://www.group-ib.com/blog/connecting-scattered-spider/",
+      "stratum": "normal",
+      "rules_tier": "normal",
+      "rules_score": 1,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [],
+      "precheck_reason": "Group-IB 研究文章。"
+    },
+    {
+      "n": 24,
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11025-fa1d9-1.html",
+      "handle": "twcertcc",
+      "created_at": "2026-07-06T06:42:00Z",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11025-fa1d9-1.html",
+      "stratum": "taiwan_alert",
+      "rules_tier": "normal",
+      "rules_score": 2,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true
+      },
+      "disagreement": [],
+      "precheck_reason": "台灣廠商博格管理系統 2 個漏洞（9.8/7.5），修補為聯繫廠商 → 真正『未修補』。"
+    },
+    {
+      "n": 25,
+      "post_key": "monthreat:2085827209990926578",
+      "handle": "MonThreat",
+      "created_at": "2026-08-07T20:35:34Z",
+      "url": "https://x.com/MonThreat/status/2085827209990926578",
+      "stratum": "critical",
+      "rules_tier": "critical",
+      "rules_score": 3,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": true,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [
+        "should_pin"
+      ],
+      "precheck_reason": "Ele.me 400M 筆聲稱，未證實、Alibaba 未回應；規模極大但為暗網聲稱。置頂政策待人工決定（與 #6 同題）。"
+    },
+    {
+      "n": 26,
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11129-4a040-1.html",
+      "handle": "twcertcc",
+      "created_at": "2026-08-26T07:09:00Z",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11129-4a040-1.html",
+      "stratum": "taiwan_alert",
+      "rules_tier": "normal",
+      "rules_score": 2,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true
+      },
+      "disagreement": [],
+      "precheck_reason": "台灣廠商鎧應 CMS/SMP 任意檔案上傳（7.2），有修補版本。"
+    },
+    {
+      "n": 27,
+      "post_key": "monthreat:2084993173130997808",
+      "handle": "MonThreat",
+      "created_at": "2026-08-05T13:21:24Z",
+      "url": "https://x.com/MonThreat/status/2084993173130997808",
+      "stratum": "critical",
+      "rules_tier": "critical",
+      "rules_score": 3,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": true,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [
+        "should_pin"
+      ],
+      "precheck_reason": "ZoomInfo 185M B2B，自述由公開索引彙整，未證實。"
+    },
+    {
+      "n": 28,
+      "post_key": "gossithedog:md-117095890913238829",
+      "handle": "GossiTheDog",
+      "created_at": "2026-08-14T21:04:59Z",
+      "url": "https://cyberplace.social/@GossiTheDog/117095890913238829",
+      "stratum": "noise",
+      "rules_tier": "noise",
+      "rules_score": 0,
+      "precheck": {
+        "should_show": false,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": false,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [],
+      "precheck_reason": "Musk AI 影片評論，無情資。"
+    },
+    {
+      "n": 29,
+      "post_key": "ransomwarelive:https://www.ransomware.live/group/settra?8347bc60ced616181f3725643eb15d16",
+      "handle": "ransomwarelive",
+      "created_at": "2026-08-31T14:07:39Z",
+      "url": "https://www.ransomware.live/id/emF5by5jb21Ac2V0dHJh",
+      "stratum": "high",
+      "rules_tier": "high",
+      "rules_score": 3,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [],
+      "precheck_reason": "Settra 列出 zayo.com（美國骨幹電信商）；僅列表聲稱。若證實影響顯著，供人工考慮。"
+    },
+    {
+      "n": 30,
+      "post_key": "ransomlook:58acd78dd0f2c5e8812d55ced4b060d815f2507b942dfed84b0d15f0af601d05",
+      "handle": "ransomlook",
+      "created_at": "2026-08-31T20:29:51Z",
+      "url": "https://www.ransomlook.io//group/global%20secret%20group",
+      "stratum": "high",
+      "rules_tier": "high",
+      "rules_score": 3,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [],
+      "precheck_reason": "印度藥廠受害者列表。"
+    }
+  ]
+}
