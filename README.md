@@ -1245,6 +1245,12 @@ Push 與 Pull Request 會由 `Validate DARKWATCH` workflow 自動執行同一組
    來源再發布政策(見 `docs/review-2026-09-20/phase-1-implementation.zh-TW.md`)。
    可另設 `DARKWATCH_PUBLIC_FEED_URL=https://<user>.github.io/DarkWebInfoFetch/data/feed.json`,
    讓 `watchdog.yml` 同時探測真正上線的 feed,而不只是 repo 內的檔案。
+   每次部署成功後,`publish.yml` 的 `record` job 會把 release ID、該版 feed 的
+   `fetched_at`、部署時間與 run 連結回寫到 `data/publication.json`(最多保留 30 筆)。
+   發布包裡的 `feed.json` / `manifest.json` 在建置時尚不知道部署會不會成功,所以
+   `published_at` 維持 `null`;離線重建(`--rebuild-only`)只有在紀錄指名同一次抓取時
+   才會填入。`watchdog.yml` 在 repo 模式下若 26 小時內沒有任何成功發布紀錄會失敗——
+   這正是 2026-09-20 publish 連續失敗一天卻沒人發現時缺少的訊號。
 
 ## 本地執行 / Run locally
 

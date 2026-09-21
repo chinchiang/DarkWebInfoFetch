@@ -1,0 +1,151 @@
+"""The deploy write-back: data/publication.json and everything that reads it."""
+import json
+import os
+import sys
+import tempfile
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import build_release
+import check_freshness
+import fetch_feed as feed
+import record_publication as publication
+
+NOW = datetime(2026, 9, 21, 6, 0, tzinfo=timezone.utc)
+
+
+def entry(**overrides):
+    base = {"published_at": "2026-09-21T05:04:22Z", "release_id": "abc123", "feed_fetched_at": "2026-09-21T04:41:30Z",
+            "head_sha": "eaaaa696", "page_url": "https://example.github.io/DarkWebInfoFetch/",
+            "run_url": "https://github.com/example/DarkWebInfoFetch/actions/runs/1"}
+    base.update(overrides)
+    return base
+
+
+class RecordTests(unittest.TestCase):
+    def test_record_creates_then_prepends_and_bounds_history(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "publication.json"
+            first = publication.record(entry(), path=path, now=NOW)
+            self.assertEqual(first["latest"], entry())
+            self.assertEqual(len(first["history"]), 1)
+            for i in range(1, publication.HISTORY_LIMIT + 5):
+                later = NOW + timedelta(hours=i)
+                publication.record(entry(published_at=later.strftime("%Y-%m-%dT%H:%M:%SZ"), release_id=f"r{i}",
+                                         feed_fetched_at=(later - timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M:%SZ")),
+                                   path=path, now=later)
+            doc = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(len(doc["history"]), publication.HISTORY_LIMIT)
+            self.assertEqual(doc["latest"], doc["history"][0])
+            self.assertEqual(doc["latest"]["release_id"], f"r{publication.HISTORY_LIMIT + 4}")
+            self.assertEqual(publication.validate_record(doc), [])
+
+    def test_record_refuses_bad_input_and_leaves_the_file_alone(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "publication.json"
+            publication.record(entry(), path=path, now=NOW)
+            before = path.read_bytes()
+            for bad in (entry(published_at="2026-09-21 05:04:22"),                # no timezone
+                        entry(published_at="2026-09-22T05:04:22Z"),               # in the future
+                        entry(published_at="2026-09-21T04:00:00Z"),               # before its fetch
+                        entry(page_url="http://insecure.example/"),
+                        entry(release_id="../escape")):
+                with self.subTest(bad=bad), self.assertRaises(ValueError):
+                    publication.record(bad, path=path, now=NOW)
+            self.assertEqual(path.read_bytes(), before)
+
+    def test_published_at_is_only_claimed_for_the_recorded_fetch(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "publication.json"
+            self.assertIsNone(publication.published_at_for("2026-09-21T04:41:30Z", path=path))
+            publication.record(entry(), path=path, now=NOW)
+            self.assertEqual(publication.published_at_for("2026-09-21T04:41:30Z", path=path), "2026-09-21T05:04:22Z")
+            self.assertIsNone(publication.published_at_for("2026-09-21T12:30:00Z", path=path))
+            self.assertIsNone(publication.published_at_for(None, path=path))
+            path.write_text("{not json", encoding="utf-8")
+            self.assertIsNone(publication.published_at_for("2026-09-21T04:41:30Z", path=path))
+
+    def test_cli_writes_the_record(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "publication.json"
+            e = entry()
+            argv = ["--file", str(path)] + [f"--{k.replace('_', '-')}={v}" for k, v in e.items()]
+            self.assertEqual(publication.main(argv), 0)
+            self.assertEqual(json.loads(path.read_text(encoding="utf-8"))["latest"], e)
+
+
+class RebuildTests(unittest.TestCase):
+    def test_rebuild_fills_published_at_only_for_the_deployed_fetch(self):
+        """A fresh fetch is never published at build time; a rebuild of the
+        exact fetch the deploy job recorded is."""
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "publication.json"
+            publication.record(entry(feed_fetched_at="2026-09-21T04:41:30Z"), path=path, now=NOW)
+            with patch.object(publication, "PUBLICATION_FILE", path):
+                self.assertEqual(feed.published_at_for("2026-09-21T04:41:30Z"), "2026-09-21T05:04:22Z")
+                self.assertIsNone(feed.published_at_for("2026-09-21T12:30:00Z"))
+
+
+class WatchdogTests(unittest.TestCase):
+    def test_no_record_is_not_a_failure(self):
+        self.assertEqual(check_freshness.check_publication(None, now=NOW), [])
+
+    def test_a_recent_publication_passes_and_a_stale_one_fails(self):
+        doc = {"schema_version": 1, "latest": entry(), "history": [entry()]}
+        self.assertEqual(check_freshness.check_publication(doc, now=NOW), [])
+        self.assertTrue(check_freshness.check_publication(doc, now=NOW + timedelta(hours=27)))
+
+    def test_the_release_gate_does_not_read_the_publication_record(self):
+        """check() must stay indifferent to the last publish, or a red publish
+        could never be recovered from: the gate would refuse the fix."""
+        fresh = {"generated_at": NOW.isoformat(), "fetched_at": NOW.isoformat(), "source_health": "ok"}
+        self.assertEqual(check_freshness.check(fresh, now=NOW), [])
+
+
+class ReleaseTests(unittest.TestCase):
+    def test_publication_record_ships_when_present_and_build_survives_without_it(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for name in build_release.PUBLIC_FILES:
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("test", encoding="utf-8")
+            (root / "assets").mkdir()
+            fixture = {"parser_version": "p", "rules_version": "r", "generated_at": datetime.now(timezone.utc).isoformat(),
+                       "fetched_at": datetime.now(timezone.utc).isoformat(), "posts": [{"handle": "test"}]}
+            (root / "data/feed.json").write_text(json.dumps(fixture))
+            without = build_release.build(root, validate=False)
+            self.assertFalse((without / "data/publication.json").exists())
+            publication.record(entry(), path=root / "data/publication.json", now=NOW)
+            with_record = build_release.build(root, validate=False)
+            self.assertTrue((with_record / "data/publication.json").exists())
+            self.assertIn("data/publication.json", build_release.verify(with_record)["files"])
+            self.assertIsNone(build_release.verify(with_record)["published_at"])
+
+    def test_github_output_carries_release_id_and_fetched_at(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for name in build_release.PUBLIC_FILES:
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("test", encoding="utf-8")
+            (root / "assets").mkdir()
+            stamp = datetime.now(timezone.utc).isoformat()
+            (root / "data/feed.json").write_text(json.dumps({"parser_version": "p", "rules_version": "r", "generated_at": stamp,
+                                                             "fetched_at": stamp, "posts": [{"handle": "test"}]}))
+            output = root / "github_output"
+            original = build_release.build
+            with patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}), \
+                    patch.object(sys, "argv", ["build_release.py", "--output", str(root / "build")]), \
+                    patch.object(build_release, "build", lambda output=None: original(root, output=output, validate=False)):
+                build_release.main()
+            lines = dict(line.split("=", 1) for line in output.read_text(encoding="utf-8").splitlines())
+            self.assertEqual(lines["fetched_at"], stamp)
+            self.assertRegex(lines["release_id"], r"^[a-f0-9]{24}$")
+
+
+if __name__ == "__main__":
+    unittest.main()

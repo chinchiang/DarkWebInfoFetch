@@ -15,6 +15,10 @@ jobs:
     if: vars.ENABLE_PAGES_DEPLOYMENT == 'true' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      release_id: ${{ steps.release.outputs.release_id }}
+      fetched_at: ${{ steps.release.outputs.fetched_at }}
+      head_sha: ${{ steps.head.outputs.sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -36,6 +40,9 @@ jobs:
       - name: Build allowlisted release
         id: release
         run: python scripts/build_release.py
+      - name: Note the commit the release was built from
+        id: head
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
           path: ${{ steps.release.outputs.path }}
@@ -48,7 +55,83 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+      published_at: ${{ steps.stamp.outputs.published_at }}
     steps:
       - name: Deploy only a validated artifact
         id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+      # Taken after deploy-pages returns, so it is only ever a time at which
+      # the release was actually being served, never a hoped-for one.
+      - name: Stamp the deployment time
+        id: stamp
+        run: echo "published_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+
+  # The artifact is built before anyone knows whether the deploy succeeds,
+  # so feed.json and manifest.json inside it carry published_at: null. This
+  # writes the answer back to main once it is known. A GITHUB_TOKEN push does
+  # not trigger other workflows, so there is no loop; the data-writes group
+  # serialises it against the fetch and evaluation commits.
+  record:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency:
+      group: darkwatch-data-writes
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: Record the publication
+        env:
+          RELEASE_ID: ${{ needs.build.outputs.release_id }}
+          FETCHED_AT: ${{ needs.build.outputs.fetched_at }}
+          HEAD_SHA: ${{ needs.build.outputs.head_sha }}
+          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+          PUBLISHED_AT: ${{ needs.deploy.outputs.published_at }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python scripts/record_publication.py \
+            --published-at "$PUBLISHED_AT" \
+            --release-id "$RELEASE_ID" \
+            --feed-fetched-at "$FETCHED_AT" \
+            --head-sha "$HEAD_SHA" \
+            --page-url "$PAGE_URL" \
+            --run-url "$RUN_URL"
+          python scripts/validate_data.py
+      - name: Commit the publication record
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/publication.json
+          if git diff --cached --quiet; then
+            echo "Publication record unchanged."
+            exit 0
+          fi
+          git commit -m "chore: record publication of release ${{ needs.build.outputs.release_id }}"
+          # Same rebase-and-retry as fetch.yml: a fetch or evaluation commit
+          # may land between checkout and push, and neither touches this file.
+          pushed=""
+          for attempt in 1 2 3; do
+            if git push; then
+              pushed=yes
+              break
+            fi
+            echo "push rejected (attempt $attempt); rebasing onto origin/main"
+            if ! git pull --rebase --autostash origin main; then
+              git rebase --abort || true
+              echo "::error::rebase onto origin/main conflicted"
+              exit 1
+            fi
+          done
+          if [ -z "$pushed" ]; then
+            echo "::error::push still rejected after 3 rebase attempts"
+            exit 1
+          fi

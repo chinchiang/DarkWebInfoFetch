@@ -21,10 +21,13 @@ else:
     from check_freshness import check as check_freshness
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC_ASSETS = {"app.js", "events.js", "events.css", "reader.js", "metrics.js", "style.css", "favicon.svg", "mascot.png"}
+PUBLIC_ASSETS = {"app.js", "events.js", "events.css", "reader.js", "metrics.js", "style.css", "favicon.svg", "mascot.png", "mascot.webp"}
 PRIVATE_KEYS = {"password", "salt", "csrf", "owner", "notes", "private_notes", "watch_id", "reviewer", "recipient", "webhook_url", "session_token"}
 PUBLIC_FILES = ("events.html", "data/events.json", "index.html", "archive.html", "metrics.html", "feed.xml",
                 "data/feed.json", "data/metrics.jsonl", "data/evaluation-results.json", "data/source-registry.json")
+# Written back by the deploy job after the first successful publish, so a
+# checkout that has never deployed does not have it and must still build.
+OPTIONAL_PUBLIC_FILES = ("data/publication.json",)
 
 
 def sha(path):
@@ -62,7 +65,7 @@ def scan_public(stage, strict=True):
         if not file.is_file():
             continue
         name = file.relative_to(stage).as_posix()
-        permitted = name in PUBLIC_FILES or name in {"label.html", "manifest.json"} or name.startswith("assets/") and file.name in PUBLIC_ASSETS or re.fullmatch(r"data/reader/(?:index\.json|latest\.xml|detail-[a-f0-9]{24}\.json)", name)
+        permitted = name in PUBLIC_FILES or name in OPTIONAL_PUBLIC_FILES or name in {"label.html", "manifest.json"} or name.startswith("assets/") and file.name in PUBLIC_ASSETS or re.fullmatch(r"data/reader/(?:index\.json|latest\.xml|detail-[a-f0-9]{24}\.json)", name)
         if not permitted:
             raise ValueError("Unapproved public artifact: " + name)
         if file.suffix in {".json", ".jsonl"}:
@@ -90,6 +93,11 @@ def build(root=ROOT, output=None, validate=True):
             target = stage / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(root / name, target)
+        for name in OPTIONAL_PUBLIC_FILES:
+            if (root / name).is_file() and not (root / name).is_symlink():
+                target = stage / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(root / name, target)
         reader = root / "data/reader/index.json"
         if reader.exists():
             metadata = json.loads(reader.read_text(encoding="utf-8"))
@@ -162,8 +170,13 @@ def main():
         target = build(output=output)
     print(target)
     if os.environ.get("GITHUB_OUTPUT"):
+        # The deploy job records what went live from these, since the artifact
+        # itself is built before anyone knows whether the deploy succeeds.
+        manifest = json.loads((target / "manifest.json").read_text(encoding="utf-8"))
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
             stream.write(f"path={target.as_posix()}\n")
+            stream.write(f"release_id={manifest['release_id']}\n")
+            stream.write(f"fetched_at={manifest.get('fetched_at') or ''}\n")
 
 
 if __name__ == "__main__":

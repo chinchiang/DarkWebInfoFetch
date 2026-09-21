@@ -3263,14 +3263,18 @@ class DataWriteBackTests(unittest.TestCase):
         """Two workflows rebasing onto each other is a race they can both lose;
         the group is what makes them take turns. It is only worth anything if
         every writer names the same one."""
-        groups = set()
+        # A workflow may hold more than one lock -- publish.yml serialises its
+        # deploys under one group at the workflow level and its write-back job
+        # under the data lock -- so what has to hold is that every writer's set
+        # of locks shares the one lock, not that each writer names only one.
+        shared = None
         for name, text in self.pushers():
-            match = re.search(r"concurrency:\s*\n\s*group:\s*(\S+)", text)
+            groups = set(re.findall(r"concurrency:\s*\n\s*group:\s*(\S+)", text))
             with self.subTest(workflow=name):
-                self.assertIsNotNone(match, "a data writer with no concurrency group")
-                groups.add(match.group(1))
-        self.assertEqual(len(groups), 1,
-                         "the data writers take different locks: %s" % sorted(groups))
+                self.assertTrue(groups, "a data writer with no concurrency group")
+            shared = groups if shared is None else shared & groups
+        self.assertEqual(len(shared or ()), 1,
+                         "the data writers take no single common lock: %s" % sorted(shared or ()))
 
 
 class AccessibleNameTests(unittest.TestCase):

@@ -21,6 +21,7 @@ from evidence import validate as validate_evidence
 from enrich_feed import validate_enrichment
 from build_events import validate as validate_events
 from build_reader import validate as validate_reader
+from record_publication import PUBLICATION_FILE, validate_record
 
 ROOT = Path(__file__).resolve().parent.parent
 errors = []
@@ -62,6 +63,25 @@ for field in ("generated_at", "fetched_at", "last_successful_fetch_at", "rebuilt
     if field == "generated_at" or feed.get(field) is not None:
         if not parse_iso(feed.get(field)):
             fail(f"feed {field} must be a timezone-aware timestamp")
+
+# The deploy job's write-back. Absent until the first successful publish
+# after it was introduced; once present, the feed may claim published_at
+# only for the exact fetch the record says went live.
+if PUBLICATION_FILE.exists():
+    try:
+        publication = json.loads(PUBLICATION_FILE.read_text(encoding="utf-8"))
+    except ValueError as exc:
+        publication = None
+        fail(f"publication.json is not valid JSON: {exc}")
+    if publication is not None:
+        for error in validate_record(publication):
+            fail(error)
+        if not validate_record(publication) and feed.get("published_at") is not None:
+            latest = publication["latest"]
+            if latest["feed_fetched_at"] != feed.get("fetched_at") or latest["published_at"] != feed["published_at"]:
+                fail("feed published_at does not match the recorded publication of this fetch")
+elif feed.get("published_at") is not None:
+    fail("feed claims published_at but no publication record exists")
 
 # The reader-facing degradation banner is driven entirely by these fields,
 # so a feed that omits or contradicts them silently reports full health.

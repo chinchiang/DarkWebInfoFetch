@@ -992,7 +992,7 @@ function renderMeta() {
   const d = state.data;
   $("updated-at").textContent = fmtLocal(d.generated_at);
   $("updated-at").title = fmtUtc(d.generated_at);
-  $("updated-at").title += ` | fetched: ${d.fetched_at || d.generated_at || "unknown"} | rebuilt: ${d.rebuilt_at || "—"} | published: ${d.published_at || "unknown"}`;
+  $("updated-at").title += ` | fetched: ${d.fetched_at || d.generated_at || "unknown"} | rebuilt: ${d.rebuilt_at || "—"} | published: ${publishedLabel(d)}`;
   $("source").textContent = L.sources[d.source] || d.source || "—";
   $("post-count").textContent = (d.posts || []).length;
   const hasNew = typeof d.new_count === "number";
@@ -1204,6 +1204,18 @@ function setLang(lang) {
   renderAll();
 }
 
+/* What the deploy job wrote back after the last successful publish. The
+   feed's own published_at is null on a fresh fetch (nothing is known at
+   build time), so this is the only place the site can say when it went
+   live; a record for a different fetch is reported as pending, not reused. */
+function publishedLabel(d) {
+  if (d.published_at) return d.published_at;
+  const latest = state.publication && state.publication.latest;
+  if (!latest) return "unknown";
+  if (latest.feed_fetched_at === d.fetched_at) return `${latest.published_at} (release ${latest.release_id})`;
+  return `pending (last recorded ${latest.published_at} for fetch ${latest.feed_fetched_at})`;
+}
+
 /* ================= live data + clock ================= */
 async function loadLive() {
   try {
@@ -1212,6 +1224,10 @@ async function loadLive() {
     const data = await resp.json();
     if (data && Array.isArray(data.posts) && data.posts.length) {
       state.data = data;
+      try {
+        const pub = await fetch("data/publication.json", { cache: "no-store" });
+        state.publication = pub.ok ? await pub.json() : null;
+      } catch (err) { state.publication = null; }
       renderAll();
     }
   } catch (err) { /* offline / preview mode — keep seed data */ }
@@ -1220,8 +1236,10 @@ function tickClock() {
   $("clock").textContent = new Date().toISOString().slice(0, 19).replace("T", " ") + " UTC";
 }
 
-/* hero artwork: the original illustration at assets/mascot.png; the
-   panel stays hidden until the file exists so no placeholder shows */
+/* hero artwork: assets/mascot.webp (528px, ~100 KB) with the quantised
+   PNG as fallback for a browser without WebP. The original 1024x1536 PNG
+   was 2.4 MB on every visit for a 264 CSS px panel; git history keeps it.
+   The panel stays hidden until a file loads so no placeholder shows */
 /* CSP forbids inline event handlers, so the preloaded font stylesheet is
    promoted here instead of from an onload attribute in the markup */
 document.querySelectorAll('link[rel="preload"][as="style"]').forEach(link => {
@@ -1233,8 +1251,14 @@ if (heroArt) {
   heroArt.hidden = true;
   const art = new Image();
   art.alt = "";
+  art.decoding = "async";
+  art.width = 528;
+  art.height = 792;
   art.onload = () => { heroArt.appendChild(art); heroArt.hidden = false; };
-  art.src = "assets/mascot.png";
+  art.onerror = () => {
+    if (art.src.endsWith("mascot.webp")) { art.onerror = null; art.src = "assets/mascot.png"; }
+  };
+  art.src = "assets/mascot.webp";
 }
 renderAll();
 tickClock();
