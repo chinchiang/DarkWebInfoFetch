@@ -48,11 +48,16 @@ pages — is chosen by a third party.
   URLs on the official TWCERT/CC, CISA and FIRST hosts and checks every
   redirect hop (`enrich_feed.allowed`, `NoRedirect`). A way to publish
   fabricated intelligence under a real source's name is high severity.
-- **Server-side request forgery in the fetcher.** Known gap: the feed fetcher
-  follows redirects with `urllib`'s defaults and does not yet refuse loopback,
-  private, link-local or cloud-metadata targets the way the advisory enricher
-  refuses off-allowlist hosts. A report that turns this into an actual read of
-  something private in the Actions runner is in scope and welcome.
+- **Server-side request forgery in the fetcher.** Mirrors are untrusted and
+  can redirect. `check_destination()` in `scripts/fetch_feed.py` refuses any
+  URL that is not `http(s)`, carries credentials, or points at a loopback,
+  private, link-local (including the cloud metadata service), multicast,
+  reserved or unresolvable host — names are resolved, not just literal
+  addresses — and `SafeRedirectHandler` applies the same check to every
+  redirect hop (three at most). Known limit: a name that resolves publicly
+  at check time and privately at connect time (DNS rebinding) is not caught.
+  A report that turns any of this into an actual read of something private in
+  the Actions runner is in scope and welcome.
 - **Release and publication integrity.** The public artifact is an explicit
   allowlist with a SHA-256 manifest; private files (evaluation samples, the
   corpus, the labelling worksheet, enrichment cache, `docs/`, `private_app/`,
