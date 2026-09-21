@@ -1,12 +1,12 @@
 {
  "schema_version": 2,
  "rules_version": "2026-09-20.0",
- "generated_at": "2026-09-20T20:30:39Z",
- "fetched_at": "2026-09-20T20:30:39Z",
- "last_successful_fetch_at": "2026-09-20T20:30:39Z",
+ "generated_at": "2026-09-21T04:41:30Z",
+ "fetched_at": "2026-09-21T04:41:30Z",
+ "last_successful_fetch_at": "2026-09-21T04:41:30Z",
  "published_at": null,
  "source": "feeds",
- "new_count": 24,
+ "new_count": 12,
  "accounts_ok": 7,
  "accounts_total": 8,
  "source_health": "ok",
@@ -76,17 +76,17 @@
  ],
  "posts": [
   {
-   "id": "md-117305087940715641",
-   "handle": "DarkWebInformer",
-   "name": "DarkWebInformer",
-   "text": "Getting closer to releasing the OpSec Failures page. A couple things I'm working on still. Should be out next week. Things like legal documents, when known, will eventually be added to each individual. There will be a submission button somewhere as well... so you can submit new individuals, new info, provide updates on some things that may not be entirely correct, etc. Again, no paid subscription required.",
-   "url": "https://infosec.exchange/@DarkWebInformer/117305087940715641",
-   "created_at": "2026-09-20T19:46:32Z",
+   "id": "6ab03d9bbbd4f80001db17d1",
+   "handle": "campuscodi",
+   "name": "campuscodi",
+   "text": "Risky Bulletin: Gemini hacked three companies too",
+   "url": "https://news.risky.biz/risky-bulletin-gemini-hacked-three-companies-too/",
+   "created_at": "2026-09-21T03:32:15Z",
    "tags": [
-    "other"
+    "incident"
    ],
-   "ingest_source": "mastodon",
-   "ingest_url": "https://infosec.exchange/@DarkWebInformer.rss",
+   "ingest_source": "site",
+   "ingest_url": "https://news.risky.biz/rss/",
    "score": 1,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -100,9 +100,905 @@
     "urls": []
    },
    "self_reply": false,
+   "text_zh": "風險公告：Gemini 也入侵了 3 家公司",
+   "translation_source_hash": "9b4fe7857a0f537185f39ce6016458d6cf691d768906ab93dc2b388c8af5e3ee",
+   "translated_at": "2026-09-21T04:40:58Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "source_item_id": "campuscodi:6ab03d9bbbd4f80001db17d1",
+    "source_id": "campuscodi",
+    "source_url": "https://news.risky.biz/risky-bulletin-gemini-hacked-three-companies-too/",
+    "channel_url": "https://news.risky.biz/rss/",
+    "reference_urls": [],
+    "published_at": "2026-09-21T03:32:15Z",
+    "first_seen_at": "2026-09-21T04:41:30Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
+    "content_hash": "9b4fe7857a0f537185f39ce6016458d6cf691d768906ab93dc2b388c8af5e3ee",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "b6660a2e36e1d2695a49cdc8d3885750e62a61311ee93338b6af99a69d18345d",
+     "source_hash": "9b4fe7857a0f537185f39ce6016458d6cf691d768906ab93dc2b388c8af5e3ee",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-21T04:40:58Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "claim_id": "9a4015cf54b164da03dd0286",
+    "source_item_ids": [
+     "campuscodi:6ab03d9bbbd4f80001db17d1"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "12e275d9ae6c53d1f576c9ec738e1ce30d0b16799331fe3227f666acaed1356b",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "newmantractor.com By 3am",
+   "url": "https://www.ransomlook.io//group/3am",
+   "created_at": "2026-09-21T02:35:11Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "score": 3,
+   "critical": false,
+   "evidence_status": "unverified_claim",
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "newmantractor.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "凌晨 3 點前",
+   "translation_source_hash": "4ea883e13a650fb74c0f7a10c3374eee3eeb4f5fe0d8e8ab70007315a369d2c0",
+   "translated_at": "2026-09-21T04:41:01Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "source_item_id": "ransomlook:12e275d9ae6c53d1f576c9ec738e1ce30d0b16799331fe3227f666acaed1356b",
+    "source_id": "ransomlook",
+    "source_url": "https://www.ransomlook.io//group/3am",
+    "channel_url": "https://www.ransomlook.io/rss.xml",
+    "reference_urls": [],
+    "published_at": "2026-09-21T02:35:11Z",
+    "first_seen_at": "2026-09-21T04:41:30Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
+    "content_hash": "4ea883e13a650fb74c0f7a10c3374eee3eeb4f5fe0d8e8ab70007315a369d2c0",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "addecc2f47bf82047529572a4baea0b5716b6a737ed8c0701b024b5c6d74d407",
+     "source_hash": "4ea883e13a650fb74c0f7a10c3374eee3eeb4f5fe0d8e8ab70007315a369d2c0",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-21T04:41:01Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "claim_id": "6f3360436c9d7f54111d1e08",
+    "source_item_ids": [
+     "ransomlook:12e275d9ae6c53d1f576c9ec738e1ce30d0b16799331fe3227f666acaed1356b"
+    ],
+    "status": "unverified_claim",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "da09c6d886fa0cf23035eb2411f7e54fb1dc881ca460eabcb38f4890287b6aae",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "siinqeebank.com By lockbit5",
+   "url": "https://www.ransomlook.io//group/lockbit5",
+   "created_at": "2026-09-21T01:44:27Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "score": 3,
+   "critical": false,
+   "evidence_status": "unverified_claim",
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "siinqeebank.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "siinqeebank.com 作者：lockbit5",
+   "translation_source_hash": "7d758fd0c4df718cd29074b07886f0a0ebbcf6f01ca035cfc84078b5bdaafa50",
+   "translated_at": "2026-09-21T04:41:03Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "source_item_id": "ransomlook:da09c6d886fa0cf23035eb2411f7e54fb1dc881ca460eabcb38f4890287b6aae",
+    "source_id": "ransomlook",
+    "source_url": "https://www.ransomlook.io//group/lockbit5",
+    "channel_url": "https://www.ransomlook.io/rss.xml",
+    "reference_urls": [],
+    "published_at": "2026-09-21T01:44:27Z",
+    "first_seen_at": "2026-09-21T04:41:30Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
+    "content_hash": "7d758fd0c4df718cd29074b07886f0a0ebbcf6f01ca035cfc84078b5bdaafa50",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "3f33c0c03e603375a430e38f5a75a742f242562c9b3763f10ecfcaf04264b7f3",
+     "source_hash": "7d758fd0c4df718cd29074b07886f0a0ebbcf6f01ca035cfc84078b5bdaafa50",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-21T04:41:03Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "claim_id": "d77d608fa8f5da280abfa6c7",
+    "source_item_ids": [
+     "ransomlook:da09c6d886fa0cf23035eb2411f7e54fb1dc881ca460eabcb38f4890287b6aae"
+    ],
+    "status": "unverified_claim",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "ecd8ab7624ba98bee2ff5c03055f5b5045f399ff36009136e75d6fd6081d91b8",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "arsrenacer.com By dragonforce",
+   "url": "https://www.ransomlook.io//group/dragonforce",
+   "created_at": "2026-09-21T00:41:37Z",
+   "tags": [
+    "ransomware",
+    "breach",
+    "access"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "score": 3,
+   "critical": false,
+   "evidence_status": "unverified_claim",
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [
+     "arsrenacer.com"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "由 Dragonforce 提供",
+   "translation_source_hash": "fa3d9b08e3246850c1766065e182925bd13d27f7f835e9c2498c1d6caaaa92d2",
+   "translated_at": "2026-09-21T04:41:05Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "source_item_id": "ransomlook:ecd8ab7624ba98bee2ff5c03055f5b5045f399ff36009136e75d6fd6081d91b8",
+    "source_id": "ransomlook",
+    "source_url": "https://www.ransomlook.io//group/dragonforce",
+    "channel_url": "https://www.ransomlook.io/rss.xml",
+    "reference_urls": [],
+    "published_at": "2026-09-21T00:41:37Z",
+    "first_seen_at": "2026-09-21T04:41:30Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
+    "content_hash": "fa3d9b08e3246850c1766065e182925bd13d27f7f835e9c2498c1d6caaaa92d2",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "2a0bb719d7ecb18d6e46002a1242f67ffba16bc3e630135b41a2fc4d3310800f",
+     "source_hash": "fa3d9b08e3246850c1766065e182925bd13d27f7f835e9c2498c1d6caaaa92d2",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-21T04:41:05Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "claim_id": "a2ff4e2a9b7a88a0ae94db55",
+    "source_item_ids": [
+     "ransomlook:ecd8ab7624ba98bee2ff5c03055f5b5045f399ff36009136e75d6fd6081d91b8"
+    ],
+    "status": "unverified_claim",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "md-117306102442790380",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "🚨🇮🇳 Moneyboxx Finance source code allegedly leaked on a hacking forum Moneyboxx Finance is an Indian lender offering secured and unsecured business loans to micro and small enterprises. ⠀ A well-known forum actor using the handle \"888\" claims to have breached Moneyboxx Finance in September 2026 and released some of the company's source code on PwnForums. ⠀ The actor advertises: ⠀ • Source code: material allegedly stolen from the company • Sample: a linked file described as a directory tree • Availability: a free download hidden behind a requirement to reply to the thread ⠀ The post does not specify the size of the release, the affected applications, or how access was obtained. It does not identify customer or financial records as part of the alleged leak. ⠀ This claim is currently unverified. ⠀ 💥 No delays. No guessing. No redactions. Get the intel threat actors see, the moment they post it. darkwebinformer.com/pricing",
+   "url": "https://infosec.exchange/@DarkWebInformer/117306102442790380",
+   "created_at": "2026-09-21T00:04:32Z",
+   "tags": [
+    "breach",
+    "market",
+    "darkweb",
+    "access"
+   ],
+   "ingest_source": "mastodon",
+   "ingest_url": "https://infosec.exchange/@DarkWebInformer.rss",
+   "score": 3,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "🚨🇮🇳 Moneyboxx Finance 原始碼據稱在駭客論壇上洩露 Moneyboxx Finance 是一家印度貸款機構，為微型和小型企業提供有擔保和無擔保的商業貸款。 ⠀ 一位使用帳號「888」的知名論壇演員聲稱於 2026 年 9 月攻破了 Moneyboxx Finance，並在 PwnForums 上發布了該公司的部分原始碼。 ⠀ 攻擊者宣傳： ⠀ • 原始碼：據稱從公司竊取的材料 • 樣本：描述為目錄樹的鏈接文件 • 可用性：隱藏在回复帖子要求後面的免費下載 ⠀ 該帖子沒有具體說明發布的大小、受影響的應用程序或如何獲取訪問權限。它沒有將客戶或財務記錄識別為涉嫌洩漏的一部分。 ⠀ 此說法目前尚未被證實。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 darkwebinformer.com/pricing",
+   "translation_source_hash": "a0922710c487e9689c427ad6d7c64dd9c4200f857f11610c6558f76cab19f866",
+   "translated_at": "2026-09-21T04:41:07Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "source_item_id": "darkwebinformer:md-117306102442790380",
+    "source_id": "DarkWebInformer",
+    "source_url": "https://infosec.exchange/@DarkWebInformer/117306102442790380",
+    "channel_url": "https://infosec.exchange/@DarkWebInformer.rss",
+    "reference_urls": [],
+    "published_at": "2026-09-21T00:04:32Z",
+    "first_seen_at": "2026-09-21T04:41:30Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
+    "content_hash": "a0922710c487e9689c427ad6d7c64dd9c4200f857f11610c6558f76cab19f866",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "c9b3e6830f239eac71251e1e93cb18e37cfa4d4aa550bba68e7129613dfba0f8",
+     "source_hash": "a0922710c487e9689c427ad6d7c64dd9c4200f857f11610c6558f76cab19f866",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-21T04:41:07Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "claim_id": "3e10a522dc4bfd52c9ef0b24",
+    "source_item_ids": [
+     "darkwebinformer:md-117306102442790380"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "md-117306053693684963",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "People really give up their location this easily. Dread: https://dreadytofatroptsdj6io7l3xptbet6onoyno2yv7jicoxknyazubrad[.]onion/post/3e9364ffed8bcf8278c4",
+   "url": "https://infosec.exchange/@DarkWebInformer/117306053693684963",
+   "created_at": "2026-09-20T23:52:09Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "mastodon",
+   "ingest_url": "https://infosec.exchange/@DarkWebInformer.rss",
+   "score": 0,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "https://dreadytofatroptsdj6io7l3xptbet6onoyno2yv7jicoxknyazubrad[.]onion/post/3e9364ffed8bcf8278c4"
+    ]
+   },
+   "self_reply": false,
+   "text_zh": "人們真的很容易放棄自己的位置。恐懼：https://dreadytofatroptsdj6io7l3xptbet6onoyno2yv7jicoxknyazubrad[.]onion/post/3e9364ffed8bcf8278c4",
+   "translation_source_hash": "337f2882481ab4e8653e40f609f2d0de5a75adc71501b97a1bea6123bba729c4",
+   "translated_at": "2026-09-21T04:41:08Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "source_item_id": "darkwebinformer:md-117306053693684963",
+    "source_id": "DarkWebInformer",
+    "source_url": "https://infosec.exchange/@DarkWebInformer/117306053693684963",
+    "channel_url": "https://infosec.exchange/@DarkWebInformer.rss",
+    "reference_urls": [
+     "https://dreadytofatroptsdj6io7l3xptbet6onoyno2yv7jicoxknyazubrad[.]onion/post/3e9364ffed8bcf8278c4"
+    ],
+    "published_at": "2026-09-20T23:52:09Z",
+    "first_seen_at": "2026-09-21T04:41:30Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
+    "content_hash": "337f2882481ab4e8653e40f609f2d0de5a75adc71501b97a1bea6123bba729c4",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "54fe39c788b99aaec8a2a021f0d838e6bd2fc31e21c0d30e9d876491ef350370",
+     "source_hash": "337f2882481ab4e8653e40f609f2d0de5a75adc71501b97a1bea6123bba729c4",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-21T04:41:08Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "claim_id": "a194006b5e08e8e36e056aa7",
+    "source_item_ids": [
+     "darkwebinformer:md-117306053693684963"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "md-117305875002223641",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "Aeterna: A Lightweight, Self-Hosted Dead Man's Switch for End-of-Life & Digital Legacy Planning GitHub: https://github.com/alpyxn/aeterna",
+   "url": "https://infosec.exchange/@DarkWebInformer/117305875002223641",
+   "created_at": "2026-09-20T23:06:42Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "mastodon",
+   "ingest_url": "https://infosec.exchange/@DarkWebInformer.rss",
+   "score": 0,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "https://github.com/alpyxn/aeterna"
+    ]
+   },
+   "self_reply": false,
+   "text_zh": "Aeterna：一款輕量、自架的死亡開關，用於臨終和數位遺產規劃 GitHub：https://github.com/alpyxn/aeterna",
+   "translation_source_hash": "8ec5e9e51f40870eed57d9d996bfb8633f70535c389cdfd0435f1eaa27a57928",
+   "translated_at": "2026-09-21T04:41:10Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "source_item_id": "darkwebinformer:md-117305875002223641",
+    "source_id": "DarkWebInformer",
+    "source_url": "https://infosec.exchange/@DarkWebInformer/117305875002223641",
+    "channel_url": "https://infosec.exchange/@DarkWebInformer.rss",
+    "reference_urls": [
+     "https://github.com/alpyxn/aeterna"
+    ],
+    "published_at": "2026-09-20T23:06:42Z",
+    "first_seen_at": "2026-09-21T04:41:30Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
+    "content_hash": "8ec5e9e51f40870eed57d9d996bfb8633f70535c389cdfd0435f1eaa27a57928",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "9eb3894762d10435d8fdb9e14328f4d6edf783d34901462aec7feeeef6576fa0",
+     "source_hash": "8ec5e9e51f40870eed57d9d996bfb8633f70535c389cdfd0435f1eaa27a57928",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-21T04:41:10Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "claim_id": "45a49465c3297012efdbeac1",
+    "source_item_ids": [
+     "darkwebinformer:md-117305875002223641"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "md-117305853861836222",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "Dread thread: https://dreadytofatroptsdj6io7l3xptbet6onoyno2yv7jicoxknyazubrad[.]onion/post/cb509312a846dbe6be69",
+   "url": "https://infosec.exchange/@DarkWebInformer/117305853861836222",
+   "created_at": "2026-09-20T23:01:19Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "mastodon",
+   "ingest_url": "https://infosec.exchange/@DarkWebInformer.rss",
+   "score": 0,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": [
+     "https://dreadytofatroptsdj6io7l3xptbet6onoyno2yv7jicoxknyazubrad[.]onion/post/cb509312a846dbe6be69"
+    ]
+   },
+   "self_reply": false,
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "source_item_id": "darkwebinformer:md-117305853861836222",
+    "source_id": "DarkWebInformer",
+    "source_url": "https://infosec.exchange/@DarkWebInformer/117305853861836222",
+    "channel_url": "https://infosec.exchange/@DarkWebInformer.rss",
+    "reference_urls": [
+     "https://dreadytofatroptsdj6io7l3xptbet6onoyno2yv7jicoxknyazubrad[.]onion/post/cb509312a846dbe6be69"
+    ],
+    "published_at": "2026-09-20T23:01:19Z",
+    "first_seen_at": "2026-09-21T04:41:30Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
+    "content_hash": "60765704981f9c4cecc73e646f964a74882888a72cb452ced79a96f0c61aa1a8",
+    "revision": 1,
+    "revisions": [],
+    "translation": null
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "claim_id": "e574ca86f71686e8ab0e0c4e",
+    "source_item_ids": [
+     "darkwebinformer:md-117305853861836222"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "md-117305839998930890",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "Interesting way to launder 💸",
+   "url": "https://infosec.exchange/@DarkWebInformer/117305839998930890",
+   "created_at": "2026-09-20T22:57:48Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "mastodon",
+   "ingest_url": "https://infosec.exchange/@DarkWebInformer.rss",
+   "score": 0,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "有趣的洗衣方式💸",
+   "translation_source_hash": "fac6b5356e0ea037374b3ce7c2f17ff3e0d9a3cfaed137bd62aea0f215bf2e7c",
+   "translated_at": "2026-09-21T04:41:13Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "source_item_id": "darkwebinformer:md-117305839998930890",
+    "source_id": "DarkWebInformer",
+    "source_url": "https://infosec.exchange/@DarkWebInformer/117305839998930890",
+    "channel_url": "https://infosec.exchange/@DarkWebInformer.rss",
+    "reference_urls": [],
+    "published_at": "2026-09-20T22:57:48Z",
+    "first_seen_at": "2026-09-21T04:41:30Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
+    "content_hash": "fac6b5356e0ea037374b3ce7c2f17ff3e0d9a3cfaed137bd62aea0f215bf2e7c",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "4d921df6344a6421038c7d2bb3dd526e29be8c497bef039fe0d570cd0e91f5a0",
+     "source_hash": "fac6b5356e0ea037374b3ce7c2f17ff3e0d9a3cfaed137bd62aea0f215bf2e7c",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-21T04:41:13Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "claim_id": "ca910cd112d600e69214a08b",
+    "source_item_ids": [
+     "darkwebinformer:md-117305839998930890"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "md-117305591515077892",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "🚨🇦🇷 Transener electricity network blueprints allegedly offered for sale for $100 Transener is an Argentine electricity transmission company operating high-voltage infrastructure. ⠀ A forum actor using the handle \"Madafaqer\" is advertising what they claim are high-definition technical drawings of Argentina's electricity transmission infrastructure for $100. ⠀ Advertised material includes: ⠀ • Network diagrams: simplified single-line schematics labeled as Transener's network • Geographic information: a PDF labeled as a geographic map of Transener's network • Technical drawings: electrical infrastructure diagrams and additional PDF schematics • Regional infrastructure: a network diagram bearing the name of the electricity transmission company serving Buenos Aires Province ⠀ The screenshots show document previews and filenames. The actor does not explain how the material was obtained or provide evidence of a breach. ⠀ Whether these documents are confidential or already publicly available has not been established. ⠀ This claim is currently unverified. ⠀ 💥 No delays. No guessing. No redactions. Get the intel threat actors see, the moment they post it. darkwebinformer.com/pricing",
+   "url": "https://infosec.exchange/@DarkWebInformer/117305591515077892",
+   "created_at": "2026-09-20T21:54:36Z",
+   "tags": [
+    "breach",
+    "market",
+    "darkweb"
+   ],
+   "ingest_source": "mastodon",
+   "ingest_url": "https://infosec.exchange/@DarkWebInformer.rss",
+   "score": 2,
+   "critical": false,
+   "evidence_status": "unverified_claim",
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "🚨🇦🇷 Transener 電力網路藍圖據稱售價 100 美元 Transener 是一家經營高壓基礎設施的阿根廷輸電公司。 ⠀ 一位使用「Madafaqer」帳號的論壇演員正在以 100 美元的價格宣傳他們聲稱的阿根廷輸電基礎設施的高清技術圖紙。 ⠀ 廣告資料包括： ⠀ • 網路圖：標記為 Transener 網路的簡化單線原理圖 • 地理資訊：標記為 Transener 網路地理地圖的 PDF • 技術圖：電氣基礎設施圖和其他 PDF 原理圖 • 區域基礎設施：帶有服務布宜諾斯艾覽省電力傳輸公司名稱的網路圖 ⠀ 螢幕檔案顯示文件。該行為者沒有解釋這些材料是如何獲得的，也沒有提供違規證據。 ⠀ 這些文件是保密的還是已經公開的尚未確定。 ⠀ 此說法目前尚未被證實。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 darkwebinformer.com/pricing",
+   "translation_source_hash": "54d9481b3f8d2f288a5c9aaab7bfa32c22dd194174d99aff902560307f19ed2f",
+   "translated_at": "2026-09-21T04:41:16Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "source_item_id": "darkwebinformer:md-117305591515077892",
+    "source_id": "DarkWebInformer",
+    "source_url": "https://infosec.exchange/@DarkWebInformer/117305591515077892",
+    "channel_url": "https://infosec.exchange/@DarkWebInformer.rss",
+    "reference_urls": [],
+    "published_at": "2026-09-20T21:54:36Z",
+    "first_seen_at": "2026-09-21T04:41:30Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
+    "content_hash": "54d9481b3f8d2f288a5c9aaab7bfa32c22dd194174d99aff902560307f19ed2f",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "4a482b33ebb3ee8d9e2aa14918aa0b627501d81fe7c9b44f46b57d0b15aaf8e3",
+     "source_hash": "54d9481b3f8d2f288a5c9aaab7bfa32c22dd194174d99aff902560307f19ed2f",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-21T04:41:16Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "claim_id": "ceb0c17dfeb70c19f19c9ad3",
+    "source_item_ids": [
+     "darkwebinformer:md-117305591515077892"
+    ],
+    "status": "unverified_claim",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "md-117305494369466199",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "👀ShinyHunters provided an updated message to Cl0p Ransomware. \"UPDATE, 20 Sep, 1:39 a.m ET: Dear Likhogray & Tarasov, tell your boss j0nny to wake the fuck up. Run those pockets. I want all the money you made off the EBS campaign plus more AND WITH INTEREST. before I start releasing information regarding the companies that paid you, how much, and to what Bitcoin address. My phone book contains all major financial media outlets. CLOCK IS TICKING! LETS GET THE BALL ROLLING! Be sure to bring an English interlocutor so you can comprehend my literacy in acquiring your bank account. 66 hours remaining.\"",
+   "url": "https://infosec.exchange/@DarkWebInformer/117305494369466199",
+   "created_at": "2026-09-20T21:29:54Z",
+   "tags": [
+    "ransomware"
+   ],
+   "ingest_source": "mastodon",
+   "ingest_url": "https://infosec.exchange/@DarkWebInformer.rss",
+   "score": 4,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "👀ShinyHunters 向 Cl0p 勒索軟體提供了更新的訊息。 「美國東部時間 9 月 20 日凌晨 1 點 39 分更新：親愛的 Likhogray 和 Tarasov，告訴你的老闆 j0nny 他媽的醒醒。管好這些口袋。我想要你從 EBS活動中賺到的所有錢，再加上更多，還有興趣。",
+   "translation_source_hash": "7b8e7e9ed2d56e18d69b26bfbd62968e5f44ed2e83b931c7ee3c3793ca6e8b07",
+   "translated_at": "2026-09-21T04:41:18Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "source_item_id": "darkwebinformer:md-117305494369466199",
+    "source_id": "DarkWebInformer",
+    "source_url": "https://infosec.exchange/@DarkWebInformer/117305494369466199",
+    "channel_url": "https://infosec.exchange/@DarkWebInformer.rss",
+    "reference_urls": [],
+    "published_at": "2026-09-20T21:29:54Z",
+    "first_seen_at": "2026-09-21T04:41:30Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
+    "content_hash": "7b8e7e9ed2d56e18d69b26bfbd62968e5f44ed2e83b931c7ee3c3793ca6e8b07",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "b083d64beed39702031a8e002e4b3f337b860076dcea8483f4c2c274bc1fbd03",
+     "source_hash": "7b8e7e9ed2d56e18d69b26bfbd62968e5f44ed2e83b931c7ee3c3793ca6e8b07",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-21T04:41:18Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "claim_id": "061f65613cb8df71cea55a33",
+    "source_item_ids": [
+     "darkwebinformer:md-117305494369466199"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "md-117305358773281230",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "🚨 KillSec launches new ransomware-as-a-service affiliate program A ransomware group using the name \"KillSec\" is advertising what it describes as a new \"borderless RaaS\" platform designed to provide affiliates with ransomware infrastructure, management tools, and victim-handling services. ⠀ Advertised capabilities include: ⠀ • Lockers targeting Windows, ESXi and NAS environments • Affiliate dashboard for managing victims and builds • Automated payment processing with cryptocurrency support • Client analytics and victim prioritization • Network scanning and lateral-spread functionality • Encryption, execution-delay and anti-recovery features • Log and snapshot deletion capabilities • Built-in negotiator availability and call services • 24/7 support and campaign-management tools ⠀ The advertisement claims affiliates receive 80% of successful ransom payments while the operators retain 20%. ⠀ KillSec is also promoting features for monitoring victim activity, managing ransom demands, generating builds, and coordinating negotiations through the platform. ⠀ The service, advertised functionality, payment structure, and operational capabilities have not been independently verified. ⠀ 💥 No delays. No guessing. No redactions. Get the intel threat actors see, the moment they post it. darkwebinformer.com/pricing",
+   "url": "https://infosec.exchange/@DarkWebInformer/117305358773281230",
+   "created_at": "2026-09-20T20:55:25Z",
+   "tags": [
+    "ransomware",
+    "darkweb",
+    "crypto"
+   ],
+   "ingest_source": "mastodon",
+   "ingest_url": "https://infosec.exchange/@DarkWebInformer.rss",
+   "score": 6,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "🚨 KillSec 推出新的勒索軟體即服務附屬計畫 一個名為「Kill​​Sec」的勒索軟體組織正在宣傳其所描述的新「無邊界 RaaS」平台，旨在為附屬機構提供勒索軟體基礎設施、管理工具和受害者處理服務。 ⠀ 宣傳的功能包括： ⠀ • 針對 Windows、ESXi 和 NAS 環境的儲物櫃 • 用於管理受害者和構建的附屬儀表板 • 帶加密貨幣支援的自動支付處理 • 客戶端分析和受害者優先級 • 網路掃描和橫向傳播功能 • 加密、執行延遲和防恢復功能 • 客戶端分析和受害者優先級 • 網路掃描和橫向傳播功能 • 加密、執行延遲和防快照功能 • 和快照廣告聲稱附屬機構收到成功支付贖金的 80%，業者保留 20%。 KillSec 也正在推廣用於監控受害者活動、管理贖金需求、生成建置以及透過平台協調談判的功能。 ⠀ 該服務、宣傳的功能、支付結構和營運能力尚未經過獨立驗證。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 darkwebinformer.com/pricing",
+   "translation_source_hash": "368d506f6506e16d76dcf11d6923119ff40bd3c89fede45ee39bef128b255cb3",
+   "translated_at": "2026-09-21T04:41:21Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "source_item_id": "darkwebinformer:md-117305358773281230",
+    "source_id": "DarkWebInformer",
+    "source_url": "https://infosec.exchange/@DarkWebInformer/117305358773281230",
+    "channel_url": "https://infosec.exchange/@DarkWebInformer.rss",
+    "reference_urls": [],
+    "published_at": "2026-09-20T20:55:25Z",
+    "first_seen_at": "2026-09-21T04:41:30Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
+    "content_hash": "368d506f6506e16d76dcf11d6923119ff40bd3c89fede45ee39bef128b255cb3",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "4b1be952079ba24922fcb24005ce4ee443a4a347b54b07720787c4ed070b6349",
+     "source_hash": "368d506f6506e16d76dcf11d6923119ff40bd3c89fede45ee39bef128b255cb3",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-21T04:41:21Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "claim_id": "0ba551903d43bb920f2ad3af",
+    "source_item_ids": [
+     "darkwebinformer:md-117305358773281230"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-20.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "md-117305087940715641",
+   "handle": "DarkWebInformer",
+   "name": "DarkWebInformer",
+   "text": "Getting closer to releasing the OpSec Failures page. A couple things I'm working on still. Should be out next week. Things like legal documents, when known, will eventually be added to each individual. There will be a submission button somewhere as well... so you can submit new individuals, new info, provide updates on some things that may not be entirely correct, etc. Again, no paid subscription required.",
+   "url": "https://infosec.exchange/@DarkWebInformer/117305087940715641",
+   "created_at": "2026-09-20T19:46:32Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "mastodon",
+   "ingest_url": "https://infosec.exchange/@DarkWebInformer.rss",
    "text_zh": "距離發布 OpSec 故障頁面越來越近了。有幾件事我仍在努力。應該下週就出來了諸如法律文件之類的東西，一旦已知，最終將被添加到每個人身上。某處還會有一個提交按鈕...因此您可以提交新個人、新資訊、提供某些可能不完全正確的內容的更新等。同樣，無需付費訂閱。",
    "translation_source_hash": "bc753eebfa1cc46da6a327ff9aab3fb959234661e4bacf32b8f2adc8deaa714c",
    "translated_at": "2026-09-20T20:29:55Z",
+   "score": 1,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -115,7 +1011,7 @@
     "reference_urls": [],
     "published_at": "2026-09-20T19:46:32Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "bc753eebfa1cc46da6a327ff9aab3fb959234661e4bacf32b8f2adc8deaa714c",
     "revision": 1,
     "revisions": [],
@@ -161,6 +1057,9 @@
    ],
    "ingest_source": "mastodon",
    "ingest_url": "https://infosec.exchange/@DarkWebInformer.rss",
+   "text_zh": "🚨 論壇參與者向為法國和比利時資料集尋找買家的經紀人提供 10% 的佣金 ⠀ 一個使用「ChimeraZ」句柄的論壇參與者正在招募中介機構來幫助銷售與法國和比利時目標相關的資料集。 ⠀ 這位演員表示，任何帶來至少購買兩個資料集的買家的人都將獲得由此產生的收入的 10%。 ⠀ 廣告中的安排包括： ⠀ • 專注於法國和比利時資料集 • 至少購買兩個資料集 • 已完成銷售的 10% 佣金 • 範例：銷售 1,000 美元，佣金為 100 美元 • 透過會話處理聯絡 ⠀ 該貼文表明，該行為者正在尋求透過使用佣金為 100 美元 • 透過會話處理聯絡 ⠀ 該貼文表明，該行為者正在尋求透過使用佣金為 100 美元⠀ 此活動目前未經驗證。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 darkwebinformer.com/pricing",
+   "translation_source_hash": "b0e0349c5b58f1cd5824fc0769729f647ce8024ef8d6b2e8f9284b1a84937b42",
+   "translated_at": "2026-09-20T20:29:58Z",
    "score": 2,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -174,9 +1073,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🚨 論壇參與者向為法國和比利時資料集尋找買家的經紀人提供 10% 的佣金 ⠀ 一個使用「ChimeraZ」句柄的論壇參與者正在招募中介機構來幫助銷售與法國和比利時目標相關的資料集。 ⠀ 這位演員表示，任何帶來至少購買兩個資料集的買家的人都將獲得由此產生的收入的 10%。 ⠀ 廣告中的安排包括： ⠀ • 專注於法國和比利時資料集 • 至少購買兩個資料集 • 已完成銷售的 10% 佣金 • 範例：銷售 1,000 美元，佣金為 100 美元 • 透過會話處理聯絡 ⠀ 該貼文表明，該行為者正在尋求透過使用佣金為 100 美元 • 透過會話處理聯絡 ⠀ 該貼文表明，該行為者正在尋求透過使用佣金為 100 美元⠀ 此活動目前未經驗證。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 darkwebinformer.com/pricing",
-   "translation_source_hash": "b0e0349c5b58f1cd5824fc0769729f647ce8024ef8d6b2e8f9284b1a84937b42",
-   "translated_at": "2026-09-20T20:29:58Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -189,7 +1085,7 @@
     "reference_urls": [],
     "published_at": "2026-09-20T19:34:38Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "b0e0349c5b58f1cd5824fc0769729f647ce8024ef8d6b2e8f9284b1a84937b42",
     "revision": 1,
     "revisions": [],
@@ -237,6 +1133,9 @@
    ],
    "ingest_source": "mastodon",
    "ingest_url": "https://infosec.exchange/@DarkWebInformer.rss",
+   "text_zh": "🚨🇫🇷 WayToMe 資料集據稱暴露了 60 多萬條可供出售的記錄 ⠀ WayToMe 是一個法國點對點遞送平台，它將需要發送包裹的人和願意在現有旅程中運輸包裹的人聯繫起來。 (WayToMe) ⠀ 一位使用「Quantique」句柄的論壇參與者聲稱在應用程式的用戶端檔案中發現了暴露的 Supabase 存取權後，已侵入 WayToMe 並提取了多個資料集。 ⠀ 聲稱暴露的資料包括： ⠀ • 使用者資料：147K+ 個人資料、姓名、頭像、帳戶狀態和驗證欄位 • 路線資料：363K+ 路線、位置、座標、日期和旅程資訊 • 通知資料：153K+ 資料、收件者電子郵件和通知元資料 • 資料庫資料：5K+ 資料表、資料表、資料表⠀ 攻擊者還聲稱他們保留了存取 Supabase 環境和電子郵件/簡訊功能，並聲稱在提取資料後刪除了一些表。來自用戶、路線、通知和包裹資料集的樣本已作為所謂的證據發布。該系列的廣告售價為 300 美元，可議價。 ⠀ 此說法目前尚未被證實。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 darkwebinformer.com/pricing",
+   "translation_source_hash": "03857737bb5eb73f1e0a60db2bf1617588a8d6ed64b747e726e8f2eaaaf1eed1",
+   "translated_at": "2026-09-20T20:30:00Z",
    "score": 5,
    "critical": true,
    "evidence_status": "unverified_claim",
@@ -250,9 +1149,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🚨🇫🇷 WayToMe 資料集據稱暴露了 60 多萬條可供出售的記錄 ⠀ WayToMe 是一個法國點對點遞送平台，它將需要發送包裹的人和願意在現有旅程中運輸包裹的人聯繫起來。 (WayToMe) ⠀ 一位使用「Quantique」句柄的論壇參與者聲稱在應用程式的用戶端檔案中發現了暴露的 Supabase 存取權後，已侵入 WayToMe 並提取了多個資料集。 ⠀ 聲稱暴露的資料包括： ⠀ • 使用者資料：147K+ 個人資料、姓名、頭像、帳戶狀態和驗證欄位 • 路線資料：363K+ 路線、位置、座標、日期和旅程資訊 • 通知資料：153K+ 資料、收件者電子郵件和通知元資料 • 資料庫資料：5K+ 資料表、資料表、資料表⠀ 攻擊者還聲稱他們保留了存取 Supabase 環境和電子郵件/簡訊功能，並聲稱在提取資料後刪除了一些表。來自用戶、路線、通知和包裹資料集的樣本已作為所謂的證據發布。該系列的廣告售價為 300 美元，可議價。 ⠀ 此說法目前尚未被證實。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 darkwebinformer.com/pricing",
-   "translation_source_hash": "03857737bb5eb73f1e0a60db2bf1617588a8d6ed64b747e726e8f2eaaaf1eed1",
-   "translated_at": "2026-09-20T20:30:00Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -265,7 +1161,7 @@
     "reference_urls": [],
     "published_at": "2026-09-20T19:25:33Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "03857737bb5eb73f1e0a60db2bf1617588a8d6ed64b747e726e8f2eaaaf1eed1",
     "revision": 1,
     "revisions": [],
@@ -313,6 +1209,9 @@
    ],
    "ingest_source": "mastodon",
    "ingest_url": "https://infosec.exchange/@DarkWebInformer.rss",
+   "text_zh": "🚨🇫🇷 Biocoop 違規據稱暴露了 2.76 GB 的內部零售和商店數據 Biocoop 是法國有機食品零售商合作網絡，在法國各地經營商店。 ⠀ 一名使用帳號「Venus1337」的論壇攻擊者聲稱已經突破了 Biocoop 的外部網路，並洩漏了約 2.76 GB 的內部資料。 ⠀ 聲稱暴露的材料包括： ⠀ • 零售資料：完整的商店分類、定價和產品資訊 • 財務資料：商店收入和定價定位資訊 • 商店資料：聯絡資訊和其他位置相關資訊 • 基礎設施資料：可透過 MinIO 物件儲存存取的 SQL 記錄和檔案 ⠀ 攻擊者聲稱最初的漏洞存取權儲存的存取權限。該行為者還聲稱，由於速率限制不足，商店聯絡資訊可能會被大規模收集。 ⠀ 此說法目前尚未被證實。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 darkwebinformer.com/pricing",
+   "translation_source_hash": "b9d29ef5a6e44a2a1a64c4188a54afa34727e4fb4bb74593254a856ab48555a4",
+   "translated_at": "2026-09-20T20:30:02Z",
    "score": 3,
    "critical": true,
    "evidence_status": "unverified_claim",
@@ -326,9 +1225,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🚨🇫🇷 Biocoop 違規據稱暴露了 2.76 GB 的內部零售和商店數據 Biocoop 是法國有機食品零售商合作網絡，在法國各地經營商店。 ⠀ 一名使用帳號「Venus1337」的論壇攻擊者聲稱已經突破了 Biocoop 的外部網路，並洩漏了約 2.76 GB 的內部資料。 ⠀ 聲稱暴露的材料包括： ⠀ • 零售資料：完整的商店分類、定價和產品資訊 • 財務資料：商店收入和定價定位資訊 • 商店資料：聯絡資訊和其他位置相關資訊 • 基礎設施資料：可透過 MinIO 物件儲存存取的 SQL 記錄和檔案 ⠀ 攻擊者聲稱最初的漏洞存取權儲存的存取權限。該行為者還聲稱，由於速率限制不足，商店聯絡資訊可能會被大規模收集。 ⠀ 此說法目前尚未被證實。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 darkwebinformer.com/pricing",
-   "translation_source_hash": "b9d29ef5a6e44a2a1a64c4188a54afa34727e4fb4bb74593254a856ab48555a4",
-   "translated_at": "2026-09-20T20:30:02Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -341,7 +1237,7 @@
     "reference_urls": [],
     "published_at": "2026-09-20T19:18:34Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "b9d29ef5a6e44a2a1a64c4188a54afa34727e4fb4bb74593254a856ab48555a4",
     "revision": 1,
     "revisions": [],
@@ -386,6 +1282,9 @@
    ],
    "ingest_source": "mastodon",
    "ingest_url": "https://infosec.exchange/@DarkWebInformer.rss",
+   "text_zh": "我正在更新威脅表面來源（論壇、暗網市場、加密貨幣、服務等）。我唯一沒有決定的是是否將所有內容合併到一頁或保留我現在擁有的單獨頁面。這不是最終的外觀，但已經很接近了。無論方向如何......它更加自動化，這意味著添加任何新內容都沒有真正的延遲。",
+   "translation_source_hash": "2bcab7189ee6f47ab495cff651c4db934e4ceffd5f2e6044fcfc22c6a5683a55",
+   "translated_at": "2026-09-20T20:30:04Z",
    "score": 0,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -399,9 +1298,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "我正在更新威脅表面來源（論壇、暗網市場、加密貨幣、服務等）。我唯一沒有決定的是是否將所有內容合併到一頁或保留我現在擁有的單獨頁面。這不是最終的外觀，但已經很接近了。無論方向如何......它更加自動化，這意味著添加任何新內容都沒有真正的延遲。",
-   "translation_source_hash": "2bcab7189ee6f47ab495cff651c4db934e4ceffd5f2e6044fcfc22c6a5683a55",
-   "translated_at": "2026-09-20T20:30:04Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -414,7 +1310,7 @@
     "reference_urls": [],
     "published_at": "2026-09-20T19:13:04Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "2bcab7189ee6f47ab495cff651c4db934e4ceffd5f2e6044fcfc22c6a5683a55",
     "revision": 1,
     "revisions": [],
@@ -460,6 +1356,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "審核實體：TEK SPB 審核團隊",
+   "translation_source_hash": "5f79da140f6a3f143820297e85a15b51e12702e83aef4cb2a80cc1d23d4a0e1b",
+   "translated_at": "2026-09-20T20:30:05Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -473,9 +1372,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "審核實體：TEK SPB 審核團隊",
-   "translation_source_hash": "5f79da140f6a3f143820297e85a15b51e12702e83aef4cb2a80cc1d23d4a0e1b",
-   "translated_at": "2026-09-20T20:30:05Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -488,7 +1384,7 @@
     "reference_urls": [],
     "published_at": "2026-09-20T17:44:25Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "5f79da140f6a3f143820297e85a15b51e12702e83aef4cb2a80cc1d23d4a0e1b",
     "revision": 1,
     "revisions": [],
@@ -534,6 +1430,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "審計實體：st***co 審計團隊",
+   "translation_source_hash": "2f93ff88ccf6995b52f5660abb931176d993c8481b1d91177bfc750c6cb3498e",
+   "translated_at": "2026-09-20T20:30:08Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -547,9 +1446,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "審計實體：st***co 審計團隊",
-   "translation_source_hash": "2f93ff88ccf6995b52f5660abb931176d993c8481b1d91177bfc750c6cb3498e",
-   "translated_at": "2026-09-20T20:30:08Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -562,7 +1458,7 @@
     "reference_urls": [],
     "published_at": "2026-09-20T17:44:24Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "2f93ff88ccf6995b52f5660abb931176d993c8481b1d91177bfc750c6cb3498e",
     "revision": 1,
     "revisions": [],
@@ -607,6 +1503,9 @@
    ],
    "ingest_source": "mastodon",
    "ingest_url": "https://infosec.exchange/@DarkWebInformer.rss",
+   "text_zh": "️🇹🇷🇻🇳🇩🇪🇨🇭 麒麟勒索軟體已造成 4 名受害者🇹🇷 Zorlu Holding - 一家土耳其跨國集團，業務涵蓋能源、消費電子、紡織、房地產和其他行業。 🇻🇳 ShopDunk - 一家越南 Apple 授權經銷商，經營 iPhone、Mac、iPad、Apple Watch 以及其他 Apple 產品和服務的零售網路。 🇩🇪 KMLS - 一家德國建築服務公司，提供電氣工程、設施技術、能源管理和技術維護服務。 🇨🇭 Touring Club Suisse (TCS) - 瑞士非營利旅遊組織，提供路邊援助、旅遊保障、保險、法律保護、道路安全服務和其他旅遊服務。",
+   "translation_source_hash": "d9ffd7deaec78c02dd8422b3de10848c22abbff4f27e42586d8e81fcb401cd9a",
+   "translated_at": "2026-09-20T20:30:10Z",
    "score": 3,
    "critical": true,
    "evidence_status": "unverified_claim",
@@ -620,9 +1519,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "️🇹🇷🇻🇳🇩🇪🇨🇭 麒麟勒索軟體已造成 4 名受害者🇹🇷 Zorlu Holding - 一家土耳其跨國集團，業務涵蓋能源、消費電子、紡織、房地產和其他行業。 🇻🇳 ShopDunk - 一家越南 Apple 授權經銷商，經營 iPhone、Mac、iPad、Apple Watch 以及其他 Apple 產品和服務的零售網路。 🇩🇪 KMLS - 一家德國建築服務公司，提供電氣工程、設施技術、能源管理和技術維護服務。 🇨🇭 Touring Club Suisse (TCS) - 瑞士非營利旅遊組織，提供路邊援助、旅遊保障、保險、法律保護、道路安全服務和其他旅遊服務。",
-   "translation_source_hash": "d9ffd7deaec78c02dd8422b3de10848c22abbff4f27e42586d8e81fcb401cd9a",
-   "translated_at": "2026-09-20T20:30:10Z",
    "countries": [
     "germany"
    ],
@@ -637,7 +1533,7 @@
     "reference_urls": [],
     "published_at": "2026-09-20T17:12:55Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "d9ffd7deaec78c02dd8422b3de10848c22abbff4f27e42586d8e81fcb401cd9a",
     "revision": 1,
     "revisions": [],
@@ -683,6 +1579,9 @@
    ],
    "ingest_source": "mastodon",
    "ingest_url": "https://infosec.exchange/@DarkWebInformer.rss",
+   "text_zh": "️🇺🇸 Emperador 勒索軟體聲稱美國婦女醫療保健提供者 🇺🇸 阿拉巴馬州婦女醫療保健 - 阿拉巴馬州亨茨維爾的醫療保健提供者，提供諮詢醫學、健康和美容護理服務。該清單聲稱包含 2.5 GB 數據，包括數千名員工和客戶文件以及照片檔案。",
+   "translation_source_hash": "2f774a48749150459e74112fe7cac0d2e76cce4a31bc77e31d287e9568449a5a",
+   "translated_at": "2026-09-20T20:30:12Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -696,9 +1595,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "️🇺🇸 Emperador 勒索軟體聲稱美國婦女醫療保健提供者 🇺🇸 阿拉巴馬州婦女醫療保健 - 阿拉巴馬州亨茨維爾的醫療保健提供者，提供諮詢醫學、健康和美容護理服務。該清單聲稱包含 2.5 GB 數據，包括數千名員工和客戶文件以及照片檔案。",
-   "translation_source_hash": "2f774a48749150459e74112fe7cac0d2e76cce4a31bc77e31d287e9568449a5a",
-   "translated_at": "2026-09-20T20:30:12Z",
    "countries": [
     "usa"
    ],
@@ -713,7 +1609,7 @@
     "reference_urls": [],
     "published_at": "2026-09-20T16:55:05Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "2f774a48749150459e74112fe7cac0d2e76cce4a31bc77e31d287e9568449a5a",
     "revision": 1,
     "revisions": [],
@@ -772,6 +1668,9 @@
     "urls": []
    },
    "self_reply": false,
+   "text_zh": "西迪綠色卓越列兵。有限公司 由 奧羅瓦",
+   "translation_source_hash": "98a42e0a79c9b35a7f3e8f728ef73224d13463a0a059d831a8059e19217875ff",
+   "translated_at": "2026-09-21T04:41:23Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -784,11 +1683,17 @@
     "reference_urls": [],
     "published_at": "2026-09-20T16:37:48Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "98a42e0a79c9b35a7f3e8f728ef73224d13463a0a059d831a8059e19217875ff",
     "revision": 1,
     "revisions": [],
-    "translation": null
+    "translation": {
+     "text_hash": "56a36cd1930d7b0c61f0a97a8773b004fda1732fc8096b2e359942720e444615",
+     "source_hash": "98a42e0a79c9b35a7f3e8f728ef73224d13463a0a059d831a8059e19217875ff",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-21T04:41:23Z",
+     "binding": "recorded_at_translation"
+    }
    },
    "claim": {
     "schema_version": 1,
@@ -826,6 +1731,9 @@
    ],
    "ingest_source": "mastodon",
    "ingest_url": "https://infosec.exchange/@DarkWebInformer.rss",
+   "text_zh": "🚨 據稱出售政府公民資料庫零日存取權 一位使用「backslashbackslash」句柄的論壇參與者聲稱正在出售針對未指定的政府公民資料庫的零日 SSRF 漏洞，該參與者表示該資料庫可以提供對公民記錄的特權存取。聲稱的可存取資料包括： ⠀ • 全名和更名歷史 • 出生日期 • 目前和以前的地址 • 國民身分證資料和元資料 • 政府持有的照片 • 軍事參與資訊 • 雇主資訊 • 性別與婚姻狀況 • 生命狀況和血型 ⠀ 攻擊者聲稱，該漏洞可以為受影響國家的買家清單指出漏洞將出售給單一買家，僅接受 XMR，並表示報價有效期為 72 小時。公開名單中未列出受影響的政府和國家，目前尚未得到證實。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 darkwebinformer.com/pricing",
+   "translation_source_hash": "694221746cc609130295be3a46217348dfd0f62524047dc5c6ab248e793d3ae6",
+   "translated_at": "2026-09-20T20:30:15Z",
    "score": 5,
    "critical": true,
    "evidence_status": "unverified_claim",
@@ -839,9 +1747,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🚨 據稱出售政府公民資料庫零日存取權 一位使用「backslashbackslash」句柄的論壇參與者聲稱正在出售針對未指定的政府公民資料庫的零日 SSRF 漏洞，該參與者表示該資料庫可以提供對公民記錄的特權存取。聲稱的可存取資料包括： ⠀ • 全名和更名歷史 • 出生日期 • 目前和以前的地址 • 國民身分證資料和元資料 • 政府持有的照片 • 軍事參與資訊 • 雇主資訊 • 性別與婚姻狀況 • 生命狀況和血型 ⠀ 攻擊者聲稱，該漏洞可以為受影響國家的買家清單指出漏洞將出售給單一買家，僅接受 XMR，並表示報價有效期為 72 小時。公開名單中未列出受影響的政府和國家，目前尚未得到證實。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 darkwebinformer.com/pricing",
-   "translation_source_hash": "694221746cc609130295be3a46217348dfd0f62524047dc5c6ab248e793d3ae6",
-   "translated_at": "2026-09-20T20:30:15Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -854,7 +1759,7 @@
     "reference_urls": [],
     "published_at": "2026-09-20T16:37:34Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "694221746cc609130295be3a46217348dfd0f62524047dc5c6ab248e793d3ae6",
     "revision": 1,
     "revisions": [],
@@ -900,6 +1805,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "acilnet.com 作者：krybit",
+   "translation_source_hash": "becad92cce7a4e8a0cba3c6643a8608f3a646a2b8ff5e43c337228689e29af6c",
+   "translated_at": "2026-09-20T20:30:16Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -915,9 +1823,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "acilnet.com 作者：krybit",
-   "translation_source_hash": "becad92cce7a4e8a0cba3c6643a8608f3a646a2b8ff5e43c337228689e29af6c",
-   "translated_at": "2026-09-20T20:30:16Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -930,7 +1835,7 @@
     "reference_urls": [],
     "published_at": "2026-09-20T16:37:21Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "becad92cce7a4e8a0cba3c6643a8608f3a646a2b8ff5e43c337228689e29af6c",
     "revision": 1,
     "revisions": [],
@@ -976,6 +1881,9 @@
    ],
    "ingest_source": "mastodon",
    "ingest_url": "https://infosec.exchange/@DarkWebInformer.rss",
+   "text_zh": "🚨🇫🇷 初步訪問：法國製藥公司 一名威脅行為者正在向法國一家未具名的製藥公司宣傳 RDWeb 訪問權限，據報道該公司產生了 2500 萬至 5000 萬美元的收入。公布的访问权限包括大约 250 台主机的网络中的域管理员权限。据报道，趋势科技 Apex One 已部署在该环境中。该访问权限标价为 420 美元。目前這一說法尚未得到證實。 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 darkwebinformer.com/pricing",
+   "translation_source_hash": "4c1f013a662e3abd7bc5d8e8ead83c3c003e81609f789a1f6751f68ade5e7fde",
+   "translated_at": "2026-09-20T20:30:18Z",
    "score": 2,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -989,9 +1897,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🚨🇫🇷 初步訪問：法國製藥公司 一名威脅行為者正在向法國一家未具名的製藥公司宣傳 RDWeb 訪問權限，據報道該公司產生了 2500 萬至 5000 萬美元的收入。公布的访问权限包括大约 250 台主机的网络中的域管理员权限。据报道，趋势科技 Apex One 已部署在该环境中。该访问权限标价为 420 美元。目前這一說法尚未得到證實。 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 darkwebinformer.com/pricing",
-   "translation_source_hash": "4c1f013a662e3abd7bc5d8e8ead83c3c003e81609f789a1f6751f68ade5e7fde",
-   "translated_at": "2026-09-20T20:30:18Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -1004,7 +1909,7 @@
     "reference_urls": [],
     "published_at": "2026-09-20T16:25:25Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "4c1f013a662e3abd7bc5d8e8ead83c3c003e81609f789a1f6751f68ade5e7fde",
     "revision": 1,
     "revisions": [],
@@ -1052,6 +1957,9 @@
    ],
    "ingest_source": "mastodon",
    "ingest_url": "https://infosec.exchange/@DarkWebInformer.rss",
+   "text_zh": "🚨🇸🇦 Print.sa 洩漏據稱暴露了 4 GB 的客戶、支付和內部平台資料 Print.sa 是沙特的按需印刷和電子商務平台，提供定製印刷、書籍和相關線上服務。 ⠀ 一名使用「DaOnlySpark」句柄的論壇攻擊者聲稱已突破 Print.sa，並發布了約 4 GB 的數據，涵蓋 1,202 個目錄和 1,515 個檔案。該參與者表示，該資料集涵蓋 2018 年至 2026 年的活動，包含 317 個表中超過 1860 萬行。 ⠀ 聲稱暴露的資料包括： ⠀ • 607K+ 註冊客戶記錄 • 440 萬+ 上傳的客戶列印文件 • 330 萬+ 訂單狀態記錄和 260 萬+ 訂單行項目 • 900K+ 列印訂單和 109K+ 公司訂單 • 180 萬次支付交易記錄密碼雜湊值、鹽和涉嫌的資料明文密碼欄位•登入刷新令牌和API金鑰雜湊•隱藏的支付卡資料和支付網關資訊•779K+發送的電子郵件和超過120萬條簡訊相關記錄•書店、電子書、賣家和運輸相關資料⠀攻擊者也聲稱該資料集包含與PayFort、MyFatoorah、Qoy和Aramkah、Qoy和Aex一書作為使用者記錄相關的證據記錄並發布了作為使用者記錄相關的證據。 ⠀ 此說法目前尚未被證實。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 darkwebinformer.com/pricing",
+   "translation_source_hash": "c4cefbe1f93573ee195268e00be6fe9620720bcfc767c757ba9da94cbd67e074",
+   "translated_at": "2026-09-20T20:30:19Z",
    "score": 3,
    "critical": true,
    "evidence_status": "needs_verification",
@@ -1067,9 +1975,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🚨🇸🇦 Print.sa 洩漏據稱暴露了 4 GB 的客戶、支付和內部平台資料 Print.sa 是沙特的按需印刷和電子商務平台，提供定製印刷、書籍和相關線上服務。 ⠀ 一名使用「DaOnlySpark」句柄的論壇攻擊者聲稱已突破 Print.sa，並發布了約 4 GB 的數據，涵蓋 1,202 個目錄和 1,515 個檔案。該參與者表示，該資料集涵蓋 2018 年至 2026 年的活動，包含 317 個表中超過 1860 萬行。 ⠀ 聲稱暴露的資料包括： ⠀ • 607K+ 註冊客戶記錄 • 440 萬+ 上傳的客戶列印文件 • 330 萬+ 訂單狀態記錄和 260 萬+ 訂單行項目 • 900K+ 列印訂單和 109K+ 公司訂單 • 180 萬次支付交易記錄密碼雜湊值、鹽和涉嫌的資料明文密碼欄位•登入刷新令牌和API金鑰雜湊•隱藏的支付卡資料和支付網關資訊•779K+發送的電子郵件和超過120萬條簡訊相關記錄•書店、電子書、賣家和運輸相關資料⠀攻擊者也聲稱該資料集包含與PayFort、MyFatoorah、Qoy和Aramkah、Qoy和Aex一書作為使用者記錄相關的證據記錄並發布了作為使用者記錄相關的證據。 ⠀ 此說法目前尚未被證實。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 darkwebinformer.com/pricing",
-   "translation_source_hash": "c4cefbe1f93573ee195268e00be6fe9620720bcfc767c757ba9da94cbd67e074",
-   "translated_at": "2026-09-20T20:30:19Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -1082,7 +1987,7 @@
     "reference_urls": [],
     "published_at": "2026-09-20T16:06:25Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "c4cefbe1f93573ee195268e00be6fe9620720bcfc767c757ba9da94cbd67e074",
     "revision": 1,
     "revisions": [],
@@ -1128,6 +2033,9 @@
    ],
    "ingest_source": "mastodon",
    "ingest_url": "https://infosec.exchange/@DarkWebInformer.rss",
+   "text_zh": "🚨🇫🇷 Hôpital Paris Saint-Joseph 資料集據稱暴露了超過 15K 筆記錄 Hôpital Paris Saint-Joseph 是巴黎的一家非營利性私立醫院，提供多個醫學專業的護理。 ⠀ 一位使用「weykofa」帳號的論壇演員聲稱已獲取並發布了與巴黎聖約瑟夫醫院相關的數據，宣傳了與 738 名醫生相關的 15,061 條個人記錄和資訊。 ⠀ 聲稱暴露的資料包括： ⠀ • 姓名和內部識別碼 • 電子郵件地址 • 醫生相關記錄 • 帳戶/狀態欄位 • 記錄建立和更新時間戳 ⠀ 攻擊者表示，該資料由三個 CSV 檔案組成，總計約 1.3 MB，並發布了樣本記錄作為所謂的證據。 ⠀ 此說法目前尚未被證實。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 darkwebinformer.com/pricing",
+   "translation_source_hash": "e68f36cf3824afd4b944cc5681bd3c94e7fd28bf1394b9fb557f143730f03ae7",
+   "translated_at": "2026-09-20T20:30:22Z",
    "score": 3,
    "critical": true,
    "evidence_status": "unverified_claim",
@@ -1141,9 +2049,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "🚨🇫🇷 Hôpital Paris Saint-Joseph 資料集據稱暴露了超過 15K 筆記錄 Hôpital Paris Saint-Joseph 是巴黎的一家非營利性私立醫院，提供多個醫學專業的護理。 ⠀ 一位使用「weykofa」帳號的論壇演員聲稱已獲取並發布了與巴黎聖約瑟夫醫院相關的數據，宣傳了與 738 名醫生相關的 15,061 條個人記錄和資訊。 ⠀ 聲稱暴露的資料包括： ⠀ • 姓名和內部識別碼 • 電子郵件地址 • 醫生相關記錄 • 帳戶/狀態欄位 • 記錄建立和更新時間戳 ⠀ 攻擊者表示，該資料由三個 CSV 檔案組成，總計約 1.3 MB，並發布了樣本記錄作為所謂的證據。 ⠀ 此說法目前尚未被證實。 ⠀ 💥 沒有延誤。無需猜測。沒有修訂。讓情報威脅行為者在發布訊息後立即看到。 darkwebinformer.com/pricing",
-   "translation_source_hash": "e68f36cf3824afd4b944cc5681bd3c94e7fd28bf1394b9fb557f143730f03ae7",
-   "translated_at": "2026-09-20T20:30:22Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -1156,7 +2061,7 @@
     "reference_urls": [],
     "published_at": "2026-09-20T15:41:50Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "e68f36cf3824afd4b944cc5681bd3c94e7fd28bf1394b9fb557f143730f03ae7",
     "revision": 1,
     "revisions": [],
@@ -1202,6 +2107,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "Euromex 管理集團 by orova",
+   "translation_source_hash": "c55de355956d8a0056e91afab3798530f12c1b98975dbf4face521d41c8ec028",
+   "translated_at": "2026-09-20T20:30:24Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -1215,9 +2123,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "Euromex 管理集團 by orova",
-   "translation_source_hash": "c55de355956d8a0056e91afab3798530f12c1b98975dbf4face521d41c8ec028",
-   "translated_at": "2026-09-20T20:30:24Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -1230,7 +2135,7 @@
     "reference_urls": [],
     "published_at": "2026-09-20T15:41:42Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "c55de355956d8a0056e91afab3798530f12c1b98975dbf4face521d41c8ec028",
     "revision": 1,
     "revisions": [],
@@ -1276,6 +2181,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "阿拉巴馬州婦女保健 作者：emperador",
+   "translation_source_hash": "671987d7c9f4c5517c44899b193ee4a77b6dcf2399ce234a32601a5656e9b29a",
+   "translated_at": "2026-09-20T20:30:25Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -1289,9 +2197,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "阿拉巴馬州婦女保健 作者：emperador",
-   "translation_source_hash": "671987d7c9f4c5517c44899b193ee4a77b6dcf2399ce234a32601a5656e9b29a",
-   "translated_at": "2026-09-20T20:30:25Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -1304,7 +2209,7 @@
     "reference_urls": [],
     "published_at": "2026-09-20T14:54:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "671987d7c9f4c5517c44899b193ee4a77b6dcf2399ce234a32601a5656e9b29a",
     "revision": 1,
     "revisions": [],
@@ -1350,6 +2255,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "由佐祿控股完成",
+   "translation_source_hash": "a7a6f966fcf9c56ea4f3eac8a01578b10fd3ee93e6621451713a46fd082d5d9f",
+   "translated_at": "2026-09-20T20:30:27Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -1363,9 +2271,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "由佐祿控股完成",
-   "translation_source_hash": "a7a6f966fcf9c56ea4f3eac8a01578b10fd3ee93e6621451713a46fd082d5d9f",
-   "translated_at": "2026-09-20T20:30:27Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -1378,7 +2283,7 @@
     "reference_urls": [],
     "published_at": "2026-09-20T14:47:19Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "a7a6f966fcf9c56ea4f3eac8a01578b10fd3ee93e6621451713a46fd082d5d9f",
     "revision": 1,
     "revisions": [],
@@ -1424,6 +2329,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "購買Dunk By qilin",
+   "translation_source_hash": "4ee3e34046c0ee2727efb07e64ef4d984571346c66553b1881e63c1a67df50f6",
+   "translated_at": "2026-09-20T20:30:28Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -1437,9 +2345,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "購買Dunk By qilin",
-   "translation_source_hash": "4ee3e34046c0ee2727efb07e64ef4d984571346c66553b1881e63c1a67df50f6",
-   "translated_at": "2026-09-20T20:30:28Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -1452,7 +2357,7 @@
     "reference_urls": [],
     "published_at": "2026-09-20T14:47:18Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "4ee3e34046c0ee2727efb07e64ef4d984571346c66553b1881e63c1a67df50f6",
     "revision": 1,
     "revisions": [],
@@ -1511,6 +2416,9 @@
     "urls": []
    },
    "self_reply": false,
+   "text_zh": "瑞士旅行俱樂部 by qilin",
+   "translation_source_hash": "4e20c9d88e73ccba024f612b831a7e83ec3e50bfe03f033c4ecabe3e1bed0768",
+   "translated_at": "2026-09-21T04:41:26Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -1523,11 +2431,17 @@
     "reference_urls": [],
     "published_at": "2026-09-20T14:47:16Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "4e20c9d88e73ccba024f612b831a7e83ec3e50bfe03f033c4ecabe3e1bed0768",
     "revision": 1,
     "revisions": [],
-    "translation": null
+    "translation": {
+     "text_hash": "512dc55bfb8405164759586faa8fdedbc1833fe979d524d45e7a833117b10538",
+     "source_hash": "4e20c9d88e73ccba024f612b831a7e83ec3e50bfe03f033c4ecabe3e1bed0768",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-21T04:41:26Z",
+     "binding": "recorded_at_translation"
+    }
    },
    "claim": {
     "schema_version": 1,
@@ -1563,6 +2477,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "大灣生物 來自 nightspire",
+   "translation_source_hash": "ab5c4f4729ff22bd64a9240b6a2f310b5fcbc245238e4b9499ee2a2c94edece1",
+   "translated_at": "2026-09-20T20:30:30Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -1576,9 +2493,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "大灣生物 來自 nightspire",
-   "translation_source_hash": "ab5c4f4729ff22bd64a9240b6a2f310b5fcbc245238e4b9499ee2a2c94edece1",
-   "translated_at": "2026-09-20T20:30:30Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -1591,7 +2505,7 @@
     "reference_urls": [],
     "published_at": "2026-09-20T12:48:11Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "ab5c4f4729ff22bd64a9240b6a2f310b5fcbc245238e4b9499ee2a2c94edece1",
     "revision": 1,
     "revisions": [],
@@ -1650,6 +2564,9 @@
     "urls": []
    },
    "self_reply": false,
+   "text_zh": "TOWILL 🇺🇸 作者：bravox",
+   "translation_source_hash": "d8ad35d003d1c587765bb3149b973c362153ceae10b1f79155059971e0dae12b",
+   "translated_at": "2026-09-21T04:41:27Z",
    "countries": [
     "usa"
    ],
@@ -1664,11 +2581,17 @@
     "reference_urls": [],
     "published_at": "2026-09-20T08:41:18Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "d8ad35d003d1c587765bb3149b973c362153ceae10b1f79155059971e0dae12b",
     "revision": 1,
     "revisions": [],
-    "translation": null
+    "translation": {
+     "text_hash": "c0263b9d797f0f346a179c0d6c588fe6a588263070c7ccb92495e44a448e6023",
+     "source_hash": "d8ad35d003d1c587765bb3149b973c362153ceae10b1f79155059971e0dae12b",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-21T04:41:27Z",
+     "binding": "recorded_at_translation"
+    }
    },
    "claim": {
     "schema_version": 1,
@@ -1704,6 +2627,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "Salvatore Costantino 和 Anna Favarato 聯合公證公司 由 emperador",
+   "translation_source_hash": "18695daf2d0ea176e90f0f1d9f0f85dea8b32b6009ddff987afcb5a2b4132154",
+   "translated_at": "2026-09-20T20:30:34Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -1717,9 +2643,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "Salvatore Costantino 和 Anna Favarato 聯合公證公司 由 emperador",
-   "translation_source_hash": "18695daf2d0ea176e90f0f1d9f0f85dea8b32b6009ddff987afcb5a2b4132154",
-   "translated_at": "2026-09-20T20:30:34Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -1732,7 +2655,7 @@
     "reference_urls": [],
     "published_at": "2026-09-20T08:30:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "18695daf2d0ea176e90f0f1d9f0f85dea8b32b6009ddff987afcb5a2b4132154",
     "revision": 1,
     "revisions": [],
@@ -1777,6 +2700,9 @@
    ],
    "ingest_source": "mastodon",
    "ingest_url": "https://cyberplace.social/@GossiTheDog.rss",
+   "text_zh": "埃德好。 https://www.bbc.co.uk/news/articles/cm780ll1de18o",
+   "translation_source_hash": "9e379f552ba8fd1b2e4963dea423e2657728acaead3a320731c24e16bbe8947d",
+   "translated_at": "2026-09-20T20:30:36Z",
    "score": 0,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -1792,9 +2718,6 @@
     ]
    },
    "self_reply": false,
-   "text_zh": "埃德好。 https://www.bbc.co.uk/news/articles/cm780ll1de18o",
-   "translation_source_hash": "9e379f552ba8fd1b2e4963dea423e2657728acaead3a320731c24e16bbe8947d",
-   "translated_at": "2026-09-20T20:30:36Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -1809,7 +2732,7 @@
     ],
     "published_at": "2026-09-20T07:29:38Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "9e379f552ba8fd1b2e4963dea423e2657728acaead3a320731c24e16bbe8947d",
     "revision": 1,
     "revisions": [],
@@ -1881,7 +2804,7 @@
     "reference_urls": [],
     "published_at": "2026-09-20T05:40:34Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "52b3661ee1bdc21370eb5078d146960a952aee48ffe79fa84ab0dc18836fff46",
     "revision": 1,
     "revisions": [],
@@ -1959,7 +2882,7 @@
     ],
     "published_at": "2026-09-20T01:22:56Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "14d827a274d7dc2a9217bd4e3bf9010a0050df00874f5ae28e446a5497a094e9",
     "revision": 1,
     "revisions": [],
@@ -2186,7 +3109,13 @@
     "content_hash": "b8c607204e007a99ec155d513cadd084c9841727b39ce04d1aa0fda96ef193fd",
     "revision": 1,
     "revisions": [],
-    "translation": null
+    "translation": {
+     "text_hash": "a8f4070ed3b97897af2d62832f0a0bcbc279aec42f9007bd4d272c5b1299cd92",
+     "source_hash": "b8c607204e007a99ec155d513cadd084c9841727b39ce04d1aa0fda96ef193fd",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-21T04:41:29Z",
+     "binding": "recorded_at_translation"
+    }
    },
    "claim": {
     "schema_version": 1,
@@ -2207,7 +3136,10 @@
     "rules_version": "2026-09-20.0",
     "advisory": null,
     "cves": []
-   }
+   },
+   "text_zh": "deGDID：刪除 Microsoft GDID 的所有實例並防止鑄造新實例 GitHub：https://github.com/yegors/deGDID",
+   "translation_source_hash": "b8c607204e007a99ec155d513cadd084c9841727b39ce04d1aa0fda96ef193fd",
+   "translated_at": "2026-09-21T04:41:29Z"
   },
   {
    "id": "md-117299935044485639",
@@ -2390,7 +3322,7 @@
     "reference_urls": [],
     "published_at": "2026-09-19T20:45:42Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "8166040f3abe65444611350fddc6e49f0ef2f8b58c59e7f46c31de01e266c909",
     "revision": 1,
     "revisions": [],
@@ -2462,7 +3394,7 @@
     "reference_urls": [],
     "published_at": "2026-09-19T20:45:41Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "0ff11d537eaac4609f01b3f030fa326efd8b0e28a2e1be5d0c421a4562a24197",
     "revision": 1,
     "revisions": [],
@@ -2534,7 +3466,7 @@
     "reference_urls": [],
     "published_at": "2026-09-19T20:45:40Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "3c1ae72bf36a133865acb9cc1ef97eb14e190aef4c21fe09edeb52ed81a5f9ca",
     "revision": 1,
     "revisions": [],
@@ -2826,7 +3758,7 @@
     "reference_urls": [],
     "published_at": "2026-09-19T18:36:12Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "8106290d3d86946fbbd15f402cc61f32d0f0fac27d6fdd4e6be489ae9a762bc4",
     "revision": 1,
     "revisions": [],
@@ -2898,7 +3830,7 @@
     "reference_urls": [],
     "published_at": "2026-09-19T18:35:24Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "b4b891dcf4dc604169d25616a397526f949c9c1e02e771cea63594f72d0b2911",
     "revision": 1,
     "revisions": [],
@@ -2970,7 +3902,7 @@
     "reference_urls": [],
     "published_at": "2026-09-19T18:35:24Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "f56764104dbe0529474f622b636aa9052a3b6c78df394ecdd4cc3ea25ee1db3d",
     "revision": 1,
     "revisions": [],
@@ -3190,7 +4122,7 @@
     "reference_urls": [],
     "published_at": "2026-09-19T17:36:30Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "38799901a0e20eb99012ace28012edc8149491b0580a3e30e724c2b2311601b9",
     "revision": 1,
     "revisions": [],
@@ -3262,7 +4194,7 @@
     "reference_urls": [],
     "published_at": "2026-09-19T17:35:48Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "f805024d6aa612acadd213e1e7dbf29f8548bd47c2b34250845910f7e9b7a641",
     "revision": 1,
     "revisions": [],
@@ -3985,7 +4917,7 @@
     "reference_urls": [],
     "published_at": "2026-09-19T12:51:26Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "42015fcd2064a440dd77d4a96c291b39e61e22c535c40e6f64e3eaa57432525f",
     "revision": 1,
     "revisions": [],
@@ -4057,7 +4989,7 @@
     "reference_urls": [],
     "published_at": "2026-09-19T09:50:19Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "d9bc6f5e73b7f6c4527f55404a8b4e8a9f47758baf08a72d49750f620dae8951",
     "revision": 1,
     "revisions": [],
@@ -4129,7 +5061,7 @@
     "reference_urls": [],
     "published_at": "2026-09-19T07:14:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "a38316507d3a0882ddd445c6022070480ce5ed4667116ddbb186acd8a44b5e94",
     "revision": 1,
     "revisions": [],
@@ -4496,7 +5428,7 @@
     ],
     "published_at": "2026-09-18T23:06:09Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "e1045dd49c9c506aa125dc89f9b9535b709aab04125b6a216664a1ab9b237955",
     "revision": 1,
     "revisions": [],
@@ -4637,7 +5569,7 @@
     "reference_urls": [],
     "published_at": "2026-09-18T22:56:52Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "838a109954fac66997de062bfc81860bf68b52a169b92b0d4c85b6ff63890948",
     "revision": 1,
     "revisions": [],
@@ -4714,7 +5646,7 @@
     ],
     "published_at": "2026-09-18T22:54:46Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "292d61e75cc526d904f439ba4c60407a332e52241be549433bbb83dc14759b8d",
     "revision": 1,
     "revisions": [],
@@ -4786,7 +5718,7 @@
     "reference_urls": [],
     "published_at": "2026-09-18T22:50:32Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "3311579a998734340fa96216003e26a34789ec5a6c96f509195c37799913e864",
     "revision": 1,
     "revisions": [],
@@ -4858,7 +5790,7 @@
     "reference_urls": [],
     "published_at": "2026-09-18T22:50:31Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "59f33041b533443b1f2940ebc474bdc2619c423c93c10c7e06707834aec519fd",
     "revision": 1,
     "revisions": [],
@@ -4930,7 +5862,7 @@
     "reference_urls": [],
     "published_at": "2026-09-18T22:50:30Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "f63117d3987a3da14be0e688562e9104239a12a113375b6041c30089862e9599",
     "revision": 1,
     "revisions": [],
@@ -5002,7 +5934,7 @@
     "reference_urls": [],
     "published_at": "2026-09-18T22:23:24Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "7b18e020c218265ddaa4f3c6fb53daf1f78685a00b8831857cf34aaa9737da2f",
     "revision": 1,
     "revisions": [],
@@ -5237,7 +6169,7 @@
     ],
     "published_at": "2026-09-18T20:02:50Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "55f812e17835b89ef4f49deffcff5d355dc946c23a642d4987ea3383b0dbb690",
     "revision": 1,
     "revisions": [],
@@ -5385,7 +6317,7 @@
     "reference_urls": [],
     "published_at": "2026-09-18T19:40:53Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "2b910230fad7cfd3e3d6b679ee02bdbdf1a401deed50646f9530ad84a74a38ad",
     "revision": 1,
     "revisions": [],
@@ -5598,7 +6530,7 @@
     "reference_urls": [],
     "published_at": "2026-09-18T18:40:30Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "7f344a7e17a46ce4e9e899b208f452962ce2ab2f1119402e3de8b241d57a8727",
     "revision": 1,
     "revisions": [],
@@ -5672,7 +6604,7 @@
     "reference_urls": [],
     "published_at": "2026-09-18T18:39:55Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "5b2dfd8578aad0444c77fb97352f4adaa76f859612266c366675d1165a5a2b6d",
     "revision": 1,
     "revisions": [],
@@ -5746,7 +6678,7 @@
     "reference_urls": [],
     "published_at": "2026-09-18T18:39:54Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "30a2e5f752be312020cd0678a51f032fa78a619432b60737791f0735a2cff892",
     "revision": 1,
     "revisions": [],
@@ -6261,7 +7193,7 @@
     "reference_urls": [],
     "published_at": "2026-09-18T17:41:26Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "ddf0830c15d203bbf1d75879d047a9ea1ac504ae36e48304aa16bedf671dad59",
     "revision": 1,
     "revisions": [],
@@ -6853,7 +7785,7 @@
     "reference_urls": [],
     "published_at": "2026-09-18T16:41:30Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "379e3c1031a6c92d823bf4c1015ae5194628e3a296034b3cc7944cf89e08ba68",
     "revision": 1,
     "revisions": [],
@@ -6925,7 +7857,7 @@
     "reference_urls": [],
     "published_at": "2026-09-18T16:40:52Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "90a96d4f0876eed0812663f887d3f1bf4a9541b67707654ccc55230c69c7ff2a",
     "revision": 1,
     "revisions": [],
@@ -7068,7 +8000,7 @@
     "reference_urls": [],
     "published_at": "2026-09-18T16:23:44Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "2431cd37a9c66e86b07b1b27a38f4734e2c03ea200798c62cf7fc46cb61fab1e",
     "revision": 1,
     "revisions": [],
@@ -7140,7 +8072,7 @@
     "reference_urls": [],
     "published_at": "2026-09-18T16:19:58Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "5d87f94812ee8461a63c3b27c096f72e7fb633a72efdd34551f07aedcd65700e",
     "revision": 1,
     "revisions": [],
@@ -7212,7 +8144,7 @@
     "reference_urls": [],
     "published_at": "2026-09-18T16:07:56Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "3cef5be22f42bdfabe28b3d7dc798a7eefa5d3265fdd2023d9aad333db4cc89f",
     "revision": 1,
     "revisions": [],
@@ -7284,7 +8216,7 @@
     "reference_urls": [],
     "published_at": "2026-09-18T16:06:19Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "4ff2dab6965635ef679c4474e64e20506f4b674c5929f93470983f3ac008f213",
     "revision": 1,
     "revisions": [],
@@ -7356,7 +8288,7 @@
     "reference_urls": [],
     "published_at": "2026-09-18T16:05:55Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "2d04f47cd71feab9b5f2018665bc6b2ac0d60bac1570fe47513e53dd3585c014",
     "revision": 1,
     "revisions": [],
@@ -7428,7 +8360,7 @@
     "reference_urls": [],
     "published_at": "2026-09-18T16:05:28Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "c3d60b0051fcf7b4db53a4683149e4374b687006237ebb187cc62a7801221321",
     "revision": 1,
     "revisions": [],
@@ -7500,7 +8432,7 @@
     "reference_urls": [],
     "published_at": "2026-09-18T16:05:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "4e2910072ce8650d6af029ac43599c7b218f4cb0f71825d6ee35cdee743989f2",
     "revision": 1,
     "revisions": [],
@@ -7572,7 +8504,7 @@
     "reference_urls": [],
     "published_at": "2026-09-18T16:04:30Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "7bf993918c03b8c13c365e1a4ad8a8a0981cded97f41801bd65faba3063feebe",
     "revision": 1,
     "revisions": [],
@@ -7644,7 +8576,7 @@
     "reference_urls": [],
     "published_at": "2026-09-18T16:02:15Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "bfd586865ab91fc92f2d8155bc70169311500020eee61fab104ad314f807005d",
     "revision": 1,
     "revisions": [],
@@ -7716,7 +8648,7 @@
     "reference_urls": [],
     "published_at": "2026-09-18T16:01:43Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "fe4cff4984170ee6afd68ca6df2501fe9177b9ea493b694fd556ff9f778644da",
     "revision": 1,
     "revisions": [],
@@ -7788,7 +8720,7 @@
     "reference_urls": [],
     "published_at": "2026-09-18T16:01:08Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "f85bca75346101e79a2bfcbcda484d797c91088e2d131e389ea95d2809ab2fa4",
     "revision": 1,
     "revisions": [],
@@ -7860,7 +8792,7 @@
     "reference_urls": [],
     "published_at": "2026-09-18T15:45:49Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "3302174a6805f38538d189a7e80110325e8c6c427dd310a95bf87bfcab1327a8",
     "revision": 1,
     "revisions": [],
@@ -8792,7 +9724,7 @@
     "reference_urls": [],
     "published_at": "2026-09-18T02:00:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "381a93225754c54570a3e1d47dd91be41072204fec6106d5f7f3fa02292729a2",
     "revision": 1,
     "revisions": [],
@@ -8872,7 +9804,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      },
@@ -8898,7 +9830,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -10379,7 +11311,7 @@
     "reference_urls": [],
     "published_at": "2026-09-17T17:03:53Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "959c1e0eaf050d0ee75e131407ced87e79ed7f8a3613f433713e1b5bcbbe6aff",
     "revision": 1,
     "revisions": [],
@@ -10735,7 +11667,7 @@
     "reference_urls": [],
     "published_at": "2026-09-17T07:20:54Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "d71257a4b83004a0acf9ddb4454521b5ad315d6404ca01c26b4268b82ea620e6",
     "revision": 1,
     "revisions": [],
@@ -10806,7 +11738,7 @@
     "reference_urls": [],
     "published_at": "2026-09-17T05:59:43Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "8a8d942e00ddf397e56d52c3f9516292f765a6f2ebcdc9f946e6995c17f478c1",
     "revision": 1,
     "revisions": [],
@@ -13085,7 +14017,7 @@
     "reference_urls": [],
     "published_at": "2026-09-16T15:01:02Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "63fd4212020e429d01a67ae4a9f384375753b1040ef127f3c1e674fc1c6957ea",
     "revision": 1,
     "revisions": [],
@@ -13160,7 +14092,7 @@
     ],
     "published_at": "2026-09-16T09:43:45Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "6dfafd4a88d1744d7e9197d25a3167c99f6233b739a1b8f3200b155eb547d076",
     "revision": 1,
     "revisions": [],
@@ -13231,7 +14163,7 @@
     "reference_urls": [],
     "published_at": "2026-09-16T07:00:47Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "c354d1c8d6004c7cf6bfab885b35cdafbb93f90f58332bdb59734fabd6226d5a",
     "revision": 1,
     "revisions": [],
@@ -15597,7 +16529,7 @@
     ],
     "published_at": "2026-09-15T05:03:24Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "d0479cfff628fe70099f6848bb2b9aa4952933592287618a2c638ab1e6f0a4bf",
     "revision": 1,
     "revisions": [],
@@ -16171,7 +17103,7 @@
     ],
     "published_at": "2026-09-14T21:18:31Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "e32f91c554fb2d91343e0077d0321554f02cfa6f90a49d4005d6338794e73b59",
     "revision": 1,
     "revisions": [],
@@ -17312,7 +18244,7 @@
     "reference_urls": [],
     "published_at": "2026-09-14T10:31:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "3e9a1b1e8f8df3a85db6f4917eecb4a88e6da7f71ac97c2b6b668568f153d93b",
     "revision": 1,
     "revisions": [],
@@ -17392,7 +18324,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      },
@@ -17418,7 +18350,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -17463,7 +18395,7 @@
     "reference_urls": [],
     "published_at": "2026-09-14T10:18:36Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "feab5c3540d4feab2ed50ee10224482177f884399ed23935fefa3f87274045c2",
     "revision": 1,
     "revisions": [],
@@ -17534,7 +18466,7 @@
     "reference_urls": [],
     "published_at": "2026-09-14T10:16:25Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "36a6685ac42765c9943a036a7245fe3e51011223f893f3a7f4711e581e81c3bc",
     "revision": 1,
     "revisions": [],
@@ -17607,7 +18539,7 @@
     "reference_urls": [],
     "published_at": "2026-09-14T10:16:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "e82c125aaf2eaa4ee3c06256ddeed394b445357c123c2ff0a46eea2aaae90f4b",
     "revision": 1,
     "revisions": [],
@@ -17686,7 +18618,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -17732,7 +18664,7 @@
     "reference_urls": [],
     "published_at": "2026-09-14T07:57:06Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "2d500eb7fe94cfdb426f0d6ac75041e6521c90cc55d21ac248aeb104d8887ddc",
     "revision": 1,
     "revisions": [],
@@ -20314,7 +21246,7 @@
     "reference_urls": [],
     "published_at": "2026-09-11T23:15:32Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "559e64c7e4eeb736fceb33a27ae30a4a16e1b41c18bf5e2358d072c04a5edbc2",
     "revision": 1,
     "revisions": [],
@@ -20385,7 +21317,7 @@
     "reference_urls": [],
     "published_at": "2026-09-11T23:08:32Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "8a4932c38bc266827d23caa0a94175b2fbb223cc62475b9b38406b4133c12460",
     "revision": 1,
     "revisions": [],
@@ -20460,7 +21392,7 @@
     ],
     "published_at": "2026-09-11T22:51:04Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "3f7cdd34c3261d87e38452a9826dd8d0cd251df7faa379bd60878717c637ded9",
     "revision": 1,
     "revisions": [],
@@ -20537,7 +21469,7 @@
     ],
     "published_at": "2026-09-11T22:47:49Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "c796b6fbeff43055ee8ecfbf533c7b84fb134b5d42525143d39fd09bc6b691d3",
     "revision": 1,
     "revisions": [],
@@ -20590,7 +21522,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -21274,7 +22206,7 @@
     "reference_urls": [],
     "published_at": "2026-09-11T06:52:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "0190411410659f6877660f0c1f2fc68cf6dd4cbc8446c371372944f1e8987e62",
     "revision": 1,
     "revisions": [],
@@ -21356,7 +22288,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      },
@@ -21382,7 +22314,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      },
@@ -21408,7 +22340,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      },
@@ -21434,7 +22366,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -21481,7 +22413,7 @@
     "reference_urls": [],
     "published_at": "2026-09-11T06:24:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "f6ff4a32b3d6cb696ff9c7094dc2ecbfaed013e6072b216ef0e80561183509bc",
     "revision": 1,
     "revisions": [],
@@ -21562,7 +22494,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      },
@@ -21588,7 +22520,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      },
@@ -21614,7 +22546,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -21659,7 +22591,7 @@
     "reference_urls": [],
     "published_at": "2026-09-11T02:39:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "2b7c694f1e99004d854e11086a03505869cfa15bb1197e603227f613a599f1d6",
     "revision": 1,
     "revisions": [],
@@ -22014,7 +22946,7 @@
     "reference_urls": [],
     "published_at": "2026-09-10T18:18:42Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "acce9f537d50606dddb162883fb3f836ec31e0fd649b865536fb554db6dc1243",
     "revision": 1,
     "revisions": [],
@@ -22228,7 +23160,7 @@
     "reference_urls": [],
     "published_at": "2026-09-10T03:32:43Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "80a8aefd27102af88b16eef9b04baa4f1414f2b4a1207cb265c694108a070379",
     "revision": 1,
     "revisions": [],
@@ -22303,7 +23235,7 @@
     ],
     "published_at": "2026-09-09T20:56:23Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "3637f36c20a6c7c4485c8017c955a95410b589872570b3a1940f161030f3c276",
     "revision": 1,
     "revisions": [],
@@ -22659,7 +23591,7 @@
     "reference_urls": [],
     "published_at": "2026-09-09T07:06:46Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "4b47ccdee7c87d8ea3b2d188b0fbc1eca9918263fd26557bd5d688955713aa24",
     "revision": 1,
     "revisions": [],
@@ -22732,7 +23664,7 @@
     "reference_urls": [],
     "published_at": "2026-09-09T06:23:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "2e4637686253f2d45e74883b44fc2f1b21cf906967f5f31168ffbd5d01b85eab",
     "revision": 1,
     "revisions": [],
@@ -22811,7 +23743,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -22856,7 +23788,7 @@
     "reference_urls": [],
     "published_at": "2026-09-09T06:06:29Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "1380d3738b1b07bec1ff4fa3640636bb2a23c7761c94df5034ef3c0bb6ffbbf6",
     "revision": 1,
     "revisions": [],
@@ -23357,7 +24289,7 @@
     "reference_urls": [],
     "published_at": "2026-09-08T03:30:53Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "54d74a6da09034c889764e268106be44a8bca1696b6e184ba3025f83a93f6b85",
     "revision": 1,
     "revisions": [],
@@ -23708,7 +24640,7 @@
     "reference_urls": [],
     "published_at": "2026-09-07T03:42:20Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "ecc73bdc25bfa99fa42bde97344f1822031220ea9762ab64f210edde3be726bd",
     "revision": 1,
     "revisions": [],
@@ -25070,7 +26002,7 @@
     "reference_urls": [],
     "published_at": "2026-09-04T09:18:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "2cd4444646f2f4c78d2f3c63df716858dad527282192836cdb24caed8392e195",
     "revision": 1,
     "revisions": [],
@@ -25150,7 +26082,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      },
@@ -25176,7 +26108,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -25221,7 +26153,7 @@
     "reference_urls": [],
     "published_at": "2026-09-04T06:57:08Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "861dcb6fdd454497f496ea61256124678ad1330732a9ebfe1a9b5cc3097e1d45",
     "revision": 1,
     "revisions": [],
@@ -25292,7 +26224,7 @@
     "reference_urls": [],
     "published_at": "2026-09-04T03:02:13Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "14d744133224eefd6734348c27cba498a9042a64f168fcc4c724a16ee18c3fa5",
     "revision": 1,
     "revisions": [],
@@ -25365,7 +26297,7 @@
     "reference_urls": [],
     "published_at": "2026-09-04T02:24:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "56159b26ac9a85730b1eee15417a3c7abc8498df2bd69832588284c1bd0626de",
     "revision": 1,
     "revisions": [],
@@ -25447,7 +26379,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      },
@@ -25473,7 +26405,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      },
@@ -25499,7 +26431,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      },
@@ -25525,7 +26457,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -26073,7 +27005,7 @@
     "reference_urls": [],
     "published_at": "2026-09-03T07:02:16Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "51e5194f65d6b8df380d04fcd58968989dc895303bbe183cc4b4459b2aee496a",
     "revision": 1,
     "revisions": [],
@@ -26146,7 +27078,7 @@
     "reference_urls": [],
     "published_at": "2026-09-03T04:29:49Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "0c9df5aeb36e59595587b2a9510f24bef15c15be6270052d62635514709f2771",
     "revision": 1,
     "revisions": [],
@@ -26925,7 +27857,7 @@
     "reference_urls": [],
     "published_at": "2026-09-02T02:55:11Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "34ab37481804c679392d926215da52e4496baa1b8ce44a48deece18b1a98a054",
     "revision": 1,
     "revisions": [],
@@ -27207,7 +28139,7 @@
     "reference_urls": [],
     "published_at": "2026-08-31T08:33:34Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "e496fd67d5f18556cac788fb38c810ce6c226311acd57025177186879c836052",
     "revision": 1,
     "revisions": [],
@@ -27278,7 +28210,7 @@
     "reference_urls": [],
     "published_at": "2026-08-31T03:25:55Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "8bf820c9111822b705d225df22633ff6abb056ef538a9e99278942be921d5597",
     "revision": 1,
     "revisions": [],
@@ -27720,7 +28652,7 @@
     "reference_urls": [],
     "published_at": "2026-08-28T04:40:09Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "67e5289b0346769fd5056ec3bb992fe29c731914c983b2252c3c87328e01d3ca",
     "revision": 1,
     "revisions": [],
@@ -27793,7 +28725,7 @@
     "reference_urls": [],
     "published_at": "2026-08-28T02:45:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "6aedcbbb2283e5bc511b63bb33af0d6098e407bab14e5d6b2ef21f7e472e70cc",
     "revision": 1,
     "revisions": [],
@@ -27872,7 +28804,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -28443,7 +29375,7 @@
     "reference_urls": [],
     "published_at": "2026-08-27T11:17:09Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "5e8b0d67be19934ca6f0f6035f0ab5087b0c904862b3d0d1ef794e1d71b90c35",
     "revision": 1,
     "revisions": [],
@@ -28516,7 +29448,7 @@
     "reference_urls": [],
     "published_at": "2026-08-27T05:05:37Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "7fb885a99930f7d327c01baca4e8a1c5cde9993e9b5f8603a0088d5b98f8e82e",
     "revision": 1,
     "revisions": [],
@@ -29107,7 +30039,7 @@
     "reference_urls": [],
     "published_at": "2026-08-26T07:20:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "9f803eee0fb79754ef907ecf80ae89c52aa43dae6a962e86c31ad7ce747ea299",
     "revision": 1,
     "revisions": [],
@@ -29188,7 +30120,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      },
@@ -29214,7 +30146,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      },
@@ -29240,7 +30172,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -29287,7 +30219,7 @@
     "reference_urls": [],
     "published_at": "2026-08-26T07:11:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "40d1838b99ff41fb518f3f8a4a3e2f3c7043b5f17072803f2b38b8dc0f5bc09a",
     "revision": 1,
     "revisions": [],
@@ -29366,7 +30298,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -29413,7 +30345,7 @@
     "reference_urls": [],
     "published_at": "2026-08-26T07:09:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "8f2574ade031170e2327734aa26b892c064ed34eb040e17d1732e5bae600a958",
     "revision": 1,
     "revisions": [],
@@ -29492,7 +30424,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -29537,7 +30469,7 @@
     "reference_urls": [],
     "published_at": "2026-08-26T06:55:09Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "31cc5cf6c33f093ef17d6efec530ce6300a8c7a2353fb2e4362e7444adcec4f2",
     "revision": 1,
     "revisions": [],
@@ -29608,7 +30540,7 @@
     "reference_urls": [],
     "published_at": "2026-08-26T03:07:27Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "d7064b5469448bff87030eeaa7a54ad79d45a0e46346254501eebbc4c42a8f5e",
     "revision": 1,
     "revisions": [],
@@ -30254,7 +31186,7 @@
     "reference_urls": [],
     "published_at": "2026-08-25T14:29:10Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "35d3f7ebe184f8fe12a3758242cf33483dd689ec561a06813d8d154f2e009e59",
     "revision": 1,
     "revisions": [],
@@ -30476,7 +31408,7 @@
     "reference_urls": [],
     "published_at": "2026-08-25T01:51:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "6c537f87a69fa2083631ddfdacba4b5b57510e6b008bcf2cc221ffd13a81b649",
     "revision": 1,
     "revisions": [],
@@ -30556,7 +31488,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      },
@@ -30582,7 +31514,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -30627,7 +31559,7 @@
     "reference_urls": [],
     "published_at": "2026-08-24T04:40:16Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "82d61f23e9150d9c1af4cdec7d0bb08f8beedc1042277a0a561d66064ca10901",
     "revision": 1,
     "revisions": [],
@@ -30700,7 +31632,7 @@
     "reference_urls": [],
     "published_at": "2026-08-24T02:49:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "0a1fc38e9d706c86abe54ecc8e2b1273d35a0056a066c0ecb440d817fae9dc88",
     "revision": 1,
     "revisions": [],
@@ -30779,7 +31711,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -30826,7 +31758,7 @@
     "reference_urls": [],
     "published_at": "2026-08-24T02:06:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "4a3f74b9c6cba773f0201a9993cfb46362cd22eb6c6f60106ae3493da09ff593",
     "revision": 1,
     "revisions": [],
@@ -30905,7 +31837,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -30952,7 +31884,7 @@
     "reference_urls": [],
     "published_at": "2026-08-24T01:59:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "ea2c8e3f1063d5ffc3eaa05cdb77f3ce9634b9547809ae01027e02084f2a3a3f",
     "revision": 1,
     "revisions": [],
@@ -31031,7 +31963,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -31078,7 +32010,7 @@
     "reference_urls": [],
     "published_at": "2026-08-24T01:57:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "79e72ec7b08bf4e3e72730b3f1442b72407633e11f5865fde143dbca9ff0e437",
     "revision": 1,
     "revisions": [],
@@ -31157,7 +32089,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -31204,7 +32136,7 @@
     "reference_urls": [],
     "published_at": "2026-08-24T01:52:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "d1c7b85c129552d990e727b04bb1d1b8c13424b6b591258cd6b4ab8538357b1b",
     "revision": 1,
     "revisions": [],
@@ -31283,7 +32215,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -31781,7 +32713,7 @@
     "reference_urls": [],
     "published_at": "2026-08-21T02:55:41Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "f22258f036197ded6e6941c87cab11d9010499ca2ac534bf7bd5d062400a5ad6",
     "revision": 1,
     "revisions": [],
@@ -32147,7 +33079,7 @@
     "reference_urls": [],
     "published_at": "2026-08-20T07:05:38Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "126c37b6e5d91163eb80b2e13e0c49eb1ce17cf5906c2bd58b6076a0ee17745f",
     "revision": 1,
     "revisions": [],
@@ -34348,7 +35280,7 @@
     "reference_urls": [],
     "published_at": "2026-08-19T07:28:09Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "11e1a33b32bb8336e475df3926418e7312a0a7d0055cc753816974922a657a6a",
     "revision": 1,
     "revisions": [],
@@ -36470,7 +37402,7 @@
     "reference_urls": [],
     "published_at": "2026-08-17T06:13:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "622e813627b9fd5bc8c80d29d9baaf94c9436b3294d1368264cae92f964b1073",
     "revision": 1,
     "revisions": [],
@@ -36549,7 +37481,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -38442,7 +39374,7 @@
     "reference_urls": [],
     "published_at": "2026-08-13T07:26:47Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "185a6a90568a5e7f1d217256cc98b0733fa284d415edf75ddb52b23a5a97872e",
     "revision": 1,
     "revisions": [],
@@ -38871,7 +39803,7 @@
     "reference_urls": [],
     "published_at": "2026-08-12T06:58:23Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "a8391a5a75431e2adf46b089379ccc1930fd5a81f3e49871e3d514541cae21ca",
     "revision": 1,
     "revisions": [],
@@ -38944,7 +39876,7 @@
     "reference_urls": [],
     "published_at": "2026-08-12T06:41:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "9b28447c4e35cf89d466c4ca399771ebf617d3bf6fdae58ba91421a07b98a028",
     "revision": 1,
     "revisions": [],
@@ -39023,7 +39955,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -39651,7 +40583,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -39926,7 +40858,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -40487,7 +41419,7 @@
     "reference_urls": [],
     "published_at": "2026-08-07T07:04:48Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "1b793b3d6c4b046d93aed50b56d602f15a9692226dfa74c12c4bd64c25b53cc2",
     "revision": 1,
     "revisions": [],
@@ -41258,7 +42190,7 @@
     "reference_urls": [],
     "published_at": "2026-08-05T07:19:42Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "b5edde18bb4d9a0b8274db77cbe786bbe5351fa611059b17f2f3f93d3cf238a1",
     "revision": 1,
     "revisions": [],
@@ -42732,7 +43664,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -42777,7 +43709,7 @@
     "reference_urls": [],
     "published_at": "2026-07-30T07:40:01Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "e28c9186aa1951f2e3778dfb842b34460076a572170422f2e650d73450ed3ffa",
     "revision": 1,
     "revisions": [],
@@ -42848,7 +43780,7 @@
     "reference_urls": [],
     "published_at": "2026-07-30T07:11:41Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "f52ffcc42e6c5cebdc932872fbf7f454230594abb2e168f85db04ef5890f06f6",
     "revision": 1,
     "revisions": [],
@@ -43074,7 +44006,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      },
@@ -43100,7 +44032,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -43219,7 +44151,7 @@
     "reference_urls": [],
     "published_at": "2026-07-27T09:32:25Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "821a42f228c7276e0b92a32b29446371e035d6307026e0510c02e1f7a35295da",
     "revision": 1,
     "revisions": [],
@@ -43290,7 +44222,7 @@
     "reference_urls": [],
     "published_at": "2026-07-23T14:28:54Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "7acf53208b049332c5f8333070c539d0d83cb60b323c6666bd0fa41392939f29",
     "revision": 1,
     "revisions": [],
@@ -43591,7 +44523,7 @@
     "reference_urls": [],
     "published_at": "2026-07-23T08:30:24Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "8d13d9caabf0bfed0af1b9d45f7f5c6ab839356f030b07ae59b0e3fdc9acf015",
     "revision": 1,
     "revisions": [],
@@ -43876,7 +44808,7 @@
     "reference_urls": [],
     "published_at": "2026-07-20T10:58:51Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "98930a65533645f04bb3a99534eed43af406f30b7421a2b4def9acabb8790aad",
     "revision": 1,
     "revisions": [],
@@ -44306,7 +45238,7 @@
     "reference_urls": [],
     "published_at": "2026-07-20T07:00:33Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "ec59a852941008d056201d934a570e99be35b7c6eb72b903b3a654e05c382725",
     "revision": 1,
     "revisions": [],
@@ -44673,7 +45605,7 @@
     "reference_urls": [],
     "published_at": "2026-07-16T07:00:36Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "59d7a19cda048e32c646ed792701d79a88aaf7a2316185798a7eb50194978177",
     "revision": 1,
     "revisions": [],
@@ -44898,7 +45830,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -45085,7 +46017,7 @@
     "reference_urls": [],
     "published_at": "2026-07-14T08:18:41Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "66bfdfa5407f19215f1e0d6d624e5f90ad4668b66264bd984e942e1f86da399d",
     "revision": 1,
     "revisions": [],
@@ -45304,7 +46236,7 @@
     "reference_urls": [],
     "published_at": "2026-07-13T07:48:51Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "8af4307fa7788fb45b9b24c1de8c5f84ec5bf7a54a709b88de681b1b43f8ab6c",
     "revision": 1,
     "revisions": [],
@@ -45455,7 +46387,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -45581,7 +46513,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      },
@@ -45607,7 +46539,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -45722,7 +46654,7 @@
     "reference_urls": [],
     "published_at": "2026-07-09T07:01:53Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "cce76dac8fc5baaad05fcbab1876352be955ecefc5de8c0ade994968dddc4dd2",
     "revision": 1,
     "revisions": [],
@@ -46011,7 +46943,7 @@
     "reference_urls": [],
     "published_at": "2026-07-07T08:26:29Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "49cf52fe212cc47718523ff3c536f60816c0f3533b9072f20d16db3cd8333730",
     "revision": 1,
     "revisions": [],
@@ -46239,7 +47171,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      },
@@ -46265,7 +47197,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -46454,7 +47386,7 @@
     "reference_urls": [],
     "published_at": "2026-07-01T08:35:54Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "981ac8ff32e055f3e6aa4f28bc5ae3f7ea5e5dda426878ca213bf7e1998247b5",
     "revision": 1,
     "revisions": [],
@@ -47263,7 +48195,7 @@
     ],
     "published_at": "2026-06-18T12:23:12Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-20T20:30:39Z",
+    "last_seen_at": "2026-09-21T04:41:30Z",
     "content_hash": "526e3f7e242ab314c691d9af0cdbb562bf4e31b641a64eff8a79ff89e3b55833",
     "revision": 1,
     "revisions": [],
@@ -47827,7 +48759,7 @@
        "status": "ok",
        "revision": 1,
        "previous_hash": null,
-       "stale": false,
+       "stale": true,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -48532,14 +49464,14 @@
  },
  "source_freshness": {
   "DarkWebInformer": {
-   "last_content_at": "2026-09-20T19:46:32Z",
+   "last_content_at": "2026-09-21T00:04:32Z",
    "endpoint": "fresh",
    "content": "fresh",
    "endpoint_age_hours": 0.0,
-   "content_age_hours": 0.74,
-   "last_attempt_at": "2026-09-20T20:30:39Z",
+   "content_age_hours": 4.62,
+   "last_attempt_at": "2026-09-21T04:41:30Z",
    "fetch_status": "ok_mastodon",
-   "last_success_at": "2026-09-20T20:30:39Z"
+   "last_success_at": "2026-09-21T04:41:30Z"
   },
   "ransomwarelive": {
    "last_content_at": null,
@@ -48549,92 +49481,92 @@
    "content_age_hours": null
   },
   "ransomlook": {
-   "last_content_at": "2026-09-20T17:44:25Z",
+   "last_content_at": "2026-09-21T02:35:11Z",
    "endpoint": "fresh",
    "content": "fresh",
    "endpoint_age_hours": 0.0,
-   "content_age_hours": 2.77,
-   "last_attempt_at": "2026-09-20T20:30:39Z",
+   "content_age_hours": 2.11,
+   "last_attempt_at": "2026-09-21T04:41:30Z",
    "fetch_status": "ok",
-   "last_success_at": "2026-09-20T20:30:39Z"
+   "last_success_at": "2026-09-21T04:41:30Z"
   },
   "campuscodi": {
-   "last_content_at": "2026-09-11T02:39:00Z",
+   "last_content_at": "2026-09-21T03:32:15Z",
    "endpoint": "fresh",
-   "content": "stale",
+   "content": "fresh",
    "endpoint_age_hours": 0.0,
-   "content_age_hours": 233.86,
-   "last_attempt_at": "2026-09-20T20:30:39Z",
+   "content_age_hours": 1.15,
+   "last_attempt_at": "2026-09-21T04:41:30Z",
    "fetch_status": "ok",
-   "last_success_at": "2026-09-20T20:30:39Z"
+   "last_success_at": "2026-09-21T04:41:30Z"
   },
   "GossiTheDog": {
    "last_content_at": "2026-09-20T07:29:38Z",
    "endpoint": "fresh",
    "content": "fresh",
    "endpoint_age_hours": 0.0,
-   "content_age_hours": 13.02,
-   "last_attempt_at": "2026-09-20T20:30:39Z",
+   "content_age_hours": 21.2,
+   "last_attempt_at": "2026-09-21T04:41:30Z",
    "fetch_status": "ok_mastodon",
-   "last_success_at": "2026-09-20T20:30:39Z"
+   "last_success_at": "2026-09-21T04:41:30Z"
   },
   "GroupIB_TI": {
    "last_content_at": "2026-09-17T07:20:54Z",
    "endpoint": "fresh",
    "content": "stale",
    "endpoint_age_hours": 0.0,
-   "content_age_hours": 85.16,
-   "last_attempt_at": "2026-09-20T20:30:39Z",
+   "content_age_hours": 93.34,
+   "last_attempt_at": "2026-09-21T04:41:30Z",
    "fetch_status": "ok",
-   "last_success_at": "2026-09-20T20:30:39Z"
+   "last_success_at": "2026-09-21T04:41:30Z"
   },
   "Gi7w0rm": {
    "last_content_at": "2026-08-18T16:58:24Z",
    "endpoint": "fresh",
    "content": "stale",
    "endpoint_age_hours": 0.0,
-   "content_age_hours": 795.54,
-   "last_attempt_at": "2026-09-20T20:30:39Z",
+   "content_age_hours": 803.72,
+   "last_attempt_at": "2026-09-21T04:41:30Z",
    "fetch_status": "ok_mastodon",
-   "last_success_at": "2026-09-20T20:30:39Z"
+   "last_success_at": "2026-09-21T04:41:30Z"
   },
   "twcertcc": {
    "last_content_at": "2026-09-18T02:00:00Z",
    "endpoint": "fresh",
    "content": "fresh",
    "endpoint_age_hours": 0.0,
-   "content_age_hours": 66.51,
-   "last_attempt_at": "2026-09-20T20:30:39Z",
+   "content_age_hours": 74.69,
+   "last_attempt_at": "2026-09-21T04:41:30Z",
    "fetch_status": "ok",
-   "last_success_at": "2026-09-20T20:30:39Z"
+   "last_success_at": "2026-09-21T04:41:30Z"
   },
   "DailyDarkWeb": {
    "last_content_at": "2026-08-20T01:38:57Z",
    "endpoint": "retired",
    "content": "stale",
    "endpoint_age_hours": null,
-   "content_age_hours": 762.86
+   "content_age_hours": 771.04
   },
   "vxunderground": {
    "last_content_at": "2026-08-19T06:09:14Z",
    "endpoint": "retired",
    "content": "stale",
    "endpoint_age_hours": null,
-   "content_age_hours": 782.36
+   "content_age_hours": 790.54
   },
   "MonThreat": {
    "last_content_at": "2026-08-19T17:51:27Z",
    "endpoint": "retired",
    "content": "stale",
    "endpoint_age_hours": null,
-   "content_age_hours": 770.65
+   "content_age_hours": 778.83
   },
   "TeamT5_Official": {
    "last_content_at": "2026-08-17T01:00:00Z",
    "endpoint": "retired",
    "content": "stale",
    "endpoint_age_hours": null,
-   "content_age_hours": 835.51
+   "content_age_hours": 843.69
   },
   "ransomwatcher": {
    "last_content_at": null,
