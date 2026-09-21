@@ -27,6 +27,24 @@ class PhaseZeroTests(unittest.TestCase):
         self.assertEqual(posts, [])
         self.assertEqual(dropped["policy_hold"], 1)
 
+    def test_publication_hold_is_not_a_failing_source(self):
+        """A held source is never requested, so it is neither healthy nor
+        failing: it leaves accounts_total, the failing map and source_health
+        alone. Counting it painted 7/8 and a permanent failure for a licensing
+        decision, and the dashboard test that assumed the second roster entry
+        was healthy blocked every publish once that entry was the hold."""
+        held = [a["handle"] for a in feed.ACCOUNTS if a.get("publication_hold")]
+        self.assertTrue(held)
+        polled = {a["handle"] for a in feed.polled_accounts()}
+        self.assertFalse(polled.intersection(held))
+        status = {a["handle"]: ("policy_hold" if a.get("publication_hold") else "ok") for a in feed.ACCOUNTS}
+        self.assertEqual(feed.count_ok(status), len(polled))
+        self.assertEqual(feed.failing_sources(status), {})
+        metrics = feed.build_metrics({"generated_at": "2026-09-21T00:00:00Z", "posts": [], "account_status": status})
+        self.assertEqual(metrics["accounts_total"], len(polled))
+        self.assertEqual(metrics["accounts_ok"], len(polled))
+        self.assertEqual(feed.source_health(metrics["accounts_ok"], metrics["accounts_total"]), "ok")
+
     def test_month_rollover_preserves_partial_labels(self):
         with tempfile.TemporaryDirectory() as folder, ExitStack() as stack:
             root = Path(folder)

@@ -1550,7 +1550,7 @@ class FailingSourceHistoryTests(unittest.TestCase):
                        {}):
             with self.subTest(status=status):
                 self.assertEqual(len(feed.failing_sources(status)),
-                                 len(feed.ACCOUNTS) - feed.count_ok(status))
+                                 len(feed.polled_accounts()) - feed.count_ok(status))
 
     def test_the_snapshot_carries_the_names_the_page_will_plot(self):
         payload = {"generated_at": "2026-08-30T00:00:00Z", "posts": [],

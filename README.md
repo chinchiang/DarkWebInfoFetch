@@ -1207,13 +1207,18 @@ assets/style.css, app.js      兩頁共用的樣式與程式
 ```bash
 python -m unittest discover -s tests -v
 python scripts/validate_data.py
-node --check assets/app.js
-node --check assets/metrics.js
-node --check assets/label.js
+node --check assets/app.js assets/metrics.js assets/label.js assets/events.js assets/reader.js private_app/app.js
 node tests/test_metrics_dashboard.mjs
+node tests/test_phase0_browser.mjs
+node tests/test_phase1_browser.mjs
+node tests/test_phase2_browser.mjs
+node tests/test_phase3_browser.mjs
+python scripts/build_release.py
 ```
 
-Push 與 Pull Request 會由 `Validate DARKWATCH` workflow 自動執行同一組檢查。
+Push 與 Pull Request 會由 `Validate DARKWATCH` workflow 自動執行同一組檢查;
+`fetch.yml` 在提交前、`publish.yml` 在部署前也會再跑一次。注意 GitHub 不會為
+`github-actions[bot]` 的 push 觸發 `validate.yml`,所以排程抓取的結果只由後兩者把關。
 
 ## 設定 / Setup
 
@@ -1229,16 +1234,29 @@ Push 與 Pull Request 會由 `Validate DARKWATCH` workflow 自動執行同一組
    **預設分支(main)** 上執行 —— 將本分支合併到 `main` 後,
    `fetch.yml` 會於每日約 05:00 與 13:00(UTC+8)自動執行
    (也可在 Actions 頁面手動 *Run workflow*)。
-3. **啟用網站 / Enable the site**:*Settings → Pages → Deploy from a branch*,
-   選 `main` 分支、`/ (root)` 目錄,網站即為
+3. **啟用網站 / Enable the site**:*Settings → Pages → Source* 必須選
+   **GitHub Actions**,再到 *Settings → Secrets and variables → Actions → Variables*
+   新增 `ENABLE_PAGES_DEPLOYMENT=true`。之後每次抓取成功,`publish.yml` 會先跑測試、
+   用 `scripts/build_release.py` 建立白名單發布包並驗證雜湊,才部署到
    `https://<user>.github.io/DarkWebInfoFetch/`。
+   **不要**使用 *Deploy from a branch*:那會直接公開 repo 根目錄,把
+   `data/evaluation-sample.json`、`evaluation-corpus.json`、`labelling-worksheet.json`、
+   `enrichment-cache.json`、`docs/` 與完整的標註工作台一起發布,繞過白名單與
+   來源再發布政策(見 `docs/review-2026-09-20/phase-1-implementation.zh-TW.md`)。
+   可另設 `DARKWATCH_PUBLIC_FEED_URL=https://<user>.github.io/DarkWebInfoFetch/data/feed.json`,
+   讓 `watchdog.yml` 同時探測真正上線的 feed,而不只是 repo 內的檔案。
 
 ## 本地執行 / Run locally
 
 ```bash
 python scripts/fetch_feed.py          # 抓取一次(可選:export X_BEARER_TOKEN=...)
+python scripts/enrich_feed.py --refresh   # TWCERT 正文、KEV、EPSS 補充
+python scripts/build_events.py        # 事件、五維判定與閱讀索引(data/reader)
+python scripts/validate_data.py
 python -m http.server 8000            # 然後開啟 http://localhost:8000
 ```
+
+標註工作台 `label.html` 只在本機 checkout 可用;公開發布包只放一頁說明。
 
 ## 免責聲明 / Disclaimer
 

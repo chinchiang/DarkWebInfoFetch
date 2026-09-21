@@ -835,7 +835,10 @@ function renderAccounts() {
     /* a retired source is not a failing one: painting it red for ever is how
        a health indicator gets learned as decoration and stops being read */
     const off = meta.retired;
-    const dot = off ? "off" : (healthy ? "ok" : "fail");
+    /* ...and neither is a source paused by policy: the fetcher never asked it,
+       so "policy_hold" is a reason, not a failure, and gets the grey dot */
+    const held = !off && (state.data.publication_holds || []).includes(handle);
+    const dot = off || held ? "off" : (healthy ? "ok" : "fail");
     /* A source the fetcher knows and this file does not still gets a row, with
        its handle in place of a name and no description. Silently omitting it is
        how the roster and the site drifted in the first place. */
@@ -846,7 +849,7 @@ function renderAccounts() {
         `<span class="ava" aria-hidden="true">${escapeHtml(handle[0].toUpperCase())}</span>` +
         `<span class="handle">@${handle}</span>` +
         `<span class="cat">${escapeHtml(off ? L.catRetired : (catNames[meta.category] || meta.category || ""))}</span>` +
-        `<span class="health ${dot}" title="${escapeHtml(off ? L.catRetired : status + " · " + failures)}">●</span>` +
+        `<span class="health ${dot}" title="${escapeHtml(off ? L.catRetired : held ? status : status + " · " + failures)}">●</span>` +
       `</span>` +
       `<div class="desc">${escapeHtml(desc)}</div>` +
       `<div class="source-freshness">${escapeHtml(sourceFreshnessText(handle))}</div>` +

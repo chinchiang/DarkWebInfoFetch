@@ -86,9 +86,16 @@ jobs:
           cat > /tmp/reminder.md <<'EOF'
           A fresh stratified 30-post sample is ready.
 
-          Open the labelling workbench: https://PAGES_OWNER.github.io/PAGES_REPO/label.html
+          The public site only ships a placeholder for `label.html` (the release allowlist keeps samples and the corpus out of the deployed artifact), so label from a local checkout:
 
-          Answer three questions per post (roughly 20 minutes), then download the JSON, replace `data/evaluation-sample.json` and commit. Scores and the permanent corpus recompute automatically.
+          ```
+          git pull
+          python -m http.server 8765 --bind 127.0.0.1
+          ```
+
+          then open http://127.0.0.1:8765/label.html. Answer three questions per post (roughly 20 minutes), then download the JSON, replace `data/evaluation-sample.json` and commit. Scores and the permanent corpus recompute automatically.
+
+          Site: https://PAGES_OWNER.github.io/PAGES_REPO/
 
           Without labels, precision and recall stay null and rule changes cannot be judged.
           EOF

@@ -190,9 +190,12 @@ for (const lang of ["zh", "en"]) {
   check(label("every roster source has a health row"),
     count(health, /class="health-row"/g) === Object.keys(liveFeed.categories).length,
     `${count(health, /class="health-row"/g)} rows vs ${Object.keys(liveFeed.categories).length} sources`);
-  check(label("retired sources are marked retired, not failed"),
-    count(health, /health-dot off/g) === liveFeed.retired.length,
-    `${count(health, /health-dot off/g)} off vs ${liveFeed.retired.length} retired`);
+  /* Grey is "nothing fetched this, on purpose": retired sources and sources
+     on publication hold alike, and both are read off the feed. */
+  const idle = liveFeed.retired.length + (liveFeed.publication_holds || []).length;
+  check(label("retired and held sources are marked idle, not failed"),
+    count(health, /health-dot off/g) === idle,
+    `${count(health, /health-dot off/g)} off vs ${idle} retired+held`);
   check(label("the panel reports exactly as many failures as the feed does"),
     count(health, /health-dot fail/g) === liveFeed.accounts_total - liveFeed.accounts_ok,
     `${count(health, /health-dot fail/g)} failing vs ` +
@@ -260,7 +263,13 @@ for (const lang of ["zh", "en"]) {
    reaches no network and repeats whatever the last fetch saw. */
 {
   const base = liveMetrics.at(-1);
-  const [broken, healthy] = Object.keys(liveFeed.account_status);
+  /* Chosen by status, not by position: the second key used to be taken as the
+     healthy source, and the day it became a publication-hold entry the
+     assertion started failing on the live file and blocked every publish. */
+  const [broken, healthy] = Object.entries(liveFeed.account_status)
+    .filter(([, status]) => String(status).startsWith("ok")).map(([handle]) => handle);
+  const held = Object.entries(liveFeed.account_status)
+    .find(([, status]) => status === "policy_hold")?.[0];
   const page = loadDashboard("en", [
     { ...base, at: "2026-09-01T05:00:00Z", kind: "fetch", failing: {} },
     { ...base, at: "2026-09-01T06:00:00Z", kind: "rule_rebuild", failing: { [broken]: "error" } },
@@ -290,6 +299,12 @@ for (const lang of ["zh", "en"]) {
     text(healthyRow));
   check(label("the injected page still has no undefined or NaN"),
     !/undefined|NaN/.test(health), text(health));
+  if (held) {
+    const heldRow = rowFor(held);
+    check(label(`@${held} on publication hold is paused, not failed`),
+      heldRow.includes('class="health-dot off"') && !/class="bad"|Failed|失敗/.test(heldRow),
+      text(heldRow));
+  }
 }
 
 if (failures) {
