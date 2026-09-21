@@ -25,6 +25,23 @@ KEV_URL = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulner
 EPSS_URL = "https://api.first.org/data/v1/epss"
 LIMIT = 8 * 1024 * 1024
 CVE_RX = re.compile(r"\bCVE-\d{4}-\d{4,}\b", re.I)
+# What "the advisory changed" means: one of these, and nothing else. The
+# first cache hashed the whole page, and on 2026-09-21 every one of the 28
+# advisories came back with a different page hash and byte-identical fields
+# -- TWCERT had changed its template. A revision bump for that would have
+# marked all 28 as revised and revoked every event override for a change no
+# reader could see. page_hash is kept for debugging, outside the comparison.
+ADVISORY_CONTENT_FIELDS = ("tvn_id", "cves", "affected_products", "affected_versions", "remediation", "cvss", "disclosed_at")
+
+
+def advisory_content(value):
+    """The extracted fields of an advisory record, and only those."""
+    value = value or {}
+    return {field: value.get(field) for field in ADVISORY_CONTENT_FIELDS}
+
+
+def advisory_content_hash(value):
+    return digest(json.dumps(advisory_content(value), sort_keys=True, ensure_ascii=False))
 
 
 def allowed(url):
@@ -106,14 +123,17 @@ def parse_advisory(body, url):
         raise ValueError("TWCERT table contract changed or not an advisory")
     affected = fields.get("影響產品") or None
     versions = affected if affected and re.search(r"版本|以前|以後|\bv\d|\bV\d", affected) else None
-    return {"tvn_id": fields["TVN ID"],
-            "cves": sorted(set(CVE_RX.findall(fields.get("CVE ID", "").upper()))),
-            "affected_products": affected, "affected_versions": versions,
-            "remediation": fields.get("解決方法") or None,
-            "cvss": fields.get("CVSS") or None,
-            "disclosed_at": fields.get("公開日期") or None,
-            "source_url": url, "body_hash": digest(body.decode("utf-8-sig")),
-            "field_status": {**{k: "known" if fields.get(v) else "unknown" for k, v in {"affected_products": "影響產品", "remediation": "解決方法", "cvss": "CVSS", "cves": "CVE ID"}.items()}, "affected_versions": "source_text" if versions else "unknown"}}
+    record = {"tvn_id": fields["TVN ID"],
+              "cves": sorted(set(CVE_RX.findall(fields.get("CVE ID", "").upper()))),
+              "affected_products": affected, "affected_versions": versions,
+              "remediation": fields.get("解決方法") or None,
+              "cvss": fields.get("CVSS") or None,
+              "disclosed_at": fields.get("公開日期") or None,
+              "source_url": url,
+              "field_status": {**{k: "known" if fields.get(v) else "unknown" for k, v in {"affected_products": "影響產品", "remediation": "解決方法", "cvss": "CVSS", "cves": "CVE ID"}.items()}, "affected_versions": "source_text" if versions else "unknown"}}
+    record["content_hash"] = advisory_content_hash(record)
+    record["page_hash"] = digest(body.decode("utf-8-sig"))
+    return record
 
 
 def load_cache(path=CACHE_FILE):
@@ -144,15 +164,21 @@ def stale(record, now, hours=24):
     return at is None or (now - at).total_seconds() > hours * 3600
 
 
-def refresh_record(old, operation, now):
-    """Commit only validated data; preserve prior body, date and revision on error."""
+def refresh_record(old, operation, now, content=None):
+    """Commit only validated data; preserve prior body, date and revision on error.
+
+    `content` projects a value onto the part whose change counts as a
+    revision (advisory_content for advisories). Without it the whole value is
+    compared, which is right for KEV and EPSS and was wrong for advisories.
+    """
     stamp = now.isoformat().replace("+00:00", "Z")
+    view = content or (lambda value: value)
     try:
         value = operation()
         result = {"value": value, "checked_at": stamp, "attempted_at": stamp, "status": "ok", "parser_version": PARSER_VERSION, "schema_version": 1}
-        changed = old.get("value") is not None and old["value"] != value
+        changed = old.get("value") is not None and view(old["value"]) != view(value)
         result["revision"] = old.get("revision", 1) + int(changed)
-        result["previous_hash"] = digest(json.dumps(old["value"], sort_keys=True)) if changed else old.get("previous_hash")
+        result["previous_hash"] = digest(json.dumps(view(old["value"]), sort_keys=True)) if changed else old.get("previous_hash")
         return result
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
         return {**old, "attempted_at": stamp, "status": "stale_cache" if old.get("value") is not None else "unknown", "error": f"{type(exc).__name__}: {str(exc)[:180]}"}
@@ -196,7 +222,7 @@ def enrich(feed, cache, refresh=False, transport="urllib", now=None):
         url = post["url"]
         old = cache["advisories"].get(url, {})
         if refresh and stale(old, now):
-            cache["advisories"][url] = refresh_record(old, lambda: advisory_update(get(url, transport), url, old), now)
+            cache["advisories"][url] = refresh_record(old, lambda: advisory_update(get(url, transport), url, old), now, content=advisory_content)
             time.sleep(0.2)
     cves = set()
     for post in feed["posts"]:
