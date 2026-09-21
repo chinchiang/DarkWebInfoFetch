@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'unsafe-inline'; img-src 'none'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>TWCERT 人工核對表</title>
+<style>
+  :root{--bg:#fff;--fg:#111;--muted:#666;--line:#ddd;--ok:#0a7a3c;--bad:#b3261e;--accent:#4b2fb3}
+  @media (prefers-color-scheme:dark){:root{--bg:#121216;--fg:#eee;--muted:#aaa;--line:#333;--ok:#4cd07d;--bad:#ff7b72;--accent:#a68cff}}
+  body{margin:0;padding:16px;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,"Noto Sans TC",sans-serif;max-width:1100px;margin-inline:auto}
+  h1{font-size:1.4rem;margin:.2rem 0}
+  .bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1rem 0;padding:.8rem;border:1px solid var(--line);border-radius:10px}
+  .bar label{display:flex;gap:.4rem;align-items:center}
+  input[type=text]{padding:.35rem .5rem;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--fg)}
+  button{padding:.45rem .8rem;border:1px solid var(--accent);border-radius:8px;background:transparent;color:var(--accent);cursor:pointer;font:inherit}
+  button.primary{background:var(--accent);color:#fff}
+  .item{border:1px solid var(--line);border-radius:12px;padding:1rem;margin:1rem 0}
+  .item.done{border-color:var(--ok)}
+  .head{display:flex;flex-wrap:wrap;gap:.6rem;align-items:baseline;justify-content:space-between}
+  .head h2{font-size:1.05rem;margin:0;font-family:ui-monospace,monospace}
+  .pre{font-size:.85rem;color:var(--muted)}
+  .pre .y{color:var(--ok)} .pre .n{color:var(--bad);font-weight:600}
+  .grid{display:grid;grid-template-columns:1fr;gap:.6rem;margin-top:.6rem}
+  @media(min-width:800px){.grid{grid-template-columns:1fr 1fr}}
+  .field{border:1px dashed var(--line);border-radius:8px;padding:.5rem .7rem}
+  .field b{display:block;font-size:.8rem;color:var(--muted);margin-bottom:.2rem}
+  pre{white-space:pre-wrap;margin:0;font:13px/1.45 ui-monospace,monospace}
+  .q{display:flex;flex-wrap:wrap;gap:1rem;margin-top:.7rem}
+  .q fieldset{border:0;padding:0;margin:0;display:flex;gap:.6rem;align-items:center}
+  .q legend{font-weight:600;padding:0;margin-right:.3rem}
+  textarea{width:100%;box-sizing:border-box;min-height:2.4rem;margin-top:.5rem;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--fg);font:inherit;padding:.4rem}
+  #status{color:var(--muted)}
+  .warn{color:var(--bad)}
+</style>
+</head>
+<body>
+<h1>TWCERT 公告人工核對表</h1>
+<p>目的：階段 1 驗收要求至少 20 則由分析人員核對 CVE／版本／修補欄位。<strong>先開官方原頁自己讀</strong>，再回答三題；預檢結果只是提示，不是答案。個人資料只存在這個瀏覽器與匯出的 JSON，不會上傳。</p>
+<div class="bar">
+  <label>核對人 <input type="text" id="reviewer" maxlength="60" placeholder="姓名或代號"></label>
+  <button id="export" class="primary" type="button">匯出核對表 JSON</button>
+  <button id="clear" type="button">清除本機草稿</button>
+  <span id="status">載入中…</span>
+</div>
+<p class="pre">匯出後把檔案覆蓋 <code>docs/review-2026-09-20/twcert-review-worksheet.json</code> 並 commit；此目錄不在公開發布白名單內。</p>
+<div id="list"></div>
+<script src="twcert-review.js"></script>
+</body>
+</html>
