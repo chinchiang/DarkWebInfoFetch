@@ -35,15 +35,21 @@
 - **FIRST EPSS**：FAQ 明寫「free to use … Attribution is requested」→ 來源登錄的 `unknown` 可改為 `free_with_attribution`。CISA KEV 為 CC0，已記錄。
 - **已停止抓取但仍公開的來源**：DailyDarkWeb（40 則、平均 1,317 字元）、MonThreat（40、1,147）、vxunderground、TeamT5 都是經 Nitter 取得的 X 貼文全文＋譯文；X 條款禁止未授權爬取。不再新增，但長貼文在 120 天到期前仍是再散布。可考慮在 `build_release.py` 把 retired 來源直接排除，不等自然到期。
 
+## 決定紀錄
+
+- **2026-09-21：DarkWebInformer 設 `publication_hold`**（維護者決定）。`fetch_feed.ACCOUNTS` 記錄 `data_license: permission_required`、ToS URL 與 `reviewed_at`；feed 排除其 115 則貼文，來源面板顯示暫停原因。取得涵蓋本用途的書面許可後才解除。舊資料仍在 Git 歷史與人工樣本中，沒有改寫。
+- **2026-09-21：EPSS 登錄為 `free_with_attribution`**（FAQ 明文）。
+- `data_license` / `license_url` / `reviewed_at` 已改為 `ACCOUNTS` 逐帳號欄位，`evidence.source_registry` 直接讀；其餘來源待簽核後填入。
+
 ## 你要決定的三件事
 
-1. **DarkWebInformer 要不要 hold。** 這是唯一與 Ransomware.live 同級的；它是 115 則、feed 裡最多內容的來源之一。選項：(a) 立即 hold＋去信談授權；(b) 先去信，等回覆再決定；(c) 改成只存標題＋連結、不譯（風險降低但條款字面仍涵蓋）。我建議 (a)，因為條款用字沒有模糊空間。
+1. ~~**DarkWebInformer 要不要 hold。**~~ 已決定 hold（見上）。 這是唯一與 Ransomware.live 同級的；它是 115 則、feed 裡最多內容的來源之一。選項：(a) 立即 hold＋去信談授權；(b) 先去信，等回覆再決定；(c) 改成只存標題＋連結、不譯（風險降低但條款字面仍涵蓋）。我建議 (a)，因為條款用字沒有模糊空間。
 2. **TWCERT 與 Risky Business 要不要去信。** 兩封短信，各一段話說明非商業、防禦用途、附連結與出處；取得回覆就能把 `reviewed_at` 填上。
 3. **retired 來源要不要提前下架。** 一個小改動；不改就 120 天內自然到期。
 
 ## 簽核後怎麼落地
 
-`data_license` / `license_url` / `reviewed_at` 目前**寫死在 `scripts/evidence.py:15-17`**（以 handle 判斷），不是資料。建議下一個 PR 把它們改成 `fetch_feed.ACCOUNTS` 每個帳號的欄位，`evidence.source_registry` 直接讀；`reliability` 也應在此一併填（目前全部 `not_assessed`）。簽核結果填入 worksheet 的 `human_review` 後，我可以做這個 PR 並把值寫進去。
+`data_license` / `license_url` / `reviewed_at`（以及可選的 `attribution`、`reliability`）現在是 `fetch_feed.ACCOUNTS` 每個帳號的欄位，`evidence.source_registry` 直接讀（2026-09-21 起；之前寫死在 `evidence.py` 以 handle 判斷）。簽核一個來源，就在該帳號加上這三個欄位並把 worksheet 的 `human_review` 填好；`reliability` 目前全部 `not_assessed`，應在同一步評定。
 
 ## 方法與界線
 

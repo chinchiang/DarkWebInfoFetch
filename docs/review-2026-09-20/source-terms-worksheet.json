@@ -55,12 +55,12 @@
         "note": "Infosec.Exchange 鏡像的 ToS 禁止自動化工具存取（RSS 讀取是否屬例外未明），但內容權利屬 DarkWebInformer，以其 ToS 為準。"
       },
       "human_review": {
-        "reviewer": null,
-        "reviewed_at": null,
-        "decision": null,
-        "data_license": null,
-        "license_url": null,
-        "notes": ""
+        "reviewer": "maintainer",
+        "reviewed_at": "2026-09-21",
+        "decision": "hold",
+        "data_license": "permission_required",
+        "license_url": "https://darkwebinformer.com/terms-of-service/",
+        "notes": "2026-09-21 決定先 hold；可依 ToS §9 去信談 licensing，取得涵蓋本用途的書面許可後解除。"
       }
     },
     {
@@ -418,7 +418,15 @@
       "license_url": "https://www.first.org/epss/faq",
       "fetched_at": "2026-09-21T14:30:00Z",
       "quote": "Is EPSS free to use? Yes. EPSS scores are published freely via CSV download and API with no registration required. Attribution is requested when EPSS data is used in publications or products.",
-      "proposed_action": "來源登錄的 data_license 由 unknown 改為 free_with_attribution；卡片 EPSS 區塊已標示來源 URL，建議加「FIRST EPSS」字樣。"
+      "proposed_action": "來源登錄的 data_license 由 unknown 改為 free_with_attribution；卡片 EPSS 區塊已標示來源 URL，建議加「FIRST EPSS」字樣。",
+      "human_review": {
+        "reviewer": "maintainer",
+        "reviewed_at": "2026-09-21",
+        "decision": "keep",
+        "data_license": "free_with_attribution",
+        "license_url": "https://www.first.org/epss/faq",
+        "notes": "FAQ 明寫 free to use、attribution requested。"
+      }
     }
   ]
 }

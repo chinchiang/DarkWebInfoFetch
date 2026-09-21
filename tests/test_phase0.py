@@ -27,6 +27,32 @@ class PhaseZeroTests(unittest.TestCase):
         self.assertEqual(posts, [])
         self.assertEqual(dropped["policy_hold"], 1)
 
+    def test_every_held_source_is_skipped_and_carries_its_own_terms(self):
+        """DarkWebInformer joined ransomwarelive on hold on 2026-09-21. The
+        registry used to derive licence fields from handle checks, so a
+        second held source would have shown the first one's terms URL."""
+        held = [a for a in feed.ACCOUNTS if a.get("publication_hold")]
+        self.assertEqual(sorted(a["handle"] for a in held), ["DarkWebInformer", "ransomwarelive"])
+        with patch.object(feed, "http_get") as request:
+            posts, status = feed.fetch_via_feeds(held)
+        request.assert_not_called()
+        self.assertEqual(posts, [])
+        self.assertEqual(set(status.values()), {"policy_hold"})
+        registry = {s["source_id"]: s for s in feed.source_registry(feed.ACCOUNTS, feed.RETIRED_ACCOUNTS, feed.RULES_VERSION)["sources"]}
+        for account in held:
+            record = registry[account["handle"]]
+            self.assertEqual(record["status"], "held")
+            self.assertEqual(record["data_license"], "permission_required")
+            self.assertEqual(record["license_url"], account["license_url"])
+            self.assertTrue(record["reviewed_at"])
+        self.assertEqual(registry["DarkWebInformer"]["license_url"], "https://darkwebinformer.com/terms-of-service/")
+        self.assertEqual(registry["ransomlook"]["data_license"], "CC-BY-4.0")
+        unreviewed = [s for s in registry.values() if s["status"] == "active" and s["data_license"] == "unknown"]
+        self.assertTrue(all(s["reviewed_at"] is None and s["license_url"] is None for s in unreviewed), "unknown must mean unreviewed")
+        # A roster entry with no licence data gets "unknown", never a neighbour's URL.
+        bare = feed.source_registry([{"handle": "x", "profile": "https://x.example", "category": "core", "publication_hold": True}], [], "r")["sources"][0]
+        self.assertEqual((bare["data_license"], bare["license_url"], bare["reviewed_at"]), ("unknown", None, None))
+
     def test_publication_hold_is_not_a_failing_source(self):
         """A held source is never requested, so it is neither healthy nor
         failing: it leaves accounts_total, the failing map and source_health

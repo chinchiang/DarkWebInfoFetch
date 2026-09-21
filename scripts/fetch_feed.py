@@ -65,7 +65,18 @@ SCHEMA_VERSION = 2
 # SOURCE_TOPICS and SOURCE_COUNTRY below. "alert" is the same idea one step
 # weaker: see SOURCE_ALERT.
 ACCOUNTS = [
+    # On hold since 2026-09-21. Its Terms of Service (effective 2026-07-17)
+    # §9 prohibit "unauthorized reproduction, redistribution, or commercial
+    # use of any content" and §10 list "redistributing, syndicating ... to
+    # third parties" as commercial use; this site republished full posts
+    # plus a translation. Same position Ransomware.live took. The clause
+    # also says licensing agreements are available on request, so the
+    # hold lifts on a written permission covering this use, recorded here.
     {"handle": "DarkWebInformer", "category": "core",
+     "publication_hold": True,
+     "data_license": "permission_required",
+     "license_url": "https://darkwebinformer.com/terms-of-service/",
+     "reviewed_at": "2026-09-21",
      "profile": "https://x.com/DarkWebInformer",
      "alert": "‼",
      "feeds": [("site", "https://darkwebinformer.com/rss/"),
@@ -75,10 +86,16 @@ ACCOUNTS = [
     # postings -- and they publish it as RSS.
     {"handle": "ransomwarelive", "category": "core",
      "publication_hold": True,
+     "data_license": "permission_required",
+     "license_url": "https://ransomware.live/t&c",
+     "reviewed_at": "2026-09-20",
      "profile": "https://www.ransomware.live/",
      "topics": ["ransomware", "breach"], "floor": 3,
      "feeds": [("site", "https://www.ransomware.live/rss.xml")]},
     {"handle": "ransomlook", "category": "core",
+     "data_license": "CC-BY-4.0",
+     "license_url": "https://www.ransomlook.io/about",
+     "reviewed_at": "2026-09-20",
      "profile": "https://www.ransomlook.io/",
      "topics": ["ransomware", "breach"], "floor": 3,
      "feeds": [("site", "https://www.ransomlook.io/rss.xml")]},

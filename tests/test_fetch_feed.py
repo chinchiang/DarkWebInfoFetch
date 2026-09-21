@@ -1496,7 +1496,9 @@ class SourceHealthTests(unittest.TestCase):
         retired; counting those would put accounts_ok above accounts_total."""
         stale_status = {a["handle"]: "ok" for a in feed.RETIRED_ACCOUNTS}
         self.assertEqual(feed.count_ok(stale_status), 0)
-        stale_status[feed.ACCOUNTS[0]["handle"]] = "ok"
+        # The first roster entry is on publication hold since 2026-09-21 and
+        # is never polled, so "a live source" has to be one that is.
+        stale_status[feed.polled_accounts()[0]["handle"]] = "ok"
         self.assertEqual(feed.count_ok(stale_status), 1)
 
 
