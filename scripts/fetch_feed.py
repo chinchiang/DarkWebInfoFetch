@@ -16,6 +16,7 @@ import ipaddress
 import json
 import os
 import re
+import socket
 import sys
 import time
 import urllib.error
@@ -1454,9 +1455,74 @@ class UpstreamRejected(ValueError):
 MAX_RESPONSE_BYTES = 8 * 1024 * 1024
 
 
+class BlockedDestination(urllib.error.URLError):
+    """A URL the fetcher refuses to open: wrong scheme, credentials in the
+    URL, or an address inside the runner's own network. A URLError so every
+    existing except-clause around a fetch treats it like any other dead
+    mirror: log it, try the next one, never fail the run."""
+
+
+def public_address(host):
+    """True when every address `host` resolves to is routable and public.
+
+    A mirror chooses where it redirects us, and the GitHub Actions runner
+    has an address space of its own: loopback, the metadata service at
+    169.254.169.254, whatever private ranges the runner sits in. Names are
+    resolved here so `metadata.google.internal` is caught as well as its
+    address. What this cannot catch is a name that resolves publicly now
+    and privately at connect time (DNS rebinding); that needs the check
+    inside the socket layer and is not attempted.
+    """
+    if not host:
+        return False
+    literal = host.strip("[]")
+    try:
+        addresses = [ipaddress.ip_address(literal)]
+    except ValueError:
+        if host.lower() in {"localhost", "localhost.localdomain"}:
+            return False
+        try:
+            infos = socket.getaddrinfo(host, None, proto=socket.IPPROTO_TCP)
+        except (socket.gaierror, UnicodeError, OSError):
+            return False
+        addresses = [ipaddress.ip_address(info[4][0]) for info in infos]
+    if not addresses:
+        return False
+    return all(not (a.is_private or a.is_loopback or a.is_link_local or a.is_multicast
+                    or a.is_reserved or a.is_unspecified) for a in addresses)
+
+
+def check_destination(url):
+    """Raise BlockedDestination unless `url` is an http(s) URL to a public host."""
+    parts = urllib.parse.urlsplit(url)
+    if parts.scheme not in ("http", "https"):
+        raise BlockedDestination(f"refusing non-http(s) URL: {url!r}")
+    if parts.username or parts.password:
+        raise BlockedDestination(f"refusing URL with embedded credentials: {parts.hostname!r}")
+    if not public_address(parts.hostname):
+        raise BlockedDestination(f"refusing non-public destination: {parts.hostname!r}")
+    return url
+
+
+class SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """urllib will follow a redirect to ftp:// or to 169.254.169.254.
+    Every hop is checked before it is opened; three hops is plenty for a
+    feed that moved."""
+
+    max_redirections = 3
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        check_destination(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+OPENER = urllib.request.build_opener(SafeRedirectHandler)
+
+
 def http_get(url, headers=None, timeout=25):
+    check_destination(url)
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, **(headers or {})})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
+    with OPENER.open(req, timeout=timeout) as resp:
         status = resp.status
         body = resp.read(MAX_RESPONSE_BYTES + 1)
     if len(body) > MAX_RESPONSE_BYTES:
@@ -1754,7 +1820,7 @@ def translate_zh(text):
             "User-Agent": USER_AGENT,
             "Content-Type": "application/x-www-form-urlencoded",
         })
-        with urllib.request.urlopen(req, timeout=20) as resp:
+        with OPENER.open(req, timeout=20) as resp:
             if resp.status != 200:
                 return None
             segments = json.loads(resp.read())[0] or []
