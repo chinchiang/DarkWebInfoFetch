@@ -52,6 +52,10 @@ jobs:
           node --check assets/app.js
           node --check assets/metrics.js
           node --check assets/label.js
+          # Same contract publish.yml runs. Left out here, a data-dependent
+          # failure surfaced only after the commit was pushed and then blocked
+          # every publish -- validate.yml never sees a bot push.
+          node tests/test_metrics_dashboard.mjs
           node tests/test_phase0_browser.mjs
           node tests/test_phase1_browser.mjs
 

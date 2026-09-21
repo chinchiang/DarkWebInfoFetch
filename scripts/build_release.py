@@ -110,7 +110,7 @@ def build(root=ROOT, output=None, validate=True):
             if file.is_file() and not file.is_symlink() and file.name in PUBLIC_ASSETS:
                 shutil.copyfile(file, assets / file.name)
         # Evaluation source text remains internal; never deploy the repository root.
-        (stage / "label.html").write_text('<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>內部標註工作台</title><h1>標註資料僅供內部使用</h1><p>公開發布包不包含人工樣本或永久語料。請在受控的本機工作區開啟標註工作台。</p><a href="index.html">返回情資列表</a></html>', encoding="utf-8")
+        (stage / "label.html").write_text('<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>內部標註工作台</title><h1>標註資料僅供內部使用</h1><p>公開發布包不包含人工樣本或永久語料。請在受控的本機工作區開啟標註工作台。</p><p>Labelling stays in a local checkout: <code>git pull</code>, then <code>python -m http.server 8765 --bind 127.0.0.1</code> and open <code>http://127.0.0.1:8765/label.html</code>.</p><a href="index.html">返回情資列表</a></html>', encoding="utf-8")
         feed = json.loads((stage / "data/feed.json").read_text(encoding="utf-8"))
         if not feed.get("parser_version") or not feed.get("posts"):
             raise ValueError("Missing versioned evidence feed")

@@ -186,6 +186,19 @@ def feed_only_accounts():
     return [a for a in ACCOUNTS if not a["profile"].startswith("https://x.com/")]
 
 
+def polled_accounts():
+    """The roster entries a fetch actually reaches for.
+
+    A source under publication_hold is neither healthy nor failing: nothing is
+    requested from it, by policy, until its redistribution terms are settled.
+    Counting it in accounts_total painted 7/8 and a permanent "failing" entry
+    on every snapshot for a decision that has nothing to do with the network,
+    which is the retired-source mistake with a different label on it. It keeps
+    its account_status ("policy_hold") so the reader can see why it is paused.
+    """
+    return [a for a in ACCOUNTS if not a.get("publication_hold")]
+
+
 # Some feeds are machine-generated and publish exactly one kind of event, so
 # what a post means comes from the source, not from its words. Both ransomware
 # leak-site trackers emit one line per victim publication, and the two phrase
@@ -1905,7 +1918,7 @@ def count_ok(status):
     would report more working sources than the roster has -- accounts_ok
     would exceed accounts_total and the health level would be a fiction.
     """
-    live = {a["handle"] for a in ACCOUNTS}
+    live = {a["handle"] for a in polled_accounts()}
     return sum(1 for handle, state in (status or {}).items()
                if handle in live and str(state).startswith("ok"))
 
@@ -1932,10 +1945,12 @@ def failing_sources(status):
     renderers already use for it, rather than as a failure it did not have.
     Handles outside the current roster are ignored for the same reason count_ok
     ignores them, which keeps len(failing) == accounts_total - accounts_ok.
+    A source on publication_hold is skipped for the same reason: it was never
+    asked, so it did not fail (see polled_accounts).
     """
     status = status or {}
     return {a["handle"]: str(status.get(a["handle"]) or "unknown")
-            for a in sorted(ACCOUNTS, key=lambda a: a["handle"])
+            for a in sorted(polled_accounts(), key=lambda a: a["handle"])
             if not str(status.get(a["handle"], "")).startswith("ok")}
 
 
@@ -1946,7 +1961,7 @@ def build_metrics(feed, fetched=0, kind="fetch", dropped=None):
              for name in ("critical", "high", "normal", "noise")}
     alerts = {country: sum(1 for p in posts if country in p.get("countries", []))
               for country in COUNTRY_RULES}
-    accounts_total = len(ACCOUNTS)
+    accounts_total = len(polled_accounts())
     accounts_ok = count_ok(feed.get("account_status"))
     other = sum(1 for p in posts if p.get("tags") == ["other"])
     translated = sum(1 for p in posts if p.get("text_zh"))
@@ -2125,8 +2140,8 @@ def run_fetch():
         "source": source if new_posts else f"{source}_stale",
         "new_count": fresh_count,
         "accounts_ok": accounts_ok,
-        "accounts_total": len(ACCOUNTS),
-        "source_health": source_health(accounts_ok, len(ACCOUNTS)),
+        "accounts_total": len(polled_accounts()),
+        "source_health": source_health(accounts_ok, len(polled_accounts())),
         "account_status": status,
         "account_failures": failures,
         "account_failing_since": failing_since,
@@ -2140,7 +2155,7 @@ def run_fetch():
     log(f"[metrics] critical={metrics['critical']} high={metrics['high']} "
         f"noise={metrics['noise']} other_tag={metrics['other_tag']} taiwan={metrics['taiwan_alerts']}")
     log(f"[fetch] done: {len(new_posts)} fetched, {fresh_count} new, {len(posts)} total, "
-        f"{accounts_ok}/{len(ACCOUNTS)} accounts ok (health={feed['source_health']})")
+        f"{accounts_ok}/{len(polled_accounts())} accounts ok (health={feed['source_health']})")
 
 
 def run_rebuild():
@@ -2167,8 +2182,8 @@ def run_rebuild():
         "published_at": None,
         "new_count": 0,
         "accounts_ok": accounts_ok,
-        "accounts_total": len(ACCOUNTS),
-        "source_health": source_health(accounts_ok, len(ACCOUNTS)),
+        "accounts_total": len(polled_accounts()),
+        "source_health": source_health(accounts_ok, len(polled_accounts())),
         **roster_payload(),
         "posts": posts,
     })

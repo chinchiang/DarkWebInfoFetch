@@ -52,7 +52,7 @@ const TEXT = {
       recent_cap: "7 天內超出單一來源上限",
       thread_cap: "超出自家討論串 8 則上限", total_cap: "超出總量上限",
     },
-    ok: "正常", fail: "失敗", retired: "已停止收錄", consecutive: "連續失敗",
+    ok: "正常", fail: "失敗", retired: "已停止收錄", held: "政策暫停", consecutive: "連續失敗",
     runsClean: n => `最近 ${n} 次抓取都正常`,
     runsBroken: (b, n) => `最近 ${n} 次抓取失敗 ${b} 次`,
     noRunHistory: "尚無逐次紀錄",
@@ -99,7 +99,7 @@ const TEXT = {
       recent_cap: "Over the per-source cap inside the 7-day window",
       thread_cap: "Over the 8-per-thread cap", total_cap: "Over the corpus cap",
     },
-    ok: "Healthy", fail: "Failed", retired: "Retired", consecutive: "consecutive failures",
+    ok: "Healthy", fail: "Failed", retired: "Retired", held: "Paused by policy", consecutive: "consecutive failures",
     runsClean: n => `healthy in the last ${n} fetches`,
     runsBroken: (b, n) => `failed ${b} of the last ${n} fetches`,
     noRunHistory: "No per-run history yet",
@@ -232,13 +232,20 @@ function renderHealth() {
        rather than omitted so the grid columns stay aligned. */
     const off = retired.has(handle);
     const status = statuses[handle] || "unknown";
-    const healthy = !off && status.startsWith("ok");
-    return `<div class="health-row"><span class="health-dot ${off ? "off" : healthy ? "ok" : "fail"}">●</span>` +
+    /* A source on publication hold is the same shape as a retired one: the
+       fetcher never asked it, by policy, so it has nothing to fail. Painting
+       "policy_hold" red was how the strip reported a licensing decision as an
+       outage, and the reason it is paused is more useful than a red dot. */
+    const held = !off && status === "policy_hold";
+    const idle = off || held;
+    const healthy = !idle && status.startsWith("ok");
+    return `<div class="health-row"><span class="health-dot ${idle ? "off" : healthy ? "ok" : "fail"}">●</span>` +
       `<strong>@${esc(handle)}</strong>` +
       `<span>${off ? esc(t().retired)
+                   : held ? `${esc(t().held)} · ${esc(t().reasons.policy_hold)}`
                    : `${esc(healthy ? t().ok : t().fail)} · ${esc(status)}`}</span>` +
-      `<em>${off ? "" : `${esc(failures[handle] || 0)} ${esc(t().consecutive)}`}</em>` +
-      `${off ? `<span class="runs"></span>` : runStrip(handle, runs)}</div>`;
+      `<em>${idle ? "" : `${esc(failures[handle] || 0)} ${esc(t().consecutive)}`}</em>` +
+      `${idle ? `<span class="runs"></span>` : runStrip(handle, runs)}</div>`;
   }).join("");
   $("health-list").innerHTML = rows
     ? rows + `<p class="health-note">${esc(t().healthNote)}</p>`
