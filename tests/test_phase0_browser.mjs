@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 const code = fs.readFileSync(new URL('../assets/app.js', import.meta.url), 'utf8');
-const functions = ['favoriteKey', 'priorityCompare', 'sortedVisiblePosts', 'evidenceLabel', 'renderTop5', 'renderMeta'];
+const functions = ['favoriteKey', 'priorityCompare', 'sortedVisiblePosts', 'evidenceLabel', 'publishedLabel', 'renderTop5', 'renderMeta'];
 const source = functions.map(name => {
   const start = code.indexOf(`function ${name}(`);
   const next = code.indexOf('\nfunction ', start + 1);

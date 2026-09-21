@@ -27,6 +27,11 @@ from email.utils import parsedate_to_datetime
 from email.utils import format_datetime
 from html import unescape
 from pathlib import Path
+
+if __package__:
+    from .record_publication import published_at_for
+else:
+    from record_publication import published_at_for
 if __package__:
     from .evidence import annotate, source_registry, PARSER_VERSION, digest
 else:
@@ -2136,6 +2141,9 @@ def run_fetch():
         "generated_at": now_iso,
         "fetched_at": now_iso,
         "last_successful_fetch_at": now_iso if accounts_ok else existing.get("last_successful_fetch_at", existing.get("generated_at")),
+        # A fresh fetch has not been deployed yet, by definition. The deploy
+        # job records the publication (data/publication.json) and a later
+        # rebuild of this same fetch reads it back; see run_rebuild.
         "published_at": None,
         "source": source if new_posts else f"{source}_stale",
         "new_count": fresh_count,
@@ -2179,7 +2187,10 @@ def run_rebuild():
         "rules_version": RULES_VERSION,
         "rebuilt_at": iso(datetime.now(timezone.utc)),
         "fetched_at": existing.get("fetched_at", existing.get("generated_at")),
-        "published_at": None,
+        # Only the deploy job knows whether this fetch went live. Its record
+        # names the fetch it deployed; anything else is not evidence about
+        # this data and stays null rather than borrowing an older deploy.
+        "published_at": published_at_for(existing.get("fetched_at", existing.get("generated_at"))),
         "new_count": 0,
         "accounts_ok": accounts_ok,
         "accounts_total": len(polled_accounts()),

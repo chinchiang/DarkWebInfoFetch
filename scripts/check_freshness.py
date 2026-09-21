@@ -8,8 +8,10 @@ from pathlib import Path
 
 if __package__:
     from .evidence import timestamp
+    from .record_publication import PUBLICATION_FILE, load as load_publication
 else:
     from evidence import timestamp
+    from record_publication import PUBLICATION_FILE, load as load_publication
 
 
 def check(feed, now=None, max_hours=26):
@@ -32,10 +34,33 @@ def check(feed, now=None, max_hours=26):
     return failures
 
 
+def check_publication(record, now=None, max_hours=26):
+    """Errors when the last recorded deploy is too old to trust the site.
+
+    Separate from check() on purpose: the release gate calls check() on the
+    candidate feed and must not refuse to build because the previous publish
+    is stale -- that would make a broken publish impossible to recover from.
+    This is for the watchdog, which asks the other question: whatever the
+    repo holds, did any of it actually go live recently?
+    """
+    if record is None:
+        return []
+    now = now or datetime.now(timezone.utc)
+    published = timestamp(record["latest"]["published_at"])
+    if published is None:
+        return ["Publication record carries an invalid timestamp"]
+    if (now - published).total_seconds() > max_hours * 3600:
+        return [f"No successful publication recorded in the last {max_hours} hours; "
+                "the site may be serving stale data even though fetches succeed"]
+    return []
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--url", help="Public HTTPS feed URL for an external monitor")
     parser.add_argument("--file", type=Path, default=Path(__file__).resolve().parents[1] / "data/feed.json")
+    parser.add_argument("--publication", type=Path, default=PUBLICATION_FILE,
+                        help="Deploy write-back to check in file mode; skipped when absent")
     args = parser.parse_args()
     if args.url:
         if not args.url.startswith("https://"):
@@ -48,6 +73,11 @@ def main():
     else:
         feed = json.loads(args.file.read_text(encoding="utf-8"))
     errors = check(feed)
+    if not args.url:
+        try:
+            errors += check_publication(load_publication(args.publication))
+        except ValueError as exc:
+            errors.append("Publication record is malformed: " + str(exc))
     print("\n".join(errors) if errors else "Freshness probe passed")
     return int(bool(errors))
 
