@@ -25,7 +25,7 @@ presents them on an interactive bilingual (繁中/EN) website.
 | | Group-IB(`GroupIB_TI`) | `group-ib.com/blog/rss.xml` |
 | | The Record(`therecord`)— 只收標題＋連結(2026-09-24 加入) | `therecord.media/feed/` |
 | | Infostealers / Hudson Rock(`infostealers`)— 只收標題＋連結(2026-09-24 加入) | `infostealers.com/feed/` |
-| 補充推薦 Extra | @Gi7w0rm | `infosec.exchange/@Gi7w0rm.rss` |
+| 補充推薦 Extra | @Gi7w0rm — **暫停發布**(2026-09-24,infosec.exchange 條款禁止未經書面同意轉載,待書面授權) | `infosec.exchange/@Gi7w0rm.rss` |
 | 中文情資 Chinese | TWCERT/CC(`twcertcc`) | `twcert.org.tw/tw/rss-132-1.xml` |
 
 暫停發布 / Publication hold(`publication_hold`):不抓取、不進 feed/RSS/CSV/網站,

@@ -4,11 +4,11 @@
  "generated_at": "2026-09-24T22:58:36Z",
  "fetched_at": "2026-09-24T22:58:36Z",
  "last_successful_fetch_at": "2026-09-24T22:58:36Z",
- "published_at": null,
+ "published_at": "2026-09-24T22:59:34Z",
  "source": "feeds",
- "new_count": 40,
- "accounts_ok": 9,
- "accounts_total": 9,
+ "new_count": 0,
+ "accounts_ok": 8,
+ "accounts_total": 8,
  "source_health": "ok",
  "account_status": {
   "DarkWebInformer": "policy_hold",
@@ -20,7 +20,7 @@
   "GroupIB_TI": "ok",
   "therecord": "ok",
   "infostealers": "ok",
-  "Gi7w0rm": "ok_mastodon",
+  "Gi7w0rm": "policy_hold",
   "twcertcc": "ok"
  },
  "account_failures": {
@@ -85,7 +85,8 @@
  ],
  "publication_holds": [
   "DarkWebInformer",
-  "ransomwarelive"
+  "ransomwarelive",
+  "Gi7w0rm"
  ],
  "posts": [
   {
@@ -34469,82 +34470,6 @@
    }
   },
   {
-   "id": "md-116771087469186569",
-   "handle": "Gi7w0rm",
-   "name": "Gi7w0rm",
-   "text": "New season of #OperationEndgame just dropped. This time, they targeted #SocGholish . 106 servers and domains taken down, 14.971 websites remediated. Of course, they released a movie like video for it again. Press release: https://www.politie.nl/en/news/2026/juni/18/11-international-law-enforcement-initiate-hunt-on-malware-group-socgholish.html #OpEndgame #SocGholish",
-   "url": "https://infosec.exchange/@Gi7w0rm/116771087469186569",
-   "created_at": "2026-06-18T12:23:12Z",
-   "tags": [
-    "malware",
-    "lawenforcement"
-   ],
-   "ingest_source": "mastodon",
-   "ingest_url": "https://infosec.exchange/@Gi7w0rm.rss",
-   "text_zh": "#OperationEndgame 新一季剛播出。這一次，他們的目標是#SocGholish。關閉了 106 個伺服器和網域，修復了 14.971 個網站。當然，他們又為它發布了類似電影的影片。新聞稿：https://www. politie.nl/en/news/2026/juni/1 8/11-international-law-enforcement-initiate-hunt-on-malware-group-socgholish.html # OpEndgame # SocGholish",
-   "score": 3,
-   "critical": false,
-   "evidence_status": "needs_verification",
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": [
-     "https://www.politie.nl/en/news/2026/juni/18/11-international-law-enforcement-initiate-hunt-on-malware-group-socgholish.html"
-    ]
-   },
-   "self_reply": false,
-   "countries": [],
-   "source_item": {
-    "schema_version": 1,
-    "parser_version": "2026-09-20.1",
-    "rules_version": "2026-09-24.0",
-    "source_item_id": "gi7w0rm:md-116771087469186569",
-    "source_id": "Gi7w0rm",
-    "source_url": "https://infosec.exchange/@Gi7w0rm/116771087469186569",
-    "channel_url": "https://infosec.exchange/@Gi7w0rm.rss",
-    "reference_urls": [
-     "https://www.politie.nl/en/news/2026/juni/18/11-international-law-enforcement-initiate-hunt-on-malware-group-socgholish.html"
-    ],
-    "published_at": "2026-06-18T12:23:12Z",
-    "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
-    "content_hash": "526e3f7e242ab314c691d9af0cdbb562bf4e31b641a64eff8a79ff89e3b55833",
-    "revision": 1,
-    "revisions": [],
-    "translation": {
-     "text_hash": "28c4fbdf834e905d6bfa24ff9b77a055ac8d4c1d5edae62ae78f87bb9080b742",
-     "source_hash": "526e3f7e242ab314c691d9af0cdbb562bf4e31b641a64eff8a79ff89e3b55833",
-     "method": "machine_translation_or_source_text",
-     "translated_at": null,
-     "binding": "legacy_association; generation_time_unknown"
-    }
-   },
-   "claim": {
-    "schema_version": 1,
-    "parser_version": "2026-09-20.1",
-    "rules_version": "2026-09-24.0",
-    "claim_id": "b49326d6cbf577ca3cebbbbc",
-    "source_item_ids": [
-     "gi7w0rm:md-116771087469186569"
-    ],
-    "status": "needs_verification",
-    "independent_confirmation": "unknown",
-    "subject": null,
-    "basis": "single_source_observation; no cross-source independence inferred"
-   },
-   "enrichment": {
-    "schema_version": 1,
-    "parser_version": "2026-09-20.1",
-    "rules_version": "2026-09-24.0",
-    "advisory": null,
-    "cves": []
-   }
-  },
-  {
    "id": "https://www.group-ib.com/blog/gitbait-phishing-mexico-banking-finance-es/",
    "handle": "GroupIB_TI",
    "name": "GroupIB_TI",
@@ -35150,14 +35075,14 @@
     "category": "extra",
     "topics": [],
     "region": "unknown",
-    "status": "active",
+    "status": "held",
     "poll_interval_hours": 12,
     "endpoint_stale_after_hours": 26,
     "content_stale_after_hours": 72,
     "cadence_basis": "operator hypothesis; no publisher SLA",
-    "data_license": "unknown",
-    "license_url": null,
-    "reviewed_at": null,
+    "data_license": "permission_required",
+    "license_url": "https://infosec.exchange/terms-of-service",
+    "reviewed_at": "2026-09-24",
     "attribution": "Gi7w0rm",
     "reliability": "not_assessed"
    },
@@ -35319,8 +35244,8 @@
    "last_content_at": "2026-09-21T00:04:32Z",
    "endpoint": "held",
    "content": "stale",
-   "endpoint_age_hours": 90.29,
-   "content_age_hours": 94.9,
+   "endpoint_age_hours": 90.95,
+   "content_age_hours": 95.56,
    "last_attempt_at": "2026-09-21T04:41:30Z",
    "fetch_status": "ok_mastodon",
    "last_success_at": "2026-09-21T04:41:30Z"
@@ -35336,8 +35261,8 @@
    "last_content_at": "2026-09-24T21:44:56Z",
    "endpoint": "fresh",
    "content": "fresh",
-   "endpoint_age_hours": 0.0,
-   "content_age_hours": 1.23,
+   "endpoint_age_hours": 0.66,
+   "content_age_hours": 1.89,
    "last_attempt_at": "2026-09-24T22:58:36Z",
    "fetch_status": "ok",
    "last_success_at": "2026-09-24T22:58:36Z"
@@ -35349,15 +35274,15 @@
    "last_content_at": "2026-09-24T21:07:38Z",
    "endpoint": "fresh",
    "content": "fresh",
-   "endpoint_age_hours": 0.0,
-   "content_age_hours": 1.85
+   "endpoint_age_hours": 0.66,
+   "content_age_hours": 2.51
   },
   "campuscodi": {
    "last_content_at": "2026-09-24T04:13:54Z",
    "endpoint": "fresh",
    "content": "fresh",
-   "endpoint_age_hours": 0.0,
-   "content_age_hours": 18.75,
+   "endpoint_age_hours": 0.66,
+   "content_age_hours": 19.41,
    "last_attempt_at": "2026-09-24T22:58:36Z",
    "fetch_status": "ok",
    "last_success_at": "2026-09-24T22:58:36Z"
@@ -35366,8 +35291,8 @@
    "last_content_at": "2026-09-24T20:39:14Z",
    "endpoint": "fresh",
    "content": "fresh",
-   "endpoint_age_hours": 0.0,
-   "content_age_hours": 2.32,
+   "endpoint_age_hours": 0.66,
+   "content_age_hours": 2.99,
    "last_attempt_at": "2026-09-24T22:58:36Z",
    "fetch_status": "ok_mastodon",
    "last_success_at": "2026-09-24T22:58:36Z"
@@ -35376,8 +35301,8 @@
    "last_content_at": "2026-09-24T06:24:21Z",
    "endpoint": "fresh",
    "content": "fresh",
-   "endpoint_age_hours": 0.0,
-   "content_age_hours": 16.57,
+   "endpoint_age_hours": 0.66,
+   "content_age_hours": 17.23,
    "last_attempt_at": "2026-09-24T22:58:36Z",
    "fetch_status": "ok",
    "last_success_at": "2026-09-24T22:58:36Z"
@@ -35389,8 +35314,8 @@
    "last_content_at": "2026-09-24T20:30:00Z",
    "endpoint": "fresh",
    "content": "fresh",
-   "endpoint_age_hours": 0.0,
-   "content_age_hours": 2.48
+   "endpoint_age_hours": 0.66,
+   "content_age_hours": 3.14
   },
   "infostealers": {
    "last_attempt_at": "2026-09-24T22:58:36Z",
@@ -35399,15 +35324,15 @@
    "last_content_at": "2026-09-21T00:00:00Z",
    "endpoint": "fresh",
    "content": "stale",
-   "endpoint_age_hours": 0.0,
-   "content_age_hours": 94.98
+   "endpoint_age_hours": 0.66,
+   "content_age_hours": 95.64
   },
   "Gi7w0rm": {
    "last_content_at": "2026-08-18T16:58:24Z",
-   "endpoint": "fresh",
+   "endpoint": "held",
    "content": "stale",
-   "endpoint_age_hours": 0.0,
-   "content_age_hours": 894.0,
+   "endpoint_age_hours": 0.66,
+   "content_age_hours": 894.67,
    "last_attempt_at": "2026-09-24T22:58:36Z",
    "fetch_status": "ok_mastodon",
    "last_success_at": "2026-09-24T22:58:36Z"
@@ -35416,8 +35341,8 @@
    "last_content_at": "2026-09-24T07:00:00Z",
    "endpoint": "fresh",
    "content": "fresh",
-   "endpoint_age_hours": 0.0,
-   "content_age_hours": 15.98,
+   "endpoint_age_hours": 0.66,
+   "content_age_hours": 16.64,
    "last_attempt_at": "2026-09-24T22:58:36Z",
    "fetch_status": "ok",
    "last_success_at": "2026-09-24T22:58:36Z"
@@ -35427,28 +35352,28 @@
    "endpoint": "retired",
    "content": "stale",
    "endpoint_age_hours": null,
-   "content_age_hours": 861.33
+   "content_age_hours": 861.99
   },
   "vxunderground": {
    "last_content_at": "2026-08-19T06:09:14Z",
    "endpoint": "retired",
    "content": "stale",
    "endpoint_age_hours": null,
-   "content_age_hours": 880.82
+   "content_age_hours": 881.49
   },
   "MonThreat": {
    "last_content_at": "2026-08-19T17:51:27Z",
    "endpoint": "retired",
    "content": "stale",
    "endpoint_age_hours": null,
-   "content_age_hours": 869.12
+   "content_age_hours": 869.78
   },
   "TeamT5_Official": {
    "last_content_at": "2026-08-17T01:00:00Z",
    "endpoint": "retired",
    "content": "stale",
    "endpoint_age_hours": null,
-   "content_age_hours": 933.98
+   "content_age_hours": 934.64
   },
   "ransomwatcher": {
    "last_content_at": null,
@@ -35464,5 +35389,6 @@
    "endpoint_age_hours": null,
    "content_age_hours": null
   }
- }
+ },
+ "rebuilt_at": "2026-09-24T23:38:25Z"
 }
