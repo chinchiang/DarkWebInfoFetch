@@ -32,6 +32,20 @@ presents them on an interactive bilingual (繁中/EN) website.
 來源面板顯示暫停原因;不列入 `accounts_total`,也不算失敗。各來源的再發布條款核對見
 `docs/review-2026-09-20/source-terms-precheck.zh-TW.md`。
 
+下架單則貼文 / Takedown requests(`data/takedowns.json`):權利人或作者要求移除某一則時,
+在清單加一筆 `{"post_key": "<handle 小寫>:<id>", "requested_at": "YYYY-MM-DD", "requested_by": "…",
+"reason": "…"}`(也可用 `"url"` 代替 `post_key`),然後照一般流程重建並提交:
+
+```bash
+python3 scripts/fetch_feed.py --rebuild-only && python3 scripts/enrich_feed.py \
+  && python3 scripts/build_events.py && python3 scripts/validate_data.py
+```
+
+`prepare_posts` 會丟掉該則(`dropped["takedown"]`),events、reader、RSS、CSV 都從 feed 產生所以
+一起消失;`validate_data.py` 在清單上的貼文仍存在時失敗,發布前會跑 validator,所以不會再上站。
+清單本身不在發布白名單內,原因不會公開。**Git 歷史仍保有舊資料**;若要求連歷史一起移除,
+需要改寫 repository 歷史,另行處理。整個來源要停,用 `publication_hold`。
+
 已停止收錄 / Retired(`RETIRED_ACCOUNTS`):不再抓取,已抓到的貼文也不再公開
 (2026-09-24 起;之前會顯示到 120 天自然過期),validate_data 與發布閘門都會拒絕
 retired 來源的貼文。不列入 `accounts_total`,以免永久失效的來源長期把

@@ -71,6 +71,37 @@ class PhaseZeroTests(unittest.TestCase):
         live = json.loads((Path(__file__).resolve().parents[1] / "data" / "feed.json").read_text(encoding="utf-8"))
         self.assertEqual([p["id"] for p in live["posts"] if feed.scraped_from_x(p)], [])
 
+    def test_a_takedown_removes_one_post_and_nothing_else(self):
+        """The licence-request emails promise removal on the next run; a hold
+        is a whole source, this is a single post, by key or by link."""
+        now = feed.iso(datetime.now(timezone.utc))
+        keep = {"id": "k", "handle": "campuscodi", "text": "Ransomware group claims breach of a hospital", "created_at": now, "url": "https://news.risky.biz/keep/"}
+        by_key = dict(keep, id="gone", url="https://news.risky.biz/gone/")
+        by_url = dict(keep, id="also-gone", url="https://news.risky.biz/asked/")
+        takedowns = ({"campuscodi:gone"}, {"https://news.risky.biz/asked/"})
+        posts, dropped = feed.prepare_posts([keep, by_key, by_url], [], translate=False, takedowns=takedowns)
+        self.assertEqual([p["id"] for p in posts], ["k"])
+        self.assertEqual(dropped["takedown"], 2)
+        self.assertEqual(feed.takedown_errors([keep, by_key], takedowns),
+                         ["campuscodi:gone: taken down on request but still published"])
+
+    def test_the_takedown_list_is_checked_and_private(self):
+        good = {"schema_version": 1, "takedowns": [
+            {"post_key": "campuscodi:1", "requested_at": "2026-09-25", "reason": "author asked"}]}
+        self.assertEqual(feed.validate_takedowns(good), [])
+        bad = {"schema_version": 1, "takedowns": [{"requested_at": "25/9", "reason": ""}]}
+        self.assertEqual(len(feed.validate_takedowns(bad)), 3)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "takedowns.json"
+            self.assertEqual(feed.load_takedowns(path), (set(), set()), "no file means nothing withheld")
+            path.write_text(json.dumps(bad), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                feed.load_takedowns(path)
+        # The committed list is valid, and its reasons never ship.
+        self.assertEqual(feed.validate_takedowns(json.loads(feed.TAKEDOWN_FILE.read_text(encoding="utf-8"))), [])
+        import build_release
+        self.assertNotIn("data/takedowns.json", build_release.PUBLIC_FILES + build_release.OPTIONAL_PUBLIC_FILES)
+
     def test_every_held_source_is_skipped_and_carries_its_own_terms(self):
         """DarkWebInformer joined ransomwarelive on hold on 2026-09-21. The
         registry used to derive licence fields from handle checks, so a

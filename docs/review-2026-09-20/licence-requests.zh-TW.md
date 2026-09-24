@@ -149,4 +149,5 @@ Maintainer, DARK//WATCH
 - **不同意**：該帳號設 `publication_hold: True`，比照 Ransomware.live 與 DarkWebInformer（Gi7w0rm 已是 hold，維持即可）。
 - **iThome／HackManac 同意**：新增到 `ACCOUNTS`（iThome 需先補 `parse_feed` 的無時區日期 fallback，設 +08:00；HackManac 若只同意 (b)，需先加逐來源關閉翻譯的設定）。
 - **Gi7w0rm 同意**：拿掉 `publication_hold`，`data_license` 改為 `permission_granted`、`license_url` 指向回覆存檔、`reviewed_at` 填回覆日期；若只同意 (b)，需先加只存首行的設定。
+- **要求移除特定貼文**（任何來源、任何時候）：加進 `data/takedowns.json`，重建並提交，見 README「下架單則貼文」。信中「應要求提前移除」的承諾靠這個兌現。
 - **沒有回覆**：維持現狀並在 worksheet 記錄寄出日期；30 天後再追一次。
