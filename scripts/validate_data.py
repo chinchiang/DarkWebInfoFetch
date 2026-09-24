@@ -16,7 +16,8 @@ from fetch_feed import (COUNTRY_RULES, MAX_PER_ACCOUNT,
                         MAX_TOTAL_POSTS, RULES_VERSION, TAG_RULES, count_ok,
                         is_critical, is_indicator_domain, junk_reason,
                         post_key, source_health, tier_for_score, derive_post, parse_iso)
-from fetch_feed import ACCOUNTS, RETIRED_HANDLES, scraped_from_x
+from fetch_feed import (ACCOUNTS, RETIRED_HANDLES, TAKEDOWN_FILE, load_takedowns,
+                        scraped_from_x, takedown_errors)
 from evidence import validate as validate_evidence
 from enrich_feed import validate_enrichment
 from build_events import validate as validate_events
@@ -102,6 +103,13 @@ allowed_tags = {name for name, _ in TAG_RULES} | {"other"}
 allowed_countries = set(COUNTRY_RULES)
 keys = set()
 account_counts = Counter()
+try:
+    TAKEDOWNS = load_takedowns(TAKEDOWN_FILE)
+except (ValueError, json.JSONDecodeError) as exc:
+    fail(f"data/takedowns.json: {exc}")
+    TAKEDOWNS = (set(), set())
+for message in takedown_errors([p for p in posts if not p.get("sample")], TAKEDOWNS):
+    fail(message)
 thread_counts = Counter()
 for index, post in enumerate(posts):
     label = f"post[{index}] {post.get('handle')}:{post.get('id')}"

@@ -42,6 +42,9 @@ else:
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data" / "feed.json"
+# Posts a publisher or author asked us to remove. Private: not in the release
+# allowlist, so the reasons never ship. See takedown_errors() and README.
+TAKEDOWN_FILE = ROOT / "data" / "takedowns.json"
 METRICS_FILE = ROOT / "data" / "metrics.jsonl"
 RSS_FILE = ROOT / "feed.xml"
 RULES_VERSION = "2026-09-24.0"
@@ -2043,7 +2046,53 @@ def scraped_from_x(post):
     return post.get("ingest_source") != "x_api" and host in X_HOSTS
 
 
-def prepare_posts(existing_posts, new_posts, translate=True, now=None):
+def validate_takedowns(doc):
+    """Errors for a takedown list; empty when it is well formed."""
+    if not isinstance(doc, dict) or doc.get("schema_version") != 1 or not isinstance(doc.get("takedowns"), list):
+        return ["takedowns must be {schema_version: 1, takedowns: [...]}"]
+    errors = []
+    for index, entry in enumerate(doc["takedowns"]):
+        label = f"takedowns[{index}]"
+        if not isinstance(entry, dict):
+            errors.append(f"{label} must be an object")
+            continue
+        if not (entry.get("post_key") or entry.get("url")):
+            errors.append(f"{label} needs a post_key or a url")
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(entry.get("requested_at", ""))):
+            errors.append(f"{label} requested_at must be YYYY-MM-DD")
+        if not str(entry.get("reason", "")).strip():
+            errors.append(f"{label} needs a reason")
+    return errors
+
+
+def load_takedowns(path=None):
+    """(post_keys, urls) to withhold. A missing file means none; a malformed
+    one raises, because silently publishing a post we promised to remove is
+    the one failure this list exists to prevent."""
+    path = Path(path or TAKEDOWN_FILE)
+    if not path.exists():
+        return set(), set()
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    errors = validate_takedowns(doc)
+    if errors:
+        raise ValueError("; ".join(errors))
+    entries = doc["takedowns"]
+    return ({e["post_key"].lower() for e in entries if e.get("post_key")},
+            {e["url"] for e in entries if e.get("url")})
+
+
+def taken_down(post, takedowns):
+    keys, urls = takedowns
+    return post_key(post) in keys or (post.get("url") or "") in urls
+
+
+def takedown_errors(posts, takedowns):
+    """Posts still present that a takedown names; validate_data fails on any."""
+    return [f"{post_key(p)}: taken down on request but still published"
+            for p in posts if taken_down(p, takedowns)]
+
+
+def prepare_posts(existing_posts, new_posts, translate=True, now=None, takedowns=None):
     posts = merge(existing_posts, new_posts)
     known = {a["handle"] for a in ALL_ACCOUNTS}
     posts = [p for p in posts if p.get("handle") in known or p.get("sample")]
@@ -2066,6 +2115,13 @@ def prepare_posts(existing_posts, new_posts, translate=True, now=None):
     # their posts were still published (2026-09-24, maintainer decision).
     scraped = [p for p in posts if scraped_from_x(p)]
     posts = [p for p in posts if not scraped_from_x(p)]
+    # A single post a publisher or author asked us to remove, which a
+    # publication hold would be too blunt for. The emails in
+    # docs/review-2026-09-20/licence-requests.zh-TW.md promise removal "on the
+    # next run" on request; this is what keeps that promise.
+    takedowns = load_takedowns() if takedowns is None else takedowns
+    removed = [p for p in posts if taken_down(p, takedowns)]
+    posts = [p for p in posts if not taken_down(p, takedowns)]
     posts, dropped = clean_and_cap(posts, now)
     if withheld:
         dropped["policy_hold"] = len(withheld)
@@ -2073,6 +2129,8 @@ def prepare_posts(existing_posts, new_posts, translate=True, now=None):
         dropped["retired"] = len(retired)
     if scraped:
         dropped["scraped_x"] = len(scraped)
+    if removed:
+        dropped["takedown"] = len(removed)
     for post in posts:
         derive_post(post)
     if translate:
