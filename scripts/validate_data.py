@@ -16,7 +16,7 @@ from fetch_feed import (COUNTRY_RULES, MAX_PER_ACCOUNT,
                         MAX_TOTAL_POSTS, RULES_VERSION, TAG_RULES, count_ok,
                         is_critical, is_indicator_domain, junk_reason,
                         post_key, source_health, tier_for_score, derive_post, parse_iso)
-from fetch_feed import ACCOUNTS, RETIRED_HANDLES
+from fetch_feed import ACCOUNTS, RETIRED_HANDLES, scraped_from_x
 from evidence import validate as validate_evidence
 from enrich_feed import validate_enrichment
 from build_events import validate as validate_events
@@ -113,6 +113,8 @@ for index, post in enumerate(posts):
         fail(f"{label}: source is on publication hold")
     if post.get("handle") in RETIRED_HANDLES:
         fail(f"{label}: source is retired and no longer published")
+    if scraped_from_x(post):
+        fail(f"{label}: collected from X outside the official API")
     if not post.get("sample"):
         expected = derive_post(dict(post), include_countries=True)
         for field in ("score", "critical", "tier", "tags", "countries", "iocs", "self_reply", "evidence_status"):

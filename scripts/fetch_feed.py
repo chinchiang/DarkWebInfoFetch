@@ -3,7 +3,9 @@
 
 Data sources, in order of preference:
   1. X API v2  -- used when the X_BEARER_TOKEN environment variable is set.
-  2. Nitter RSS mirrors -- keyless fallback; instances are tried in order.
+  2. Each source's own site or Mastodon feed (ACCOUNTS[...]["feeds"]).
+Nitter mirrors are no longer read, and posts once collected through them are
+not published (see scraped_from_x).
 
 Output: data/feed.json, merged with previously fetched posts so a partial
 fetch never loses history. Designed to run from GitHub Actions on a schedule
@@ -1976,6 +1978,25 @@ def derive_post(post, include_countries=False):
     return post
 
 
+X_HOSTS = {"x.com", "www.x.com", "mobile.x.com",
+           "twitter.com", "www.twitter.com", "mobile.twitter.com"}
+
+
+def scraped_from_x(post):
+    """True for a post taken from X by any route other than the official API.
+
+    Until 2026-08-29 several sources were read through Nitter mirrors, which
+    scrape X; X's terms forbid that collection. Those posts carry
+    ingest_source "nitter", or no ingest_source at all when they predate the
+    field, in which case the x.com link is what gives them away. A post from
+    fetch_via_x_api carries "x_api" and is not caught here.
+    """
+    if post.get("ingest_source") == "nitter":
+        return True
+    host = (urllib.parse.urlsplit(post.get("url") or "").hostname or "").lower()
+    return post.get("ingest_source") != "x_api" and host in X_HOSTS
+
+
 def prepare_posts(existing_posts, new_posts, translate=True, now=None):
     posts = merge(existing_posts, new_posts)
     known = {a["handle"] for a in ALL_ACCOUNTS}
@@ -1994,11 +2015,18 @@ def prepare_posts(existing_posts, new_posts, translate=True, now=None):
     # corpus's active_sources scope; the posts stay in git history.
     retired = [p for p in posts if p.get("handle") in RETIRED_HANDLES]
     posts = [p for p in posts if p.get("handle") not in RETIRED_HANDLES]
+    # The same reasoning reaches live sources: Gi7w0rm and GroupIB_TI were read
+    # through Nitter before they moved to Mastodon and a site feed, and 34 of
+    # their posts were still published (2026-09-24, maintainer decision).
+    scraped = [p for p in posts if scraped_from_x(p)]
+    posts = [p for p in posts if not scraped_from_x(p)]
     posts, dropped = clean_and_cap(posts, now)
     if withheld:
         dropped["policy_hold"] = len(withheld)
     if retired:
         dropped["retired"] = len(retired)
+    if scraped:
+        dropped["scraped_x"] = len(scraped)
     for post in posts:
         derive_post(post)
     if translate:
