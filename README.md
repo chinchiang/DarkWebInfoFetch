@@ -19,9 +19,12 @@ presents them on an interactive bilingual (繁中/EN) website.
 | 高度推薦(暗網專門)Top picks | @DarkWebInformer — **暫停發布**(2026-09-21,其 ToS 禁止再散布,待書面授權) | `darkwebinformer.com/rss/` + `infosec.exchange/@DarkWebInformer.rss` |
 | | Ransomware.live(`ransomwarelive`)— **暫停發布**(2026-09-20,條款限制,待書面授權) | `ransomware.live/rss.xml` |
 | | RansomLook(`ransomlook`) | `ransomlook.io/rss.xml` |
+| | DataBreaches.net(`databreaches`)— 只收標題＋連結(2026-09-24 加入) | `databreaches.net/feed/` |
 | 強力推薦 Strong | @campuscodi | `news.risky.biz/rss/` + `mastodon.social/@campuscodi.rss` |
 | | @GossiTheDog | `cyberplace.social/@GossiTheDog.rss` |
 | | Group-IB(`GroupIB_TI`) | `group-ib.com/blog/rss.xml` |
+| | The Record(`therecord`)— 只收標題＋連結(2026-09-24 加入) | `therecord.media/feed/` |
+| | Infostealers / Hudson Rock(`infostealers`)— 只收標題＋連結(2026-09-24 加入) | `infostealers.com/feed/` |
 | 補充推薦 Extra | @Gi7w0rm | `infosec.exchange/@Gi7w0rm.rss` |
 | 中文情資 Chinese | TWCERT/CC(`twcertcc`) | `twcert.org.tw/tw/rss-132-1.xml` |
 

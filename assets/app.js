@@ -41,6 +41,13 @@ const ACCOUNT_META = {
       en: "Tracks ransomware leak sites and underground forum posts, indexed by victim and group."
     }
   },
+  databreaches: {
+    name: "DataBreaches.net", category: "core", profile: "https://databreaches.net/",
+    desc: {
+      zh: "專門追蹤資料外洩與勒索的非營利新聞站,常第一手接觸攻擊者與受害者。只收錄標題與連結。",
+      en: "Non-profit news site dedicated to data breaches and extortion, often in first-hand contact with attackers and victims. Headlines and links only."
+    }
+  },
   campuscodi: {
     name: "Catalin Cimpanu", category: "strong", profile: "https://x.com/campuscodi",
     desc: {
@@ -60,6 +67,20 @@ const ACCOUNT_META = {
     desc: {
       zh: "Group-IB 官方威脅情報,集團級暗網與網路犯罪追蹤。",
       en: "Group-IB threat intelligence; corporate-grade dark web and cybercrime tracking."
+    }
+  },
+  therecord: {
+    name: "The Record", category: "strong", profile: "https://therecord.media/",
+    desc: {
+      zh: "Recorded Future News 的資安新聞,報導勒索軟體、網路犯罪與執法行動。只收錄標題與連結。",
+      en: "Recorded Future News: reporting on ransomware, cybercrime and law-enforcement action. Headlines and links only."
+    }
+  },
+  infostealers: {
+    name: "Infostealers (Hudson Rock)", category: "strong", profile: "https://www.infostealers.com/",
+    desc: {
+      zh: "Hudson Rock 的竊密木馬情資研究:外洩的憑證、受感染主機與攻擊者如何利用。只收錄標題與連結。",
+      en: "Hudson Rock's infostealer research: leaked credentials, infected machines and how attackers use them. Headlines and links only."
     }
   },
   Gi7w0rm: {
@@ -460,7 +481,19 @@ const SEED = {
     { id: "s8", handle: "twcertcc", name: "TWCERT/CC", sample: true,
       tier: "high", score: 3, countries: [],
       text: "[Sample 示範] 中文漏洞通報範例 —— @twcertcc 的 TVN 漏洞通報與資安警訊會在首次排程抓取後顯示於此。",
-      url: "https://www.twcert.org.tw/", created_at: "2026-07-10T11:15:00Z", tags: ["vuln"] }
+      url: "https://www.twcert.org.tw/", created_at: "2026-07-10T11:15:00Z", tags: ["vuln"] },
+    { id: "s9", handle: "databreaches", name: "DataBreaches.net", sample: true,
+      tier: "high", score: 5, countries: [],
+      text: "[Sample 示範] Breach reporting placeholder — data breach and extortion headlines from @databreaches will appear here after the first scheduled fetch.",
+      url: "https://databreaches.net/", created_at: "2026-07-10T10:40:00Z", tags: ["breach"] },
+    { id: "s10", handle: "therecord", name: "The Record", sample: true,
+      tier: "high", score: 4, countries: [],
+      text: "[Sample 示範] Cybercrime news placeholder — ransomware and law-enforcement headlines from @therecord will appear here after the first scheduled fetch.",
+      url: "https://therecord.media/", created_at: "2026-07-10T10:10:00Z", tags: ["ransomware"] },
+    { id: "s11", handle: "infostealers", name: "Infostealers (Hudson Rock)", sample: true,
+      tier: "normal", score: 2, countries: [],
+      text: "[Sample 示範] Infostealer research placeholder — stolen-credential and infostealer headlines from @infostealers will appear here after the first scheduled fetch.",
+      url: "https://www.infostealers.com/", created_at: "2026-07-10T09:40:00Z", tags: ["breach", "malware", "credential"] }
   ]
 };
 /* ===== seed data end ===== */
