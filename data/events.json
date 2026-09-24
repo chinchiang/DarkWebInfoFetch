@@ -4,8 +4,8 @@
  "rules_version": "2026-09-24.0",
  "assessment_version": "2026-09-20.2",
  "signature_version": 2,
- "feed_hash": "0cbe60ec1e8bc501b105af92fb48e257dd13489cb66bddf7dbf0c757be98c72f",
- "generated_at": "2026-09-24T01:33:36.608378+00:00",
+ "feed_hash": "4bc0f523b007ba4517a63916b67a335db29fb998a38045dc0fa0fb48db5d788b",
+ "generated_at": "2026-09-24T04:38:06.284713+00:00",
  "mode": "shadow_candidates_manual_merge_only",
  "automatic_merge_enabled": false,
  "events": [
@@ -6857,6 +6857,61 @@
      "published_at": "2026-08-07T20:32:25Z",
      "observed_at": null,
      "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-2ce80f2c01c163b15a4fc25d",
+   "version": 1,
+   "source_item_ids": [
+    "campuscodi:6ab4921b6bfb8500013198cd"
+   ],
+   "history": [],
+   "content_signature": "a7d815bc68e9fad2079e97ca47158e00e987b9d5754366b3f07d865375b96926",
+   "title": "Srsly Risky Biz: Bring On the AI Lawsuits",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "needs_verification",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "campuscodi:6ab4921b6bfb8500013198cd"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "campuscodi:6ab4921b6bfb8500013198cd",
+     "published_at": "2026-09-24T04:13:54Z",
+     "observed_at": "2026-09-24T04:38:05Z",
+     "status": "needs_verification"
     }
    ],
    "event_time": null,
@@ -16003,79 +16058,6 @@
      "published_at": "2026-08-18T03:01:38Z",
      "observed_at": null,
      "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-6bbbf6b8a02c889deb162d78",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:ec68c73243da65e3d8beee01bb17bf0d878a5438cc1e0b80b9f512d06ec1d6dd"
-   ],
-   "history": [],
-   "content_signature": "6e5d80bdbe31d8e22b5197de0cdd9ab5c1c1446c0391b6d2f8046a1b8ddc51d1",
-   "title": "gob.pe By safepay",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:ec68c73243da65e3d8beee01bb17bf0d878a5438cc1e0b80b9f512d06ec1d6dd"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "8ef2078fd5ffdc192d34",
-     "name": "gob.pe",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:ec68c73243da65e3d8beee01bb17bf0d878a5438cc1e0b80b9f512d06ec1d6dd",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "gob.pe By safepay"
-    },
-    {
-     "entity_id": "26c85499054233497d63",
-     "name": "safepay",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:ec68c73243da65e3d8beee01bb17bf0d878a5438cc1e0b80b9f512d06ec1d6dd",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "gob.pe By safepay"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:ec68c73243da65e3d8beee01bb17bf0d878a5438cc1e0b80b9f512d06ec1d6dd",
-     "published_at": "2026-09-15T21:35:46Z",
-     "observed_at": null,
-     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -36996,5 +36978,5 @@
   "recall": null,
   "auto_merge_gate": "not_evaluated"
  },
- "feed_file_hash": "8b992c19d4e3903729687c3bff9eccbaf92ceb46b3cb74e78a932550db1b27a7"
+ "feed_file_hash": "48fa1ff315759cc433a47d8adc1e3e96bd84fa2ba2aa52123336d7a1735c1de8"
 }
