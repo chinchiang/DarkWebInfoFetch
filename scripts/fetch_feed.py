@@ -1054,6 +1054,18 @@ def scoring_gate(text):
     #   * a \d{3,} clause in names_something(), on the theory that "400M records"
     #     is a subject: worth nothing in 469 posts, because a post carrying a
     #     number that large names the victim next to it.
+    #   * dropping the first-person half for long enough prose (2026-09-24): the
+    #     three @GossiTheDog opinion posts that still score say no "I", so "names
+    #     nothing, no incident phrase, N or more Latin-script words" was tried. Over
+    #     544 labels it fixes 4 (active precision 0.9545 -> 0.9663) and breaks
+    #     none -- but those four are 19, 20, 22 and 56 words long, while a report
+    #     headline with no name in it ("How attackers abused the payments platform
+    #     to reach cardholder data", 10 words, see VendorContentMarketingTests) and
+    #     a release notice the census wants shown (13) are right below them. Only
+    #     N = 17..19 separates the two, a window that ends at the shortest post it
+    #     was fitted to. Not shipped: a length threshold is not what separates
+    #     opinion from a headline, and the next shorter opinion or longer headline
+    #     would land on the wrong side of it.
     #
     # Unlike the two reasons above, this one's position in this function is not
     # load-bearing -- it and the hashtag reason are both beaten by a source floor
