@@ -15,6 +15,9 @@ Behaviour:
   - Any account at WARN+                 → create or update the persistent health issue
   - A feed older than STALE_AFTER_HOURS  → likewise, even with every account healthy:
     the accounts were healthy when the file was written, which is the point
+  - A run that failed before committing (PIPELINE_STATUS != success) → likewise,
+    and it never closes the issue: the file on disk is either the last commit or
+    this run's uncommitted output, so it looks fresh while nothing was published
   - Sources that answer but publish nothing are reported apart from sources that
     cannot be fetched, because only one of the two is fixed by a retry
   - Uses a fixed issue title so the same issue is reused across runs
@@ -72,6 +75,21 @@ def log(msg: str) -> None:
 
 def iso_now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def pipeline_failure() -> str | None:
+    """The failing job status this step was told about, or None.
+
+    fetch.yml runs this step with `if: always()` and passes `job.status`. On a
+    failed run the feed on disk says nothing about whether anything shipped: it
+    is the last committed file, or this run's output that never got committed,
+    and either way it reads as fresh. 2026-09-23 lost two runs to a failing
+    test and this step reported "all accounts healthy and the feed is fresh"
+    both times -- and on that branch it closes the health issue.
+    Unset (a local run, or an older workflow) means success.
+    """
+    status = os.environ.get("PIPELINE_STATUS", "").strip().lower()
+    return status if status and status != "success" else None
 
 
 def load_feed() -> dict:
@@ -141,10 +159,12 @@ def feed_age_hours(feed: dict) -> float | None:
     return (datetime.now(timezone.utc) - built).total_seconds() / 3600
 
 
-def build_report(feed: dict) -> tuple[str, list[tuple[str, int, str]], bool]:
+def build_report(feed: dict, failed: str | None = None,
+                 run_url: str | None = None) -> tuple[str, list[tuple[str, int, str]], bool]:
     """
     Build markdown body and return (body, unhealthy_list, has_alert).
-    unhealthy_list items are (handle, failures, status).
+    unhealthy_list items are (handle, failures, status). `failed` is the job
+    status of a run that did not finish (see pipeline_failure()).
     """
     failures = feed.get("account_failures") or {}
     status = feed.get("account_status") or {}
@@ -159,7 +179,7 @@ def build_report(feed: dict) -> tuple[str, list[tuple[str, int, str]], bool]:
     has_alert = any(c >= ALERT_THRESHOLD for _, c, _ in unhealthy)
     age = feed_age_hours(feed)
     stale = age is not None and age > STALE_AFTER_HOURS
-    if stale:
+    if stale or failed:
         has_alert = True
 
     lines = [
@@ -170,6 +190,21 @@ def build_report(feed: dict) -> tuple[str, list[tuple[str, int, str]], bool]:
         f"- **Rules version**: `{feed.get('rules_version', '—')}`",
         "",
     ]
+
+    if failed:
+        where = f"[this run]({run_url})" if run_url else "the latest `Fetch threat intel feed` run"
+        lines += [
+            f"### 🔴 ALERT: the fetch run ended `{failed}` before committing its data",
+            "",
+            f"See {where}. Nothing from it reached `main`, so nothing was published; the"
+            " site keeps serving the previous fetch until a run gets through. The first"
+            " failing step in the log is the thing to fix -- a failing test there blocks"
+            " every scheduled run until it is fixed, not only this one.",
+            "",
+            "The account table below comes from the feed file this run left on disk,"
+            " which was never committed.",
+            "",
+        ]
 
     if stale:
         lines += [
@@ -185,7 +220,7 @@ def build_report(feed: dict) -> tuple[str, list[tuple[str, int, str]], bool]:
             "",
         ]
 
-    if not unhealthy and not stale:
+    if not unhealthy and not stale and not failed:
         lines += [
             "### Status: all clear",
             "",
@@ -349,11 +384,13 @@ def resolve_health_issue(token: str, body: str) -> bool:
 
 
 def main() -> int:
+    failed = pipeline_failure()
     feed = load_feed()
-    if not feed:
+    if not feed and not failed:
         return 0
 
-    body, unhealthy, has_alert = build_report(feed)
+    body, unhealthy, has_alert = build_report(
+        feed, failed=failed, run_url=os.environ.get("RUN_URL", "").strip() or None)
 
     # `has_alert`, not just `unhealthy`: the stale-feed check exists precisely
     # because a dead pipeline is invisible to the per-account table, and gating
@@ -379,12 +416,14 @@ def main() -> int:
             log("[health] failed to close the resolved health issue")
         return 0
 
+    if failed:
+        log(f"[health] the fetch run ended {failed}; reporting it instead of the feed's freshness")
     if unhealthy:
         log(f"[health] {len(unhealthy)} account(s) at or above WARN threshold")
         for handle, count, st in unhealthy:
             level = "ALERT" if count >= ALERT_THRESHOLD else "WARN"
             log(f"  [{level}] @{handle}: {count} consecutive failures (status={st})")
-    else:
+    elif not failed:
         log("[health] accounts are within threshold but the feed itself is stale")
 
     token = os.environ.get("GITHUB_TOKEN", "").strip()

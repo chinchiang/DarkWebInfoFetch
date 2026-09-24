@@ -18,6 +18,14 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.12"
+      # The evaluation corpus is only rebuilt by evaluate.yml after a merge, and
+      # that bot commit never reaches this workflow. So a labelling PR was checked
+      # against the old corpus and passed, and the first run to see the new one
+      # was the next scheduled fetch: #62 stopped the feed for a day that way.
+      # Rebuild it here exactly as evaluate.yml will, so the tests below grade
+      # the corpus the merge will actually produce. Nothing is committed.
+      - name: Rescore the evaluation as the post-merge rescore will
+        run: python scripts/evaluate_sample.py --score
       - name: Unit and data validation
         run: |
           python -m unittest discover -s tests -v

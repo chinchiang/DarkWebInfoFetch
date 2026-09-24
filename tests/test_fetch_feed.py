@@ -3677,7 +3677,7 @@ class HealthIssueLifecycleTests(unittest.TestCase):
         payload.update(overrides)
         return payload
 
-    def run_main(self, payload, existing_issue):
+    def run_main(self, payload, existing_issue, status="success", run_url=""):
         """Run main() against a stubbed API, returning the calls it made."""
         calls = []
 
@@ -3687,9 +3687,10 @@ class HealthIssueLifecycleTests(unittest.TestCase):
                 return [existing_issue] if existing_issue else []
             return {"number": 32}
 
+        env = {"GITHUB_TOKEN": "t", "PIPELINE_STATUS": status, "RUN_URL": run_url}
         with unittest.mock.patch.object(health, "load_feed", return_value=payload), \
              unittest.mock.patch.object(health, "github_request", side_effect=fake_request), \
-             unittest.mock.patch.dict(os.environ, {"GITHUB_TOKEN": "t"}, clear=False):
+             unittest.mock.patch.dict(os.environ, env, clear=False):
             self.assertEqual(health.main(), 0)
         return calls
 
@@ -3729,6 +3730,49 @@ class HealthIssueLifecycleTests(unittest.TestCase):
         self.assertEqual(patches[0]["body"]["state"], "open",
                          "a pipeline that stopped writing is not a recovery")
 
+    def test_a_failed_run_never_closes_the_issue(self):
+        """2026-09-23: two fetch runs failed a test before committing, and this
+        step, reading a feed file that looked fresh, called it a recovery."""
+        calls = self.run_main(self.feed_now(), self.open_issue(), status="failure")
+        patches = [c for c in calls if c["method"] == "PATCH"]
+        self.assertEqual(len(patches), 1)
+        self.assertEqual(patches[0]["body"]["state"], "open",
+                         "a run that published nothing is not a recovery")
+        self.assertNotIn("all clear", patches[0]["body"]["body"].lower())
+
+    def test_a_failed_run_opens_an_issue_with_a_link_to_itself(self):
+        url = "https://github.com/o/r/actions/runs/123"
+        calls = self.run_main(self.feed_now(), None, status="failure", run_url=url)
+        posts = [c for c in calls if c["method"] == "POST"]
+        self.assertEqual(len(posts), 1, "a failed fetch must reach a human")
+        body = posts[0]["body"]
+        self.assertIn("priority", body["labels"])
+        self.assertIn("`failure`", body["body"])
+        self.assertIn(url, body["body"])
+
+    def test_a_cancelled_run_is_reported_too(self):
+        calls = self.run_main(self.feed_now(), None, status="cancelled")
+        self.assertEqual([c["method"] for c in calls], ["GET", "POST"])
+
+    def test_a_failed_run_is_reported_even_without_a_feed_file(self):
+        calls = self.run_main({}, None, status="failure")
+        self.assertEqual([c["method"] for c in calls], ["GET", "POST"])
+
+    def test_unset_status_means_success(self):
+        """A local run, or a workflow that does not pass the status, keeps the
+        old behaviour instead of alarming on every run."""
+        with unittest.mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("PIPELINE_STATUS", None)
+            self.assertIsNone(health.pipeline_failure())
+
+    def test_fetch_workflow_passes_its_job_status_to_the_notifier(self):
+        """The notifier can only see a failed run if the workflow tells it."""
+        workflow = (LIVE_FEED.parents[1] / ".github" / "workflows" / "fetch.yml").read_text(encoding="utf-8")
+        step = workflow[workflow.index("- name: Notify source health"):]
+        self.assertIn("if: always()", step)
+        self.assertIn("PIPELINE_STATUS: ${{ job.status }}", step)
+        self.assertIn("RUN_URL:", step)
+
     def test_retired_handles_carry_no_failure_counter(self):
         """A retired source must not be able to hold the alert open for ever.
 
@@ -3742,6 +3786,32 @@ class HealthIssueLifecycleTests(unittest.TestCase):
         self.assertEqual(counted & feed.RETIRED_HANDLES, set(),
                          "a retired handle is still being counted as a live source")
 
+
+
+class CorpusGateWiringTests(unittest.TestCase):
+    """A labelling change must meet the regression gate before it reaches fetch.
+
+    #62 merged new labels, evaluate.yml rebuilt the corpus after the merge, and
+    the next two scheduled fetches failed the gate: the PR had been tested
+    against the old corpus. These tests pin down the two checks that stop that.
+    """
+
+    WORKFLOWS = LIVE_FEED.parents[1] / ".github" / "workflows"
+
+    def test_pull_requests_are_tested_against_the_rescored_corpus(self):
+        text = (self.WORKFLOWS / "validate.yml").read_text(encoding="utf-8")
+        rescore = text.find("python scripts/evaluate_sample.py --score")
+        tests = text.find("python -m unittest discover -s tests")
+        self.assertNotEqual(rescore, -1, "validate.yml no longer rebuilds the corpus")
+        self.assertNotEqual(tests, -1)
+        self.assertLess(rescore, tests, "the rescore must run before the tests that read it")
+
+    def test_the_rescore_is_tested_before_it_is_committed(self):
+        text = (self.WORKFLOWS / "evaluate.yml").read_text(encoding="utf-8")
+        tests = text.find("python -m unittest discover -s tests")
+        commit = text.find("git commit")
+        self.assertNotEqual(tests, -1, "evaluate.yml commits a corpus nothing has tested")
+        self.assertLess(tests, commit, "the suite must run before the corpus is committed")
 
 if __name__ == "__main__":
     unittest.main()

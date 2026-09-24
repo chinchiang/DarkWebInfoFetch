@@ -100,4 +100,9 @@ jobs:
         if: always()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Without these the step judged a failed run by the feed file on disk,
+          # which looks fresh either way, and closed the health issue: two runs
+          # on 2026-09-23 failed a test and reported "all healthy".
+          PIPELINE_STATUS: ${{ job.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: python scripts/notify_health.py

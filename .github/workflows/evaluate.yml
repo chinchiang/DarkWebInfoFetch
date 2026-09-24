@@ -36,6 +36,17 @@ jobs:
         run: python scripts/evaluate_sample.py --score
       - name: Validate evaluation artifacts
         run: python scripts/validate_data.py
+      # fetch.yml runs this same suite before every commit, and the corpus is
+      # one of its inputs: a corpus that fails the regression gate stops the
+      # feed, not this job. Labels committed straight to main (the reminder
+      # issue says to) never pass through validate.yml, so check here, before
+      # the commit, and leave the old corpus in place if it fails.
+      - name: Refuse a corpus that would stop the fetch
+        run: |
+          if ! python -m unittest discover -s tests; then
+            echo "::error::the rescored corpus fails the test suite that fetch.yml runs before every commit; nothing was committed. The usual cause is the regression gate in tests/test_fetch_feed.py: new labels disagree with the rules, and its floors need a documented move."
+            exit 1
+          fi
       - name: Commit new monthly sample
         run: |
           git config user.name "github-actions[bot]"
