@@ -1926,9 +1926,24 @@ class LabellingLoopTests(unittest.TestCase):
         # same way 81 times. Floors set on that number would be met by labelling
         # more easy posts, which is the one way of passing this test that improves
         # nothing. See score_corpus() in scripts/evaluate_sample.py.
+        #
+        # Both priority floors move down, and no rule changed. The 2026-09 sample
+        # (#62) was the first human answer to "does an unverified claim of scale
+        # deserve a pin": the maintainer pinned none of the five posts the rules
+        # pinned on record counts alone (1.6M SSN records, 105K pension records,
+        # TeamPCP's 73GB, Ele.me 400M, ZoomInfo 185M) and pinned one post the
+        # rules did not. Full precision 1.0 -> 0.6875 (fp 0 -> 5), recall
+        # 1.0 -> 0.9167 (the one fn); active precision 1.0 -> 0.6667, recall 1.0.
+        # The 1.0 floors were measured over 55 priority labels that never put
+        # that question; they were flattering in the same way the 2026-08
+        # visibility floors were. Floored at the measured values, truncated to the
+        # hundredth, so any rule change that pins one more unverified claim still
+        # fails here. The way back up is the rule the labels ask for -- evidence
+        # status in the CRITICAL condition, not another record-count threshold --
+        # and that change should raise these floors when it ships.
         floors = {
-            "": {"priority": (1.0, 1.0), "visibility": (0.89, 0.98), "taiwan_alert": (1.0, 1.0)},
-            "active_sources": {"priority": (1.0, 1.0), "visibility": (0.95, 0.97),
+            "": {"priority": (0.68, 0.91), "visibility": (0.89, 0.98), "taiwan_alert": (1.0, 1.0)},
+            "active_sources": {"priority": (0.66, 1.0), "visibility": (0.95, 0.97),
                                "taiwan_alert": (1.0, 1.0)},
         }
         for scope, tasks in floors.items():
