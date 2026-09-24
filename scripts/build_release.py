@@ -128,6 +128,9 @@ def build(root=ROOT, output=None, validate=True):
         held = set(feed.get("publication_holds", []))
         if any(p.get("handle") in held for p in feed["posts"]):
             raise ValueError("Held source in release")
+        retired = set(feed.get("retired", []))
+        if any(p.get("handle") in retired for p in feed["posts"]):
+            raise ValueError("Retired source in release")
         scan_public(stage, strict=validate)
         files = {p.relative_to(stage).as_posix(): sha(p) for p in sorted(stage.rglob("*")) if p.is_file()}
         release_id = hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()[:24]

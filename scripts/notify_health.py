@@ -281,10 +281,10 @@ def build_report(feed: dict, failed: str | None = None,
             "1. Check the source's own site for a newer post than the feed admits to — some"
             " publishers keep serving a frozen feed long after they move.",
             "2. Otherwise move the entry from `ACCOUNTS` to `RETIRED_ACCOUNTS` with a `reason`."
-            " Do not delete it: retired handles stay in `ALL_ACCOUNTS`, which is what keeps"
-            " their already-collected posts on the site until they age out, and drops them"
-            " from `accounts_total` so a permanently dead source cannot hold `source_health`"
-            " at degraded for ever.",
+            " Do not delete it: retired handles stay in `ALL_ACCOUNTS` for the roster, the"
+            " source registry and the evaluation corpus. Retirement removes their posts from"
+            " the public feed on the next run, and drops them from `accounts_total` so a"
+            " permanently dead source cannot hold `source_health` at degraded for ever.",
             "",
         ]
 

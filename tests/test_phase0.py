@@ -27,6 +27,25 @@ class PhaseZeroTests(unittest.TestCase):
         self.assertEqual(posts, [])
         self.assertEqual(dropped["policy_hold"], 1)
 
+    def test_retired_sources_are_no_longer_published(self):
+        """Since 2026-09-24 a retired handle's posts leave the public feed on the
+        next run instead of ageing out: four of them were X accounts read through
+        Nitter, republished in full with translations."""
+        now = feed.iso(datetime.now(timezone.utc))
+        retired = {"id": "r1", "handle": "MonThreat", "text": "Threat actor claims 3M records leaked", "created_at": now}
+        live = {"id": "l1", "handle": "GossiTheDog", "text": "Ransomware group claims breach of a hospital", "created_at": now}
+        posts, dropped = feed.prepare_posts([retired, live], [], translate=False)
+        self.assertEqual([p["handle"] for p in posts], ["GossiTheDog"])
+        self.assertEqual(dropped["retired"], 1)
+        # The accounts themselves stay known: roster, registry, corpus scope.
+        self.assertIn("MonThreat", feed.RETIRED_HANDLES)
+        registry = {s["source_id"]: s for s in feed.source_registry(feed.ACCOUNTS, feed.RETIRED_ACCOUNTS, feed.RULES_VERSION)["sources"]}
+        self.assertEqual(registry["MonThreat"]["status"], "retired")
+
+    def test_the_committed_feed_carries_no_retired_post(self):
+        live = json.loads((Path(__file__).resolve().parents[1] / "data" / "feed.json").read_text(encoding="utf-8"))
+        self.assertEqual([p["handle"] for p in live["posts"] if p.get("handle") in feed.RETIRED_HANDLES], [])
+
     def test_every_held_source_is_skipped_and_carries_its_own_terms(self):
         """DarkWebInformer joined ransomwarelive on hold on 2026-09-21. The
         registry used to derive licence fields from handle checks, so a

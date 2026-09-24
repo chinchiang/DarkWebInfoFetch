@@ -149,6 +149,25 @@ class ReleaseTests(unittest.TestCase):
             self.assertIn("data/publication.json", build_release.verify(with_record)["files"])
             self.assertIsNone(build_release.verify(with_record)["published_at"])
 
+    def test_the_release_gate_refuses_held_and_retired_sources(self):
+        """The last line of defence if prepare_posts ever lets one through:
+        a held or retired source's post must not reach the public artifact."""
+        for field, handle, message in (("publication_holds", "ransomwarelive", "Held source"),
+                                       ("retired", "MonThreat", "Retired source")):
+            with self.subTest(field=field), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                for name in build_release.PUBLIC_FILES:
+                    path = root / name
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_text("test", encoding="utf-8")
+                (root / "assets").mkdir()
+                stamp = datetime.now(timezone.utc).isoformat()
+                (root / "data/feed.json").write_text(json.dumps({
+                    "parser_version": "p", "rules_version": "r", "generated_at": stamp, "fetched_at": stamp,
+                    field: [handle], "posts": [{"handle": "test"}, {"handle": handle}]}))
+                with self.assertRaisesRegex(ValueError, message):
+                    build_release.build(root, validate=False)
+
     def test_github_output_carries_release_id_and_fetched_at(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
