@@ -44,9 +44,13 @@ Gi7w0rm 目前經 **infosec.exchange** 讀取（`scripts/fetch_feed.py` 的 feed
 
 且他的帳號同樣是 `indexable: false`。2026-09-21 的授權預檢把它評為「低–中」（當時只摘到自動化存取那一段，RSS 是否例外未明）；加上「incorporate into another website」這一段，本站把整則貼文＋翻譯放上公開網站，正是條文字面所禁止的。**建議比照 DarkWebInformer 設 `publication_hold`，或向 infosec.exchange 與作者本人取得書面同意。** 本 PR 不改動它，待維護者決定。
 
+## 決定紀錄
+
+- **2026-09-24：加入 DataBreaches.net（`databreaches`，core）、The Record（`therecord`，strong）、Infostealers.com（`infostealers`，strong）**（維護者決定）。只存標題＋連結；`ACCOUNTS` 記錄 `data_license: headline_link_only`、各自的 `license_url` 與 `reviewed_at`。KrebsOnSecurity 未加入。
+
 ## 建議的下一步（待維護者決定）
 
-1. **加入三個低風險官網 feed**：DataBreaches.net、The Record、Infostealers.com。只存標題＋連結；`data_license` 可記為 `headline_link_only`，`license_url` 指向各自的 © 或 About 頁，`reviewed_at` 2026-09-24。KrebsOnSecurity 可一併加入或略過。
+1. ~~**加入三個低風險官網 feed**~~ 已加入（見上）。
 2. **iThome 與 HackManac 先去信**，比照 [`licence-requests.zh-TW.md`](../review-2026-09-20/licence-requests.zh-TW.md) 的寫法（iThome：service@mail.ithome.com.tw；HackManac 官網聯絡資訊待確認）。iThome 取得同意後才加入。
 3. **Gi7w0rm 決定 hold 或去信**（見上）。
 4. **Bluesky 開發者準則**要求尊重刪除、公開可聯絡的 email：若加入任何 Bluesky 帳號，需要 (a) 站上有維護者聯絡方式，(b) 已刪除的貼文在下一次抓取時移除，而不是保留到 120 天到期。後者需要程式改動。

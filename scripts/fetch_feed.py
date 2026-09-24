@@ -102,6 +102,16 @@ ACCOUNTS = [
      "profile": "https://www.ransomlook.io/",
      "topics": ["ransomware", "breach"], "floor": 3,
      "feeds": [("site", "https://www.ransomlook.io/rss.xml")]},
+    # Added 2026-09-24 from docs/review-2026-09-24/new-sources-precheck.zh-TW.md.
+    # Site feeds store the headline and a link only, never the article, which
+    # is what "headline_link_only" records; each licence_url is the page whose
+    # wording that judgement rests on.
+    {"handle": "databreaches", "category": "core",
+     "data_license": "headline_link_only",
+     "license_url": "https://databreaches.net/",
+     "reviewed_at": "2026-09-24",
+     "profile": "https://databreaches.net/",
+     "feeds": [("site", "https://databreaches.net/feed/")]},
     {"handle": "campuscodi", "category": "strong",
      "profile": "https://x.com/campuscodi",
      "alert": r"^\s*Risky Bulletin\b",
@@ -113,6 +123,18 @@ ACCOUNTS = [
     {"handle": "GroupIB_TI", "category": "strong",
      "profile": "https://www.group-ib.com/blog/",
      "feeds": [("site", "https://www.group-ib.com/blog/rss.xml")]},
+    {"handle": "therecord", "category": "strong",
+     "data_license": "headline_link_only",
+     "license_url": "https://therecord.media/about",
+     "reviewed_at": "2026-09-24",
+     "profile": "https://therecord.media/",
+     "feeds": [("site", "https://therecord.media/feed/")]},
+    {"handle": "infostealers", "category": "strong",
+     "data_license": "headline_link_only",
+     "license_url": "https://www.infostealers.com/about-info-stealers/",
+     "reviewed_at": "2026-09-24",
+     "profile": "https://www.infostealers.com/",
+     "feeds": [("site", "https://www.infostealers.com/feed/")]},
     {"handle": "Gi7w0rm", "category": "extra",
      "profile": "https://infosec.exchange/@Gi7w0rm",
      "feeds": [("mastodon", "https://infosec.exchange/@Gi7w0rm.rss")]},
@@ -1189,6 +1211,7 @@ TRACKED_SOURCE_DOMAINS = {
     "twcert.org.tw", "group-ib.com", "vx-underground.org", "risky.biz",
     "r136a1.dev", "kktix.cc", "peatix.com", "opensanctions.org",
     "malwaresourcecode.com", "ransomware.live", "ransomlook.io",
+    "infostealers.com", "hudsonrock.com",
 }
 # Law enforcement and public-sector research the accounts link to. The
 # .gov/.gob rule below misses these because they sit on ordinary ccTLDs.
