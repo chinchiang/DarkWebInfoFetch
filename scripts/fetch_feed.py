@@ -135,7 +135,18 @@ ACCOUNTS = [
      "reviewed_at": "2026-09-24",
      "profile": "https://www.infostealers.com/",
      "feeds": [("site", "https://www.infostealers.com/feed/")]},
+    # On hold since 2026-09-24. Read from infosec.exchange, whose terms
+    # (effective 2025-03-14) say "You may not, without our prior written
+    # permission, scrape the Instance or incorporate into another website or
+    # other service any of our material", and the account itself is set
+    # indexable: false. This site republished full posts plus a translation.
+    # See docs/review-2026-09-24/new-sources-precheck.zh-TW.md; the hold lifts
+    # on written permission from the instance and the author, recorded here.
     {"handle": "Gi7w0rm", "category": "extra",
+     "publication_hold": True,
+     "data_license": "permission_required",
+     "license_url": "https://infosec.exchange/terms-of-service",
+     "reviewed_at": "2026-09-24",
      "profile": "https://infosec.exchange/@Gi7w0rm",
      "feeds": [("mastodon", "https://infosec.exchange/@Gi7w0rm.rss")]},
     {"handle": "twcertcc", "category": "zhtw",

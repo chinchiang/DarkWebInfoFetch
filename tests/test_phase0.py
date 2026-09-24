@@ -50,12 +50,14 @@ class PhaseZeroTests(unittest.TestCase):
         """Gi7w0rm and GroupIB_TI were read through Nitter before they moved to
         Mastodon and a site feed; 34 of those scraped posts were still public."""
         now = feed.iso(datetime.now(timezone.utc))
-        base = {"handle": "Gi7w0rm", "text": "Ransomware group claims breach of a hospital", "created_at": now}
+        # campuscodi rather than Gi7w0rm, whose posts a publication hold now
+        # drops before this rule is reached.
+        base = {"handle": "campuscodi", "text": "Ransomware group claims breach of a hospital", "created_at": now}
         cases = {
-            "nitter": (dict(base, id="n", ingest_source="nitter", url="https://x.com/Gi7w0rm/status/1"), True),
-            "legacy, no tag": (dict(base, id="l", url="https://twitter.com/Gi7w0rm/status/2"), True),
-            "official api": (dict(base, id="a", ingest_source="x_api", url="https://x.com/Gi7w0rm/status/3"), False),
-            "mastodon": (dict(base, id="m", ingest_source="mastodon", url="https://infosec.exchange/@Gi7w0rm/4"), False),
+            "nitter": (dict(base, id="n", ingest_source="nitter", url="https://x.com/campuscodi/status/1"), True),
+            "legacy, no tag": (dict(base, id="l", url="https://twitter.com/campuscodi/status/2"), True),
+            "official api": (dict(base, id="a", ingest_source="x_api", url="https://x.com/campuscodi/status/3"), False),
+            "mastodon": (dict(base, id="m", ingest_source="mastodon", url="https://mastodon.social/@campuscodi/4"), False),
             "site": (dict(base, id="s", handle="GroupIB_TI", ingest_source="site", url="https://www.group-ib.com/blog/x"), False),
         }
         for name, (post, scraped) in cases.items():
@@ -74,7 +76,7 @@ class PhaseZeroTests(unittest.TestCase):
         registry used to derive licence fields from handle checks, so a
         second held source would have shown the first one's terms URL."""
         held = [a for a in feed.ACCOUNTS if a.get("publication_hold")]
-        self.assertEqual(sorted(a["handle"] for a in held), ["DarkWebInformer", "ransomwarelive"])
+        self.assertEqual(sorted(a["handle"] for a in held), ["DarkWebInformer", "Gi7w0rm", "ransomwarelive"])
         with patch.object(feed, "http_get") as request:
             posts, status = feed.fetch_via_feeds(held)
         request.assert_not_called()
