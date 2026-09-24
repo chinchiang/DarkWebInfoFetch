@@ -39,13 +39,14 @@
 
 - **2026-09-21：DarkWebInformer 設 `publication_hold`**（維護者決定）。`fetch_feed.ACCOUNTS` 記錄 `data_license: permission_required`、ToS URL 與 `reviewed_at`；feed 排除其 115 則貼文，來源面板顯示暫停原因。取得涵蓋本用途的書面許可後才解除。舊資料仍在 Git 歷史與人工樣本中，沒有改寫。
 - **2026-09-21：EPSS 登錄為 `free_with_attribution`**（FAQ 明文）。
+- **2026-09-24：retired 來源提前下架**（維護者決定）。`prepare_posts` 不再保留 retired handle 的貼文，公開 feed 移除 146 則（DailyDarkWeb 40、MonThreat 40、vxunderground 40、TeamT5_Official 26），`validate_data.py` 與 `build_release.py` 拒絕任何 retired 來源的貼文。帳號仍在來源登錄與評鑑語料庫；舊資料仍在 Git 歷史。
 - `data_license` / `license_url` / `reviewed_at` 已改為 `ACCOUNTS` 逐帳號欄位，`evidence.source_registry` 直接讀；其餘來源待簽核後填入。
 
 ## 你要決定的三件事
 
 1. ~~**DarkWebInformer 要不要 hold。**~~ 已決定 hold（見上）。 這是唯一與 Ransomware.live 同級的；它是 115 則、feed 裡最多內容的來源之一。選項：(a) 立即 hold＋去信談授權；(b) 先去信，等回覆再決定；(c) 改成只存標題＋連結、不譯（風險降低但條款字面仍涵蓋）。我建議 (a)，因為條款用字沒有模糊空間。
 2. **TWCERT 與 Risky Business 要不要去信。** 兩封短信，各一段話說明非商業、防禦用途、附連結與出處；取得回覆就能把 `reviewed_at` 填上。
-3. **retired 來源要不要提前下架。** 一個小改動；不改就 120 天內自然到期。
+3. ~~**retired 來源要不要提前下架。**~~ 已決定下架（見上）。
 
 ## 簽核後怎麼落地
 

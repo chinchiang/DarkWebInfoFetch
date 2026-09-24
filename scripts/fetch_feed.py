@@ -125,9 +125,9 @@ ACCOUNTS = [
 # accounts_total: a permanently dead source dragging source_health down for
 # ever would only teach the reader to ignore the degradation banner.
 #
-# They carry "profile" for the same reason the live ones do: their posts are
-# still on the site for the next four months, and a reader checking one by hand
-# needs somewhere to go. It used to live only in assets/app.js, which made that
+# They carry "profile" so the source registry and the evaluation corpus, which
+# still hold their labelled posts, can point a reader at the publisher. Their
+# posts are no longer published (see prepare_posts). It used to live only in assets/app.js, which made that
 # file the sole authority on six of the fourteen sources -- see the roster
 # parity test in DashboardLabelTests.
 RETIRED_ACCOUNTS = [
@@ -1978,16 +1978,27 @@ def derive_post(post, include_countries=False):
 
 def prepare_posts(existing_posts, new_posts, translate=True, now=None):
     posts = merge(existing_posts, new_posts)
-    # Retired handles are kept so that removing a dead source does not also
-    # delete the intel it already contributed; those posts age out normally.
     known = {a["handle"] for a in ALL_ACCOUNTS}
     posts = [p for p in posts if p.get("handle") in known or p.get("sample")]
     held = {a["handle"] for a in ACCOUNTS if a.get("publication_hold")}
     withheld = [p for p in posts if p.get("handle") in held]
     posts = [p for p in posts if p.get("handle") not in held]
+    # Retired handles used to keep their posts until the 120-day window aged
+    # them out, so that retiring a dead source did not also delete what it had
+    # contributed. Dropped since 2026-09-24 (maintainer decision): four of them
+    # were X accounts read through Nitter, and 146 full-text posts with
+    # machine translations were still being republished from a platform whose
+    # terms forbid that collection -- see
+    # docs/review-2026-09-20/source-terms-precheck.zh-TW.md. The handles stay in
+    # ALL_ACCOUNTS for the roster, the source registry and the evaluation
+    # corpus's active_sources scope; the posts stay in git history.
+    retired = [p for p in posts if p.get("handle") in RETIRED_HANDLES]
+    posts = [p for p in posts if p.get("handle") not in RETIRED_HANDLES]
     posts, dropped = clean_and_cap(posts, now)
     if withheld:
         dropped["policy_hold"] = len(withheld)
+    if retired:
+        dropped["retired"] = len(retired)
     for post in posts:
         derive_post(post)
     if translate:

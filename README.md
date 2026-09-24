@@ -29,9 +29,10 @@ presents them on an interactive bilingual (繁中/EN) website.
 來源面板顯示暫停原因;不列入 `accounts_total`,也不算失敗。各來源的再發布條款核對見
 `docs/review-2026-09-20/source-terms-precheck.zh-TW.md`。
 
-已停止收錄 / Retired(`RETIRED_ACCOUNTS`):已抓到的貼文仍會顯示到自然過期
-(120 天),但不再抓取、也不列入 `accounts_total`,以免永久失效的來源長期
-把 `source_health` 壓在降級狀態、讓橫幅變成裝飾。
+已停止收錄 / Retired(`RETIRED_ACCOUNTS`):不再抓取,已抓到的貼文也不再公開
+(2026-09-24 起;之前會顯示到 120 天自然過期),validate_data 與發布閘門都會拒絕
+retired 來源的貼文。不列入 `accounts_total`,以免永久失效的來源長期把
+`source_health` 壓在降級狀態、讓橫幅變成裝飾。帳號仍留在來源登錄與評鑑語料庫。
 
 | 來源 Source | 停止原因 Reason |
 |---|---|
