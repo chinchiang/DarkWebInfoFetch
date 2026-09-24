@@ -1,22 +1,25 @@
 {
  "schema_version": 2,
  "rules_version": "2026-09-24.0",
- "generated_at": "2026-09-24T20:34:00Z",
- "fetched_at": "2026-09-24T20:34:00Z",
- "last_successful_fetch_at": "2026-09-24T20:34:00Z",
- "published_at": "2026-09-24T20:35:06Z",
+ "generated_at": "2026-09-24T22:58:36Z",
+ "fetched_at": "2026-09-24T22:58:36Z",
+ "last_successful_fetch_at": "2026-09-24T22:58:36Z",
+ "published_at": null,
  "source": "feeds",
- "new_count": 0,
- "accounts_ok": 6,
- "accounts_total": 6,
+ "new_count": 40,
+ "accounts_ok": 9,
+ "accounts_total": 9,
  "source_health": "ok",
  "account_status": {
   "DarkWebInformer": "policy_hold",
   "ransomwarelive": "policy_hold",
   "ransomlook": "ok",
+  "databreaches": "ok",
   "campuscodi": "ok",
   "GossiTheDog": "ok_mastodon",
   "GroupIB_TI": "ok",
+  "therecord": "ok",
+  "infostealers": "ok",
   "Gi7w0rm": "ok_mastodon",
   "twcertcc": "ok"
  },
@@ -24,9 +27,12 @@
   "DarkWebInformer": 0,
   "ransomwarelive": 0,
   "ransomlook": 0,
+  "databreaches": 0,
   "campuscodi": 0,
   "GossiTheDog": 0,
   "GroupIB_TI": 0,
+  "therecord": 0,
+  "infostealers": 0,
   "Gi7w0rm": 0,
   "twcertcc": 0
  },
@@ -35,9 +41,12 @@
   "DarkWebInformer": "core",
   "ransomwarelive": "core",
   "ransomlook": "core",
+  "databreaches": "core",
   "campuscodi": "strong",
   "GossiTheDog": "strong",
   "GroupIB_TI": "strong",
+  "therecord": "strong",
+  "infostealers": "strong",
   "Gi7w0rm": "extra",
   "twcertcc": "zhtw",
   "DailyDarkWeb": "core",
@@ -51,9 +60,12 @@
   "DarkWebInformer": "https://x.com/DarkWebInformer",
   "ransomwarelive": "https://www.ransomware.live/",
   "ransomlook": "https://www.ransomlook.io/",
+  "databreaches": "https://databreaches.net/",
   "campuscodi": "https://x.com/campuscodi",
   "GossiTheDog": "https://cyberplace.social/@GossiTheDog",
   "GroupIB_TI": "https://www.group-ib.com/blog/",
+  "therecord": "https://therecord.media/",
+  "infostealers": "https://www.infostealers.com/",
   "Gi7w0rm": "https://infosec.exchange/@Gi7w0rm",
   "twcertcc": "https://www.twcert.org.tw/",
   "DailyDarkWeb": "https://x.com/DailyDarkWeb",
@@ -77,12 +89,12 @@
  ],
  "posts": [
   {
-   "id": "3cc46e7074da5ea8084ceb3c4977c41818c3027b8a793e415b9a4c60fefbc4f1",
+   "id": "cf6b387c348818032ea987c95903034bdd5e68d1a57a42eeeace86a7c9d46d98",
    "handle": "ransomlook",
    "name": "ransomlook",
-   "text": "NEAD Pro By rhysida",
-   "url": "https://www.ransomlook.io//group/rhysida",
-   "created_at": "2026-09-24T19:38:57Z",
+   "text": "efada.sa By krybit",
+   "url": "https://www.ransomlook.io//group/krybit",
+   "created_at": "2026-09-24T21:44:56Z",
    "tags": [
     "ransomware",
     "breach"
@@ -96,15 +108,443 @@
    "iocs": {
     "cves": [],
     "onions": [],
+    "domains": [
+     "efada.sa"
+    ],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "ransomlook:cf6b387c348818032ea987c95903034bdd5e68d1a57a42eeeace86a7c9d46d98",
+    "source_id": "ransomlook",
+    "source_url": "https://www.ransomlook.io//group/krybit",
+    "channel_url": "https://www.ransomlook.io/rss.xml",
+    "reference_urls": [],
+    "published_at": "2026-09-24T21:44:56Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "33034693f1be1280427abe43afd623f65fbcc7f0f21bd3f39d768026a2d5393a",
+    "revision": 1,
+    "revisions": [],
+    "translation": null
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "56e08fad378a875394886af0",
+    "source_item_ids": [
+     "ransomlook:cf6b387c348818032ea987c95903034bdd5e68d1a57a42eeeace86a7c9d46d98"
+    ],
+    "status": "unverified_claim",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "https://databreaches.net/?p=129668",
+   "handle": "databreaches",
+   "name": "databreaches",
+   "text": "OpenAI agent breached Australian government health website, Albanese says",
+   "url": "https://databreaches.net/2026/09/24/openai-agent-breached-australian-government-health-website-albanese-says/",
+   "created_at": "2026-09-24T21:07:38Z",
+   "tags": [
+    "breach",
+    "ai"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://databreaches.net/feed/",
+   "score": 3,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
     "domains": [],
     "ips": [],
     "hashes": [],
     "urls": []
    },
    "self_reply": false,
+   "countries": [
+    "australia"
+   ],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "databreaches:https://databreaches.net/?p=129668",
+    "source_id": "databreaches",
+    "source_url": "https://databreaches.net/2026/09/24/openai-agent-breached-australian-government-health-website-albanese-says/",
+    "channel_url": "https://databreaches.net/feed/",
+    "reference_urls": [],
+    "published_at": "2026-09-24T21:07:38Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "b0e0e4b90f194d6887749a40cdf5b86237e5dd4e43d51d8c939fc58b8d05dbfb",
+    "revision": 1,
+    "revisions": [],
+    "translation": null
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "6bf401b1ede07f3cae068e87",
+    "source_item_ids": [
+     "databreaches:https://databreaches.net/?p=129668"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "md-117327944364788188",
+   "handle": "GossiTheDog",
+   "name": "GossiTheDog",
+   "text": "Scientists online are busy dunking of some reporting that AI has made a DNA breakthrough. It hasn’t. This is a pattern which keeps repeating and repeating and repeating across fields, where AI orgs don’t understand what they’re talking about.",
+   "url": "https://cyberplace.social/@GossiTheDog/117327944364788188",
+   "created_at": "2026-09-24T20:39:14Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "mastodon",
+   "ingest_url": "https://cyberplace.social/@GossiTheDog.rss",
+   "score": 0,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "科學家在網路上忙著翻閱一些關於人工智慧已經取得DNA突破的報導。事實並非如此。這是一種在各個領域不斷重複、重複、重複的模式，人工智慧組織不明白他們在說什麼。",
+   "translation_source_hash": "59fe8aaa2be1577ac65118a198820792210972bff012bca963eb17c93fe60b07",
+   "translated_at": "2026-09-24T22:57:33Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "gossithedog:md-117327944364788188",
+    "source_id": "GossiTheDog",
+    "source_url": "https://cyberplace.social/@GossiTheDog/117327944364788188",
+    "channel_url": "https://cyberplace.social/@GossiTheDog.rss",
+    "reference_urls": [],
+    "published_at": "2026-09-24T20:39:14Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "59fe8aaa2be1577ac65118a198820792210972bff012bca963eb17c93fe60b07",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "95443b9895720c2f4cbc4023095ac2a226a0ec5f4b6cd0c72d360fc044c51d45",
+     "source_hash": "59fe8aaa2be1577ac65118a198820792210972bff012bca963eb17c93fe60b07",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:57:33Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "f17b37ccc86bcdcf95ff8e53",
+    "source_item_ids": [
+     "gossithedog:md-117327944364788188"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "md-117327929476065968",
+   "handle": "GossiTheDog",
+   "name": "GossiTheDog",
+   "text": "BBC News has 4 YouTube videos up in the past day about OpenAI hacking “governments”, with approaching a million views. If you want to know the technical details of this elite frontier AI hacking - these are examples of the actual OpenAI agent requests. It’s really dumb shit. The story here is OpenAI are utterly incompetent at cybersecurity, as are their victims.",
+   "url": "https://cyberplace.social/@GossiTheDog/117327929476065968",
+   "created_at": "2026-09-24T20:35:27Z",
+   "tags": [
+    "ai"
+   ],
+   "ingest_source": "mastodon",
+   "ingest_url": "https://cyberplace.social/@GossiTheDog.rss",
+   "score": 4,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "BBC 新闻在过去一天发布了 4 个有关 OpenAI 黑客“政府”的 YouTube 视频，观看次数接近一百万。如果您想了解这个精英前沿 AI 黑客攻击的技术细节 - 这些是实际 OpenAI 代理请求的示例。這真是愚蠢的狗屎。这里的故事是 OpenAI 在网络安全方面完全无能，他们的受害者也是如此。",
+   "translation_source_hash": "017d2c153c6f2f45bcb0e9570caa737fa4900211b26a007372e58942454a65de",
+   "translated_at": "2026-09-24T22:57:35Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "gossithedog:md-117327929476065968",
+    "source_id": "GossiTheDog",
+    "source_url": "https://cyberplace.social/@GossiTheDog/117327929476065968",
+    "channel_url": "https://cyberplace.social/@GossiTheDog.rss",
+    "reference_urls": [],
+    "published_at": "2026-09-24T20:35:27Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "017d2c153c6f2f45bcb0e9570caa737fa4900211b26a007372e58942454a65de",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "333b28a17a91180333e9f263e98d7e862e72b11b40c7bec4d3c926303c722dd6",
+     "source_hash": "017d2c153c6f2f45bcb0e9570caa737fa4900211b26a007372e58942454a65de",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:57:35Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "6ec1d07ac19b07ea0388c797",
+    "source_item_ids": [
+     "gossithedog:md-117327929476065968"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "https://therecord.media/russia-forensics-technology-doj",
+   "handle": "therecord",
+   "name": "therecord",
+   "text": "Digital forensics firm with US federal contracts covered up ties to Russia, DOJ alleges",
+   "url": "https://therecord.media/russia-forensics-technology-doj",
+   "created_at": "2026-09-24T20:30:00Z",
+   "tags": [
+    "lawenforcement"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://therecord.media/feed/",
+   "score": 1,
+   "critical": false,
+   "evidence_status": "unverified_claim",
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "美國司法部稱，與美國聯邦合約的數位鑑識公司掩蓋了與俄羅斯的關係",
+   "translation_source_hash": "4b689d5fcca2daa38ee0a25e94b3090de71f8fd79e7ecfb484b46cc715f54a1d",
+   "translated_at": "2026-09-24T22:57:36Z",
+   "countries": [
+    "usa"
+   ],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "therecord:https://therecord.media/russia-forensics-technology-doj",
+    "source_id": "therecord",
+    "source_url": "https://therecord.media/russia-forensics-technology-doj",
+    "channel_url": "https://therecord.media/feed/",
+    "reference_urls": [],
+    "published_at": "2026-09-24T20:30:00Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "4b689d5fcca2daa38ee0a25e94b3090de71f8fd79e7ecfb484b46cc715f54a1d",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "f138205391ef8bf11547d5775bb8c83994c53e5871b35c11861717478b8bc217",
+     "source_hash": "4b689d5fcca2daa38ee0a25e94b3090de71f8fd79e7ecfb484b46cc715f54a1d",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:57:36Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "d700453b474c87cc3452f4f4",
+    "source_item_ids": [
+     "therecord:https://therecord.media/russia-forensics-technology-doj"
+    ],
+    "status": "unverified_claim",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "https://therecord.media/lawmakers-introduce-bill-for-voluntary-telecom-cyber-rules",
+   "handle": "therecord",
+   "name": "therecord",
+   "text": "Lawmakers introduce bill for voluntary telecom cyber rules after Salt Typhoon hacks",
+   "url": "https://therecord.media/lawmakers-introduce-bill-for-voluntary-telecom-cyber-rules",
+   "created_at": "2026-09-24T20:15:00Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://therecord.media/feed/",
+   "score": 0,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "鹽颱風駭客攻擊後，立法者提出自願電信網路規則法案",
+   "translation_source_hash": "93ace9adb5e654e11c9ac81166339680ee35d40e72b9a84d7ed15e8fecd44817",
+   "translated_at": "2026-09-24T22:57:37Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "therecord:https://therecord.media/lawmakers-introduce-bill-for-voluntary-telecom-cyber-rules",
+    "source_id": "therecord",
+    "source_url": "https://therecord.media/lawmakers-introduce-bill-for-voluntary-telecom-cyber-rules",
+    "channel_url": "https://therecord.media/feed/",
+    "reference_urls": [],
+    "published_at": "2026-09-24T20:15:00Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "93ace9adb5e654e11c9ac81166339680ee35d40e72b9a84d7ed15e8fecd44817",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "4617d2c6636495f2f412e3fa41646999a6396c3d1db51b59cbe5d9d6d3b7b2ec",
+     "source_hash": "93ace9adb5e654e11c9ac81166339680ee35d40e72b9a84d7ed15e8fecd44817",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:57:37Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "36f9dd8bc7d04171a6083531",
+    "source_item_ids": [
+     "therecord:https://therecord.media/lawmakers-introduce-bill-for-voluntary-telecom-cyber-rules"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "3cc46e7074da5ea8084ceb3c4977c41818c3027b8a793e415b9a4c60fefbc4f1",
+   "handle": "ransomlook",
+   "name": "ransomlook",
+   "text": "NEAD Pro By rhysida",
+   "url": "https://www.ransomlook.io//group/rhysida",
+   "created_at": "2026-09-24T19:38:57Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://www.ransomlook.io/rss.xml",
    "text_zh": "NEAD Pro 作者：rhysida",
    "translation_source_hash": "26c83080139a0482bba297659db93028bb369c5dc8cf8136204166f10c139fd1",
    "translated_at": "2026-09-24T20:32:57Z",
+   "score": 3,
+   "critical": false,
+   "evidence_status": "unverified_claim",
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -117,7 +557,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T19:38:57Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "26c83080139a0482bba297659db93028bb369c5dc8cf8136204166f10c139fd1",
     "revision": 1,
     "revisions": [],
@@ -163,6 +603,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "welgenone.com 透過 inc 贖金",
+   "translation_source_hash": "0c6c2b0e066afb62e213a1395418ea9d7af0f6368db14a97343f862c43f9eac4",
+   "translated_at": "2026-09-24T20:32:58Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -178,9 +621,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "welgenone.com 透過 inc 贖金",
-   "translation_source_hash": "0c6c2b0e066afb62e213a1395418ea9d7af0f6368db14a97343f862c43f9eac4",
-   "translated_at": "2026-09-24T20:32:58Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -193,7 +633,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T19:38:21Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "0c6c2b0e066afb62e213a1395418ea9d7af0f6368db14a97343f862c43f9eac4",
     "revision": 1,
     "revisions": [],
@@ -239,6 +679,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "ukbjja.org 透過 inc 贖金",
+   "translation_source_hash": "c1ad0f69bee9bb9f50cb0c3d5f26abeccaacc604db57ef36240c25b7bc8592e8",
+   "translated_at": "2026-09-24T20:32:59Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -254,9 +697,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "ukbjja.org 透過 inc 贖金",
-   "translation_source_hash": "c1ad0f69bee9bb9f50cb0c3d5f26abeccaacc604db57ef36240c25b7bc8592e8",
-   "translated_at": "2026-09-24T20:32:59Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -269,7 +709,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T19:38:20Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "c1ad0f69bee9bb9f50cb0c3d5f26abeccaacc604db57ef36240c25b7bc8592e8",
     "revision": 1,
     "revisions": [],
@@ -315,6 +755,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "bnlawmacau.com www.bn-ip.com 透過 inc 贖金",
+   "translation_source_hash": "02d0011c19667857359171a05ccc9c2520157a66d07a99c2e8b07bc2a3e8e4b4",
+   "translated_at": "2026-09-24T20:33:00Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -331,9 +774,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "bnlawmacau.com www.bn-ip.com 透過 inc 贖金",
-   "translation_source_hash": "02d0011c19667857359171a05ccc9c2520157a66d07a99c2e8b07bc2a3e8e4b4",
-   "translated_at": "2026-09-24T20:33:00Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -346,7 +786,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T19:38:19Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "02d0011c19667857359171a05ccc9c2520157a66d07a99c2e8b07bc2a3e8e4b4",
     "revision": 1,
     "revisions": [],
@@ -380,6 +820,79 @@
    }
   },
   {
+   "id": "https://therecord.media/rydox-criminal-marketplace-operator-pleads-guilty",
+   "handle": "therecord",
+   "name": "therecord",
+   "text": "Rydox cybercriminal marketplace operator pleads guilty following co-conspirator brothers’s deportation",
+   "url": "https://therecord.media/rydox-criminal-marketplace-operator-pleads-guilty",
+   "created_at": "2026-09-24T18:57:00Z",
+   "tags": [
+    "market"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://therecord.media/feed/",
+   "score": 0,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "Rydox 網路犯罪市場營運商在同謀兄弟被驅逐出境後認罪",
+   "translation_source_hash": "403ad57e0982f2f40b16d7aac0ab31f5a72cc62ec4094d651329aa9dedd03045",
+   "translated_at": "2026-09-24T22:57:39Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "therecord:https://therecord.media/rydox-criminal-marketplace-operator-pleads-guilty",
+    "source_id": "therecord",
+    "source_url": "https://therecord.media/rydox-criminal-marketplace-operator-pleads-guilty",
+    "channel_url": "https://therecord.media/feed/",
+    "reference_urls": [],
+    "published_at": "2026-09-24T18:57:00Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "403ad57e0982f2f40b16d7aac0ab31f5a72cc62ec4094d651329aa9dedd03045",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "a95304225986332d41716cab96160ee01b6d20034ead96e6197685f02f6a10fe",
+     "source_hash": "403ad57e0982f2f40b16d7aac0ab31f5a72cc62ec4094d651329aa9dedd03045",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:57:39Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "906247631a236b47386068c6",
+    "source_item_ids": [
+     "therecord:https://therecord.media/rydox-criminal-marketplace-operator-pleads-guilty"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
    "id": "fc4aebf70b4225dbf468220f3da677f3d5b86e79019f0aabec0e5d23f4753bda",
    "handle": "ransomlook",
    "name": "ransomlook",
@@ -392,6 +905,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "普拉特和里德利律師事務所 作者：wallstreet",
+   "translation_source_hash": "5a9846d186d26dcba7dabb8e28ff88aa41c70c3e5950801ed73fc7e5c5f6e11d",
+   "translated_at": "2026-09-24T20:33:02Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -405,9 +921,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "普拉特和里德利律師事務所 作者：wallstreet",
-   "translation_source_hash": "5a9846d186d26dcba7dabb8e28ff88aa41c70c3e5950801ed73fc7e5c5f6e11d",
-   "translated_at": "2026-09-24T20:33:02Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -420,7 +933,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T17:36:01Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "5a9846d186d26dcba7dabb8e28ff88aa41c70c3e5950801ed73fc7e5c5f6e11d",
     "revision": 1,
     "revisions": [],
@@ -466,6 +979,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "關於 PSA 的最終聲明 Shinyhunters",
+   "translation_source_hash": "79cf76a1fa652897cb9ef4056312c04c63334def179b6460eb59e5a83ddd7d47",
+   "translated_at": "2026-09-24T20:33:04Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -479,9 +995,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "關於 PSA 的最終聲明 Shinyhunters",
-   "translation_source_hash": "79cf76a1fa652897cb9ef4056312c04c63334def179b6460eb59e5a83ddd7d47",
-   "translated_at": "2026-09-24T20:33:04Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -494,7 +1007,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T17:35:59Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "79cf76a1fa652897cb9ef4056312c04c63334def179b6460eb59e5a83ddd7d47",
     "revision": 1,
     "revisions": [],
@@ -540,6 +1053,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "西區 GI 由梨",
+   "translation_source_hash": "d29b3e9746b395742b1e9c019f5c69f969dbe7a1ef62e18c5407b5df6d598bc7",
+   "translated_at": "2026-09-24T20:33:06Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -553,9 +1069,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "西區 GI 由梨",
-   "translation_source_hash": "d29b3e9746b395742b1e9c019f5c69f969dbe7a1ef62e18c5407b5df6d598bc7",
-   "translated_at": "2026-09-24T20:33:06Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -568,7 +1081,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T17:35:54Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "d29b3e9746b395742b1e9c019f5c69f969dbe7a1ef62e18c5407b5df6d598bc7",
     "revision": 1,
     "revisions": [],
@@ -614,6 +1127,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "馬丁勞倫斯畫廊 作者：梨",
+   "translation_source_hash": "2c31b496446c5d3a4c7d0a9f64dac50a20f7e5906e768ecd5d178fd7a23f1ea5",
+   "translated_at": "2026-09-24T20:33:08Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -627,9 +1143,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "馬丁勞倫斯畫廊 作者：梨",
-   "translation_source_hash": "2c31b496446c5d3a4c7d0a9f64dac50a20f7e5906e768ecd5d178fd7a23f1ea5",
-   "translated_at": "2026-09-24T20:33:08Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -642,7 +1155,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T17:35:53Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "2c31b496446c5d3a4c7d0a9f64dac50a20f7e5906e768ecd5d178fd7a23f1ea5",
     "revision": 1,
     "revisions": [],
@@ -688,6 +1201,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "Indroj Medical Group Inc. 作者：pear",
+   "translation_source_hash": "61971dadab78ed400c30a624a8defca5c0d05e15d58dcf6234edb33e3d326309",
+   "translated_at": "2026-09-24T20:33:10Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -701,9 +1217,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "Indroj Medical Group Inc. 作者：pear",
-   "translation_source_hash": "61971dadab78ed400c30a624a8defca5c0d05e15d58dcf6234edb33e3d326309",
-   "translated_at": "2026-09-24T20:33:10Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -716,7 +1229,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T17:35:52Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "61971dadab78ed400c30a624a8defca5c0d05e15d58dcf6234edb33e3d326309",
     "revision": 1,
     "revisions": [],
@@ -762,6 +1275,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "corisricambi.it 作者：lockbit5",
+   "translation_source_hash": "561bb3d2e424138313a0e5ba8ce75729383256e78c3bc04c5d3282b293a5edee",
+   "translated_at": "2026-09-24T20:33:11Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -777,9 +1293,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "corisricambi.it 作者：lockbit5",
-   "translation_source_hash": "561bb3d2e424138313a0e5ba8ce75729383256e78c3bc04c5d3282b293a5edee",
-   "translated_at": "2026-09-24T20:33:11Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -792,7 +1305,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T17:35:48Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "561bb3d2e424138313a0e5ba8ce75729383256e78c3bc04c5d3282b293a5edee",
     "revision": 1,
     "revisions": [],
@@ -839,6 +1352,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "由 Dragonforce 提供",
+   "translation_source_hash": "1d519abdef474a7f073a334829bb01a7e59d75bf59c194b5b9be266ccf20a63f",
+   "translated_at": "2026-09-24T20:33:13Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -852,9 +1368,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "由 Dragonforce 提供",
-   "translation_source_hash": "1d519abdef474a7f073a334829bb01a7e59d75bf59c194b5b9be266ccf20a63f",
-   "translated_at": "2026-09-24T20:33:13Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -867,7 +1380,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T17:35:19Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "1d519abdef474a7f073a334829bb01a7e59d75bf59c194b5b9be266ccf20a63f",
     "revision": 1,
     "revisions": [],
@@ -901,6 +1414,152 @@
    }
   },
   {
+   "id": "https://databreaches.net/?p=129664",
+   "handle": "databreaches",
+   "name": "databreaches",
+   "text": "Stevens Point servers go offline, city officials not sure if caused by a cyberattack",
+   "url": "https://databreaches.net/2026/09/24/stevens-point-servers-go-offline-city-officials-not-sure-if-caused-by-a-cyberattack/",
+   "created_at": "2026-09-24T17:30:15Z",
+   "tags": [
+    "incident"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://databreaches.net/feed/",
+   "score": 1,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "史蒂文斯角伺服器離線，市政府官員不確定是否由網路攻擊引起",
+   "translation_source_hash": "327228a3f0c5a721dddd8352b7213fbdf2f21d5e7aa57cdf3cce80920117877d",
+   "translated_at": "2026-09-24T22:57:41Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "databreaches:https://databreaches.net/?p=129664",
+    "source_id": "databreaches",
+    "source_url": "https://databreaches.net/2026/09/24/stevens-point-servers-go-offline-city-officials-not-sure-if-caused-by-a-cyberattack/",
+    "channel_url": "https://databreaches.net/feed/",
+    "reference_urls": [],
+    "published_at": "2026-09-24T17:30:15Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "327228a3f0c5a721dddd8352b7213fbdf2f21d5e7aa57cdf3cce80920117877d",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "739c5607ff74ac135b8a26fd53dbddcf37a2f7ae2cc8d587378b44739c0b3827",
+     "source_hash": "327228a3f0c5a721dddd8352b7213fbdf2f21d5e7aa57cdf3cce80920117877d",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:57:41Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "fdd95404c64bdfc9cf6a6e39",
+    "source_item_ids": [
+     "databreaches:https://databreaches.net/?p=129664"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "https://databreaches.net/?p=129662",
+   "handle": "databreaches",
+   "name": "databreaches",
+   "text": "Kosovar National Pleads Guilty to Operating Cybercrime Marketplace Offering Tools and Products to Cybercriminals",
+   "url": "https://databreaches.net/2026/09/24/kosovar-national-pleads-guilty-to-operating-cybercrime-marketplace-offering-tools-and-products-to-cybercriminals/",
+   "created_at": "2026-09-24T17:30:04Z",
+   "tags": [
+    "market"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://databreaches.net/feed/",
+   "score": 1,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "科索沃國民承認營運網路犯罪市場，提供網路犯罪分子工具和產品",
+   "translation_source_hash": "0c0034c50dc96ed731bf03b8d997e537e619937cb88fa2c18981e89faef0b6a9",
+   "translated_at": "2026-09-24T22:57:44Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "databreaches:https://databreaches.net/?p=129662",
+    "source_id": "databreaches",
+    "source_url": "https://databreaches.net/2026/09/24/kosovar-national-pleads-guilty-to-operating-cybercrime-marketplace-offering-tools-and-products-to-cybercriminals/",
+    "channel_url": "https://databreaches.net/feed/",
+    "reference_urls": [],
+    "published_at": "2026-09-24T17:30:04Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "0c0034c50dc96ed731bf03b8d997e537e619937cb88fa2c18981e89faef0b6a9",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "5dc531670badac18d8683643d43bd9c92c6825c65bd9adbc4f5e4063649a8cda",
+     "source_hash": "0c0034c50dc96ed731bf03b8d997e537e619937cb88fa2c18981e89faef0b6a9",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:57:44Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "f393d8d20a838cf04d3bc7da",
+    "source_item_ids": [
+     "databreaches:https://databreaches.net/?p=129662"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
    "id": "96eefc9fdba26705309cee885a74ece744c1b06fa669c40aebf71102b14f94df",
    "handle": "ransomlook",
    "name": "ransomlook",
@@ -913,6 +1572,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "應用複合材料風暴",
+   "translation_source_hash": "e04491ce5b72fee27be2ac3582a19c019ac8fd18a17d9ea8ff6852de254d063e",
+   "translated_at": "2026-09-24T20:33:14Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -926,9 +1588,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "應用複合材料風暴",
-   "translation_source_hash": "e04491ce5b72fee27be2ac3582a19c019ac8fd18a17d9ea8ff6852de254d063e",
-   "translated_at": "2026-09-24T20:33:14Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -941,7 +1600,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T17:15:33Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "e04491ce5b72fee27be2ac3582a19c019ac8fd18a17d9ea8ff6852de254d063e",
     "revision": 1,
     "revisions": [],
@@ -987,6 +1646,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "麥格納法律服務風暴",
+   "translation_source_hash": "356e20643ad01b43822a0b27102885ab0f94318a79fbb596a1937b75f5b419cd",
+   "translated_at": "2026-09-24T20:33:16Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -1000,9 +1662,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "麥格納法律服務風暴",
-   "translation_source_hash": "356e20643ad01b43822a0b27102885ab0f94318a79fbb596a1937b75f5b419cd",
-   "translated_at": "2026-09-24T20:33:16Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -1015,7 +1674,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T17:15:32Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "356e20643ad01b43822a0b27102885ab0f94318a79fbb596a1937b75f5b419cd",
     "revision": 1,
     "revisions": [],
@@ -1061,6 +1720,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "薩爾瓦多天主教大學 來自 wallstreet",
+   "translation_source_hash": "4b80f7bf6cbbe25f2de4daba099d3fbc5be5fc55b5c9f4a2c06aa9b4c6370acb",
+   "translated_at": "2026-09-24T20:33:18Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -1074,9 +1736,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "薩爾瓦多天主教大學 來自 wallstreet",
-   "translation_source_hash": "4b80f7bf6cbbe25f2de4daba099d3fbc5be5fc55b5c9f4a2c06aa9b4c6370acb",
-   "translated_at": "2026-09-24T20:33:18Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -1089,7 +1748,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T16:37:15Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "4b80f7bf6cbbe25f2de4daba099d3fbc5be5fc55b5c9f4a2c06aa9b4c6370acb",
     "revision": 1,
     "revisions": [],
@@ -1135,6 +1794,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "Dao Group By qilin",
+   "translation_source_hash": "cfab6dfba23bfb88c5fc34ab0c4fa4f1f9300da3635039d074700a31011d7e73",
+   "translated_at": "2026-09-24T20:33:19Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -1148,9 +1810,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "Dao Group By qilin",
-   "translation_source_hash": "cfab6dfba23bfb88c5fc34ab0c4fa4f1f9300da3635039d074700a31011d7e73",
-   "translated_at": "2026-09-24T20:33:19Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -1163,7 +1822,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T16:37:10Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "cfab6dfba23bfb88c5fc34ab0c4fa4f1f9300da3635039d074700a31011d7e73",
     "revision": 1,
     "revisions": [],
@@ -1209,6 +1868,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "所有技術機械與工程 作者：qilin",
+   "translation_source_hash": "7dc01523d7c6d7ac92b6e921ca15b90bd6099e871cfa620b25ac052d51213d50",
+   "translated_at": "2026-09-24T20:33:21Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -1222,9 +1884,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "所有技術機械與工程 作者：qilin",
-   "translation_source_hash": "7dc01523d7c6d7ac92b6e921ca15b90bd6099e871cfa620b25ac052d51213d50",
-   "translated_at": "2026-09-24T20:33:21Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -1237,7 +1896,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T16:37:09Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "7dc01523d7c6d7ac92b6e921ca15b90bd6099e871cfa620b25ac052d51213d50",
     "revision": 1,
     "revisions": [],
@@ -1283,6 +1942,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "投資玻利瓦爾 由 qilin",
+   "translation_source_hash": "598b059fe04df1fc49a0ad1ca7b46746aad973f92bf2b4ee9caff3c1b13b589e",
+   "translated_at": "2026-09-24T20:33:23Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -1296,9 +1958,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "投資玻利瓦爾 由 qilin",
-   "translation_source_hash": "598b059fe04df1fc49a0ad1ca7b46746aad973f92bf2b4ee9caff3c1b13b589e",
-   "translated_at": "2026-09-24T20:33:23Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -1311,7 +1970,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T16:37:08Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "598b059fe04df1fc49a0ad1ca7b46746aad973f92bf2b4ee9caff3c1b13b589e",
     "revision": 1,
     "revisions": [],
@@ -1357,6 +2016,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "Zig Inge 組 By qilin",
+   "translation_source_hash": "e2394b68485e02859c9c07c51a579f1890d85f2e9eaea6ac5112a6f2198117a7",
+   "translated_at": "2026-09-24T20:33:25Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -1370,9 +2032,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "Zig Inge 組 By qilin",
-   "translation_source_hash": "e2394b68485e02859c9c07c51a579f1890d85f2e9eaea6ac5112a6f2198117a7",
-   "translated_at": "2026-09-24T20:33:25Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -1385,7 +2044,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T16:37:07Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "e2394b68485e02859c9c07c51a579f1890d85f2e9eaea6ac5112a6f2198117a7",
     "revision": 1,
     "revisions": [],
@@ -1431,6 +2090,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "Strack 公司 作者：akira",
+   "translation_source_hash": "474b1e374e203b48a06ae016f0a7c6c3f53f8cbd7aeaafc6e55809426b2dff3f",
+   "translated_at": "2026-09-24T20:33:27Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -1444,9 +2106,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "Strack 公司 作者：akira",
-   "translation_source_hash": "474b1e374e203b48a06ae016f0a7c6c3f53f8cbd7aeaafc6e55809426b2dff3f",
-   "translated_at": "2026-09-24T20:33:27Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -1459,7 +2118,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T16:36:27Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "474b1e374e203b48a06ae016f0a7c6c3f53f8cbd7aeaafc6e55809426b2dff3f",
     "revision": 1,
     "revisions": [],
@@ -1505,6 +2164,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "Wallatec 由 akira 提供",
+   "translation_source_hash": "c1927cda6ce912ea639ee3c0762794745befb43d13ec05e9b5d5bb6c6be819d0",
+   "translated_at": "2026-09-24T20:33:29Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -1518,9 +2180,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "Wallatec 由 akira 提供",
-   "translation_source_hash": "c1927cda6ce912ea639ee3c0762794745befb43d13ec05e9b5d5bb6c6be819d0",
-   "translated_at": "2026-09-24T20:33:29Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -1533,7 +2192,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T16:36:26Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "c1927cda6ce912ea639ee3c0762794745befb43d13ec05e9b5d5bb6c6be819d0",
     "revision": 1,
     "revisions": [],
@@ -1567,6 +2226,225 @@
    }
   },
   {
+   "id": "https://databreaches.net/?p=129658",
+   "handle": "databreaches",
+   "name": "databreaches",
+   "text": "Two Maryland hospitals still dealing with system issues after cyberattack",
+   "url": "https://databreaches.net/2026/09/24/two-maryland-hospitals-still-dealing-with-system-issues-after-cyberattack/",
+   "created_at": "2026-09-24T16:35:55Z",
+   "tags": [
+    "incident"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://databreaches.net/feed/",
+   "score": 1,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "馬裡蘭州兩家醫院仍在處理網路攻擊後的系統問題",
+   "translation_source_hash": "83942ff82f9e1b7a5a2abfd71879395482a7edfadf997cfde0eb4e70abf9a1bc",
+   "translated_at": "2026-09-24T22:57:45Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "databreaches:https://databreaches.net/?p=129658",
+    "source_id": "databreaches",
+    "source_url": "https://databreaches.net/2026/09/24/two-maryland-hospitals-still-dealing-with-system-issues-after-cyberattack/",
+    "channel_url": "https://databreaches.net/feed/",
+    "reference_urls": [],
+    "published_at": "2026-09-24T16:35:55Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "83942ff82f9e1b7a5a2abfd71879395482a7edfadf997cfde0eb4e70abf9a1bc",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "0a41fff79b6076686431c91a1958c42ce4936e0b12bae34af57f9a0883c0546d",
+     "source_hash": "83942ff82f9e1b7a5a2abfd71879395482a7edfadf997cfde0eb4e70abf9a1bc",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:57:45Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "b64c01839ec6201e6b4ead42",
+    "source_item_ids": [
+     "databreaches:https://databreaches.net/?p=129658"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "https://databreaches.net/?p=129656",
+   "handle": "databreaches",
+   "name": "databreaches",
+   "text": "Wyoming courts investigate extent of personal data exposed in cybersecurity breach",
+   "url": "https://databreaches.net/2026/09/24/wyoming-courts-investigate-extent-of-personal-data-exposed-in-cybersecurity-breach/",
+   "created_at": "2026-09-24T16:35:42Z",
+   "tags": [
+    "breach"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://databreaches.net/feed/",
+   "score": 3,
+   "critical": true,
+   "evidence_status": "needs_verification",
+   "tier": "critical",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "懷俄明州法院調查網路安全漏洞中暴露的個人資料的程度",
+   "translation_source_hash": "b34a2c77dd67fc433b3ddd74a41a1ad279d53b7334afca798c91853b699edea2",
+   "translated_at": "2026-09-24T22:57:47Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "databreaches:https://databreaches.net/?p=129656",
+    "source_id": "databreaches",
+    "source_url": "https://databreaches.net/2026/09/24/wyoming-courts-investigate-extent-of-personal-data-exposed-in-cybersecurity-breach/",
+    "channel_url": "https://databreaches.net/feed/",
+    "reference_urls": [],
+    "published_at": "2026-09-24T16:35:42Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "b34a2c77dd67fc433b3ddd74a41a1ad279d53b7334afca798c91853b699edea2",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "4392303f558f17355c631f482cf16742871e467efdf14658f0c92d9d114229bc",
+     "source_hash": "b34a2c77dd67fc433b3ddd74a41a1ad279d53b7334afca798c91853b699edea2",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:57:47Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "632713b6d7153667acdc44db",
+    "source_item_ids": [
+     "databreaches:https://databreaches.net/?p=129656"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "https://databreaches.net/?p=129659",
+   "handle": "databreaches",
+   "name": "databreaches",
+   "text": "Error on North Carolina jury duty website exposed people’s social security numbers, medical records, more",
+   "url": "https://databreaches.net/2026/09/24/error-on-north-carolina-jury-duty-website-exposed-peoples-social-security-numbers-medical-records-more/",
+   "created_at": "2026-09-24T16:33:48Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://databreaches.net/feed/",
+   "score": 1,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "北卡羅來納州陪審團職責網站的錯誤暴露了人們的社會安全號碼、醫療記錄等",
+   "translation_source_hash": "0476fb0045ad7466bbaa999e28c9b7937c610df8e332dcdc2e576b2835a6fae7",
+   "translated_at": "2026-09-24T22:57:49Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "databreaches:https://databreaches.net/?p=129659",
+    "source_id": "databreaches",
+    "source_url": "https://databreaches.net/2026/09/24/error-on-north-carolina-jury-duty-website-exposed-peoples-social-security-numbers-medical-records-more/",
+    "channel_url": "https://databreaches.net/feed/",
+    "reference_urls": [],
+    "published_at": "2026-09-24T16:33:48Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "0476fb0045ad7466bbaa999e28c9b7937c610df8e332dcdc2e576b2835a6fae7",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "8651855fabeff5c9f691bfb29877d2ed9f5ad6fb0148dace9f2fe6f37c2c3849",
+     "source_hash": "0476fb0045ad7466bbaa999e28c9b7937c610df8e332dcdc2e576b2835a6fae7",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:57:49Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "5d249f1a5472abe244087d38",
+    "source_item_ids": [
+     "databreaches:https://databreaches.net/?p=129659"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
    "id": "0cc58ab54046c8feb615b7eabad92f17af712bb1e5321ee03c1694ea36ef00bc",
    "handle": "ransomlook",
    "name": "ransomlook",
@@ -1579,6 +2457,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "Caberj Group By Inc 贖金",
+   "translation_source_hash": "317236b391fa5577c7996250a2e4ce585ec505f1fb80668a28e53399ee9a8a90",
+   "translated_at": "2026-09-24T20:33:31Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -1592,9 +2473,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "Caberj Group By Inc 贖金",
-   "translation_source_hash": "317236b391fa5577c7996250a2e4ce585ec505f1fb80668a28e53399ee9a8a90",
-   "translated_at": "2026-09-24T20:33:31Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -1607,7 +2485,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T15:37:21Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "317236b391fa5577c7996250a2e4ce585ec505f1fb80668a28e53399ee9a8a90",
     "revision": 1,
     "revisions": [],
@@ -1653,6 +2531,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "agilance.fr 作者：zawoo",
+   "translation_source_hash": "f309e541374f0930b70d88c66ce414e51d44ab84d853eb956e30a26a172eebd5",
+   "translated_at": "2026-09-24T20:33:32Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -1668,9 +2549,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "agilance.fr 作者：zawoo",
-   "translation_source_hash": "f309e541374f0930b70d88c66ce414e51d44ab84d853eb956e30a26a172eebd5",
-   "translated_at": "2026-09-24T20:33:32Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -1683,7 +2561,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T14:42:46Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "f309e541374f0930b70d88c66ce414e51d44ab84d853eb956e30a26a172eebd5",
     "revision": 1,
     "revisions": [],
@@ -1729,6 +2607,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "HEOLIS 來自 zawoo",
+   "translation_source_hash": "f93bc791dc8c445558728b9d266da82d68d3c783d34a86719ed0e45003650fad",
+   "translated_at": "2026-09-24T20:33:34Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -1742,9 +2623,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "HEOLIS 來自 zawoo",
-   "translation_source_hash": "f93bc791dc8c445558728b9d266da82d68d3c783d34a86719ed0e45003650fad",
-   "translated_at": "2026-09-24T20:33:34Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -1757,7 +2635,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T14:42:45Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "f93bc791dc8c445558728b9d266da82d68d3c783d34a86719ed0e45003650fad",
     "revision": 1,
     "revisions": [],
@@ -1803,6 +2681,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "由 zawoo 提供",
+   "translation_source_hash": "012788dd048a5df79c87a58494470db432f460eea994ae5ce5521bdbdf2d7449",
+   "translated_at": "2026-09-24T20:33:36Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -1818,9 +2699,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "由 zawoo 提供",
-   "translation_source_hash": "012788dd048a5df79c87a58494470db432f460eea994ae5ce5521bdbdf2d7449",
-   "translated_at": "2026-09-24T20:33:36Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -1833,7 +2711,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T14:42:44Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "012788dd048a5df79c87a58494470db432f460eea994ae5ce5521bdbdf2d7449",
     "revision": 1,
     "revisions": [],
@@ -1879,6 +2757,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "zawoo 的 amb-pvc.com",
+   "translation_source_hash": "711b2eba70c00b67859438cdda1c37f65a9a711b149479f6885c7ac6c80c649b",
+   "translated_at": "2026-09-24T20:33:37Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -1894,9 +2775,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "zawoo 的 amb-pvc.com",
-   "translation_source_hash": "711b2eba70c00b67859438cdda1c37f65a9a711b149479f6885c7ac6c80c649b",
-   "translated_at": "2026-09-24T20:33:37Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -1909,7 +2787,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T14:42:44Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "711b2eba70c00b67859438cdda1c37f65a9a711b149479f6885c7ac6c80c649b",
     "revision": 1,
     "revisions": [],
@@ -1955,6 +2833,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "GDM管道 by qilin",
+   "translation_source_hash": "be661b918d122c1c430eccd538e189569618a27bfa0b16ef92fcc9901d1955db",
+   "translated_at": "2026-09-24T20:33:38Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -1968,9 +2849,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "GDM管道 by qilin",
-   "translation_source_hash": "be661b918d122c1c430eccd538e189569618a27bfa0b16ef92fcc9901d1955db",
-   "translated_at": "2026-09-24T20:33:38Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -1983,7 +2861,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T14:42:38Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "be661b918d122c1c430eccd538e189569618a27bfa0b16ef92fcc9901d1955db",
     "revision": 1,
     "revisions": [],
@@ -2029,6 +2907,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "現合作農業銀行 By qilin",
+   "translation_source_hash": "8929b129997b88ded7a5d3b18ac6396db59e8234f904857f131f9966850b28a9",
+   "translated_at": "2026-09-24T20:33:40Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -2042,9 +2923,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "現合作農業銀行 By qilin",
-   "translation_source_hash": "8929b129997b88ded7a5d3b18ac6396db59e8234f904857f131f9966850b28a9",
-   "translated_at": "2026-09-24T20:33:40Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -2057,7 +2935,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T14:42:37Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "8929b129997b88ded7a5d3b18ac6396db59e8234f904857f131f9966850b28a9",
     "revision": 1,
     "revisions": [],
@@ -2103,6 +2981,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "透過 krybit",
+   "translation_source_hash": "838970df11334d2f519ca84d4c3c55355d65c84ee7ca1e15abf920ef0180d8a0",
+   "translated_at": "2026-09-24T20:33:42Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -2119,9 +3000,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "透過 krybit",
-   "translation_source_hash": "838970df11334d2f519ca84d4c3c55355d65c84ee7ca1e15abf920ef0180d8a0",
-   "translated_at": "2026-09-24T20:33:42Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -2134,7 +3012,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T13:45:48Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "838970df11334d2f519ca84d4c3c55355d65c84ee7ca1e15abf920ef0180d8a0",
     "revision": 1,
     "revisions": [],
@@ -2180,6 +3058,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "www.jonesthegrocer.com 作者：krybit",
+   "translation_source_hash": "c3fd089a6fa740a16115dce14375e0cc411015e6c229f1398acede6a5a172e00",
+   "translated_at": "2026-09-24T20:33:44Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -2195,9 +3076,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "www.jonesthegrocer.com 作者：krybit",
-   "translation_source_hash": "c3fd089a6fa740a16115dce14375e0cc411015e6c229f1398acede6a5a172e00",
-   "translated_at": "2026-09-24T20:33:44Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -2210,7 +3088,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T13:45:47Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "c3fd089a6fa740a16115dce14375e0cc411015e6c229f1398acede6a5a172e00",
     "revision": 1,
     "revisions": [],
@@ -2244,6 +3122,152 @@
    }
   },
   {
+   "id": "https://therecord.media/kyiv-internet-providers-report-outages-after-russian-strikes",
+   "handle": "therecord",
+   "name": "therecord",
+   "text": "Kyiv internet providers report major outages after Russian attacks damage data centers",
+   "url": "https://therecord.media/kyiv-internet-providers-report-outages-after-russian-strikes",
+   "created_at": "2026-09-24T13:30:00Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://therecord.media/feed/",
+   "score": 1,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "基輔網路供應商報告俄羅斯襲擊破壞資料中心後出現嚴重中斷",
+   "translation_source_hash": "75f902d5e1ea0bbdd2c2ef929efc002af76494a86f60bb420054090573148d2f",
+   "translated_at": "2026-09-24T22:57:50Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "therecord:https://therecord.media/kyiv-internet-providers-report-outages-after-russian-strikes",
+    "source_id": "therecord",
+    "source_url": "https://therecord.media/kyiv-internet-providers-report-outages-after-russian-strikes",
+    "channel_url": "https://therecord.media/feed/",
+    "reference_urls": [],
+    "published_at": "2026-09-24T13:30:00Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "75f902d5e1ea0bbdd2c2ef929efc002af76494a86f60bb420054090573148d2f",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "8a61e896e1923d5710fe28b580e562d4480480e80618e8851debc91a4c6e7a79",
+     "source_hash": "75f902d5e1ea0bbdd2c2ef929efc002af76494a86f60bb420054090573148d2f",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:57:50Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "eeb4fc360e44e2a4f7d9b05c",
+    "source_item_ids": [
+     "therecord:https://therecord.media/kyiv-internet-providers-report-outages-after-russian-strikes"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "https://therecord.media/astrana-cyberattack-sec-ransomware",
+   "handle": "therecord",
+   "name": "therecord",
+   "text": "Astrana latest healthcare tech firm to report data breach to SEC",
+   "url": "https://therecord.media/astrana-cyberattack-sec-ransomware",
+   "created_at": "2026-09-24T13:15:00Z",
+   "tags": [
+    "breach"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://therecord.media/feed/",
+   "score": 5,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "阿斯特拉納（Astrana）最新一家向 SEC 報告資料外洩的醫療科技公司",
+   "translation_source_hash": "5f11724b59c6667d6f7ef0f47f17b5e4ff4d6f5846b50dc5d08deed8bf6a950b",
+   "translated_at": "2026-09-24T22:57:51Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "therecord:https://therecord.media/astrana-cyberattack-sec-ransomware",
+    "source_id": "therecord",
+    "source_url": "https://therecord.media/astrana-cyberattack-sec-ransomware",
+    "channel_url": "https://therecord.media/feed/",
+    "reference_urls": [],
+    "published_at": "2026-09-24T13:15:00Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "5f11724b59c6667d6f7ef0f47f17b5e4ff4d6f5846b50dc5d08deed8bf6a950b",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "fff190385201a779391e49691698db76c6d9cd4346a75c76dfe927713f952352",
+     "source_hash": "5f11724b59c6667d6f7ef0f47f17b5e4ff4d6f5846b50dc5d08deed8bf6a950b",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:57:51Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "cda0f8ae7adfbad11c95da3c",
+    "source_item_ids": [
+     "therecord:https://therecord.media/astrana-cyberattack-sec-ransomware"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
    "id": "a31a74c0726d1df05bcdb1f21055889a7e0a3945d4c84f39495a39953b9112ad",
    "handle": "ransomlook",
    "name": "ransomlook",
@@ -2257,6 +3281,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "亞利桑那州血管醫療設備公司 作者：dragonforce",
+   "translation_source_hash": "9a1a6cd6e35285a05d9d5b73b8851522aea284e1cd53bf38a6c4cda121be12fd",
+   "translated_at": "2026-09-24T20:33:45Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -2270,9 +3297,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "亞利桑那州血管醫療設備公司 作者：dragonforce",
-   "translation_source_hash": "9a1a6cd6e35285a05d9d5b73b8851522aea284e1cd53bf38a6c4cda121be12fd",
-   "translated_at": "2026-09-24T20:33:45Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -2285,7 +3309,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T12:48:44Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "9a1a6cd6e35285a05d9d5b73b8851522aea284e1cd53bf38a6c4cda121be12fd",
     "revision": 1,
     "revisions": [],
@@ -2332,6 +3356,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "BMGP Groupe 來自 Dragonforce",
+   "translation_source_hash": "b058af6c1a655310a41b0bfb3b5e1803460a30464e54ecdd858b93e52e44783c",
+   "translated_at": "2026-09-24T20:33:47Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -2345,9 +3372,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "BMGP Groupe 來自 Dragonforce",
-   "translation_source_hash": "b058af6c1a655310a41b0bfb3b5e1803460a30464e54ecdd858b93e52e44783c",
-   "translated_at": "2026-09-24T20:33:47Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -2360,7 +3384,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T12:48:43Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "b058af6c1a655310a41b0bfb3b5e1803460a30464e54ecdd858b93e52e44783c",
     "revision": 1,
     "revisions": [],
@@ -2407,6 +3431,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "精英工業科技有限公司 By Dragonforce",
+   "translation_source_hash": "f16cdab9c4118207d34cecae93b13563f1fe43069e78aa60bcf916e75270632a",
+   "translated_at": "2026-09-24T20:33:49Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -2420,9 +3447,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "精英工業科技有限公司 By Dragonforce",
-   "translation_source_hash": "f16cdab9c4118207d34cecae93b13563f1fe43069e78aa60bcf916e75270632a",
-   "translated_at": "2026-09-24T20:33:49Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -2435,7 +3459,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T12:48:42Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "f16cdab9c4118207d34cecae93b13563f1fe43069e78aa60bcf916e75270632a",
     "revision": 1,
     "revisions": [],
@@ -2482,6 +3506,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "HEC 集團 由 Dragonforce",
+   "translation_source_hash": "fc9449e4ac51a4b8bcc5a0463520dac3e3e0fd37011eaa2da1540c517751cfe6",
+   "translated_at": "2026-09-24T20:33:50Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -2495,9 +3522,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "HEC 集團 由 Dragonforce",
-   "translation_source_hash": "fc9449e4ac51a4b8bcc5a0463520dac3e3e0fd37011eaa2da1540c517751cfe6",
-   "translated_at": "2026-09-24T20:33:50Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -2510,7 +3534,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T12:48:42Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "fc9449e4ac51a4b8bcc5a0463520dac3e3e0fd37011eaa2da1540c517751cfe6",
     "revision": 1,
     "revisions": [],
@@ -2556,6 +3580,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "ENKEI***** 先生們",
+   "translation_source_hash": "3d0bfee4ce6b8f6f660cb6705b59ac72eccf57dceb79c9898e4f53eb8a98021e",
+   "translated_at": "2026-09-24T20:33:52Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -2569,9 +3596,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "ENKEI***** 先生們",
-   "translation_source_hash": "3d0bfee4ce6b8f6f660cb6705b59ac72eccf57dceb79c9898e4f53eb8a98021e",
-   "translated_at": "2026-09-24T20:33:52Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -2584,7 +3608,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T10:24:46Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "3d0bfee4ce6b8f6f660cb6705b59ac72eccf57dceb79c9898e4f53eb8a98021e",
     "revision": 1,
     "revisions": [],
@@ -2629,6 +3653,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.twcert.org.tw/tw/rss-132-1.xml",
+   "text_zh": "融易網路｜GPM LIGHT - Sensitive Data Exposure",
+   "translation_source_hash": "74dae74395d301c025ba1b6c9c9ecda31665bdc2cce45f4b1867a340ff9ba16e",
+   "translated_at": "2026-09-24T20:33:52Z",
    "score": 0,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -2642,9 +3669,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "融易網路｜GPM LIGHT - Sensitive Data Exposure",
-   "translation_source_hash": "74dae74395d301c025ba1b6c9c9ecda31665bdc2cce45f4b1867a340ff9ba16e",
-   "translated_at": "2026-09-24T20:33:52Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -2657,7 +3681,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T07:00:00Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "74dae74395d301c025ba1b6c9c9ecda31665bdc2cce45f4b1867a340ff9ba16e",
     "revision": 1,
     "revisions": [],
@@ -2762,6 +3786,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "查爾斯·基思 先生們",
+   "translation_source_hash": "5340ceb7ee55c3f29919bd9cf0795ffda1c0a7014a61b62e91df909ae625a9e6",
+   "translated_at": "2026-09-24T20:33:54Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -2775,9 +3802,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "查爾斯·基思 先生們",
-   "translation_source_hash": "5340ceb7ee55c3f29919bd9cf0795ffda1c0a7014a61b62e91df909ae625a9e6",
-   "translated_at": "2026-09-24T20:33:54Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -2790,7 +3814,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T06:49:07Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "5340ceb7ee55c3f29919bd9cf0795ffda1c0a7014a61b62e91df909ae625a9e6",
     "revision": 1,
     "revisions": [],
@@ -2836,6 +3860,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.ransomlook.io/rss.xml",
+   "text_zh": "呼叫組 由先生們",
+   "translation_source_hash": "cbea2dc19d48d82bc6b414a914047569892e86957a41b10367be611cc2e06339",
+   "translated_at": "2026-09-24T20:33:56Z",
    "score": 3,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -2849,9 +3876,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "呼叫組 由先生們",
-   "translation_source_hash": "cbea2dc19d48d82bc6b414a914047569892e86957a41b10367be611cc2e06339",
-   "translated_at": "2026-09-24T20:33:56Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -2864,7 +3888,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T06:24:31Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "cbea2dc19d48d82bc6b414a914047569892e86957a41b10367be611cc2e06339",
     "revision": 1,
     "revisions": [],
@@ -2909,6 +3933,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.group-ib.com/blog/rss.xml",
+   "text_zh": "沒有人被釣魚：新的 Group-IB 瀏覽器代理只需點擊一下即可應用預測智能",
+   "translation_source_hash": "551d2bbed76c0ef1f939b627e8e0ddb13d86f3ca534c7e0c64465f55630f0305",
+   "translated_at": "2026-09-24T20:33:58Z",
    "score": 0,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -2922,9 +3949,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "沒有人被釣魚：新的 Group-IB 瀏覽器代理只需點擊一下即可應用預測智能",
-   "translation_source_hash": "551d2bbed76c0ef1f939b627e8e0ddb13d86f3ca534c7e0c64465f55630f0305",
-   "translated_at": "2026-09-24T20:33:58Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -2937,7 +3961,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T06:24:21Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "551d2bbed76c0ef1f939b627e8e0ddb13d86f3ca534c7e0c64465f55630f0305",
     "revision": 1,
     "revisions": [],
@@ -3010,7 +4034,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T04:13:54Z",
     "first_seen_at": "2026-09-24T04:38:05Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "395f859375765c1a0ff6ea70be2b43e56f8c0f3bfb3c6ec5bba40167950dcf8a",
     "revision": 1,
     "revisions": [],
@@ -3029,6 +4053,144 @@
     "claim_id": "2ce80f2c01c163b15a4fc25d",
     "source_item_ids": [
      "campuscodi:6ab4921b6bfb8500013198cd"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "https://databreaches.net/?p=129654",
+   "handle": "databreaches",
+   "name": "databreaches",
+   "text": "FBI Hack Exposed FBI’s Own Hacking Unit",
+   "url": "https://databreaches.net/2026/09/23/fbi-hack-exposed-fbis-own-hacking-unit/",
+   "created_at": "2026-09-23T23:52:58Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://databreaches.net/feed/",
+   "score": 1,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "FBI 駭客事件揭露了 FBI 自己的駭客部門",
+   "translation_source_hash": "e6c0646e7d73240a3a7b384257b44b7bbfcb8b45b4955761268bb8834d2b3cfc",
+   "translated_at": "2026-09-24T22:57:53Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "databreaches:https://databreaches.net/?p=129654",
+    "source_id": "databreaches",
+    "source_url": "https://databreaches.net/2026/09/23/fbi-hack-exposed-fbis-own-hacking-unit/",
+    "channel_url": "https://databreaches.net/feed/",
+    "reference_urls": [],
+    "published_at": "2026-09-23T23:52:58Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "e6c0646e7d73240a3a7b384257b44b7bbfcb8b45b4955761268bb8834d2b3cfc",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "bc551b646a84c539f06bcdfbed4c621d25fdc01ad0b1d8778c68bda42721df72",
+     "source_hash": "e6c0646e7d73240a3a7b384257b44b7bbfcb8b45b4955761268bb8834d2b3cfc",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:57:53Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "9cf86cac1fb21947352eb24e",
+    "source_item_ids": [
+     "databreaches:https://databreaches.net/?p=129654"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "https://databreaches.net/?p=129586",
+   "handle": "databreaches",
+   "name": "databreaches",
+   "text": "Canva hacked via vendor’s Salesforce instance; Other customers affected as well",
+   "url": "https://databreaches.net/2026/09/23/canva-hacked-via-vendors-salesforce-instance-other-customers-affected-as-well/",
+   "created_at": "2026-09-23T20:59:47Z",
+   "tags": [
+    "access",
+    "incident"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://databreaches.net/feed/",
+   "score": 1,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "databreaches:https://databreaches.net/?p=129586",
+    "source_id": "databreaches",
+    "source_url": "https://databreaches.net/2026/09/23/canva-hacked-via-vendors-salesforce-instance-other-customers-affected-as-well/",
+    "channel_url": "https://databreaches.net/feed/",
+    "reference_urls": [],
+    "published_at": "2026-09-23T20:59:47Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "43b65effe0ac1e8746b4b955b8da5a69e03ae9e083261cb0acda5959a6d9e029",
+    "revision": 1,
+    "revisions": [],
+    "translation": null
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "c53209a685288ed2b9b1d5d0",
+    "source_item_ids": [
+     "databreaches:https://databreaches.net/?p=129586"
     ],
     "status": "needs_verification",
     "independent_confirmation": "unknown",
@@ -3084,7 +4246,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T20:38:03Z",
     "first_seen_at": "2026-09-24T00:46:30Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "eb7f11a6b2547dabb161e6a1ee8e84e6738f43de5dad19208016d3f247dd5137",
     "revision": 1,
     "revisions": [],
@@ -3160,7 +4322,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T20:37:18Z",
     "first_seen_at": "2026-09-24T00:46:30Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "5a386bf790b4c4abaf9fcc4c5c43913307ea0728bc071125474ac8e927a28210",
     "revision": 1,
     "revisions": [],
@@ -3234,7 +4396,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T20:07:00Z",
     "first_seen_at": "2026-09-24T00:46:30Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "4628aa286fb04fc7c816ed4c9a4f8311edd59a98a85bffda68851c4e7a795fdf",
     "revision": 1,
     "revisions": [],
@@ -3308,7 +4470,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T19:35:54Z",
     "first_seen_at": "2026-09-24T00:46:30Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "fbca7f14d6c8da3c2524133412df3f821065142f896201ac0f16c21a4e14f1ad",
     "revision": 1,
     "revisions": [],
@@ -3382,7 +4544,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T18:33:01Z",
     "first_seen_at": "2026-09-24T00:46:30Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "fdfe4b499c92baec0d9349b00bab3c9fe65a631019bf40bc2b766b0662b5031d",
     "revision": 1,
     "revisions": [],
@@ -3458,7 +4620,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T18:32:55Z",
     "first_seen_at": "2026-09-24T00:46:30Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "2329aa6496d711aba77162296bb357c8c5370afc920100373b5e1cf6c0751fc4",
     "revision": 1,
     "revisions": [],
@@ -3532,7 +4694,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T17:52:36Z",
     "first_seen_at": "2026-09-24T00:46:30Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "21e1a0f2bef7e43eff5c95a930c96986135c46fae57829b5cad9f6555fe9193d",
     "revision": 1,
     "revisions": [],
@@ -3606,7 +4768,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T17:33:27Z",
     "first_seen_at": "2026-09-24T00:46:30Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "51adfb0008102de5eed7ff6d64b39c3c2c72f0392c490a1f97b69f060a6b9a61",
     "revision": 1,
     "revisions": [],
@@ -3683,7 +4845,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T17:32:46Z",
     "first_seen_at": "2026-09-24T00:46:30Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "7db11f39b679db3676bcf265c76453bd9edf810a082474bb667b6351bae4f7be",
     "revision": 1,
     "revisions": [],
@@ -3759,7 +4921,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T17:32:45Z",
     "first_seen_at": "2026-09-24T00:46:30Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "2b66f873840edb0be8a23b4c6f6730b4120c04adbca17ec9ba7059673c0ca87e",
     "revision": 1,
     "revisions": [],
@@ -3836,7 +4998,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T17:32:44Z",
     "first_seen_at": "2026-09-24T00:46:30Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "318a61416f250dd9cd5c50dde98302bb95cd71746371d7354d22e9e5b9fafb90",
     "revision": 1,
     "revisions": [],
@@ -3912,7 +5074,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T17:32:43Z",
     "first_seen_at": "2026-09-24T00:46:30Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "6de28350ea55a75a923057901d6efddb906f0ac2924dca1684620ead1853e11b",
     "revision": 1,
     "revisions": [],
@@ -3988,7 +5150,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T17:32:42Z",
     "first_seen_at": "2026-09-24T00:46:30Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "787b1a16dc5047ce414aaa1b2ba194b9ab290d936b3aea08bdfb6af21576780c",
     "revision": 1,
     "revisions": [],
@@ -4064,7 +5226,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T17:32:41Z",
     "first_seen_at": "2026-09-24T00:46:30Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "bb62707b56455c1f2e3904d9aec4fb1ed0f348ea7a000450f9ed4321331651bf",
     "revision": 1,
     "revisions": [],
@@ -5534,6 +6696,153 @@
    }
   },
   {
+   "id": "https://databreaches.net/?p=129646",
+   "handle": "databreaches",
+   "name": "databreaches",
+   "text": "Ryuk Ransomware Operator Sentenced to 24 Months in Prison",
+   "url": "https://databreaches.net/2026/09/23/ryuk-ransomware-operator-sentenced-to-24-months-in-prison/",
+   "created_at": "2026-09-23T16:00:14Z",
+   "tags": [
+    "ransomware"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://databreaches.net/feed/",
+   "score": 3,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "Ryuk 勒索軟體操作者被判處 24 個月監禁",
+   "translation_source_hash": "b296058e19028cdcac2ad59a619900725650728051379e9971ef08bcd718ec86",
+   "translated_at": "2026-09-24T22:57:58Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "databreaches:https://databreaches.net/?p=129646",
+    "source_id": "databreaches",
+    "source_url": "https://databreaches.net/2026/09/23/ryuk-ransomware-operator-sentenced-to-24-months-in-prison/",
+    "channel_url": "https://databreaches.net/feed/",
+    "reference_urls": [],
+    "published_at": "2026-09-23T16:00:14Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "b296058e19028cdcac2ad59a619900725650728051379e9971ef08bcd718ec86",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "6b129cd2eb8fac1223cb8e03565539c38cdaa20d9f73671980b3206d1bc89871",
+     "source_hash": "b296058e19028cdcac2ad59a619900725650728051379e9971ef08bcd718ec86",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:57:58Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "47835a0f5459770102227b36",
+    "source_item_ids": [
+     "databreaches:https://databreaches.net/?p=129646"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "https://databreaches.net/?p=129644",
+   "handle": "databreaches",
+   "name": "databreaches",
+   "text": "Latvia arrests suspected hacker for electronics repair company breach",
+   "url": "https://databreaches.net/2026/09/23/latvia-arrests-suspected-hacker-for-electronics-repair-company-breach/",
+   "created_at": "2026-09-23T15:51:59Z",
+   "tags": [
+    "breach",
+    "lawenforcement"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://databreaches.net/feed/",
+   "score": 3,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "拉脫維亞逮捕了涉嫌電子維修公司違規的駭客",
+   "translation_source_hash": "61ef58459282b162da7a76388b7bb05589a2e8b87d5c0bfa4a9b88a7c4023dc6",
+   "translated_at": "2026-09-24T22:58:00Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "databreaches:https://databreaches.net/?p=129644",
+    "source_id": "databreaches",
+    "source_url": "https://databreaches.net/2026/09/23/latvia-arrests-suspected-hacker-for-electronics-repair-company-breach/",
+    "channel_url": "https://databreaches.net/feed/",
+    "reference_urls": [],
+    "published_at": "2026-09-23T15:51:59Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "61ef58459282b162da7a76388b7bb05589a2e8b87d5c0bfa4a9b88a7c4023dc6",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "e487aa3db4fc4ca5446c5409ab3b02ec1532f3ef940f0d8ccbada376a638415d",
+     "source_hash": "61ef58459282b162da7a76388b7bb05589a2e8b87d5c0bfa4a9b88a7c4023dc6",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:58:00Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "45f2a7995ba47eca6801ae72",
+    "source_item_ids": [
+     "databreaches:https://databreaches.net/?p=129644"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
    "id": "c7b8f46ad1f9bc76ba096346852e5ad9b206e91ded3d9bb91fb0616fc70c2338",
    "handle": "ransomlook",
    "name": "ransomlook",
@@ -6211,6 +7520,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.twcert.org.tw/tw/rss-132-1.xml",
+   "text_zh": "全景軟體｜CGServiSign - OS Command Injection",
+   "translation_source_hash": "6c31ce2336c1f227a7d8a35e52186f51e123d1b967d086e47c2e31dde3ad58ee",
+   "translated_at": "2026-09-24T20:33:58Z",
    "score": 2,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -6224,9 +7536,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "全景軟體｜CGServiSign - OS Command Injection",
-   "translation_source_hash": "6c31ce2336c1f227a7d8a35e52186f51e123d1b967d086e47c2e31dde3ad58ee",
-   "translated_at": "2026-09-24T20:33:58Z",
    "countries": [
     "taiwan"
    ],
@@ -6241,7 +7550,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T08:10:00Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "6c31ce2336c1f227a7d8a35e52186f51e123d1b967d086e47c2e31dde3ad58ee",
     "revision": 1,
     "revisions": [],
@@ -6447,7 +7756,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T07:26:04Z",
     "first_seen_at": "2026-09-24T00:46:30Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "70d1e420fa9dee7f002e00b2260b4504fe936177bfb1cb6fb686bd0be82e346a",
     "revision": 1,
     "revisions": [],
@@ -6522,7 +7831,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T06:06:38Z",
     "first_seen_at": "2026-09-24T00:46:30Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "cf8923e4d50d42a587d837ae15b31279c7e7b334922dee26f848d86265ce64eb",
     "revision": 1,
     "revisions": [],
@@ -6819,7 +8128,7 @@
     "reference_urls": [],
     "published_at": "2026-09-22T22:24:57Z",
     "first_seen_at": "2026-09-24T00:46:30Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "35a470f3e1aa58aa05a5a098e8aeee509dca33c9300176e5862ed2ee5169b193",
     "revision": 1,
     "revisions": [],
@@ -8398,7 +9707,7 @@
     ],
     "published_at": "2026-09-22T11:44:59Z",
     "first_seen_at": "2026-09-22T20:31:38Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "e2cc7ba8b8fe8a8b72acc5d9bfc70bec4d8cf0a3d36aa40ac745b148088afcc8",
     "revision": 1,
     "revisions": [],
@@ -8546,7 +9855,7 @@
     "reference_urls": [],
     "published_at": "2026-09-22T08:29:46Z",
     "first_seen_at": "2026-09-22T20:31:38Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "5f0f493b1732eeb85ebeea99bafd7b5700e1a416c861753c6dba9515337ffb0d",
     "revision": 1,
     "revisions": [],
@@ -8917,7 +10226,7 @@
     "reference_urls": [],
     "published_at": "2026-09-21T22:13:48Z",
     "first_seen_at": "2026-09-22T04:37:55Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "3d24ded33587e214af97431998f11b230404e426701339256539e3dfda11d6a9",
     "revision": 1,
     "revisions": [],
@@ -11212,7 +12521,7 @@
     "reference_urls": [],
     "published_at": "2026-09-21T14:54:35Z",
     "first_seen_at": "2026-09-21T20:30:59Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "ca465460d8d79e787eef69efc39e93f62faeef24da36a831e812c742a3880c1e",
     "revision": 1,
     "revisions": [],
@@ -11285,7 +12594,7 @@
     "reference_urls": [],
     "published_at": "2026-09-21T14:52:43Z",
     "first_seen_at": "2026-09-21T20:30:59Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "6dfc844861a57f4a76ba6e16496364e27da67f3b326f79fb2f570bef6005818b",
     "revision": 1,
     "revisions": [],
@@ -11358,7 +12667,7 @@
     "reference_urls": [],
     "published_at": "2026-09-21T14:45:44Z",
     "first_seen_at": "2026-09-21T20:30:59Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "e1156c6c3f8710930ee94ed87612c833052e1c7beff7c7077c7d23f86afe602a",
     "revision": 1,
     "revisions": [],
@@ -11875,7 +13184,7 @@
     "reference_urls": [],
     "published_at": "2026-09-21T03:32:15Z",
     "first_seen_at": "2026-09-21T04:41:30Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "9b4fe7857a0f537185f39ce6016458d6cf691d768906ab93dc2b388c8af5e3ee",
     "revision": 1,
     "revisions": [],
@@ -12125,6 +13434,70 @@
      "ransomlook:ecd8ab7624ba98bee2ff5c03055f5b5045f399ff36009136e75d6fd6081d91b8"
     ],
     "status": "unverified_claim",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "https://www.infostealers.com/report/infostealers-weekly-report-2026-09-14-2026-09-21/",
+   "handle": "infostealers",
+   "name": "infostealers",
+   "text": "Infostealers Weekly Report: 2026-09-14 – 2026-09-21",
+   "url": "https://www.infostealers.com/report/infostealers-weekly-report-2026-09-14-2026-09-21/",
+   "created_at": "2026-09-21T00:00:00Z",
+   "tags": [
+    "malware"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://www.infostealers.com/feed/",
+   "score": 2,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "infostealers:https://www.infostealers.com/report/infostealers-weekly-report-2026-09-14-2026-09-21/",
+    "source_id": "infostealers",
+    "source_url": "https://www.infostealers.com/report/infostealers-weekly-report-2026-09-14-2026-09-21/",
+    "channel_url": "https://www.infostealers.com/feed/",
+    "reference_urls": [],
+    "published_at": "2026-09-21T00:00:00Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "9891848d199fd0e88ca7638cfff8d9d2c74b3b299c8b369cfa876337f62c7208",
+    "revision": 1,
+    "revisions": [],
+    "translation": null
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "64ba1255e7a187a4b3a127f2",
+    "source_item_ids": [
+     "infostealers:https://www.infostealers.com/report/infostealers-weekly-report-2026-09-14-2026-09-21/"
+    ],
+    "status": "needs_verification",
     "independent_confirmation": "unknown",
     "subject": null,
     "basis": "single_source_observation; no cross-source independence inferred"
@@ -13073,7 +14446,7 @@
     ],
     "published_at": "2026-09-20T07:29:38Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "9e379f552ba8fd1b2e4963dea423e2657728acaead3a320731c24e16bbe8947d",
     "revision": 1,
     "revisions": [],
@@ -14014,7 +15387,7 @@
     ],
     "published_at": "2026-09-18T23:06:09Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "e1045dd49c9c506aa125dc89f9b9535b709aab04125b6a216664a1ab9b237955",
     "revision": 1,
     "revisions": [],
@@ -14085,7 +15458,7 @@
     "reference_urls": [],
     "published_at": "2026-09-18T22:56:52Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "838a109954fac66997de062bfc81860bf68b52a169b92b0d4c85b6ff63890948",
     "revision": 1,
     "revisions": [],
@@ -14162,7 +15535,7 @@
     ],
     "published_at": "2026-09-18T22:54:46Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "292d61e75cc526d904f439ba4c60407a332e52241be549433bbb83dc14759b8d",
     "revision": 1,
     "revisions": [],
@@ -14529,7 +15902,7 @@
     ],
     "published_at": "2026-09-18T20:02:50Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "55f812e17835b89ef4f49deffcff5d355dc946c23a642d4987ea3383b0dbb690",
     "revision": 1,
     "revisions": [],
@@ -15112,7 +16485,7 @@
     "reference_urls": [],
     "published_at": "2026-09-18T16:23:44Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "2431cd37a9c66e86b07b1b27a38f4734e2c03ea200798c62cf7fc46cb61fab1e",
     "revision": 1,
     "revisions": [],
@@ -16836,7 +18209,7 @@
     "reference_urls": [],
     "published_at": "2026-09-18T02:00:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "381a93225754c54570a3e1d47dd91be41072204fec6106d5f7f3fa02292729a2",
     "revision": 1,
     "revisions": [],
@@ -18577,7 +19950,7 @@
     "reference_urls": [],
     "published_at": "2026-09-17T07:20:54Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "d71257a4b83004a0acf9ddb4454521b5ad315d6404ca01c26b4268b82ea620e6",
     "revision": 1,
     "revisions": [],
@@ -18648,7 +20021,7 @@
     "reference_urls": [],
     "published_at": "2026-09-17T05:59:43Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "8a8d942e00ddf397e56d52c3f9516292f765a6f2ebcdc9f946e6995c17f478c1",
     "revision": 1,
     "revisions": [],
@@ -20365,7 +21738,7 @@
     ],
     "published_at": "2026-09-16T09:43:45Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "6dfafd4a88d1744d7e9197d25a3167c99f6233b739a1b8f3200b155eb547d076",
     "revision": 1,
     "revisions": [],
@@ -20436,7 +21809,7 @@
     "reference_urls": [],
     "published_at": "2026-09-16T07:00:47Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "c354d1c8d6004c7cf6bfab885b35cdafbb93f90f58332bdb59734fabd6226d5a",
     "revision": 1,
     "revisions": [],
@@ -20455,6 +21828,79 @@
     "claim_id": "cfb4364606557507004f29ba",
     "source_item_ids": [
      "groupib_ti:https://www.group-ib.com/blog/adversary-full-force-industry/"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "https://www.infostealers.com/?post_type=article&p=6824",
+   "handle": "infostealers",
+   "name": "infostealers",
+   "text": "Revolut Hackers Used Infostealers for Elaborate Social Engineering",
+   "url": "https://www.infostealers.com/article/revolut-hackers-used-infostealers-for-elaborate-social-engineering/",
+   "created_at": "2026-09-15T17:31:58Z",
+   "tags": [
+    "malware"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://www.infostealers.com/feed/",
+   "score": 3,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "Revolut 駭客利用資訊竊取器進行精心設計的社會工程",
+   "translation_source_hash": "edcde4601dadd5b737a42a407fd3617d147143fea4912f376033831b985ce7dd",
+   "translated_at": "2026-09-24T22:58:03Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "infostealers:https://www.infostealers.com/?post_type=article&p=6824",
+    "source_id": "infostealers",
+    "source_url": "https://www.infostealers.com/article/revolut-hackers-used-infostealers-for-elaborate-social-engineering/",
+    "channel_url": "https://www.infostealers.com/feed/",
+    "reference_urls": [],
+    "published_at": "2026-09-15T17:31:58Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "edcde4601dadd5b737a42a407fd3617d147143fea4912f376033831b985ce7dd",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "7b2a77c656006fd01c813b66201136e163263a62d9a3d50578d201d0789bdc56",
+     "source_hash": "edcde4601dadd5b737a42a407fd3617d147143fea4912f376033831b985ce7dd",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:58:03Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "78331f846032303185a8767c",
+    "source_item_ids": [
+     "infostealers:https://www.infostealers.com/?post_type=article&p=6824"
     ],
     "status": "needs_verification",
     "independent_confirmation": "unknown",
@@ -20513,7 +21959,7 @@
     ],
     "published_at": "2026-09-15T05:03:24Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "d0479cfff628fe70099f6848bb2b9aa4952933592287618a2c638ab1e6f0a4bf",
     "revision": 1,
     "revisions": [],
@@ -20588,7 +22034,7 @@
     ],
     "published_at": "2026-09-14T21:18:31Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "e32f91c554fb2d91343e0077d0321554f02cfa6f90a49d4005d6338794e73b59",
     "revision": 1,
     "revisions": [],
@@ -20607,6 +22053,79 @@
     "claim_id": "865fe4cad864e3dbdafcd836",
     "source_item_ids": [
      "gossithedog:md-117271475759526738"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "https://www.infostealers.com/?post_type=article&p=6819",
+   "handle": "infostealers",
+   "name": "infostealers",
+   "text": "HBO Max ads on a compromised Reddit account exposed a massive PasteSwitch ClickFix operation",
+   "url": "https://www.infostealers.com/article/hbo-max-ads-on-a-compromised-reddit-account-exposed-a-massive-pasteswitch-clickfix-operation/",
+   "created_at": "2026-09-14T14:36:46Z",
+   "tags": [
+    "incident"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://www.infostealers.com/feed/",
+   "score": 3,
+   "critical": true,
+   "evidence_status": "needs_verification",
+   "tier": "critical",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "受感染的 Reddit 帳戶上的 HBO Max 廣告暴露了大規模的 PasteSwitch ClickFix 操作",
+   "translation_source_hash": "ef610545943bcaba35d46aa82e049588efdf4c63f696b0e5caf1f2cc52e52613",
+   "translated_at": "2026-09-24T22:58:05Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "infostealers:https://www.infostealers.com/?post_type=article&p=6819",
+    "source_id": "infostealers",
+    "source_url": "https://www.infostealers.com/article/hbo-max-ads-on-a-compromised-reddit-account-exposed-a-massive-pasteswitch-clickfix-operation/",
+    "channel_url": "https://www.infostealers.com/feed/",
+    "reference_urls": [],
+    "published_at": "2026-09-14T14:36:46Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "ef610545943bcaba35d46aa82e049588efdf4c63f696b0e5caf1f2cc52e52613",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "c9ca97d02091a5e6f674831cdd5652e1873fffe05024bd86b037ed4e28853f7d",
+     "source_hash": "ef610545943bcaba35d46aa82e049588efdf4c63f696b0e5caf1f2cc52e52613",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:58:05Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "82b253e05ca9c11d47cd1b7d",
+    "source_item_ids": [
+     "infostealers:https://www.infostealers.com/?post_type=article&p=6819"
     ],
     "status": "needs_verification",
     "independent_confirmation": "unknown",
@@ -20661,7 +22180,7 @@
     "reference_urls": [],
     "published_at": "2026-09-14T10:31:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "3e9a1b1e8f8df3a85db6f4917eecb4a88e6da7f71ac97c2b6b668568f153d93b",
     "revision": 1,
     "revisions": [],
@@ -20964,7 +22483,7 @@
     "reference_urls": [],
     "published_at": "2026-09-14T10:16:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "e82c125aaf2eaa4ee3c06256ddeed394b445357c123c2ff0a46eea2aaae90f4b",
     "revision": 1,
     "revisions": [],
@@ -21095,7 +22614,7 @@
     "reference_urls": [],
     "published_at": "2026-09-14T07:57:06Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "2d500eb7fe94cfdb426f0d6ac75041e6521c90cc55d21ac248aeb104d8887ddc",
     "revision": 1,
     "revisions": [],
@@ -21114,6 +22633,79 @@
     "claim_id": "f938436332106c84e3148409",
     "source_item_ids": [
      "groupib_ti:https://www.group-ib.com/blog/smishing-triad-outsider-jwr/"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "https://www.infostealers.com/report/infostealers-weekly-report-2026-09-07-2026-09-14/",
+   "handle": "infostealers",
+   "name": "infostealers",
+   "text": "Infostealers Weekly Report: 2026-09-07 – 2026-09-14",
+   "url": "https://www.infostealers.com/report/infostealers-weekly-report-2026-09-07-2026-09-14/",
+   "created_at": "2026-09-14T00:00:00Z",
+   "tags": [
+    "malware"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://www.infostealers.com/feed/",
+   "score": 2,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "資訊竊取者每週報告：2026-09-07 – 2026-09-14",
+   "translation_source_hash": "62f1701b2aab71b900488adbc229bf1b4b8ff910731f116608ffbb9667a71829",
+   "translated_at": "2026-09-24T22:58:07Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "infostealers:https://www.infostealers.com/report/infostealers-weekly-report-2026-09-07-2026-09-14/",
+    "source_id": "infostealers",
+    "source_url": "https://www.infostealers.com/report/infostealers-weekly-report-2026-09-07-2026-09-14/",
+    "channel_url": "https://www.infostealers.com/feed/",
+    "reference_urls": [],
+    "published_at": "2026-09-14T00:00:00Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "62f1701b2aab71b900488adbc229bf1b4b8ff910731f116608ffbb9667a71829",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "43a8f5ed1575805fcfedd6d566e65b0916344e1d5cf4a712942c893883b6ae51",
+     "source_hash": "62f1701b2aab71b900488adbc229bf1b4b8ff910731f116608ffbb9667a71829",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:58:07Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "ba1fb95ef1b3016dfdad2281",
+    "source_item_ids": [
+     "infostealers:https://www.infostealers.com/report/infostealers-weekly-report-2026-09-07-2026-09-14/"
     ],
     "status": "needs_verification",
     "independent_confirmation": "unknown",
@@ -21771,7 +23363,7 @@
     "reference_urls": [],
     "published_at": "2026-09-11T06:52:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "0190411410659f6877660f0c1f2fc68cf6dd4cbc8446c371372944f1e8987e62",
     "revision": 1,
     "revisions": [],
@@ -21990,7 +23582,7 @@
     "reference_urls": [],
     "published_at": "2026-09-11T06:24:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "f6ff4a32b3d6cb696ff9c7094dc2ecbfaed013e6072b216ef0e80561183509bc",
     "revision": 1,
     "revisions": [],
@@ -22178,7 +23770,7 @@
     "reference_urls": [],
     "published_at": "2026-09-11T02:39:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "2b7c694f1e99004d854e11086a03505869cfa15bb1197e603227f613a599f1d6",
     "revision": 1,
     "revisions": [],
@@ -22322,7 +23914,7 @@
     "reference_urls": [],
     "published_at": "2026-09-10T03:32:43Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "80a8aefd27102af88b16eef9b04baa4f1414f2b4a1207cb265c694108a070379",
     "revision": 1,
     "revisions": [],
@@ -22612,7 +24204,7 @@
     "reference_urls": [],
     "published_at": "2026-09-09T07:06:46Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "4b47ccdee7c87d8ea3b2d188b0fbc1eca9918263fd26557bd5d688955713aa24",
     "revision": 1,
     "revisions": [],
@@ -22685,7 +24277,7 @@
     "reference_urls": [],
     "published_at": "2026-09-09T06:23:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "2e4637686253f2d45e74883b44fc2f1b21cf906967f5f31168ffbd5d01b85eab",
     "revision": 1,
     "revisions": [],
@@ -22815,7 +24407,7 @@
     "reference_urls": [],
     "published_at": "2026-09-09T06:06:29Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "1380d3738b1b07bec1ff4fa3640636bb2a23c7761c94df5034ef3c0bb6ffbbf6",
     "revision": 1,
     "revisions": [],
@@ -23246,7 +24838,7 @@
     "reference_urls": [],
     "published_at": "2026-09-08T03:30:53Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "54d74a6da09034c889764e268106be44a8bca1696b6e184ba3025f83a93f6b85",
     "revision": 1,
     "revisions": [],
@@ -23387,7 +24979,7 @@
     "reference_urls": [],
     "published_at": "2026-09-07T03:42:20Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "ecc73bdc25bfa99fa42bde97344f1822031220ea9762ab64f210edde3be726bd",
     "revision": 1,
     "revisions": [],
@@ -23406,6 +24998,79 @@
     "claim_id": "6a89dce2985733c4cb60a357",
     "source_item_ids": [
      "campuscodi:6a9dce1b5489ff0001da1c9c"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "https://www.infostealers.com/report/infostealers-weekly-report-2026-08-31-2026-09-07/",
+   "handle": "infostealers",
+   "name": "infostealers",
+   "text": "Infostealers Weekly Report: 2026-08-31 – 2026-09-07",
+   "url": "https://www.infostealers.com/report/infostealers-weekly-report-2026-08-31-2026-09-07/",
+   "created_at": "2026-09-07T00:00:00Z",
+   "tags": [
+    "malware"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://www.infostealers.com/feed/",
+   "score": 2,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "資訊竊取者每週報告：2026-08-31 – 2026-09-07",
+   "translation_source_hash": "54e9716b8e551fa69d3ce2718aa160b85d1342db322b8c35e9ae8c7fbaf10732",
+   "translated_at": "2026-09-24T22:58:09Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "infostealers:https://www.infostealers.com/report/infostealers-weekly-report-2026-08-31-2026-09-07/",
+    "source_id": "infostealers",
+    "source_url": "https://www.infostealers.com/report/infostealers-weekly-report-2026-08-31-2026-09-07/",
+    "channel_url": "https://www.infostealers.com/feed/",
+    "reference_urls": [],
+    "published_at": "2026-09-07T00:00:00Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "54e9716b8e551fa69d3ce2718aa160b85d1342db322b8c35e9ae8c7fbaf10732",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "e72021a566004121510017650f4ef40e99ca393b3f6ef95ee99c1cb9bd9546a7",
+     "source_hash": "54e9716b8e551fa69d3ce2718aa160b85d1342db322b8c35e9ae8c7fbaf10732",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:58:09Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "5e6b2ab747a5340968fc313a",
+    "source_item_ids": [
+     "infostealers:https://www.infostealers.com/report/infostealers-weekly-report-2026-08-31-2026-09-07/"
     ],
     "status": "needs_verification",
     "independent_confirmation": "unknown",
@@ -24537,7 +26202,7 @@
     "reference_urls": [],
     "published_at": "2026-09-04T09:18:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "2cd4444646f2f4c78d2f3c63df716858dad527282192836cdb24caed8392e195",
     "revision": 1,
     "revisions": [],
@@ -24696,7 +26361,7 @@
     "reference_urls": [],
     "published_at": "2026-09-04T06:57:08Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "861dcb6fdd454497f496ea61256124678ad1330732a9ebfe1a9b5cc3097e1d45",
     "revision": 1,
     "revisions": [],
@@ -24767,7 +26432,7 @@
     "reference_urls": [],
     "published_at": "2026-09-04T03:02:13Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "14d744133224eefd6734348c27cba498a9042a64f168fcc4c724a16ee18c3fa5",
     "revision": 1,
     "revisions": [],
@@ -24840,7 +26505,7 @@
     "reference_urls": [],
     "published_at": "2026-09-04T02:24:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "56159b26ac9a85730b1eee15417a3c7abc8498df2bd69832588284c1bd0626de",
     "revision": 1,
     "revisions": [],
@@ -25058,7 +26723,7 @@
     "reference_urls": [],
     "published_at": "2026-09-03T07:02:16Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "51e5194f65d6b8df380d04fcd58968989dc895303bbe183cc4b4459b2aee496a",
     "revision": 1,
     "revisions": [],
@@ -25131,7 +26796,7 @@
     "reference_urls": [],
     "published_at": "2026-09-03T04:29:49Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "0c9df5aeb36e59595587b2a9510f24bef15c15be6270052d62635514709f2771",
     "revision": 1,
     "revisions": [],
@@ -25202,7 +26867,7 @@
     "reference_urls": [],
     "published_at": "2026-09-02T02:55:11Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "34ab37481804c679392d926215da52e4496baa1b8ce44a48deece18b1a98a054",
     "revision": 1,
     "revisions": [],
@@ -25273,7 +26938,7 @@
     "reference_urls": [],
     "published_at": "2026-08-31T08:33:34Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "e496fd67d5f18556cac788fb38c810ce6c226311acd57025177186879c836052",
     "revision": 1,
     "revisions": [],
@@ -25344,7 +27009,7 @@
     "reference_urls": [],
     "published_at": "2026-08-31T03:25:55Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "8bf820c9111822b705d225df22633ff6abb056ef538a9e99278942be921d5597",
     "revision": 1,
     "revisions": [],
@@ -25363,6 +27028,79 @@
     "claim_id": "98b524205971163efcfea356",
     "source_item_ids": [
      "campuscodi:6a9493ccd170470001639378"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "https://www.infostealers.com/report/infostealers-weekly-report-2026-08-24-2026-08-31/",
+   "handle": "infostealers",
+   "name": "infostealers",
+   "text": "Infostealers Weekly Report: 2026-08-24 – 2026-08-31",
+   "url": "https://www.infostealers.com/report/infostealers-weekly-report-2026-08-24-2026-08-31/",
+   "created_at": "2026-08-31T00:00:00Z",
+   "tags": [
+    "malware"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://www.infostealers.com/feed/",
+   "score": 2,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "資訊竊取者每週報告：2026-08-24 – 2026-08-31",
+   "translation_source_hash": "4a6765564642b67cf217e8154e125e8c77c686272b9602ab16aec39391601bac",
+   "translated_at": "2026-09-24T22:58:10Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "infostealers:https://www.infostealers.com/report/infostealers-weekly-report-2026-08-24-2026-08-31/",
+    "source_id": "infostealers",
+    "source_url": "https://www.infostealers.com/report/infostealers-weekly-report-2026-08-24-2026-08-31/",
+    "channel_url": "https://www.infostealers.com/feed/",
+    "reference_urls": [],
+    "published_at": "2026-08-31T00:00:00Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "4a6765564642b67cf217e8154e125e8c77c686272b9602ab16aec39391601bac",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "7604ba4ab84ab03df19e61ba089a1679abf97f904aec7a8d852cdf184352a0a1",
+     "source_hash": "4a6765564642b67cf217e8154e125e8c77c686272b9602ab16aec39391601bac",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:58:10Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "44fcc7b2873cc8efc1bff584",
+    "source_item_ids": [
+     "infostealers:https://www.infostealers.com/report/infostealers-weekly-report-2026-08-24-2026-08-31/"
     ],
     "status": "needs_verification",
     "independent_confirmation": "unknown",
@@ -25646,7 +27384,7 @@
     "reference_urls": [],
     "published_at": "2026-08-28T04:40:09Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "67e5289b0346769fd5056ec3bb992fe29c731914c983b2252c3c87328e01d3ca",
     "revision": 1,
     "revisions": [],
@@ -25719,7 +27457,7 @@
     "reference_urls": [],
     "published_at": "2026-08-28T02:45:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "6aedcbbb2283e5bc511b63bb33af0d6098e407bab14e5d6b2ef21f7e472e70cc",
     "revision": 1,
     "revisions": [],
@@ -26231,7 +27969,7 @@
     "reference_urls": [],
     "published_at": "2026-08-27T11:17:09Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "5e8b0d67be19934ca6f0f6035f0ab5087b0c904862b3d0d1ef794e1d71b90c35",
     "revision": 1,
     "revisions": [],
@@ -26304,7 +28042,7 @@
     "reference_urls": [],
     "published_at": "2026-08-27T05:05:37Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "7fb885a99930f7d327c01baca4e8a1c5cde9993e9b5f8603a0088d5b98f8e82e",
     "revision": 1,
     "revisions": [],
@@ -26685,7 +28423,7 @@
     "reference_urls": [],
     "published_at": "2026-08-26T07:20:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "9f803eee0fb79754ef907ecf80ae89c52aa43dae6a962e86c31ad7ce747ea299",
     "revision": 1,
     "revisions": [],
@@ -26875,7 +28613,7 @@
     "reference_urls": [],
     "published_at": "2026-08-26T07:11:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "40d1838b99ff41fb518f3f8a4a3e2f3c7043b5f17072803f2b38b8dc0f5bc09a",
     "revision": 1,
     "revisions": [],
@@ -27007,7 +28745,7 @@
     "reference_urls": [],
     "published_at": "2026-08-26T07:09:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "8f2574ade031170e2327734aa26b892c064ed34eb040e17d1732e5bae600a958",
     "revision": 1,
     "revisions": [],
@@ -27137,7 +28875,7 @@
     "reference_urls": [],
     "published_at": "2026-08-26T06:55:09Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "31cc5cf6c33f093ef17d6efec530ce6300a8c7a2353fb2e4362e7444adcec4f2",
     "revision": 1,
     "revisions": [],
@@ -27208,7 +28946,7 @@
     "reference_urls": [],
     "published_at": "2026-08-26T03:07:27Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "d7064b5469448bff87030eeaa7a54ad79d45a0e46346254501eebbc4c42a8f5e",
     "revision": 1,
     "revisions": [],
@@ -27501,7 +29239,7 @@
     "reference_urls": [],
     "published_at": "2026-08-25T14:29:10Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "35d3f7ebe184f8fe12a3758242cf33483dd689ec561a06813d8d154f2e009e59",
     "revision": 1,
     "revisions": [],
@@ -27520,6 +29258,71 @@
     "claim_id": "dd4f294c2e852a6a89f0e1db",
     "source_item_ids": [
      "groupib_ti:https://www.group-ib.com/blog/balonx-sistema-mexico-phaas-es/"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "https://www.infostealers.com/?post_type=article&p=6778",
+   "handle": "infostealers",
+   "name": "infostealers",
+   "text": "Inside a Syrian Interrogation Room: The Detainee Files an Infostealer Stole From a Military Police Unit",
+   "url": "https://www.infostealers.com/article/inside-a-syrian-interrogation-room-the-detainee-files-an-infostealer-stole-from-a-military-police-unit/",
+   "created_at": "2026-08-25T13:37:34Z",
+   "tags": [
+    "breach",
+    "malware"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://www.infostealers.com/feed/",
+   "score": 2,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "infostealers:https://www.infostealers.com/?post_type=article&p=6778",
+    "source_id": "infostealers",
+    "source_url": "https://www.infostealers.com/article/inside-a-syrian-interrogation-room-the-detainee-files-an-infostealer-stole-from-a-military-police-unit/",
+    "channel_url": "https://www.infostealers.com/feed/",
+    "reference_urls": [],
+    "published_at": "2026-08-25T13:37:34Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "3711dc0c2b60c8a00f1cddebf768702d825ec5b9c67820fd47cbd06be6940752",
+    "revision": 1,
+    "revisions": [],
+    "translation": null
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "dd3ebd668212697670ee25d9",
+    "source_item_ids": [
+     "infostealers:https://www.infostealers.com/?post_type=article&p=6778"
     ],
     "status": "needs_verification",
     "independent_confirmation": "unknown",
@@ -27723,7 +29526,7 @@
     "reference_urls": [],
     "published_at": "2026-08-25T01:51:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "6c537f87a69fa2083631ddfdacba4b5b57510e6b008bcf2cc221ffd13a81b649",
     "revision": 1,
     "revisions": [],
@@ -27882,7 +29685,7 @@
     "reference_urls": [],
     "published_at": "2026-08-24T04:40:16Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "82d61f23e9150d9c1af4cdec7d0bb08f8beedc1042277a0a561d66064ca10901",
     "revision": 1,
     "revisions": [],
@@ -27955,7 +29758,7 @@
     "reference_urls": [],
     "published_at": "2026-08-24T02:49:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "0a1fc38e9d706c86abe54ecc8e2b1273d35a0056a066c0ecb440d817fae9dc88",
     "revision": 1,
     "revisions": [],
@@ -28087,7 +29890,7 @@
     "reference_urls": [],
     "published_at": "2026-08-24T02:06:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "4a3f74b9c6cba773f0201a9993cfb46362cd22eb6c6f60106ae3493da09ff593",
     "revision": 1,
     "revisions": [],
@@ -28219,7 +30022,7 @@
     "reference_urls": [],
     "published_at": "2026-08-24T01:59:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "ea2c8e3f1063d5ffc3eaa05cdb77f3ce9634b9547809ae01027e02084f2a3a3f",
     "revision": 1,
     "revisions": [],
@@ -28351,7 +30154,7 @@
     "reference_urls": [],
     "published_at": "2026-08-24T01:57:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "79e72ec7b08bf4e3e72730b3f1442b72407633e11f5865fde143dbca9ff0e437",
     "revision": 1,
     "revisions": [],
@@ -28483,7 +30286,7 @@
     "reference_urls": [],
     "published_at": "2026-08-24T01:52:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "d1c7b85c129552d990e727b04bb1d1b8c13424b6b591258cd6b4ab8538357b1b",
     "revision": 1,
     "revisions": [],
@@ -28573,6 +30376,79 @@
       }
      }
     ]
+   }
+  },
+  {
+   "id": "https://www.infostealers.com/report/infostealers-weekly-report-2026-08-17-2026-08-24/",
+   "handle": "infostealers",
+   "name": "infostealers",
+   "text": "Infostealers Weekly Report: 2026-08-17 – 2026-08-24",
+   "url": "https://www.infostealers.com/report/infostealers-weekly-report-2026-08-17-2026-08-24/",
+   "created_at": "2026-08-24T00:00:00Z",
+   "tags": [
+    "malware"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://www.infostealers.com/feed/",
+   "score": 2,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "資訊竊取者每週報告：2026-08-17 – 2026-08-24",
+   "translation_source_hash": "f41dd1336112bfb0e7f5745bf4a5b2e3c8162310884e3e3de5d106f33222452b",
+   "translated_at": "2026-09-24T22:58:13Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "infostealers:https://www.infostealers.com/report/infostealers-weekly-report-2026-08-17-2026-08-24/",
+    "source_id": "infostealers",
+    "source_url": "https://www.infostealers.com/report/infostealers-weekly-report-2026-08-17-2026-08-24/",
+    "channel_url": "https://www.infostealers.com/feed/",
+    "reference_urls": [],
+    "published_at": "2026-08-24T00:00:00Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "f41dd1336112bfb0e7f5745bf4a5b2e3c8162310884e3e3de5d106f33222452b",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "19cf148a3f9e887fa01afc95c3764a5486f9c0944e2e7b4f2c28c6638a8a6001",
+     "source_hash": "f41dd1336112bfb0e7f5745bf4a5b2e3c8162310884e3e3de5d106f33222452b",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:58:13Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "913c0f55db9b335782a9058f",
+    "source_item_ids": [
+     "infostealers:https://www.infostealers.com/report/infostealers-weekly-report-2026-08-17-2026-08-24/"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
    }
   },
   {
@@ -29432,7 +31308,7 @@
     "reference_urls": [],
     "published_at": "2026-08-20T07:05:38Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "126c37b6e5d91163eb80b2e13e0c49eb1ce17cf5906c2bd58b6076a0ee17745f",
     "revision": 1,
     "revisions": [],
@@ -29453,6 +31329,80 @@
      "groupib_ti:https://www.group-ib.com/blog/one-adversary-fraud-network/"
     ],
     "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "https://www.infostealers.com/?post_type=article&p=6770",
+   "handle": "infostealers",
+   "name": "infostealers",
+   "text": "Analyzing Stripe Vendors Breach: Confirmed Vendor Exposure and Claims of 20,000 Compromised APIs",
+   "url": "https://www.infostealers.com/article/analyzing-stripe-breach-confirmed-vendor-exposure-and-claims-of-20000-compromised-apis/",
+   "created_at": "2026-08-19T10:14:54Z",
+   "tags": [
+    "breach",
+    "incident"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://www.infostealers.com/feed/",
+   "score": 2,
+   "critical": false,
+   "evidence_status": "unverified_claim",
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "分析 Stripe 供應商違規行為：已確認的供應商暴露情況以及 20,000 個受損 API 的索賠",
+   "translation_source_hash": "ca995a0b72e93e34eae8339605cfb5f1f45f3baa79d29daba3a166a4666c1c0e",
+   "translated_at": "2026-09-24T22:58:14Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "infostealers:https://www.infostealers.com/?post_type=article&p=6770",
+    "source_id": "infostealers",
+    "source_url": "https://www.infostealers.com/article/analyzing-stripe-breach-confirmed-vendor-exposure-and-claims-of-20000-compromised-apis/",
+    "channel_url": "https://www.infostealers.com/feed/",
+    "reference_urls": [],
+    "published_at": "2026-08-19T10:14:54Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "ca995a0b72e93e34eae8339605cfb5f1f45f3baa79d29daba3a166a4666c1c0e",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "a8bca4de55a5754ca1e1a24bda8b051cae0ad917b4343910fe98d115a2033bc2",
+     "source_hash": "ca995a0b72e93e34eae8339605cfb5f1f45f3baa79d29daba3a166a4666c1c0e",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:58:14Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "369ee71f70f02283d44a3455",
+    "source_item_ids": [
+     "infostealers:https://www.infostealers.com/?post_type=article&p=6770"
+    ],
+    "status": "unverified_claim",
     "independent_confirmation": "unknown",
     "subject": null,
     "basis": "single_source_observation; no cross-source independence inferred"
@@ -29503,7 +31453,7 @@
     "reference_urls": [],
     "published_at": "2026-08-19T07:28:09Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "11e1a33b32bb8336e475df3926418e7312a0a7d0055cc753816974922a657a6a",
     "revision": 1,
     "revisions": [],
@@ -29522,6 +31472,80 @@
     "claim_id": "e2bc33a5f40111dea4740e24",
     "source_item_ids": [
      "groupib_ti:https://www.group-ib.com/blog/balonx-sistema-mexico-phaas/"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "https://www.infostealers.com/?post_type=article&p=6754",
+   "handle": "infostealers",
+   "name": "infostealers",
+   "text": "From CI Pipeline to Ransomware & Breaches: 6 High-Profile Breaches in the LiteLLM/Trivy Attack",
+   "url": "https://www.infostealers.com/article/from-ci-pipeline-to-ransomware-breaches-6-high-profile-breaches-in-the-litellm-trivy-attack/",
+   "created_at": "2026-08-17T09:40:24Z",
+   "tags": [
+    "ransomware",
+    "breach"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://www.infostealers.com/feed/",
+   "score": 6,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "high",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "從 CI 管道到勒索軟體和漏洞：LiteLLM/Trivy 攻擊中的 6 個引人注目的漏洞",
+   "translation_source_hash": "4e912a75c35fb8d6a244f44689a46293259c524009c5e36c415ac0ceb72a3440",
+   "translated_at": "2026-09-24T22:58:15Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "infostealers:https://www.infostealers.com/?post_type=article&p=6754",
+    "source_id": "infostealers",
+    "source_url": "https://www.infostealers.com/article/from-ci-pipeline-to-ransomware-breaches-6-high-profile-breaches-in-the-litellm-trivy-attack/",
+    "channel_url": "https://www.infostealers.com/feed/",
+    "reference_urls": [],
+    "published_at": "2026-08-17T09:40:24Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "4e912a75c35fb8d6a244f44689a46293259c524009c5e36c415ac0ceb72a3440",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "b32c0b23de571b42c5eb10053fab8ba9c6e55f89e64c81fb25d70f71dab76870",
+     "source_hash": "4e912a75c35fb8d6a244f44689a46293259c524009c5e36c415ac0ceb72a3440",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:58:15Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "55e540ea80559ebf0829d987",
+    "source_item_ids": [
+     "infostealers:https://www.infostealers.com/?post_type=article&p=6754"
     ],
     "status": "needs_verification",
     "independent_confirmation": "unknown",
@@ -29706,7 +31730,7 @@
     "reference_urls": [],
     "published_at": "2026-08-13T07:26:47Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "185a6a90568a5e7f1d217256cc98b0733fa284d415edf75ddb52b23a5a97872e",
     "revision": 1,
     "revisions": [],
@@ -29778,7 +31802,7 @@
     "reference_urls": [],
     "published_at": "2026-08-12T06:58:23Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "a8391a5a75431e2adf46b089379ccc1930fd5a81f3e49871e3d514541cae21ca",
     "revision": 1,
     "revisions": [],
@@ -30243,7 +32267,7 @@
     "reference_urls": [],
     "published_at": "2026-08-07T07:04:48Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "1b793b3d6c4b046d93aed50b56d602f15a9692226dfa74c12c4bd64c25b53cc2",
     "revision": 1,
     "revisions": [],
@@ -30314,7 +32338,7 @@
     "reference_urls": [],
     "published_at": "2026-08-05T07:19:42Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "b5edde18bb4d9a0b8274db77cbe786bbe5351fa611059b17f2f3f93d3cf238a1",
     "revision": 1,
     "revisions": [],
@@ -30517,7 +32541,7 @@
     "reference_urls": [],
     "published_at": "2026-07-30T07:40:01Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "e28c9186aa1951f2e3778dfb842b34460076a572170422f2e650d73450ed3ffa",
     "revision": 1,
     "revisions": [],
@@ -30588,7 +32612,7 @@
     "reference_urls": [],
     "published_at": "2026-07-30T07:11:41Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "f52ffcc42e6c5cebdc932872fbf7f454230594abb2e168f85db04ef5890f06f6",
     "revision": 1,
     "revisions": [],
@@ -30819,7 +32843,7 @@
     "reference_urls": [],
     "published_at": "2026-07-27T09:32:25Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "821a42f228c7276e0b92a32b29446371e035d6307026e0510c02e1f7a35295da",
     "revision": 1,
     "revisions": [],
@@ -30890,7 +32914,7 @@
     "reference_urls": [],
     "published_at": "2026-07-23T14:28:54Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "7acf53208b049332c5f8333070c539d0d83cb60b323c6666bd0fa41392939f29",
     "revision": 1,
     "revisions": [],
@@ -30963,7 +32987,7 @@
     "reference_urls": [],
     "published_at": "2026-07-23T08:30:24Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "8d13d9caabf0bfed0af1b9d45f7f5c6ab839356f030b07ae59b0e3fdc9acf015",
     "revision": 1,
     "revisions": [],
@@ -31034,7 +33058,7 @@
     "reference_urls": [],
     "published_at": "2026-07-20T10:58:51Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "98930a65533645f04bb3a99534eed43af406f30b7421a2b4def9acabb8790aad",
     "revision": 1,
     "revisions": [],
@@ -31105,7 +33129,7 @@
     "reference_urls": [],
     "published_at": "2026-07-20T07:00:33Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "ec59a852941008d056201d934a570e99be35b7c6eb72b903b3a654e05c382725",
     "revision": 1,
     "revisions": [],
@@ -31176,7 +33200,7 @@
     "reference_urls": [],
     "published_at": "2026-07-16T07:00:36Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "59d7a19cda048e32c646ed792701d79a88aaf7a2316185798a7eb50194978177",
     "revision": 1,
     "revisions": [],
@@ -31378,7 +33402,7 @@
     "reference_urls": [],
     "published_at": "2026-07-14T08:18:41Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "66bfdfa5407f19215f1e0d6d624e5f90ad4668b66264bd984e942e1f86da399d",
     "revision": 1,
     "revisions": [],
@@ -31449,7 +33473,7 @@
     "reference_urls": [],
     "published_at": "2026-07-13T07:48:51Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "8af4307fa7788fb45b9b24c1de8c5f84ec5bf7a54a709b88de681b1b43f8ab6c",
     "revision": 1,
     "revisions": [],
@@ -31774,6 +33798,152 @@
    }
   },
   {
+   "id": "https://www.group-ib.com/blog/redhook-android-rat-upgraded/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "RedHook Returns with a Dangerous Upgrade",
+   "url": "https://www.group-ib.com/blog/redhook-android-rat-upgraded/",
+   "created_at": "2026-07-09T07:01:53Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://www.group-ib.com/blog/rss.xml",
+   "score": 0,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "RedHook 帶著危險的升級回歸",
+   "translation_source_hash": "cce76dac8fc5baaad05fcbab1876352be955ecefc5de8c0ade994968dddc4dd2",
+   "translated_at": "2026-09-24T22:58:17Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "groupib_ti:https://www.group-ib.com/blog/redhook-android-rat-upgraded/",
+    "source_id": "GroupIB_TI",
+    "source_url": "https://www.group-ib.com/blog/redhook-android-rat-upgraded/",
+    "channel_url": "https://www.group-ib.com/blog/rss.xml",
+    "reference_urls": [],
+    "published_at": "2026-07-09T07:01:53Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "cce76dac8fc5baaad05fcbab1876352be955ecefc5de8c0ade994968dddc4dd2",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "ad1479b3ad047fe04d6b89ff2a3c848762a45511300720fab48ea76e991d0562",
+     "source_hash": "cce76dac8fc5baaad05fcbab1876352be955ecefc5de8c0ade994968dddc4dd2",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:58:17Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "27ffe5a2099861f577ad5159",
+    "source_item_ids": [
+     "groupib_ti:https://www.group-ib.com/blog/redhook-android-rat-upgraded/"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "https://www.group-ib.com/blog/connecting-scattered-spider/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "Connecting Scattered Spider: Defining A Cybercrime Collective Through Shared TTPs",
+   "url": "https://www.group-ib.com/blog/connecting-scattered-spider/",
+   "created_at": "2026-07-07T08:26:29Z",
+   "tags": [
+    "apt"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://www.group-ib.com/blog/rss.xml",
+   "score": 1,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "連接分散的蜘蛛：透過共享 TTP 定義網路犯罪集體",
+   "translation_source_hash": "49cf52fe212cc47718523ff3c536f60816c0f3533b9072f20d16db3cd8333730",
+   "translated_at": "2026-09-24T22:58:19Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "groupib_ti:https://www.group-ib.com/blog/connecting-scattered-spider/",
+    "source_id": "GroupIB_TI",
+    "source_url": "https://www.group-ib.com/blog/connecting-scattered-spider/",
+    "channel_url": "https://www.group-ib.com/blog/rss.xml",
+    "reference_urls": [],
+    "published_at": "2026-07-07T08:26:29Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "49cf52fe212cc47718523ff3c536f60816c0f3533b9072f20d16db3cd8333730",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "7cf687eeb72ac88a1f8f907f3ffea28ca422e08d5534d3420eff3ce8585340b2",
+     "source_hash": "49cf52fe212cc47718523ff3c536f60816c0f3533b9072f20d16db3cd8333730",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:58:19Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "ddb9b3219c1003e0f4f8ecf6",
+    "source_item_ids": [
+     "groupib_ti:https://www.group-ib.com/blog/connecting-scattered-spider/"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
    "id": "https://www.twcert.org.tw/tw/cp-132-11025-fa1d9-1.html",
    "handle": "twcertcc",
    "name": "twcertcc",
@@ -31934,6 +34104,371 @@
    }
   },
   {
+   "id": "https://www.group-ib.com/blog/balkans-fake-traffic-fines-phishing/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "Phishing in the Balkans: Fake Traffic Fines, Real Losses",
+   "url": "https://www.group-ib.com/blog/balkans-fake-traffic-fines-phishing/",
+   "created_at": "2026-07-01T08:35:54Z",
+   "tags": [
+    "phishing"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://www.group-ib.com/blog/rss.xml",
+   "score": 1,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "巴爾幹地區的網路釣魚：虛假交通罰款，真實損失",
+   "translation_source_hash": "981ac8ff32e055f3e6aa4f28bc5ae3f7ea5e5dda426878ca213bf7e1998247b5",
+   "translated_at": "2026-09-24T22:58:20Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "groupib_ti:https://www.group-ib.com/blog/balkans-fake-traffic-fines-phishing/",
+    "source_id": "GroupIB_TI",
+    "source_url": "https://www.group-ib.com/blog/balkans-fake-traffic-fines-phishing/",
+    "channel_url": "https://www.group-ib.com/blog/rss.xml",
+    "reference_urls": [],
+    "published_at": "2026-07-01T08:35:54Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "981ac8ff32e055f3e6aa4f28bc5ae3f7ea5e5dda426878ca213bf7e1998247b5",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "aa65e24c68a24bd97f9f9949dac0f1599b65a908ddc72576a136a6e1007e20ce",
+     "source_hash": "981ac8ff32e055f3e6aa4f28bc5ae3f7ea5e5dda426878ca213bf7e1998247b5",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:58:20Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "62f3503f14813a6fd5ef4b59",
+    "source_item_ids": [
+     "groupib_ti:https://www.group-ib.com/blog/balkans-fake-traffic-fines-phishing/"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "https://www.group-ib.com/blog/millenium-rat-maas/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "Millenium: A RAT Rewritten, A Threat Multiplied",
+   "url": "https://www.group-ib.com/blog/millenium-rat-maas/",
+   "created_at": "2026-06-25T09:30:31Z",
+   "tags": [
+    "malware"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://www.group-ib.com/blog/rss.xml",
+   "score": 1,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "Millenium：RAT 被重寫，威脅倍增",
+   "translation_source_hash": "33c97a533c1a835778e6e3ca895eeabac3dea0da968c5d0aba7694b483e98213",
+   "translated_at": "2026-09-24T22:58:21Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "groupib_ti:https://www.group-ib.com/blog/millenium-rat-maas/",
+    "source_id": "GroupIB_TI",
+    "source_url": "https://www.group-ib.com/blog/millenium-rat-maas/",
+    "channel_url": "https://www.group-ib.com/blog/rss.xml",
+    "reference_urls": [],
+    "published_at": "2026-06-25T09:30:31Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "33c97a533c1a835778e6e3ca895eeabac3dea0da968c5d0aba7694b483e98213",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "e457427edf4ae9cf5693de3f855ac7148b4df6eb3f024e3f86b05c59aea4a92f",
+     "source_hash": "33c97a533c1a835778e6e3ca895eeabac3dea0da968c5d0aba7694b483e98213",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:58:21Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "18ac93640d0e80016ef2e57d",
+    "source_item_ids": [
+     "groupib_ti:https://www.group-ib.com/blog/millenium-rat-maas/"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "https://www.group-ib.com/blog/cyber-retainer-signals/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "Brace Before The Impact: 7 Signals Your Organization Needs A Cybersecurity Services Retainer",
+   "url": "https://www.group-ib.com/blog/cyber-retainer-signals/",
+   "created_at": "2026-06-23T07:26:43Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://www.group-ib.com/blog/rss.xml",
+   "score": 0,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "在影響力面前做好準備：您的組織需要網路安全服務的 7 個訊號",
+   "translation_source_hash": "8a712b208071e1cde581476205051200c229771e4e69ec3f7f753aa6614f286a",
+   "translated_at": "2026-09-24T22:58:24Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "groupib_ti:https://www.group-ib.com/blog/cyber-retainer-signals/",
+    "source_id": "GroupIB_TI",
+    "source_url": "https://www.group-ib.com/blog/cyber-retainer-signals/",
+    "channel_url": "https://www.group-ib.com/blog/rss.xml",
+    "reference_urls": [],
+    "published_at": "2026-06-23T07:26:43Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "8a712b208071e1cde581476205051200c229771e4e69ec3f7f753aa6614f286a",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "ddcd29f2de78f927c831f7da54f2413df744f535006c271b11ba59a1958037a1",
+     "source_hash": "8a712b208071e1cde581476205051200c229771e4e69ec3f7f753aa6614f286a",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:58:24Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "b9be4e2c58056abefd8397ba",
+    "source_item_ids": [
+     "groupib_ti:https://www.group-ib.com/blog/cyber-retainer-signals/"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "https://www.group-ib.com/blog/cybersecurity-priorities-ecommerce/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "10 Cybersecurity Priorities for E-Commerce Teams This Year",
+   "url": "https://www.group-ib.com/blog/cybersecurity-priorities-ecommerce/",
+   "created_at": "2026-06-23T01:16:43Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://www.group-ib.com/blog/rss.xml",
+   "score": 0,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "今年電子商務團隊的 10 個網路安全優先事項",
+   "translation_source_hash": "e82e3ccbc49ca73739245394589a493fc7ea0d18856c716f8b8e194fdff9dbd9",
+   "translated_at": "2026-09-24T22:58:25Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "groupib_ti:https://www.group-ib.com/blog/cybersecurity-priorities-ecommerce/",
+    "source_id": "GroupIB_TI",
+    "source_url": "https://www.group-ib.com/blog/cybersecurity-priorities-ecommerce/",
+    "channel_url": "https://www.group-ib.com/blog/rss.xml",
+    "reference_urls": [],
+    "published_at": "2026-06-23T01:16:43Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "e82e3ccbc49ca73739245394589a493fc7ea0d18856c716f8b8e194fdff9dbd9",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "7d659ba8e1ab44954c130e91722691d6767afae08709d049887ecbb9c7fe6403",
+     "source_hash": "e82e3ccbc49ca73739245394589a493fc7ea0d18856c716f8b8e194fdff9dbd9",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:58:25Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "a3cd8f8c0677081cc9275a8d",
+    "source_item_ids": [
+     "groupib_ti:https://www.group-ib.com/blog/cybersecurity-priorities-ecommerce/"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "https://www.group-ib.com/blog/incident-response-questions/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "8 Questions to Ask Before Choosing an Incident Response Retainer",
+   "url": "https://www.group-ib.com/blog/incident-response-questions/",
+   "created_at": "2026-06-22T19:20:52Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://www.group-ib.com/blog/rss.xml",
+   "score": 0,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "選擇事件回應固定器之前要問的 8 個問題",
+   "translation_source_hash": "913725bed248e14801936b61e7f0d7f7bac0a1de7588f8e2fb092f1cca08f4ec",
+   "translated_at": "2026-09-24T22:58:27Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "groupib_ti:https://www.group-ib.com/blog/incident-response-questions/",
+    "source_id": "GroupIB_TI",
+    "source_url": "https://www.group-ib.com/blog/incident-response-questions/",
+    "channel_url": "https://www.group-ib.com/blog/rss.xml",
+    "reference_urls": [],
+    "published_at": "2026-06-22T19:20:52Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "913725bed248e14801936b61e7f0d7f7bac0a1de7588f8e2fb092f1cca08f4ec",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "0d1d3c536692fed926e8f6e5cf86f64181867c2e16cd3f0dccea8cb42d48cda5",
+     "source_hash": "913725bed248e14801936b61e7f0d7f7bac0a1de7588f8e2fb092f1cca08f4ec",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:58:27Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "4df86b817bfc134770debf80",
+    "source_item_ids": [
+     "groupib_ti:https://www.group-ib.com/blog/incident-response-questions/"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
    "id": "md-116771087469186569",
    "handle": "Gi7w0rm",
    "name": "Gi7w0rm",
@@ -31976,7 +34511,7 @@
     ],
     "published_at": "2026-06-18T12:23:12Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T20:34:00Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
     "content_hash": "526e3f7e242ab314c691d9af0cdbb562bf4e31b641a64eff8a79ff89e3b55833",
     "revision": 1,
     "revisions": [],
@@ -31995,6 +34530,371 @@
     "claim_id": "b49326d6cbf577ca3cebbbbc",
     "source_item_ids": [
      "gi7w0rm:md-116771087469186569"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "https://www.group-ib.com/blog/gitbait-phishing-mexico-banking-finance-es/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "GitBait: Phishing dirigido al sector financiero mexicano",
+   "url": "https://www.group-ib.com/blog/gitbait-phishing-mexico-banking-finance-es/",
+   "created_at": "2026-06-18T04:45:10Z",
+   "tags": [
+    "phishing"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://www.group-ib.com/blog/rss.xml",
+   "score": 1,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "GitBait：針對墨西哥金融部門的網路釣魚",
+   "translation_source_hash": "5e95d8623db07c8b81f968a046774e2eb363036c5b30f92444ac5d07b03080c0",
+   "translated_at": "2026-09-24T22:58:29Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "groupib_ti:https://www.group-ib.com/blog/gitbait-phishing-mexico-banking-finance-es/",
+    "source_id": "GroupIB_TI",
+    "source_url": "https://www.group-ib.com/blog/gitbait-phishing-mexico-banking-finance-es/",
+    "channel_url": "https://www.group-ib.com/blog/rss.xml",
+    "reference_urls": [],
+    "published_at": "2026-06-18T04:45:10Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "5e95d8623db07c8b81f968a046774e2eb363036c5b30f92444ac5d07b03080c0",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "6056260ad7792c0cc88d2988ff103d2abf3cd1e73b571659d20e98005b2b1fc0",
+     "source_hash": "5e95d8623db07c8b81f968a046774e2eb363036c5b30f92444ac5d07b03080c0",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:58:29Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "5c7c556dfbdda766958d01d8",
+    "source_item_ids": [
+     "groupib_ti:https://www.group-ib.com/blog/gitbait-phishing-mexico-banking-finance-es/"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "https://www.group-ib.com/blog/gitbait-phishing-mexico-banking-finance/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "GitBait: Phishing the Mexican Financial Sector",
+   "url": "https://www.group-ib.com/blog/gitbait-phishing-mexico-banking-finance/",
+   "created_at": "2026-06-17T06:57:41Z",
+   "tags": [
+    "phishing"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://www.group-ib.com/blog/rss.xml",
+   "score": 1,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "GitBait：對墨西哥金融部門進行網路釣魚",
+   "translation_source_hash": "2f592e471a0b51ee7ac62fbeddff3f20548ceb573212712b90682a778ba402de",
+   "translated_at": "2026-09-24T22:58:30Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "groupib_ti:https://www.group-ib.com/blog/gitbait-phishing-mexico-banking-finance/",
+    "source_id": "GroupIB_TI",
+    "source_url": "https://www.group-ib.com/blog/gitbait-phishing-mexico-banking-finance/",
+    "channel_url": "https://www.group-ib.com/blog/rss.xml",
+    "reference_urls": [],
+    "published_at": "2026-06-17T06:57:41Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "2f592e471a0b51ee7ac62fbeddff3f20548ceb573212712b90682a778ba402de",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "4ebe712b459d36414121943510daf0b1eeb5d2019afb179d2b02320335cad59b",
+     "source_hash": "2f592e471a0b51ee7ac62fbeddff3f20548ceb573212712b90682a778ba402de",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:58:30Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "cd64d0b6c4f0e66cc0932732",
+    "source_item_ids": [
+     "groupib_ti:https://www.group-ib.com/blog/gitbait-phishing-mexico-banking-finance/"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "https://www.group-ib.com/blog/inside-sniperdz-phaas-ecosystem/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "Sniper’s Nest: From Brand Impersonation to Browser Hijacking and CPA Fraud",
+   "url": "https://www.group-ib.com/blog/inside-sniperdz-phaas-ecosystem/",
+   "created_at": "2026-06-11T07:51:27Z",
+   "tags": [
+    "fraud"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://www.group-ib.com/blog/rss.xml",
+   "score": 0,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "狙擊手的巢穴：從品牌假冒到瀏覽器劫持和 CPA 欺詐",
+   "translation_source_hash": "e37efc06fbb71b49c1d1f304591e1a156cd2d68eac8d9de6c937c8585b3df9c0",
+   "translated_at": "2026-09-24T22:58:31Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "groupib_ti:https://www.group-ib.com/blog/inside-sniperdz-phaas-ecosystem/",
+    "source_id": "GroupIB_TI",
+    "source_url": "https://www.group-ib.com/blog/inside-sniperdz-phaas-ecosystem/",
+    "channel_url": "https://www.group-ib.com/blog/rss.xml",
+    "reference_urls": [],
+    "published_at": "2026-06-11T07:51:27Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "e37efc06fbb71b49c1d1f304591e1a156cd2d68eac8d9de6c937c8585b3df9c0",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "3a4f3fd9e4adcbe2c8252c4edd63ff34b0be0713182a6b5d283a99d80da3b8a3",
+     "source_hash": "e37efc06fbb71b49c1d1f304591e1a156cd2d68eac8d9de6c937c8585b3df9c0",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:58:31Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "685c6fbc4f3ef88112d86536",
+    "source_item_ids": [
+     "groupib_ti:https://www.group-ib.com/blog/inside-sniperdz-phaas-ecosystem/"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "https://www.group-ib.com/blog/silabrat-hijackloader-trojan-malware/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "SilabRAT, What’s Your Power?",
+   "url": "https://www.group-ib.com/blog/silabrat-hijackloader-trojan-malware/",
+   "created_at": "2026-06-10T07:33:39Z",
+   "tags": [
+    "other"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://www.group-ib.com/blog/rss.xml",
+   "score": 0,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "SilabRAT，你的力量是什麼？",
+   "translation_source_hash": "af57cbfc57760ac36c3e456136c99ac055598bf421843549b038f4dd017226b0",
+   "translated_at": "2026-09-24T22:58:33Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "groupib_ti:https://www.group-ib.com/blog/silabrat-hijackloader-trojan-malware/",
+    "source_id": "GroupIB_TI",
+    "source_url": "https://www.group-ib.com/blog/silabrat-hijackloader-trojan-malware/",
+    "channel_url": "https://www.group-ib.com/blog/rss.xml",
+    "reference_urls": [],
+    "published_at": "2026-06-10T07:33:39Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "af57cbfc57760ac36c3e456136c99ac055598bf421843549b038f4dd017226b0",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "8449971c036d33b76e1ff3ce9040a779bb0c1274267d0031b794fcaaf34a2455",
+     "source_hash": "af57cbfc57760ac36c3e456136c99ac055598bf421843549b038f4dd017226b0",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:58:33Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "2430d82977b7f442ea57387d",
+    "source_item_ids": [
+     "groupib_ti:https://www.group-ib.com/blog/silabrat-hijackloader-trojan-malware/"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
+   "id": "https://www.group-ib.com/blog/error-524-decoy-smishing-es/",
+   "handle": "GroupIB_TI",
+   "name": "GroupIB_TI",
+   "text": "Error 524 Decoy: Desenmascarando una Operación Global de Smishing Oculta Tras Páginas de Error",
+   "url": "https://www.group-ib.com/blog/error-524-decoy-smishing-es/",
+   "created_at": "2026-06-04T06:15:27Z",
+   "tags": [
+    "phishing"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://www.group-ib.com/blog/rss.xml",
+   "score": 0,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "noise",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "錯誤 524 誘餌：揭露隱藏在錯誤頁面後面的全域詐騙操作",
+   "translation_source_hash": "5553dff87b359a3f551f5a3e5d7114178cb9cafdb989781b710ffbe9d3a4f3a5",
+   "translated_at": "2026-09-24T22:58:36Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "source_item_id": "groupib_ti:https://www.group-ib.com/blog/error-524-decoy-smishing-es/",
+    "source_id": "GroupIB_TI",
+    "source_url": "https://www.group-ib.com/blog/error-524-decoy-smishing-es/",
+    "channel_url": "https://www.group-ib.com/blog/rss.xml",
+    "reference_urls": [],
+    "published_at": "2026-06-04T06:15:27Z",
+    "first_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-24T22:58:36Z",
+    "content_hash": "5553dff87b359a3f551f5a3e5d7114178cb9cafdb989781b710ffbe9d3a4f3a5",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "659bfdb3186bcef627a286d742eee44e31026f47b5a6c9beb1747824713ed384",
+     "source_hash": "5553dff87b359a3f551f5a3e5d7114178cb9cafdb989781b710ffbe9d3a4f3a5",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-24T22:58:36Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-24.0",
+    "claim_id": "64a8af71cfeea783fb1b7dbd",
+    "source_item_ids": [
+     "groupib_ti:https://www.group-ib.com/blog/error-524-decoy-smishing-es/"
     ],
     "status": "needs_verification",
     "independent_confirmation": "unknown",
@@ -32097,6 +34997,29 @@
     "reliability": "not_assessed"
    },
    {
+    "source_id": "databreaches",
+    "publisher_url": "https://databreaches.net/",
+    "channels": [
+     {
+      "kind": "site",
+      "url": "https://databreaches.net/feed/"
+     }
+    ],
+    "category": "core",
+    "topics": [],
+    "region": "unknown",
+    "status": "active",
+    "poll_interval_hours": 12,
+    "endpoint_stale_after_hours": 26,
+    "content_stale_after_hours": 72,
+    "cadence_basis": "operator hypothesis; no publisher SLA",
+    "data_license": "headline_link_only",
+    "license_url": "https://databreaches.net/",
+    "reviewed_at": "2026-09-24",
+    "attribution": "databreaches",
+    "reliability": "not_assessed"
+   },
+   {
     "source_id": "campuscodi",
     "publisher_url": "https://x.com/campuscodi",
     "channels": [
@@ -32167,6 +35090,52 @@
     "license_url": null,
     "reviewed_at": null,
     "attribution": "GroupIB_TI",
+    "reliability": "not_assessed"
+   },
+   {
+    "source_id": "therecord",
+    "publisher_url": "https://therecord.media/",
+    "channels": [
+     {
+      "kind": "site",
+      "url": "https://therecord.media/feed/"
+     }
+    ],
+    "category": "strong",
+    "topics": [],
+    "region": "unknown",
+    "status": "active",
+    "poll_interval_hours": 12,
+    "endpoint_stale_after_hours": 26,
+    "content_stale_after_hours": 72,
+    "cadence_basis": "operator hypothesis; no publisher SLA",
+    "data_license": "headline_link_only",
+    "license_url": "https://therecord.media/about",
+    "reviewed_at": "2026-09-24",
+    "attribution": "therecord",
+    "reliability": "not_assessed"
+   },
+   {
+    "source_id": "infostealers",
+    "publisher_url": "https://www.infostealers.com/",
+    "channels": [
+     {
+      "kind": "site",
+      "url": "https://www.infostealers.com/feed/"
+     }
+    ],
+    "category": "strong",
+    "topics": [],
+    "region": "unknown",
+    "status": "active",
+    "poll_interval_hours": 12,
+    "endpoint_stale_after_hours": 26,
+    "content_stale_after_hours": 72,
+    "cadence_basis": "operator hypothesis; no publisher SLA",
+    "data_license": "headline_link_only",
+    "license_url": "https://www.infostealers.com/about-info-stealers/",
+    "reviewed_at": "2026-09-24",
+    "attribution": "infostealers",
     "reliability": "not_assessed"
    },
    {
@@ -32350,8 +35319,8 @@
    "last_content_at": "2026-09-21T00:04:32Z",
    "endpoint": "held",
    "content": "stale",
-   "endpoint_age_hours": 89.64,
-   "content_age_hours": 94.26,
+   "endpoint_age_hours": 90.29,
+   "content_age_hours": 94.9,
    "last_attempt_at": "2026-09-21T04:41:30Z",
    "fetch_status": "ok_mastodon",
    "last_success_at": "2026-09-21T04:41:30Z"
@@ -32364,92 +35333,122 @@
    "content_age_hours": null
   },
   "ransomlook": {
-   "last_content_at": "2026-09-24T19:38:57Z",
+   "last_content_at": "2026-09-24T21:44:56Z",
    "endpoint": "fresh",
    "content": "fresh",
-   "endpoint_age_hours": 1.77,
-   "content_age_hours": 2.69,
-   "last_attempt_at": "2026-09-24T20:34:00Z",
+   "endpoint_age_hours": 0.0,
+   "content_age_hours": 1.23,
+   "last_attempt_at": "2026-09-24T22:58:36Z",
    "fetch_status": "ok",
-   "last_success_at": "2026-09-24T20:34:00Z"
+   "last_success_at": "2026-09-24T22:58:36Z"
+  },
+  "databreaches": {
+   "last_attempt_at": "2026-09-24T22:58:36Z",
+   "fetch_status": "ok",
+   "last_success_at": "2026-09-24T22:58:36Z",
+   "last_content_at": "2026-09-24T21:07:38Z",
+   "endpoint": "fresh",
+   "content": "fresh",
+   "endpoint_age_hours": 0.0,
+   "content_age_hours": 1.85
   },
   "campuscodi": {
    "last_content_at": "2026-09-24T04:13:54Z",
    "endpoint": "fresh",
    "content": "fresh",
-   "endpoint_age_hours": 1.77,
-   "content_age_hours": 18.1,
-   "last_attempt_at": "2026-09-24T20:34:00Z",
+   "endpoint_age_hours": 0.0,
+   "content_age_hours": 18.75,
+   "last_attempt_at": "2026-09-24T22:58:36Z",
    "fetch_status": "ok",
-   "last_success_at": "2026-09-24T20:34:00Z"
+   "last_success_at": "2026-09-24T22:58:36Z"
   },
   "GossiTheDog": {
-   "last_content_at": "2026-09-23T17:52:36Z",
+   "last_content_at": "2026-09-24T20:39:14Z",
    "endpoint": "fresh",
    "content": "fresh",
-   "endpoint_age_hours": 1.77,
-   "content_age_hours": 28.46,
-   "last_attempt_at": "2026-09-24T20:34:00Z",
+   "endpoint_age_hours": 0.0,
+   "content_age_hours": 2.32,
+   "last_attempt_at": "2026-09-24T22:58:36Z",
    "fetch_status": "ok_mastodon",
-   "last_success_at": "2026-09-24T20:34:00Z"
+   "last_success_at": "2026-09-24T22:58:36Z"
   },
   "GroupIB_TI": {
    "last_content_at": "2026-09-24T06:24:21Z",
    "endpoint": "fresh",
    "content": "fresh",
-   "endpoint_age_hours": 1.77,
-   "content_age_hours": 15.93,
-   "last_attempt_at": "2026-09-24T20:34:00Z",
+   "endpoint_age_hours": 0.0,
+   "content_age_hours": 16.57,
+   "last_attempt_at": "2026-09-24T22:58:36Z",
    "fetch_status": "ok",
-   "last_success_at": "2026-09-24T20:34:00Z"
+   "last_success_at": "2026-09-24T22:58:36Z"
+  },
+  "therecord": {
+   "last_attempt_at": "2026-09-24T22:58:36Z",
+   "fetch_status": "ok",
+   "last_success_at": "2026-09-24T22:58:36Z",
+   "last_content_at": "2026-09-24T20:30:00Z",
+   "endpoint": "fresh",
+   "content": "fresh",
+   "endpoint_age_hours": 0.0,
+   "content_age_hours": 2.48
+  },
+  "infostealers": {
+   "last_attempt_at": "2026-09-24T22:58:36Z",
+   "fetch_status": "ok",
+   "last_success_at": "2026-09-24T22:58:36Z",
+   "last_content_at": "2026-09-21T00:00:00Z",
+   "endpoint": "fresh",
+   "content": "stale",
+   "endpoint_age_hours": 0.0,
+   "content_age_hours": 94.98
   },
   "Gi7w0rm": {
    "last_content_at": "2026-08-18T16:58:24Z",
    "endpoint": "fresh",
    "content": "stale",
-   "endpoint_age_hours": 1.77,
-   "content_age_hours": 893.36,
-   "last_attempt_at": "2026-09-24T20:34:00Z",
+   "endpoint_age_hours": 0.0,
+   "content_age_hours": 894.0,
+   "last_attempt_at": "2026-09-24T22:58:36Z",
    "fetch_status": "ok_mastodon",
-   "last_success_at": "2026-09-24T20:34:00Z"
+   "last_success_at": "2026-09-24T22:58:36Z"
   },
   "twcertcc": {
    "last_content_at": "2026-09-24T07:00:00Z",
    "endpoint": "fresh",
    "content": "fresh",
-   "endpoint_age_hours": 1.77,
-   "content_age_hours": 15.34,
-   "last_attempt_at": "2026-09-24T20:34:00Z",
+   "endpoint_age_hours": 0.0,
+   "content_age_hours": 15.98,
+   "last_attempt_at": "2026-09-24T22:58:36Z",
    "fetch_status": "ok",
-   "last_success_at": "2026-09-24T20:34:00Z"
+   "last_success_at": "2026-09-24T22:58:36Z"
   },
   "DailyDarkWeb": {
    "last_content_at": "2026-08-20T01:38:57Z",
    "endpoint": "retired",
    "content": "stale",
    "endpoint_age_hours": null,
-   "content_age_hours": 860.69
+   "content_age_hours": 861.33
   },
   "vxunderground": {
    "last_content_at": "2026-08-19T06:09:14Z",
    "endpoint": "retired",
    "content": "stale",
    "endpoint_age_hours": null,
-   "content_age_hours": 880.18
+   "content_age_hours": 880.82
   },
   "MonThreat": {
    "last_content_at": "2026-08-19T17:51:27Z",
    "endpoint": "retired",
    "content": "stale",
    "endpoint_age_hours": null,
-   "content_age_hours": 868.48
+   "content_age_hours": 869.12
   },
   "TeamT5_Official": {
    "last_content_at": "2026-08-17T01:00:00Z",
    "endpoint": "retired",
    "content": "stale",
    "endpoint_age_hours": null,
-   "content_age_hours": 933.34
+   "content_age_hours": 933.98
   },
   "ransomwatcher": {
    "last_content_at": null,
@@ -32465,6 +35464,5 @@
    "endpoint_age_hours": null,
    "content_age_hours": null
   }
- },
- "rebuilt_at": "2026-09-24T22:20:09Z"
+ }
 }
