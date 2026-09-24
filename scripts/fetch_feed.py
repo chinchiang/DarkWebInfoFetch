@@ -42,7 +42,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data" / "feed.json"
 METRICS_FILE = ROOT / "data" / "metrics.jsonl"
 RSS_FILE = ROOT / "feed.xml"
-RULES_VERSION = "2026-09-20.0"
+RULES_VERSION = "2026-09-24.0"
 SCHEMA_VERSION = 2
 
 # Dark-web-focused roster. category: core = 高度推薦(暗網專門),
@@ -755,6 +755,16 @@ def has_incident_phrase(text):
     return any(rx.search(text or "") for rx in CRITICAL_RULES)
 
 
+# The ways these sources say "someone says so". \balleged\b missed "allegedly",
+# the most common form of it in the feed, and a listing does not always use the
+# word at all: "Offered for 1,000 Euros", "Advertised as a Complete Database",
+# "lists what appears to be Alation ... saying they've stole 73gb of data".
+UNVERIFIED_RX = re.compile(
+    r"\b(?:claim\w*|alleg\w*|reportedly|purported\w*|for sale|selling|offered|"
+    r"advertis\w*|appears? to be|saying (?:they|it)|shared (?:free )?on)\b|"
+    r"聲稱|宣稱|據稱|疑似", re.I)
+
+
 def evidence_status(text, handle=""):
     """Conservative triage cues, never an assertion of independent verification."""
     lead = (text or "")[:CRITICAL_LEAD_CHARS]
@@ -762,14 +772,29 @@ def evidence_status(text, handle=""):
         return "disputed"
     if re.search(r"\b(?:historical|resurfaced|old (?:data|breach)|last year|years? ago|previously leaked|retrospective)\b|舊資料|歷史事件|去年|回顧", lead, re.I):
         return "historical"
-    if handle.lower() in {"ransomlook", "ransomwarelive"} or re.search(r"\b(?:claims?|alleged|reportedly|for sale|selling)\b|聲稱|宣稱|據稱", lead, re.I):
+    if handle.lower() in {"ransomlook", "ransomwarelive"} or UNVERIFIED_RX.search(lead):
         return "unverified_claim"
     return "needs_verification"
 
 
-def is_critical(text):
-    """CRITICAL requires a concrete incident phrase in the post's lead, not
-    just dense security vocabulary -- vendor marketing is dense too."""
+def is_critical(text, handle=""):
+    """CRITICAL, and so pinned: an incident in the lead that is not only a claim.
+
+    The 2026-09 labels were the first to ask whether an unverified claim of
+    scale deserves a pin, and the maintainer's answer is no: none of the five
+    record-count claims the rules pinned (1.6M loan records, 105K pension
+    records, TeamPCP 73GB, Ele.me 400M, ZoomInfo 185M) was pinned by hand. A
+    forum listing is a lead to verify, not an act-today event, so it stays
+    HIGH -- visible and ranked -- and the pin is left to what is not in
+    dispute: a flaw exploited in the wild, a disclosure by the affected party.
+    """
+    return is_critical_incident(text) and evidence_status(text, handle) != "unverified_claim"
+
+
+def is_critical_incident(text):
+    """A concrete incident phrase in the post's lead, not just dense security
+    vocabulary -- vendor marketing is dense too. This is the reading before
+    is_critical()'s evidence veto, and the one score_post() floors on."""
     if MARKETING_RX.search(text) or evidence_status(text) in {"disputed", "historical"}:
         return False
     lead = (text or "")[:CRITICAL_LEAD_CHARS]
@@ -1103,7 +1128,9 @@ def score_post(text, handle=""):
     # still wins: is_critical() independently refuses MARKETING_RX, and feed-wide
     # 0 of the 47 CRITICAL posts have any gate fired, so the two agree today and
     # the ordering is belt-and-braces rather than load-bearing.
-    if is_critical(text):
+    # is_critical_incident(), not is_critical(): an unverified claim loses the
+    # pin, not its place among the HIGH posts.
+    if is_critical_incident(text):
         floor = max(floor, HIGH_SCORE)
     return max(score, floor)
 
@@ -1931,7 +1958,7 @@ def derive_post(post, include_countries=False):
         post.setdefault("score", score_post(post.get("text", ""), handle))
     text = post.get("text", "")
     score = score_post(text, handle)
-    critical = is_critical(text)
+    critical = is_critical(text, handle)
     post["tags"] = classify(text, handle)
     post["score"] = score
     post["critical"] = critical
