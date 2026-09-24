@@ -41,18 +41,42 @@ class ScoringTests(unittest.TestCase):
 
     def test_victim_data_sale_is_critical(self):
         text = "Database with 30 million customer records for sale"
-        self.assertTrue(feed.is_critical(text))
+        self.assertTrue(feed.is_critical_incident(text))
         self.assertEqual(feed.tier_for_score(feed.score_post(text), True), "critical")
 
     def test_critical_phrase_is_sufficient_without_other_signal(self):
         text = "Customer database exposed"
-        self.assertTrue(feed.is_critical(text))
+        self.assertTrue(feed.is_critical_incident(text))
         self.assertEqual(feed.tier_for_score(feed.score_post(text), True), "critical")
+
+    def test_an_unverified_claim_is_not_pinned_but_stays_high(self):
+        # The 2026-09 labels: a forum listing is a lead to verify, not a pin.
+        cases = [
+            ("MonThreat", "🚨 Threat Actor Offers 1.6 Million U.S. Loan Provider Records for Sale"),
+            ("DarkWebInformer", "🚨🇭🇷 Croatian Pension Insurance Institute allegedly breached, 105K records leaked on a cybercrime forum"),
+            ("MonThreat", "🚨 ZoomInfo B2B Data Listing Allegedly Exposes 185M Records"),
+            ("DarkWebInformer", "YouFid Loyalty Profiles on 1.9 Million French Customers Offered for 1,000 Euros"),
+            ("ransomlook", "Database with 30 million customer records exposed"),
+        ]
+        for handle, text in cases:
+            with self.subTest(text=text):
+                self.assertTrue(feed.is_critical_incident(text))
+                self.assertEqual(feed.evidence_status(text, handle), "unverified_claim")
+                self.assertFalse(feed.is_critical(text, handle))
+                score = feed.score_post(text, handle)
+                self.assertEqual(feed.tier_for_score(score, feed.is_critical(text, handle)), "high")
+
+    def test_what_is_not_in_dispute_is_still_pinned(self):
+        for text in ["A critical vulnerability is being actively exploited, update now",
+                     "CISA Adds Four Actively Exploited Vulnerabilities to KEV Catalog",
+                     "Customer database exposed"]:
+            with self.subTest(text=text):
+                self.assertTrue(feed.is_critical(text, "campuscodi"))
 
     def test_dense_vocabulary_alone_is_not_critical(self):
         text = "CVE-2026-12345 ransomware malware exploit patch security alert"
         self.assertGreaterEqual(feed.score_post(text), 3)
-        self.assertFalse(feed.is_critical(text))
+        self.assertFalse(feed.is_critical_incident(text))
         self.assertEqual(feed.tier_for_score(feed.score_post(text), False), "high")
 
     def test_marketing_is_capped_and_never_critical(self):
@@ -64,22 +88,22 @@ class ScoringTests(unittest.TestCase):
         for text in cases:
             with self.subTest(text=text):
                 self.assertLessEqual(feed.score_post(text), 2)
-                self.assertFalse(feed.is_critical(text))
+                self.assertFalse(feed.is_critical_incident(text))
 
     def test_real_vendor_research_remains_visible(self):
         text = "Our investigation into CVE-2026-34197 shows a critical RCE vulnerability weaponized by threat actors"
         self.assertGreaterEqual(feed.score_post(text), 3)
-        self.assertFalse(feed.is_critical(text))
+        self.assertFalse(feed.is_critical_incident(text))
 
     def test_registration_data_field_is_not_marketing(self):
         text = "Database with 30 million customer records for sale, including registration information"
-        self.assertTrue(feed.is_critical(text))
+        self.assertTrue(feed.is_critical_incident(text))
         self.assertEqual(feed.tier_for_score(feed.score_post(text), True), "critical")
 
     def test_patch_tuesday_is_not_critical(self):
         text = "Microsoft Patch Tuesday 例行更新修補 34 個資安漏洞，內含 1 個 0-day 漏洞"
         self.assertGreater(feed.score_post(text), 0)
-        self.assertFalse(feed.is_critical(text))
+        self.assertFalse(feed.is_critical_incident(text))
 
     def test_chinese_advisories_are_visible(self):
         cases = [
@@ -334,7 +358,7 @@ class IndustryCommentaryTests(unittest.TestCase):
         text = "I can confirm this is being exploited in the wild against my honeypot."
         self.assertFalse(feed.names_something(text))
         self.assertEqual(feed.scoring_gate(text), "")
-        self.assertTrue(feed.is_critical(text))
+        self.assertTrue(feed.is_critical_incident(text))
         self.assertGreaterEqual(feed.score_post(text, "GossiTheDog"), feed.HIGH_SCORE)
 
     def test_the_word_that_opens_a_sentence_is_not_a_name(self):
@@ -606,12 +630,12 @@ class LabelledSampleRegressions(unittest.TestCase):
         self.assertEqual(feed.score_post("R to @x: @vxremalware @vxunderground @0xToxin"), 0)
 
     def test_thousand_and_spelled_out_units_reach_critical(self):
-        self.assertTrue(feed.is_critical("Paris DB leak exposes 320K resident records for sale"))
-        self.assertTrue(feed.is_critical("dumping over 250 terabytes from the contractor"))
+        self.assertTrue(feed.is_critical_incident("Paris DB leak exposes 320K resident records for sale"))
+        self.assertTrue(feed.is_critical_incident("dumping over 250 terabytes from the contractor"))
 
     def test_sold_access_and_active_exploitation_reach_critical(self):
-        self.assertTrue(feed.is_critical("A threat actor is offering persistent access to a government ecosystem"))
-        self.assertTrue(feed.is_critical("A critical vulnerability is being actively exploited, update now"))
+        self.assertTrue(feed.is_critical_incident("A threat actor is offering persistent access to a government ecosystem"))
+        self.assertTrue(feed.is_critical_incident("A critical vulnerability is being actively exploited, update now"))
 
     def test_hunting_guidance_and_crypto_theft_are_visible(self):
         self.assertGreater(feed.score_post(
@@ -680,8 +704,8 @@ class CriticalPinningTests(unittest.TestCase):
                   "-Gitea bug exploited in the wild")
         self.assertGreater(digest.index("exploited in the wild"), feed.CRITICAL_LEAD_CHARS)
         self.assertTrue(feed.has_incident_phrase(digest), "the phrase is there, just not in the lead")
-        self.assertFalse(feed.is_critical(digest))
-        self.assertTrue(feed.is_critical("Gitea bug exploited in the wild"))
+        self.assertFalse(feed.is_critical_incident(digest))
+        self.assertTrue(feed.is_critical_incident("Gitea bug exploited in the wild"))
 
     def test_headline_phrasing_reaches_critical(self):
         # DarkWebInformer writes victim headlines with the noun and the verb
@@ -692,11 +716,11 @@ class CriticalPinningTests(unittest.TestCase):
                      "Panama Automotive Businesses — CRM Data Allegedly Leaked",
                      "Alleged Sale of 5TB Lucid Motors Engineering Data Archive"):
             with self.subTest(text=text):
-                self.assertTrue(feed.is_critical(text))
+                self.assertTrue(feed.is_critical_incident(text))
 
     def test_a_grouped_count_reaches_critical(self):
         # "142,653 Users" carries no unit, so every unit-based rule missed it.
-        self.assertTrue(feed.is_critical("Roomer Travel Account Data on More Than 200,000 Users "
+        self.assertTrue(feed.is_critical_incident("Roomer Travel Account Data on More Than 200,000 Users "
                                          "Shared on a Forum"))
 
     def test_a_small_stated_count_is_not_pinned(self):
@@ -705,12 +729,12 @@ class CriticalPinningTests(unittest.TestCase):
         text = ("ZSTORE: Firebase Database Containing 2,589 Records Leaked Online "
                 "A threat actor has published a database dump on a cybercrime forum.")
         self.assertTrue(feed.has_incident_phrase(text))
-        self.assertFalse(feed.is_critical(text))
+        self.assertFalse(feed.is_critical_incident(text))
         self.assertEqual(feed.tier_for_score(feed.score_post(text), False), "high")
 
     def test_an_unstated_scale_is_not_a_small_one(self):
         self.assertEqual(feed.stated_magnitudes("Customer database exposed"), [])
-        self.assertTrue(feed.is_critical("Customer database exposed"))
+        self.assertTrue(feed.is_critical_incident("Customer database exposed"))
 
     def test_scale_is_read_from_the_whole_post_not_the_lead(self):
         # The headline claims a database dump; the body sizes it at 4,000 records.
@@ -723,7 +747,7 @@ class CriticalPinningTests(unittest.TestCase):
                 "1,000 vehicle records are reportedly exposed")
         self.assertGreater(text.index("4,000"), feed.CRITICAL_LEAD_CHARS)
         self.assertEqual(max(feed.stated_magnitudes(text)), 4000)
-        self.assertFalse(feed.is_critical(text))
+        self.assertFalse(feed.is_critical_incident(text))
 
     def test_an_itemised_haul_is_sized_by_its_largest_line(self):
         # Reading only the noun "records" here sizes a 25,150-person breach at
@@ -733,22 +757,22 @@ class CriticalPinningTests(unittest.TestCase):
                 "* 25,150 unique email addresses * 25,101 phone numbers * 8,450 PAN numbers "
                 "* 2,755 KYC/travel-document records * 32 employees")
         self.assertEqual(max(feed.stated_magnitudes(text)), 25150)
-        self.assertTrue(feed.is_critical(text))
+        self.assertTrue(feed.is_critical_incident(text))
 
     def test_a_joke_about_1k_users_is_not_an_incident(self):
         # Pinned in production at score 0: "1k ... users" satisfied the unit rule.
         text = "we need to get 1k mastodon users to log in"
         self.assertEqual(feed.score_post(text), 0)
-        self.assertFalse(feed.is_critical(text))
+        self.assertFalse(feed.is_critical_incident(text))
 
     def test_claimed_access_is_pinned_only_when_it_is_qualified(self):
         # Two posts one word apart. An actor offering persistent administrative
         # access holds a live foothold; a reporter writing that an actor "claims
         # access to" a dataset is describing a claim about data.
-        self.assertFalse(feed.is_critical(
+        self.assertFalse(feed.is_critical_incident(
             "Threat Actor Claims Access to Full UAE Citizen PII Database "
             "A post on an underground forum alleges a lookup service exists."))
-        self.assertTrue(feed.is_critical(
+        self.assertTrue(feed.is_critical_incident(
             "Threat Actor Claims Persistent Access to Saudi Government Ecosystem "
             "A darkweb forum post reveals that a threat actor is offering "
             "persistent administrative access to a government ecosystem."))
@@ -756,14 +780,14 @@ class CriticalPinningTests(unittest.TestCase):
     def test_a_named_breach_target_is_pinned_and_a_figurative_one_is_not(self):
         # The capital letter carries this rule, so it is the one pattern that
         # must not be case-insensitive.
-        self.assertTrue(feed.is_critical(
+        self.assertTrue(feed.is_critical_incident(
             "Threat Actor Claims Massive Breach of Defense Contractor IMCO Group"))
-        self.assertTrue(feed.is_critical(
+        self.assertTrue(feed.is_critical_incident(
             "Threat Actor Claims Breach of 3.1M Spanish Pensioner Records from INSS"))
         for text in ("the vendor was accused of a breach of contract",
                      "this was a breach of the agreement signed last year"):
             with self.subTest(text=text):
-                self.assertFalse(feed.is_critical(text))
+                self.assertFalse(feed.is_critical_incident(text))
 
     def test_the_marketing_cap_still_sees_incidents_it_cannot_pin(self):
         # has_incident_phrase and is_critical answer different questions, and
@@ -771,7 +795,7 @@ class CriticalPinningTests(unittest.TestCase):
         padding = "Our platform delivers actionable intelligence. " * 5
         text = padding + "Customer database leaked in the incident we analysed."
         self.assertTrue(feed.has_incident_phrase(text))
-        self.assertFalse(feed.is_critical(text), "marketing can never be pinned")
+        self.assertFalse(feed.is_critical_incident(text), "marketing can never be pinned")
         # Capped, not zeroed. The cap has two outcomes and only one of them is a
         # cap: promo copy with nothing behind it returns 0 and disappears, promo
         # copy reporting a real breach is held at 2 and stays visible. Asserting
@@ -840,7 +864,7 @@ class HashtagGateTests(unittest.TestCase):
     def test_a_post_whose_only_signal_is_a_hashtag_scores_nothing(self):
         self.assertEqual(feed.score_post(self.ROBOTS), 0)
         self.assertEqual(feed.tier_for_score(feed.score_post(self.ROBOTS),
-                                             feed.is_critical(self.ROBOTS)), "noise")
+                                             feed.is_critical_incident(self.ROBOTS)), "noise")
 
     def test_the_gate_fires_on_a_post_that_would_otherwise_have_been_visible(self):
         # Without this the test above would pass for a post that scored 0
@@ -854,7 +878,7 @@ class HashtagGateTests(unittest.TestCase):
             with self.subTest(post=name):
                 score = feed.score_post(text)
                 self.assertEqual(score, 3)
-                self.assertEqual(feed.tier_for_score(score, feed.is_critical(text)), "high")
+                self.assertEqual(feed.tier_for_score(score, feed.is_critical_incident(text)), "high")
 
     def test_the_reinforcing_posts_would_lose_their_tier_to_a_strip(self):
         # The measurement that chose the gate over the strip, kept as a test so
@@ -868,7 +892,7 @@ class HashtagGateTests(unittest.TestCase):
     def test_a_hashtag_cannot_carry_a_critical_pin_either(self):
         # is_critical runs on its own vocabulary, so the gate on score_post does
         # not reach it. A tag-only post must not be pinned by that path.
-        self.assertFalse(feed.is_critical(self.ROBOTS))
+        self.assertFalse(feed.is_critical_incident(self.ROBOTS))
 
 
 class TagAndScoreAgreementTests(unittest.TestCase):
@@ -972,7 +996,7 @@ class SourceAlertFormatTests(unittest.TestCase):
                              ("DarkWebInformer", self.MARKED)):
             with self.subTest(handle=handle):
                 score = feed.score_post(text, handle)
-                self.assertEqual(feed.tier_for_score(score, feed.is_critical(text)),
+                self.assertEqual(feed.tier_for_score(score, feed.is_critical_incident(text)),
                                  "normal")
 
     def test_the_marker_is_the_only_thing_keeping_them_visible(self):
@@ -1024,9 +1048,13 @@ class CriticalScoreAgreementTests(unittest.TestCase):
     ROLL = "Electoral Roll Data on 13.7 Million Chileans Advertised as a Complete Database"
 
     def test_a_pinned_post_is_never_scored_as_noise(self):
-        self.assertTrue(feed.is_critical(self.STOLE))
+        # Since 2026-09-24.0 this post is an unverified claim and is no longer
+        # pinned, but the floor still holds it at HIGH: losing the pin must not
+        # send a real incident back to noise.
+        self.assertTrue(feed.is_critical_incident(self.STOLE))
+        self.assertFalse(feed.is_critical(self.STOLE, "GossiTheDog"))
         self.assertEqual(feed.tier_for_score(feed.score_post(self.STOLE, "GossiTheDog"),
-                                             feed.is_critical(self.STOLE)), "critical")
+                                             feed.is_critical(self.STOLE, "GossiTheDog")), "high")
         self.assertGreaterEqual(feed.score_post(self.STOLE, "GossiTheDog"), feed.HIGH_SCORE)
 
     def test_the_floor_is_what_is_holding_it_up(self):
@@ -1048,7 +1076,7 @@ class CriticalScoreAgreementTests(unittest.TestCase):
         # SIGNAL_RULES scored it.
         small = "Electoral Roll Data on 12 Chileans Advertised as a Complete Database"
         self.assertFalse(feed.has_incident_phrase(small))
-        self.assertFalse(feed.is_critical(small))
+        self.assertFalse(feed.is_critical_incident(small))
         self.assertLess(feed.score_post(small, "DarkWebInformer"), feed.HIGH_SCORE)
 
     def test_marketing_still_beats_the_floor(self):
@@ -1068,7 +1096,7 @@ class CriticalScoreAgreementTests(unittest.TestCase):
                   "Limited seats -- sign up today.")
         for promo, expected in ((gated, 0), (capped, 2)):
             with self.subTest(promo=promo[:30]):
-                self.assertFalse(feed.is_critical(promo))
+                self.assertFalse(feed.is_critical_incident(promo))
                 self.assertEqual(feed.score_post(promo, "DarkWebInformer"), expected)
 
     def test_one_threshold_not_two(self):
@@ -1081,7 +1109,7 @@ class CriticalScoreAgreementTests(unittest.TestCase):
         # The invariant, over every post on disk rather than over three fixtures.
         for post in live_feed_posts():
             score = feed.score_post(post["text"], post["handle"])
-            if feed.is_critical(post["text"]):
+            if feed.is_critical_incident(post["text"]):
                 self.assertGreaterEqual(score, feed.HIGH_SCORE,
                                         f"pinned CRITICAL, scored {score}: {post['text'][:60]}")
 
@@ -1091,7 +1119,7 @@ class CriticalScoreAgreementTests(unittest.TestCase):
         # 0 of the 47 CRITICAL posts have any gate fired. If this ever fails, the
         # ordering has become load-bearing and deserves its own measurement.
         gated = [p for p in live_feed_posts()
-                 if feed.is_critical(p["text"]) and feed.scoring_gate(p["text"])]
+                 if feed.is_critical_incident(p["text"]) and feed.scoring_gate(p["text"])]
         self.assertEqual(gated, [])
 
 
@@ -1804,7 +1832,7 @@ class LabellingLoopTests(unittest.TestCase):
         """
         sample = {"period": "2026-08", "items": [{
             "post_key": "monthreat:1", "handle": "MonThreat", "stratum": "critical",
-            "text": "MyNewTerm Applicant Data on 142,653 Users Offered as a One Time Sale",
+            "text": "A critical vulnerability is being actively exploited, update now",
             # what the reader saw the month this was drawn, and deliberately wrong now
             "prediction": {"show": True, "pin": False, "taiwan_alert": False},
             "human": {"should_show": True, "should_pin": True, "should_taiwan_alert": False}}]}
@@ -1941,9 +1969,21 @@ class LabellingLoopTests(unittest.TestCase):
         # fails here. The way back up is the rule the labels ask for -- evidence
         # status in the CRITICAL condition, not another record-count threshold --
         # and that change should raise these floors when it ships.
+        #
+        # It shipped in 2026-09-24.0: is_critical() now vetoes an unverified claim,
+        # and the maintainer made the policy explicit in the should_pin rubric. Ten
+        # older corpus labels pinned exactly such claims (eight MonThreat, two
+        # DarkWebInformer headlines) under a rubric that never asked; they are
+        # relabelled should_pin=false with the old answer kept in
+        # superseded_labels. Full precision 0.6875 -> 1.0, recall 0.9167 -> 0.5;
+        # active precision 0.6667 -> 1.0, recall 1.0 -> 1.0. The full recall is
+        # one hit and one miss, the miss being Moondancer's affiliate recruitment
+        # on a retired source, and the rule is not bent toward it. Two positive
+        # labels is a thin floor: the next samples should add pins that are not
+        # claims -- exploited-in-the-wild advisories, disclosures by the victim.
         floors = {
-            "": {"priority": (0.68, 0.91), "visibility": (0.89, 0.98), "taiwan_alert": (1.0, 1.0)},
-            "active_sources": {"priority": (0.66, 1.0), "visibility": (0.95, 0.97),
+            "": {"priority": (1.0, 0.5), "visibility": (0.89, 0.98), "taiwan_alert": (1.0, 1.0)},
+            "active_sources": {"priority": (1.0, 1.0), "visibility": (0.95, 0.97),
                                "taiwan_alert": (1.0, 1.0)},
         }
         for scope, tasks in floors.items():
@@ -2015,7 +2055,7 @@ class ClassificationCoverageTests(unittest.TestCase):
 
     def tier(self, text, handle=""):
         return feed.tier_for_score(feed.score_post(text, handle),
-                                   feed.is_critical(text))
+                                   feed.is_critical_incident(text))
 
     # -- structural: the source is the topic ---------------------------------
 
@@ -2482,7 +2522,7 @@ class SeedFallbackTests(unittest.TestCase):
                 self.assertEqual(post["score"], score,
                                  f"paste {score} in for {post['id']}")
                 self.assertEqual(post["tier"],
-                                 feed.tier_for_score(score, feed.is_critical(post["text"])))
+                                 feed.tier_for_score(score, feed.is_critical_incident(post["text"])))
 
     def test_the_tags_are_the_ones_the_fetcher_would_derive(self):
         """Same argument as the score, for the field nothing was checking. Five

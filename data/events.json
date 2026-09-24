@@ -1,11 +1,11 @@
 {
  "schema_version": 1,
  "parser_version": "2026-09-20.1",
- "rules_version": "2026-09-20.0",
+ "rules_version": "2026-09-24.0",
  "assessment_version": "2026-09-20.2",
  "signature_version": 2,
- "feed_hash": "f4ede89fd6b0d686b7ebf1cd292098ed7c1e5a851e0271ea54221c9f9209ebac",
- "generated_at": "2026-09-24T00:47:05.857504+00:00",
+ "feed_hash": "0cbe60ec1e8bc501b105af92fb48e257dd13489cb66bddf7dbf0c757be98c72f",
+ "generated_at": "2026-09-24T01:33:36.608378+00:00",
  "mode": "shadow_candidates_manual_merge_only",
  "automatic_merge_enabled": false,
  "events": [
@@ -4045,12 +4045,19 @@
   },
   {
    "event_id": "evt-1a6e689e07cd00724e680b6c",
-   "version": 1,
+   "version": 2,
    "source_item_ids": [
     "dailydarkweb:2090156407655899542"
    ],
-   "history": [],
-   "content_signature": "ea787ef7ea6eb4d1f7b10695369e1e2f3a2453a4bc7310d551e1ba26ab9042eb",
+   "history": [
+    {
+     "action": "content_changed",
+     "at": "2026-09-24T01:33:36.411388+00:00",
+     "version": 2,
+     "reason_code": "REASSESSMENT_REQUIRED"
+    }
+   ],
+   "content_signature": "d677bf4825439f6e0f7585915c27ee9f5b7f727ca4f3fea5fd2fbd5fc5ee0595",
    "title": "🚨 Threat Actor \"V0IDIX\" Publishes Allegedly Stolen Documents A threat actor operating under the V0IDIX branding has published what appears to be a document leak on an underground cybercrime forum. * T",
    "assessment": {
     "assessment_version": "2026-09-20.2",
@@ -4059,7 +4066,7 @@
      "enterprise_affected": null,
      "basis": "no_private_asset_or_supplier_context"
     },
-    "evidence_status": "needs_verification",
+    "evidence_status": "unverified_claim",
     "impact": {
      "level": "unknown",
      "reported_signals": []
@@ -4069,10 +4076,11 @@
      "kev_cves": [],
      "active_enterprise_incident": null
     },
-    "priority": "reference",
+    "priority": "today_verify",
     "reason_codes": [
      "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
     ],
     "source_item_ids": [
      "dailydarkweb:2090156407655899542"
@@ -4091,7 +4099,7 @@
      "source_item_id": "dailydarkweb:2090156407655899542",
      "published_at": "2026-08-19T19:18:15Z",
      "observed_at": null,
-     "status": "needs_verification"
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -18234,12 +18242,19 @@
   },
   {
    "event_id": "evt-7cdfbc2b229e6b12cc009949",
-   "version": 1,
+   "version": 2,
    "source_item_ids": [
     "campuscodi:md-117145688461700611"
    ],
-   "history": [],
-   "content_signature": "401872ba3dd3f1844663717d0856230a1c0f49b1e27a0db205e46bb123f59512",
+   "history": [
+    {
+     "action": "content_changed",
+     "at": "2026-09-24T01:33:36.419368+00:00",
+     "version": 2,
+     "reason_code": "REASSESSMENT_REQUIRED"
+    }
+   ],
+   "content_signature": "cdb97eef803313e1fa6e803b91106fb05d3795cb1887ade56c7c43e581fdc4c6",
    "title": "The ShinyHunters group claimed in a dark web listing that they hacked security firm ReliaQuest. They haven't provided any proof, though. Yet. The group seems to have a beef with the company, claiming ",
    "assessment": {
     "assessment_version": "2026-09-20.2",
@@ -18248,7 +18263,7 @@
      "enterprise_affected": null,
      "basis": "no_private_asset_or_supplier_context"
     },
-    "evidence_status": "needs_verification",
+    "evidence_status": "unverified_claim",
     "impact": {
      "level": "unknown",
      "reported_signals": []
@@ -18258,10 +18273,11 @@
      "kev_cves": [],
      "active_enterprise_incident": null
     },
-    "priority": "reference",
+    "priority": "today_verify",
     "reason_codes": [
      "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
     ],
     "source_item_ids": [
      "campuscodi:md-117145688461700611"
@@ -18280,7 +18296,7 @@
      "source_item_id": "campuscodi:md-117145688461700611",
      "published_at": "2026-08-23T16:09:09Z",
      "observed_at": null,
-     "status": "needs_verification"
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -21351,12 +21367,19 @@
   },
   {
    "event_id": "evt-9979d548afe7ccf55def3cf3",
-   "version": 1,
+   "version": 2,
    "source_item_ids": [
     "dailydarkweb:2089804585938341999"
    ],
-   "history": [],
-   "content_signature": "3e8a0b9dce6e9ff869980c7ccedc0f395284ebb29d023dc0b7fcdba18a372797",
+   "history": [
+    {
+     "action": "content_changed",
+     "at": "2026-09-24T01:33:36.421274+00:00",
+     "version": 2,
+     "reason_code": "REASSESSMENT_REQUIRED"
+    }
+   ],
+   "content_signature": "893a03e41344380da39322fc9cc334a942266b997f1276711d506b6abf9be3bb",
    "title": "🇧🇷 BRAZIL: Ministry of Culture Database Allegedly Leaked A threat actor has published a database allegedly belonging to Brazil's Ministry of Culture (Ministério da Cultura) on an underground cybercrim",
    "assessment": {
     "assessment_version": "2026-09-20.2",
@@ -21365,7 +21388,7 @@
      "enterprise_affected": null,
      "basis": "no_private_asset_or_supplier_context"
     },
-    "evidence_status": "needs_verification",
+    "evidence_status": "unverified_claim",
     "impact": {
      "level": "unknown",
      "reported_signals": []
@@ -21375,10 +21398,11 @@
      "kev_cves": [],
      "active_enterprise_incident": null
     },
-    "priority": "reference",
+    "priority": "today_verify",
     "reason_codes": [
      "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
     ],
     "source_item_ids": [
      "dailydarkweb:2089804585938341999"
@@ -21397,7 +21421,7 @@
      "source_item_id": "dailydarkweb:2089804585938341999",
      "published_at": "2026-08-18T20:00:14Z",
      "observed_at": null,
-     "status": "needs_verification"
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -22311,12 +22335,19 @@
   },
   {
    "event_id": "evt-9f70cff361a04fdb075fd26f",
-   "version": 1,
+   "version": 2,
    "source_item_ids": [
     "dailydarkweb:2090088824592282001"
    ],
-   "history": [],
-   "content_signature": "67860bd4dc6931f1c95b041e1a2f7669d58a2faa5dcc9301863b411f89a11efd",
+   "history": [
+    {
+     "action": "content_changed",
+     "at": "2026-09-24T01:33:36.421751+00:00",
+     "version": 2,
+     "reason_code": "REASSESSMENT_REQUIRED"
+    }
+   ],
+   "content_signature": "5803d9684fc23157cd1e0cbf60afffc6dc0df73f02138cd650d17b03d97552a4",
    "title": "🇺🇸 CALIFORNIA: 600GB of Sensitive Data Allegedly Stolen from North Los Angeles County Regional Center A threat actor is advertising approximately 600.8 GB of uncompressed data allegedly obtained from ",
    "assessment": {
     "assessment_version": "2026-09-20.2",
@@ -22325,7 +22356,7 @@
      "enterprise_affected": null,
      "basis": "no_private_asset_or_supplier_context"
     },
-    "evidence_status": "needs_verification",
+    "evidence_status": "unverified_claim",
     "impact": {
      "level": "unknown",
      "reported_signals": [
@@ -22345,7 +22376,8 @@
     "reason_codes": [
      "ENTERPRISE_APPLICABILITY_UNKNOWN",
      "NO_INDEPENDENT_CONFIRMATION",
-     "REPORTED_SENSITIVE_DATA"
+     "REPORTED_SENSITIVE_DATA",
+     "UNVERIFIED_CLAIM"
     ],
     "source_item_ids": [
      "dailydarkweb:2090088824592282001"
@@ -22371,7 +22403,7 @@
      "source_item_id": "dailydarkweb:2090088824592282001",
      "published_at": "2026-08-19T14:49:42Z",
      "observed_at": null,
-     "status": "needs_verification"
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -29558,12 +29590,19 @@
   },
   {
    "event_id": "evt-d00e558314e1081adb4adc76",
-   "version": 1,
+   "version": 2,
    "source_item_ids": [
     "dailydarkweb:2090083626998251693"
    ],
-   "history": [],
-   "content_signature": "44570cb92315baffec246b3377a9ff56aee55e3268cdf2c0175a1d6b1e6b47c8",
+   "history": [
+    {
+     "action": "content_changed",
+     "at": "2026-09-24T01:33:36.425831+00:00",
+     "version": 2,
+     "reason_code": "REASSESSMENT_REQUIRED"
+    }
+   ],
+   "content_signature": "eed9e354756138b944b7fd534c60929a52476bbb043583d2c96053e0afb0d8fd",
    "title": "🚨 ZSTORE: Firebase Database Containing 2,589 Records Leaked Online A threat actor has published a database allegedly associated with http://zstore.site, claiming it was obtained from an exposed Fireba",
    "assessment": {
     "assessment_version": "2026-09-20.2",
@@ -29572,7 +29611,7 @@
      "enterprise_affected": null,
      "basis": "no_private_asset_or_supplier_context"
     },
-    "evidence_status": "needs_verification",
+    "evidence_status": "unverified_claim",
     "impact": {
      "level": "unknown",
      "reported_signals": []
@@ -29582,10 +29621,11 @@
      "kev_cves": [],
      "active_enterprise_incident": null
     },
-    "priority": "reference",
+    "priority": "today_verify",
     "reason_codes": [
      "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
     ],
     "source_item_ids": [
      "dailydarkweb:2090083626998251693"
@@ -29604,7 +29644,7 @@
      "source_item_id": "dailydarkweb:2090083626998251693",
      "published_at": "2026-08-19T14:29:03Z",
      "observed_at": null,
-     "status": "needs_verification"
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -30298,12 +30338,19 @@
   },
   {
    "event_id": "evt-d44040b1b02acb6b030bd43b",
-   "version": 1,
+   "version": 2,
    "source_item_ids": [
     "dailydarkweb:2089755526494138659"
    ],
-   "history": [],
-   "content_signature": "ee77c5427fd8a19371dd63799854ae228ce1ea788a948ace53a1d2b06c7db88f",
+   "history": [
+    {
+     "action": "content_changed",
+     "at": "2026-09-24T01:33:36.426184+00:00",
+     "version": 2,
+     "reason_code": "REASSESSMENT_REQUIRED"
+    }
+   ],
+   "content_signature": "94609e6b0808338a10e2d302362fe6a24a439dd0b1aa21b74ff82b587044471b",
    "title": "🚨 Stripe-Related Data & 1,033 API Keys Allegedly Compromised in 33GB Leak A high-reputation threat actor on an underground forum is claiming a significant Stripe-related data exposure. According to th",
    "assessment": {
     "assessment_version": "2026-09-20.2",
@@ -30312,7 +30359,7 @@
      "enterprise_affected": null,
      "basis": "no_private_asset_or_supplier_context"
     },
-    "evidence_status": "needs_verification",
+    "evidence_status": "unverified_claim",
     "impact": {
      "level": "unknown",
      "reported_signals": []
@@ -30322,10 +30369,11 @@
      "kev_cves": [],
      "active_enterprise_incident": null
     },
-    "priority": "reference",
+    "priority": "today_verify",
     "reason_codes": [
      "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
     ],
     "source_item_ids": [
      "dailydarkweb:2089755526494138659"
@@ -30344,7 +30392,7 @@
      "source_item_id": "dailydarkweb:2089755526494138659",
      "published_at": "2026-08-18T16:45:17Z",
      "observed_at": null,
-     "status": "needs_verification"
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -31823,79 +31871,6 @@
      "published_at": "2026-08-25T14:29:10Z",
      "observed_at": "2026-09-20T20:30:39Z",
      "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-dd8634a21fd2acc0a0f2f506",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:b23afd0ef5cdc2ddfdeba29cbef31fde4e45482891c3525a8c4365b27f743362"
-   ],
-   "history": [],
-   "content_signature": "fe5eee88da30f79298a52ba74192616a9cb7c0f281b026cbc77bee7a3ec72310",
-   "title": "Springfield Public Schools By interlock",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:b23afd0ef5cdc2ddfdeba29cbef31fde4e45482891c3525a8c4365b27f743362"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "ef6e4938ce53c551463b",
-     "name": "Springfield Public Schools",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:b23afd0ef5cdc2ddfdeba29cbef31fde4e45482891c3525a8c4365b27f743362",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Springfield Public Schools By interlock"
-    },
-    {
-     "entity_id": "6e749f0d99c77cfcaceb",
-     "name": "interlock",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:b23afd0ef5cdc2ddfdeba29cbef31fde4e45482891c3525a8c4365b27f743362",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Springfield Public Schools By interlock"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:b23afd0ef5cdc2ddfdeba29cbef31fde4e45482891c3525a8c4365b27f743362",
-     "published_at": "2026-09-15T20:33:22Z",
-     "observed_at": null,
-     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -37021,5 +36996,5 @@
   "recall": null,
   "auto_merge_gate": "not_evaluated"
  },
- "feed_file_hash": "04acb00e1f3211211d8e25ba44616b5b2d803f705277750744ae335731834a81"
+ "feed_file_hash": "8b992c19d4e3903729687c3bff9eccbaf92ceb46b3cb74e78a932550db1b27a7"
 }

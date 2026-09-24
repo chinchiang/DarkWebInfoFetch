@@ -141,6 +141,19 @@ assets/style.css, app.js      兩頁共用的樣式與程式
   規模門檻同時修掉一則在正式環境被置頂、分數卻是 0 的貼文:
   `we need to get 1k mastodon users to log in` —— 一句玩笑話命中了
   「數字＋單位＋users」。
+- **未證實聲稱不置頂 / A claim is a lead, not a pin**(規則版本 `2026-09-24.0`):
+  2026-09 人工標註第一次回答了「規模很大的未證實聲稱該不該置頂」—— 答案是不該:
+  規則依筆數置頂的五則(1.6M 貸款記錄、105K 退休金記錄、TeamPCP 73GB、Ele.me 400M、
+  ZoomInfo 185M)沒有一則被人工置頂。`is_critical()` 現在會否決證據狀態為
+  `unverified_claim` 的貼文(論壇販售、外洩站列名、行為者自稱的入侵),這些貼文
+  維持 HIGH、照常顯示,只是不置頂;置頂留給沒有爭議的事件:遭實際利用的漏洞、
+  受害方或主管機關揭露的事故。聲稱偵測同時補上 `allegedly`(原本的 `\balleged\b`
+  抓不到)、offered、advertised、appears to be、shared on 等措辭。
+  現行 feed 置頂由 35 則變成 1 則,顯示/隱藏零變動。`should_pin` rubric 已寫明此政策;
+  語料庫中 10 則在舊 rubric 下把聲稱標為置頂的標註改標為 false,原答案保留在
+  `superseded_labels`,沒有刪除。priority 精確度回到 1.0(兩個範圍),完整語料庫
+  recall 0.5 —— 唯一漏報是已退休來源上的 Moondancer 招募貼文,規則沒有為它放寬。
+  正向標註只有 2 則,門檻偏薄,之後的樣本應補進非聲稱類的置頂案例。
 - **hashtag 只能加強訊號,不能單獨構成訊號 / A gate, not a strip**
   (規則版本 `2026-08-29.4`):hashtag 是作者為了觸及率貼上的標籤,不是對事件的
   陳述,但它一直被當成內容計分。一則問「自主作戰機器人是國防的未來還是恐怖的

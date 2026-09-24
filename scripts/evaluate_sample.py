@@ -67,7 +67,16 @@ STRATA = [
 # labels; the honest move is to publish the disagreement rate instead.
 LABEL_RUBRIC = {
     "should_show": "true if the post belongs in the analyst feed; false if it should be hidden as noise",
-    "should_pin": "true only if the post deserves CRITICAL pinning",
+    # Made explicit on 2026-09-24 after the September labels answered it: the
+    # rubric above never said whether a claim counts, and ten older labels
+    # answered yes. They are superseded in the corpus, not erased.
+    "should_pin": (
+        "true only if the post deserves CRITICAL pinning: one act-today event "
+        "that is not in dispute -- a flaw exploited in the wild, or an incident "
+        "disclosed or confirmed by the affected party or an authority. false for "
+        "an unverified claim however large -- a forum listing, a leak-site entry, "
+        "a sale advertised or a breach alleged by the actor; those are shown, "
+        "not pinned."),
     "should_taiwan_alert": (
         "true only when a Taiwanese organisation, product or person is the "
         "affected party or named subject of a concrete security event: a named "
@@ -344,7 +353,7 @@ def predict_now(text, handle=""):
     #   classify_countries  holds Chinese-language sources to a stricter
     #                       score threshold, and reads SOURCE_COUNTRY.
     score_value = rules.score_post(text, handle)
-    critical = rules.is_critical(text)
+    critical = rules.is_critical(text, handle)
     tier = rules.tier_for_score(score_value, critical)
     countries = rules.classify_countries(text, score_value, handle)
     return {

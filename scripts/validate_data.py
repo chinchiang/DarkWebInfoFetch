@@ -123,7 +123,7 @@ for index, post in enumerate(posts):
     score = post.get("score")
     if not isinstance(score, int) or score < 0:
         fail(f"{label}: invalid score")
-    critical = is_critical(post.get("text", ""))
+    critical = is_critical(post.get("text", ""), post.get("handle", ""))
     if post.get("critical") is not critical:
         fail(f"{label}: critical flag differs from phrase-gated rule")
     if isinstance(score, int) and post.get("tier") != tier_for_score(score, critical):
