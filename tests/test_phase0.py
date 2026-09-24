@@ -46,6 +46,29 @@ class PhaseZeroTests(unittest.TestCase):
         live = json.loads((Path(__file__).resolve().parents[1] / "data" / "feed.json").read_text(encoding="utf-8"))
         self.assertEqual([p["handle"] for p in live["posts"] if p.get("handle") in feed.RETIRED_HANDLES], [])
 
+    def test_posts_scraped_from_x_are_not_published(self):
+        """Gi7w0rm and GroupIB_TI were read through Nitter before they moved to
+        Mastodon and a site feed; 34 of those scraped posts were still public."""
+        now = feed.iso(datetime.now(timezone.utc))
+        base = {"handle": "Gi7w0rm", "text": "Ransomware group claims breach of a hospital", "created_at": now}
+        cases = {
+            "nitter": (dict(base, id="n", ingest_source="nitter", url="https://x.com/Gi7w0rm/status/1"), True),
+            "legacy, no tag": (dict(base, id="l", url="https://twitter.com/Gi7w0rm/status/2"), True),
+            "official api": (dict(base, id="a", ingest_source="x_api", url="https://x.com/Gi7w0rm/status/3"), False),
+            "mastodon": (dict(base, id="m", ingest_source="mastodon", url="https://infosec.exchange/@Gi7w0rm/4"), False),
+            "site": (dict(base, id="s", handle="GroupIB_TI", ingest_source="site", url="https://www.group-ib.com/blog/x"), False),
+        }
+        for name, (post, scraped) in cases.items():
+            with self.subTest(case=name):
+                self.assertEqual(feed.scraped_from_x(post), scraped)
+        posts, dropped = feed.prepare_posts([post for post, _ in cases.values()], [], translate=False)
+        self.assertEqual(sorted(p["id"] for p in posts), ["a", "m", "s"])
+        self.assertEqual(dropped["scraped_x"], 2)
+
+    def test_the_committed_feed_carries_no_post_scraped_from_x(self):
+        live = json.loads((Path(__file__).resolve().parents[1] / "data" / "feed.json").read_text(encoding="utf-8"))
+        self.assertEqual([p["id"] for p in live["posts"] if feed.scraped_from_x(p)], [])
+
     def test_every_held_source_is_skipped_and_carries_its_own_terms(self):
         """DarkWebInformer joined ransomwarelive on hold on 2026-09-21. The
         registry used to derive licence fields from handle checks, so a
