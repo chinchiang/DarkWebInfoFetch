@@ -1,12 +1,12 @@
 {
  "schema_version": 2,
  "rules_version": "2026-09-25.0",
- "generated_at": "2026-09-24T22:58:36Z",
- "fetched_at": "2026-09-24T22:58:36Z",
- "last_successful_fetch_at": "2026-09-24T22:58:36Z",
- "published_at": "2026-09-24T22:59:34Z",
+ "generated_at": "2026-09-25T04:39:06Z",
+ "fetched_at": "2026-09-25T04:39:06Z",
+ "last_successful_fetch_at": "2026-09-25T04:39:06Z",
+ "published_at": null,
  "source": "feeds",
- "new_count": 0,
+ "new_count": 1,
  "accounts_ok": 8,
  "accounts_total": 8,
  "source_health": "ok",
@@ -90,6 +90,79 @@
  ],
  "posts": [
   {
+   "id": "6ab58b56a770700001b6aa4e",
+   "handle": "campuscodi",
+   "name": "campuscodi",
+   "text": "Risky Bulletin: Major vulnerability found in ancient TACACS+ networking protocol",
+   "url": "https://news.risky.biz/risky-bulletin-major-vulnerability-found-in-ancient-tacacs-networking-protocol/",
+   "created_at": "2026-09-25T04:26:31Z",
+   "tags": [
+    "vuln"
+   ],
+   "ingest_source": "site",
+   "ingest_url": "https://news.risky.biz/rss/",
+   "score": 1,
+   "critical": false,
+   "evidence_status": "needs_verification",
+   "tier": "normal",
+   "iocs": {
+    "cves": [],
+    "onions": [],
+    "domains": [],
+    "ips": [],
+    "hashes": [],
+    "urls": []
+   },
+   "self_reply": false,
+   "text_zh": "風險公告：古代 TACACS+ 網路協定中發現重大漏洞",
+   "translation_source_hash": "24a5cfea110ce04c2a4fba9ea758b82502488077b99f64465e3f5ced7706d150",
+   "translated_at": "2026-09-25T04:39:03Z",
+   "countries": [],
+   "source_item": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-25.0",
+    "source_item_id": "campuscodi:6ab58b56a770700001b6aa4e",
+    "source_id": "campuscodi",
+    "source_url": "https://news.risky.biz/risky-bulletin-major-vulnerability-found-in-ancient-tacacs-networking-protocol/",
+    "channel_url": "https://news.risky.biz/rss/",
+    "reference_urls": [],
+    "published_at": "2026-09-25T04:26:31Z",
+    "first_seen_at": "2026-09-25T04:39:06Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
+    "content_hash": "24a5cfea110ce04c2a4fba9ea758b82502488077b99f64465e3f5ced7706d150",
+    "revision": 1,
+    "revisions": [],
+    "translation": {
+     "text_hash": "591ec7d832da3af3f82cc75026af344d1716f3ac95f70f7244484624a107522a",
+     "source_hash": "24a5cfea110ce04c2a4fba9ea758b82502488077b99f64465e3f5ced7706d150",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-25T04:39:03Z",
+     "binding": "recorded_at_translation"
+    }
+   },
+   "claim": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-25.0",
+    "claim_id": "e00c40e0bdca2aa4fd64f14d",
+    "source_item_ids": [
+     "campuscodi:6ab58b56a770700001b6aa4e"
+    ],
+    "status": "needs_verification",
+    "independent_confirmation": "unknown",
+    "subject": null,
+    "basis": "single_source_observation; no cross-source independence inferred"
+   },
+   "enrichment": {
+    "schema_version": 1,
+    "parser_version": "2026-09-20.1",
+    "rules_version": "2026-09-25.0",
+    "advisory": null,
+    "cves": []
+   }
+  },
+  {
    "id": "cf6b387c348818032ea987c95903034bdd5e68d1a57a42eeeace86a7c9d46d98",
    "handle": "ransomlook",
    "name": "ransomlook",
@@ -117,6 +190,9 @@
     "urls": []
    },
    "self_reply": false,
+   "text_zh": "由 krybit 提供",
+   "translation_source_hash": "33034693f1be1280427abe43afd623f65fbcc7f0f21bd3f39d768026a2d5393a",
+   "translated_at": "2026-09-25T04:39:04Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -129,11 +205,17 @@
     "reference_urls": [],
     "published_at": "2026-09-24T21:44:56Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "33034693f1be1280427abe43afd623f65fbcc7f0f21bd3f39d768026a2d5393a",
     "revision": 1,
     "revisions": [],
-    "translation": null
+    "translation": {
+     "text_hash": "edc94a981ad198cb7b58c313773cd5e3fdbaa264094faf5c35dbc7ee5d35a8da",
+     "source_hash": "33034693f1be1280427abe43afd623f65fbcc7f0f21bd3f39d768026a2d5393a",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-25T04:39:04Z",
+     "binding": "recorded_at_translation"
+    }
    },
    "claim": {
     "schema_version": 1,
@@ -182,6 +264,9 @@
     "urls": []
    },
    "self_reply": false,
+   "text_zh": "Albanese 表示，OpenAI 代理商入侵了澳洲政府健康網站",
+   "translation_source_hash": "b0e0e4b90f194d6887749a40cdf5b86237e5dd4e43d51d8c939fc58b8d05dbfb",
+   "translated_at": "2026-09-25T04:39:04Z",
    "countries": [
     "australia"
    ],
@@ -196,11 +281,17 @@
     "reference_urls": [],
     "published_at": "2026-09-24T21:07:38Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "b0e0e4b90f194d6887749a40cdf5b86237e5dd4e43d51d8c939fc58b8d05dbfb",
     "revision": 1,
     "revisions": [],
-    "translation": null
+    "translation": {
+     "text_hash": "9d1a6dd2050a9590f081a4e174d403871eca22459687527629a50cb8d506860d",
+     "source_hash": "b0e0e4b90f194d6887749a40cdf5b86237e5dd4e43d51d8c939fc58b8d05dbfb",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-25T04:39:04Z",
+     "binding": "recorded_at_translation"
+    }
    },
    "claim": {
     "schema_version": 1,
@@ -235,6 +326,9 @@
    ],
    "ingest_source": "mastodon",
    "ingest_url": "https://cyberplace.social/@GossiTheDog.rss",
+   "text_zh": "科學家在網路上忙著翻閱一些關於人工智慧已經取得DNA突破的報導。事實並非如此。這是一種在各個領域不斷重複、重複、重複的模式，人工智慧組織不明白他們在說什麼。",
+   "translation_source_hash": "59fe8aaa2be1577ac65118a198820792210972bff012bca963eb17c93fe60b07",
+   "translated_at": "2026-09-24T22:57:33Z",
    "score": 0,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -248,9 +342,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "科學家在網路上忙著翻閱一些關於人工智慧已經取得DNA突破的報導。事實並非如此。這是一種在各個領域不斷重複、重複、重複的模式，人工智慧組織不明白他們在說什麼。",
-   "translation_source_hash": "59fe8aaa2be1577ac65118a198820792210972bff012bca963eb17c93fe60b07",
-   "translated_at": "2026-09-24T22:57:33Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -263,7 +354,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T20:39:14Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "59fe8aaa2be1577ac65118a198820792210972bff012bca963eb17c93fe60b07",
     "revision": 1,
     "revisions": [],
@@ -308,6 +399,9 @@
    ],
    "ingest_source": "mastodon",
    "ingest_url": "https://cyberplace.social/@GossiTheDog.rss",
+   "text_zh": "BBC 新闻在过去一天发布了 4 个有关 OpenAI 黑客“政府”的 YouTube 视频，观看次数接近一百万。如果您想了解这个精英前沿 AI 黑客攻击的技术细节 - 这些是实际 OpenAI 代理请求的示例。這真是愚蠢的狗屎。这里的故事是 OpenAI 在网络安全方面完全无能，他们的受害者也是如此。",
+   "translation_source_hash": "017d2c153c6f2f45bcb0e9570caa737fa4900211b26a007372e58942454a65de",
+   "translated_at": "2026-09-24T22:57:35Z",
    "score": 4,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -321,9 +415,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "BBC 新闻在过去一天发布了 4 个有关 OpenAI 黑客“政府”的 YouTube 视频，观看次数接近一百万。如果您想了解这个精英前沿 AI 黑客攻击的技术细节 - 这些是实际 OpenAI 代理请求的示例。這真是愚蠢的狗屎。这里的故事是 OpenAI 在网络安全方面完全无能，他们的受害者也是如此。",
-   "translation_source_hash": "017d2c153c6f2f45bcb0e9570caa737fa4900211b26a007372e58942454a65de",
-   "translated_at": "2026-09-24T22:57:35Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -336,7 +427,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T20:35:27Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "017d2c153c6f2f45bcb0e9570caa737fa4900211b26a007372e58942454a65de",
     "revision": 1,
     "revisions": [],
@@ -381,6 +472,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://therecord.media/feed/",
+   "text_zh": "美國司法部稱，與美國聯邦合約的數位鑑識公司掩蓋了與俄羅斯的關係",
+   "translation_source_hash": "4b689d5fcca2daa38ee0a25e94b3090de71f8fd79e7ecfb484b46cc715f54a1d",
+   "translated_at": "2026-09-24T22:57:36Z",
    "score": 1,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -394,9 +488,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "美國司法部稱，與美國聯邦合約的數位鑑識公司掩蓋了與俄羅斯的關係",
-   "translation_source_hash": "4b689d5fcca2daa38ee0a25e94b3090de71f8fd79e7ecfb484b46cc715f54a1d",
-   "translated_at": "2026-09-24T22:57:36Z",
    "countries": [
     "usa"
    ],
@@ -411,7 +502,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T20:30:00Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "4b689d5fcca2daa38ee0a25e94b3090de71f8fd79e7ecfb484b46cc715f54a1d",
     "revision": 1,
     "revisions": [],
@@ -456,6 +547,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://therecord.media/feed/",
+   "text_zh": "鹽颱風駭客攻擊後，立法者提出自願電信網路規則法案",
+   "translation_source_hash": "93ace9adb5e654e11c9ac81166339680ee35d40e72b9a84d7ed15e8fecd44817",
+   "translated_at": "2026-09-24T22:57:37Z",
    "score": 0,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -469,9 +563,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "鹽颱風駭客攻擊後，立法者提出自願電信網路規則法案",
-   "translation_source_hash": "93ace9adb5e654e11c9ac81166339680ee35d40e72b9a84d7ed15e8fecd44817",
-   "translated_at": "2026-09-24T22:57:37Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -484,7 +575,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T20:15:00Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "93ace9adb5e654e11c9ac81166339680ee35d40e72b9a84d7ed15e8fecd44817",
     "revision": 1,
     "revisions": [],
@@ -558,7 +649,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T19:38:57Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "26c83080139a0482bba297659db93028bb369c5dc8cf8136204166f10c139fd1",
     "revision": 1,
     "revisions": [],
@@ -634,7 +725,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T19:38:21Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "0c6c2b0e066afb62e213a1395418ea9d7af0f6368db14a97343f862c43f9eac4",
     "revision": 1,
     "revisions": [],
@@ -710,7 +801,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T19:38:20Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "c1ad0f69bee9bb9f50cb0c3d5f26abeccaacc604db57ef36240c25b7bc8592e8",
     "revision": 1,
     "revisions": [],
@@ -787,7 +878,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T19:38:19Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "02d0011c19667857359171a05ccc9c2520157a66d07a99c2e8b07bc2a3e8e4b4",
     "revision": 1,
     "revisions": [],
@@ -832,6 +923,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://therecord.media/feed/",
+   "text_zh": "Rydox 網路犯罪市場營運商在同謀兄弟被驅逐出境後認罪",
+   "translation_source_hash": "403ad57e0982f2f40b16d7aac0ab31f5a72cc62ec4094d651329aa9dedd03045",
+   "translated_at": "2026-09-24T22:57:39Z",
    "score": 0,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -845,9 +939,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "Rydox 網路犯罪市場營運商在同謀兄弟被驅逐出境後認罪",
-   "translation_source_hash": "403ad57e0982f2f40b16d7aac0ab31f5a72cc62ec4094d651329aa9dedd03045",
-   "translated_at": "2026-09-24T22:57:39Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -860,7 +951,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T18:57:00Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "403ad57e0982f2f40b16d7aac0ab31f5a72cc62ec4094d651329aa9dedd03045",
     "revision": 1,
     "revisions": [],
@@ -934,7 +1025,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T17:36:01Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "5a9846d186d26dcba7dabb8e28ff88aa41c70c3e5950801ed73fc7e5c5f6e11d",
     "revision": 1,
     "revisions": [],
@@ -1008,7 +1099,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T17:35:59Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "79cf76a1fa652897cb9ef4056312c04c63334def179b6460eb59e5a83ddd7d47",
     "revision": 1,
     "revisions": [],
@@ -1082,7 +1173,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T17:35:54Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "d29b3e9746b395742b1e9c019f5c69f969dbe7a1ef62e18c5407b5df6d598bc7",
     "revision": 1,
     "revisions": [],
@@ -1156,7 +1247,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T17:35:53Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "2c31b496446c5d3a4c7d0a9f64dac50a20f7e5906e768ecd5d178fd7a23f1ea5",
     "revision": 1,
     "revisions": [],
@@ -1230,7 +1321,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T17:35:52Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "61971dadab78ed400c30a624a8defca5c0d05e15d58dcf6234edb33e3d326309",
     "revision": 1,
     "revisions": [],
@@ -1306,7 +1397,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T17:35:48Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "561bb3d2e424138313a0e5ba8ce75729383256e78c3bc04c5d3282b293a5edee",
     "revision": 1,
     "revisions": [],
@@ -1381,7 +1472,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T17:35:19Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "1d519abdef474a7f073a334829bb01a7e59d75bf59c194b5b9be266ccf20a63f",
     "revision": 1,
     "revisions": [],
@@ -1426,6 +1517,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://databreaches.net/feed/",
+   "text_zh": "史蒂文斯角伺服器離線，市政府官員不確定是否由網路攻擊引起",
+   "translation_source_hash": "327228a3f0c5a721dddd8352b7213fbdf2f21d5e7aa57cdf3cce80920117877d",
+   "translated_at": "2026-09-24T22:57:41Z",
    "score": 1,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -1439,9 +1533,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "史蒂文斯角伺服器離線，市政府官員不確定是否由網路攻擊引起",
-   "translation_source_hash": "327228a3f0c5a721dddd8352b7213fbdf2f21d5e7aa57cdf3cce80920117877d",
-   "translated_at": "2026-09-24T22:57:41Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -1454,7 +1545,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T17:30:15Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "327228a3f0c5a721dddd8352b7213fbdf2f21d5e7aa57cdf3cce80920117877d",
     "revision": 1,
     "revisions": [],
@@ -1499,6 +1590,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://databreaches.net/feed/",
+   "text_zh": "科索沃國民承認營運網路犯罪市場，提供網路犯罪分子工具和產品",
+   "translation_source_hash": "0c0034c50dc96ed731bf03b8d997e537e619937cb88fa2c18981e89faef0b6a9",
+   "translated_at": "2026-09-24T22:57:44Z",
    "score": 1,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -1512,9 +1606,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "科索沃國民承認營運網路犯罪市場，提供網路犯罪分子工具和產品",
-   "translation_source_hash": "0c0034c50dc96ed731bf03b8d997e537e619937cb88fa2c18981e89faef0b6a9",
-   "translated_at": "2026-09-24T22:57:44Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -1527,7 +1618,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T17:30:04Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "0c0034c50dc96ed731bf03b8d997e537e619937cb88fa2c18981e89faef0b6a9",
     "revision": 1,
     "revisions": [],
@@ -1601,7 +1692,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T17:15:33Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "e04491ce5b72fee27be2ac3582a19c019ac8fd18a17d9ea8ff6852de254d063e",
     "revision": 1,
     "revisions": [],
@@ -1675,7 +1766,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T17:15:32Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "356e20643ad01b43822a0b27102885ab0f94318a79fbb596a1937b75f5b419cd",
     "revision": 1,
     "revisions": [],
@@ -1749,7 +1840,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T16:37:15Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "4b80f7bf6cbbe25f2de4daba099d3fbc5be5fc55b5c9f4a2c06aa9b4c6370acb",
     "revision": 1,
     "revisions": [],
@@ -1823,7 +1914,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T16:37:10Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "cfab6dfba23bfb88c5fc34ab0c4fa4f1f9300da3635039d074700a31011d7e73",
     "revision": 1,
     "revisions": [],
@@ -1897,7 +1988,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T16:37:09Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "7dc01523d7c6d7ac92b6e921ca15b90bd6099e871cfa620b25ac052d51213d50",
     "revision": 1,
     "revisions": [],
@@ -1971,7 +2062,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T16:37:08Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "598b059fe04df1fc49a0ad1ca7b46746aad973f92bf2b4ee9caff3c1b13b589e",
     "revision": 1,
     "revisions": [],
@@ -2045,7 +2136,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T16:37:07Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "e2394b68485e02859c9c07c51a579f1890d85f2e9eaea6ac5112a6f2198117a7",
     "revision": 1,
     "revisions": [],
@@ -2119,7 +2210,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T16:36:27Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "474b1e374e203b48a06ae016f0a7c6c3f53f8cbd7aeaafc6e55809426b2dff3f",
     "revision": 1,
     "revisions": [],
@@ -2193,7 +2284,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T16:36:26Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "c1927cda6ce912ea639ee3c0762794745befb43d13ec05e9b5d5bb6c6be819d0",
     "revision": 1,
     "revisions": [],
@@ -2238,6 +2329,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://databreaches.net/feed/",
+   "text_zh": "馬裡蘭州兩家醫院仍在處理網路攻擊後的系統問題",
+   "translation_source_hash": "83942ff82f9e1b7a5a2abfd71879395482a7edfadf997cfde0eb4e70abf9a1bc",
+   "translated_at": "2026-09-24T22:57:45Z",
    "score": 1,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -2251,9 +2345,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "馬裡蘭州兩家醫院仍在處理網路攻擊後的系統問題",
-   "translation_source_hash": "83942ff82f9e1b7a5a2abfd71879395482a7edfadf997cfde0eb4e70abf9a1bc",
-   "translated_at": "2026-09-24T22:57:45Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -2266,7 +2357,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T16:35:55Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "83942ff82f9e1b7a5a2abfd71879395482a7edfadf997cfde0eb4e70abf9a1bc",
     "revision": 1,
     "revisions": [],
@@ -2311,6 +2402,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://databreaches.net/feed/",
+   "text_zh": "懷俄明州法院調查網路安全漏洞中暴露的個人資料的程度",
+   "translation_source_hash": "b34a2c77dd67fc433b3ddd74a41a1ad279d53b7334afca798c91853b699edea2",
+   "translated_at": "2026-09-24T22:57:47Z",
    "score": 3,
    "critical": true,
    "evidence_status": "needs_verification",
@@ -2324,9 +2418,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "懷俄明州法院調查網路安全漏洞中暴露的個人資料的程度",
-   "translation_source_hash": "b34a2c77dd67fc433b3ddd74a41a1ad279d53b7334afca798c91853b699edea2",
-   "translated_at": "2026-09-24T22:57:47Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -2339,7 +2430,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T16:35:42Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "b34a2c77dd67fc433b3ddd74a41a1ad279d53b7334afca798c91853b699edea2",
     "revision": 1,
     "revisions": [],
@@ -2384,6 +2475,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://databreaches.net/feed/",
+   "text_zh": "北卡羅來納州陪審團職責網站的錯誤暴露了人們的社會安全號碼、醫療記錄等",
+   "translation_source_hash": "0476fb0045ad7466bbaa999e28c9b7937c610df8e332dcdc2e576b2835a6fae7",
+   "translated_at": "2026-09-24T22:57:49Z",
    "score": 1,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -2397,9 +2491,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "北卡羅來納州陪審團職責網站的錯誤暴露了人們的社會安全號碼、醫療記錄等",
-   "translation_source_hash": "0476fb0045ad7466bbaa999e28c9b7937c610df8e332dcdc2e576b2835a6fae7",
-   "translated_at": "2026-09-24T22:57:49Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -2412,7 +2503,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T16:33:48Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "0476fb0045ad7466bbaa999e28c9b7937c610df8e332dcdc2e576b2835a6fae7",
     "revision": 1,
     "revisions": [],
@@ -2486,7 +2577,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T15:37:21Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "317236b391fa5577c7996250a2e4ce585ec505f1fb80668a28e53399ee9a8a90",
     "revision": 1,
     "revisions": [],
@@ -2562,7 +2653,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T14:42:46Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "f309e541374f0930b70d88c66ce414e51d44ab84d853eb956e30a26a172eebd5",
     "revision": 1,
     "revisions": [],
@@ -2636,7 +2727,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T14:42:45Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "f93bc791dc8c445558728b9d266da82d68d3c783d34a86719ed0e45003650fad",
     "revision": 1,
     "revisions": [],
@@ -2712,7 +2803,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T14:42:44Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "012788dd048a5df79c87a58494470db432f460eea994ae5ce5521bdbdf2d7449",
     "revision": 1,
     "revisions": [],
@@ -2788,7 +2879,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T14:42:44Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "711b2eba70c00b67859438cdda1c37f65a9a711b149479f6885c7ac6c80c649b",
     "revision": 1,
     "revisions": [],
@@ -2862,7 +2953,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T14:42:38Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "be661b918d122c1c430eccd538e189569618a27bfa0b16ef92fcc9901d1955db",
     "revision": 1,
     "revisions": [],
@@ -2936,7 +3027,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T14:42:37Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "8929b129997b88ded7a5d3b18ac6396db59e8234f904857f131f9966850b28a9",
     "revision": 1,
     "revisions": [],
@@ -3013,7 +3104,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T13:45:48Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "838970df11334d2f519ca84d4c3c55355d65c84ee7ca1e15abf920ef0180d8a0",
     "revision": 1,
     "revisions": [],
@@ -3089,7 +3180,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T13:45:47Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "c3fd089a6fa740a16115dce14375e0cc411015e6c229f1398acede6a5a172e00",
     "revision": 1,
     "revisions": [],
@@ -3134,6 +3225,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://therecord.media/feed/",
+   "text_zh": "基輔網路供應商報告俄羅斯襲擊破壞資料中心後出現嚴重中斷",
+   "translation_source_hash": "75f902d5e1ea0bbdd2c2ef929efc002af76494a86f60bb420054090573148d2f",
+   "translated_at": "2026-09-24T22:57:50Z",
    "score": 1,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -3147,9 +3241,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "基輔網路供應商報告俄羅斯襲擊破壞資料中心後出現嚴重中斷",
-   "translation_source_hash": "75f902d5e1ea0bbdd2c2ef929efc002af76494a86f60bb420054090573148d2f",
-   "translated_at": "2026-09-24T22:57:50Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -3162,7 +3253,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T13:30:00Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "75f902d5e1ea0bbdd2c2ef929efc002af76494a86f60bb420054090573148d2f",
     "revision": 1,
     "revisions": [],
@@ -3207,6 +3298,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://therecord.media/feed/",
+   "text_zh": "阿斯特拉納（Astrana）最新一家向 SEC 報告資料外洩的醫療科技公司",
+   "translation_source_hash": "5f11724b59c6667d6f7ef0f47f17b5e4ff4d6f5846b50dc5d08deed8bf6a950b",
+   "translated_at": "2026-09-24T22:57:51Z",
    "score": 5,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -3220,9 +3314,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "阿斯特拉納（Astrana）最新一家向 SEC 報告資料外洩的醫療科技公司",
-   "translation_source_hash": "5f11724b59c6667d6f7ef0f47f17b5e4ff4d6f5846b50dc5d08deed8bf6a950b",
-   "translated_at": "2026-09-24T22:57:51Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -3235,7 +3326,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T13:15:00Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "5f11724b59c6667d6f7ef0f47f17b5e4ff4d6f5846b50dc5d08deed8bf6a950b",
     "revision": 1,
     "revisions": [],
@@ -3310,7 +3401,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T12:48:44Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "9a1a6cd6e35285a05d9d5b73b8851522aea284e1cd53bf38a6c4cda121be12fd",
     "revision": 1,
     "revisions": [],
@@ -3385,7 +3476,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T12:48:43Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "b058af6c1a655310a41b0bfb3b5e1803460a30464e54ecdd858b93e52e44783c",
     "revision": 1,
     "revisions": [],
@@ -3460,7 +3551,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T12:48:42Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "f16cdab9c4118207d34cecae93b13563f1fe43069e78aa60bcf916e75270632a",
     "revision": 1,
     "revisions": [],
@@ -3535,7 +3626,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T12:48:42Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "fc9449e4ac51a4b8bcc5a0463520dac3e3e0fd37011eaa2da1540c517751cfe6",
     "revision": 1,
     "revisions": [],
@@ -3609,7 +3700,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T10:24:46Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "3d0bfee4ce6b8f6f660cb6705b59ac72eccf57dceb79c9898e4f53eb8a98021e",
     "revision": 1,
     "revisions": [],
@@ -3682,7 +3773,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T07:00:00Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "74dae74395d301c025ba1b6c9c9ecda31665bdc2cce45f4b1867a340ff9ba16e",
     "revision": 1,
     "revisions": [],
@@ -3748,8 +3839,8 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
@@ -3815,7 +3906,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T06:49:07Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "5340ceb7ee55c3f29919bd9cf0795ffda1c0a7014a61b62e91df909ae625a9e6",
     "revision": 1,
     "revisions": [],
@@ -3889,7 +3980,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T06:24:31Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "cbea2dc19d48d82bc6b414a914047569892e86957a41b10367be611cc2e06339",
     "revision": 1,
     "revisions": [],
@@ -3962,7 +4053,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T06:24:21Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "551d2bbed76c0ef1f939b627e8e0ddb13d86f3ca534c7e0c64465f55630f0305",
     "revision": 1,
     "revisions": [],
@@ -4035,7 +4126,7 @@
     "reference_urls": [],
     "published_at": "2026-09-24T04:13:54Z",
     "first_seen_at": "2026-09-24T04:38:05Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "395f859375765c1a0ff6ea70be2b43e56f8c0f3bfb3c6ec5bba40167950dcf8a",
     "revision": 1,
     "revisions": [],
@@ -4080,6 +4171,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://databreaches.net/feed/",
+   "text_zh": "FBI 駭客事件揭露了 FBI 自己的駭客部門",
+   "translation_source_hash": "e6c0646e7d73240a3a7b384257b44b7bbfcb8b45b4955761268bb8834d2b3cfc",
+   "translated_at": "2026-09-24T22:57:53Z",
    "score": 1,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -4093,9 +4187,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "FBI 駭客事件揭露了 FBI 自己的駭客部門",
-   "translation_source_hash": "e6c0646e7d73240a3a7b384257b44b7bbfcb8b45b4955761268bb8834d2b3cfc",
-   "translated_at": "2026-09-24T22:57:53Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -4108,7 +4199,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T23:52:58Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "e6c0646e7d73240a3a7b384257b44b7bbfcb8b45b4955761268bb8834d2b3cfc",
     "revision": 1,
     "revisions": [],
@@ -4167,6 +4258,9 @@
     "urls": []
    },
    "self_reply": false,
+   "text_zh": "Canva 透過供應商的 Salesforce 執行個體遭到駭客攻擊；其他客戶也受到影響",
+   "translation_source_hash": "43b65effe0ac1e8746b4b955b8da5a69e03ae9e083261cb0acda5959a6d9e029",
+   "translated_at": "2026-09-25T04:39:05Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -4179,11 +4273,17 @@
     "reference_urls": [],
     "published_at": "2026-09-23T20:59:47Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "43b65effe0ac1e8746b4b955b8da5a69e03ae9e083261cb0acda5959a6d9e029",
     "revision": 1,
     "revisions": [],
-    "translation": null
+    "translation": {
+     "text_hash": "01d8785421175b61535e903c35ee9f3e82853a2549994832878a3af6184f3448",
+     "source_hash": "43b65effe0ac1e8746b4b955b8da5a69e03ae9e083261cb0acda5959a6d9e029",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-25T04:39:05Z",
+     "binding": "recorded_at_translation"
+    }
    },
    "claim": {
     "schema_version": 1,
@@ -4247,7 +4347,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T20:38:03Z",
     "first_seen_at": "2026-09-24T00:46:30Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "eb7f11a6b2547dabb161e6a1ee8e84e6738f43de5dad19208016d3f247dd5137",
     "revision": 1,
     "revisions": [],
@@ -4323,7 +4423,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T20:37:18Z",
     "first_seen_at": "2026-09-24T00:46:30Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "5a386bf790b4c4abaf9fcc4c5c43913307ea0728bc071125474ac8e927a28210",
     "revision": 1,
     "revisions": [],
@@ -4397,7 +4497,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T20:07:00Z",
     "first_seen_at": "2026-09-24T00:46:30Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "4628aa286fb04fc7c816ed4c9a4f8311edd59a98a85bffda68851c4e7a795fdf",
     "revision": 1,
     "revisions": [],
@@ -4471,7 +4571,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T19:35:54Z",
     "first_seen_at": "2026-09-24T00:46:30Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "fbca7f14d6c8da3c2524133412df3f821065142f896201ac0f16c21a4e14f1ad",
     "revision": 1,
     "revisions": [],
@@ -4545,7 +4645,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T18:33:01Z",
     "first_seen_at": "2026-09-24T00:46:30Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "fdfe4b499c92baec0d9349b00bab3c9fe65a631019bf40bc2b766b0662b5031d",
     "revision": 1,
     "revisions": [],
@@ -4621,7 +4721,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T18:32:55Z",
     "first_seen_at": "2026-09-24T00:46:30Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "2329aa6496d711aba77162296bb357c8c5370afc920100373b5e1cf6c0751fc4",
     "revision": 1,
     "revisions": [],
@@ -4695,7 +4795,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T17:52:36Z",
     "first_seen_at": "2026-09-24T00:46:30Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "21e1a0f2bef7e43eff5c95a930c96986135c46fae57829b5cad9f6555fe9193d",
     "revision": 1,
     "revisions": [],
@@ -4769,7 +4869,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T17:33:27Z",
     "first_seen_at": "2026-09-24T00:46:30Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "51adfb0008102de5eed7ff6d64b39c3c2c72f0392c490a1f97b69f060a6b9a61",
     "revision": 1,
     "revisions": [],
@@ -4846,7 +4946,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T17:32:46Z",
     "first_seen_at": "2026-09-24T00:46:30Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "7db11f39b679db3676bcf265c76453bd9edf810a082474bb667b6351bae4f7be",
     "revision": 1,
     "revisions": [],
@@ -4922,7 +5022,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T17:32:45Z",
     "first_seen_at": "2026-09-24T00:46:30Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "2b66f873840edb0be8a23b4c6f6730b4120c04adbca17ec9ba7059673c0ca87e",
     "revision": 1,
     "revisions": [],
@@ -4999,7 +5099,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T17:32:44Z",
     "first_seen_at": "2026-09-24T00:46:30Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "318a61416f250dd9cd5c50dde98302bb95cd71746371d7354d22e9e5b9fafb90",
     "revision": 1,
     "revisions": [],
@@ -5075,7 +5175,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T17:32:43Z",
     "first_seen_at": "2026-09-24T00:46:30Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "6de28350ea55a75a923057901d6efddb906f0ac2924dca1684620ead1853e11b",
     "revision": 1,
     "revisions": [],
@@ -5151,7 +5251,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T17:32:42Z",
     "first_seen_at": "2026-09-24T00:46:30Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "787b1a16dc5047ce414aaa1b2ba194b9ab290d936b3aea08bdfb6af21576780c",
     "revision": 1,
     "revisions": [],
@@ -5227,7 +5327,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T17:32:41Z",
     "first_seen_at": "2026-09-24T00:46:30Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "bb62707b56455c1f2e3904d9aec4fb1ed0f348ea7a000450f9ed4321331651bf",
     "revision": 1,
     "revisions": [],
@@ -6708,6 +6808,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://databreaches.net/feed/",
+   "text_zh": "Ryuk 勒索軟體操作者被判處 24 個月監禁",
+   "translation_source_hash": "b296058e19028cdcac2ad59a619900725650728051379e9971ef08bcd718ec86",
+   "translated_at": "2026-09-24T22:57:58Z",
    "score": 3,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -6721,9 +6824,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "Ryuk 勒索軟體操作者被判處 24 個月監禁",
-   "translation_source_hash": "b296058e19028cdcac2ad59a619900725650728051379e9971ef08bcd718ec86",
-   "translated_at": "2026-09-24T22:57:58Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -6736,7 +6836,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T16:00:14Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "b296058e19028cdcac2ad59a619900725650728051379e9971ef08bcd718ec86",
     "revision": 1,
     "revisions": [],
@@ -6782,6 +6882,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://databreaches.net/feed/",
+   "text_zh": "拉脫維亞逮捕了涉嫌電子維修公司違規的駭客",
+   "translation_source_hash": "61ef58459282b162da7a76388b7bb05589a2e8b87d5c0bfa4a9b88a7c4023dc6",
+   "translated_at": "2026-09-24T22:58:00Z",
    "score": 3,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -6795,9 +6898,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "拉脫維亞逮捕了涉嫌電子維修公司違規的駭客",
-   "translation_source_hash": "61ef58459282b162da7a76388b7bb05589a2e8b87d5c0bfa4a9b88a7c4023dc6",
-   "translated_at": "2026-09-24T22:58:00Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -6810,7 +6910,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T15:51:59Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "61ef58459282b162da7a76388b7bb05589a2e8b87d5c0bfa4a9b88a7c4023dc6",
     "revision": 1,
     "revisions": [],
@@ -7551,7 +7651,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T08:10:00Z",
     "first_seen_at": "2026-09-24T20:34:00Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "6c31ce2336c1f227a7d8a35e52186f51e123d1b967d086e47c2e31dde3ad58ee",
     "revision": 1,
     "revisions": [],
@@ -7617,8 +7717,8 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
@@ -7757,7 +7857,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T07:26:04Z",
     "first_seen_at": "2026-09-24T00:46:30Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "70d1e420fa9dee7f002e00b2260b4504fe936177bfb1cb6fb686bd0be82e346a",
     "revision": 1,
     "revisions": [],
@@ -7832,7 +7932,7 @@
     "reference_urls": [],
     "published_at": "2026-09-23T06:06:38Z",
     "first_seen_at": "2026-09-24T00:46:30Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "cf8923e4d50d42a587d837ae15b31279c7e7b334922dee26f848d86265ce64eb",
     "revision": 1,
     "revisions": [],
@@ -8129,7 +8229,7 @@
     "reference_urls": [],
     "published_at": "2026-09-22T22:24:57Z",
     "first_seen_at": "2026-09-24T00:46:30Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "35a470f3e1aa58aa05a5a098e8aeee509dca33c9300176e5862ed2ee5169b193",
     "revision": 1,
     "revisions": [],
@@ -9708,7 +9808,7 @@
     ],
     "published_at": "2026-09-22T11:44:59Z",
     "first_seen_at": "2026-09-22T20:31:38Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "e2cc7ba8b8fe8a8b72acc5d9bfc70bec4d8cf0a3d36aa40ac745b148088afcc8",
     "revision": 1,
     "revisions": [],
@@ -9856,7 +9956,7 @@
     "reference_urls": [],
     "published_at": "2026-09-22T08:29:46Z",
     "first_seen_at": "2026-09-22T20:31:38Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "5f0f493b1732eeb85ebeea99bafd7b5700e1a416c861753c6dba9515337ffb0d",
     "revision": 1,
     "revisions": [],
@@ -10227,7 +10327,7 @@
     "reference_urls": [],
     "published_at": "2026-09-21T22:13:48Z",
     "first_seen_at": "2026-09-22T04:37:55Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "3d24ded33587e214af97431998f11b230404e426701339256539e3dfda11d6a9",
     "revision": 1,
     "revisions": [],
@@ -12522,7 +12622,7 @@
     "reference_urls": [],
     "published_at": "2026-09-21T14:54:35Z",
     "first_seen_at": "2026-09-21T20:30:59Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "ca465460d8d79e787eef69efc39e93f62faeef24da36a831e812c742a3880c1e",
     "revision": 1,
     "revisions": [],
@@ -12595,7 +12695,7 @@
     "reference_urls": [],
     "published_at": "2026-09-21T14:52:43Z",
     "first_seen_at": "2026-09-21T20:30:59Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "6dfc844861a57f4a76ba6e16496364e27da67f3b326f79fb2f570bef6005818b",
     "revision": 1,
     "revisions": [],
@@ -12668,7 +12768,7 @@
     "reference_urls": [],
     "published_at": "2026-09-21T14:45:44Z",
     "first_seen_at": "2026-09-21T20:30:59Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "e1156c6c3f8710930ee94ed87612c833052e1c7beff7c7077c7d23f86afe602a",
     "revision": 1,
     "revisions": [],
@@ -13185,7 +13285,7 @@
     "reference_urls": [],
     "published_at": "2026-09-21T03:32:15Z",
     "first_seen_at": "2026-09-21T04:41:30Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "9b4fe7857a0f537185f39ce6016458d6cf691d768906ab93dc2b388c8af5e3ee",
     "revision": 1,
     "revisions": [],
@@ -13472,6 +13572,9 @@
     "urls": []
    },
    "self_reply": false,
+   "text_zh": "資訊竊取者每週報告：2026-09-14 – 2026-09-21",
+   "translation_source_hash": "9891848d199fd0e88ca7638cfff8d9d2c74b3b299c8b369cfa876337f62c7208",
+   "translated_at": "2026-09-25T04:39:05Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -13484,11 +13587,17 @@
     "reference_urls": [],
     "published_at": "2026-09-21T00:00:00Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "9891848d199fd0e88ca7638cfff8d9d2c74b3b299c8b369cfa876337f62c7208",
     "revision": 1,
     "revisions": [],
-    "translation": null
+    "translation": {
+     "text_hash": "e43f134a2d1f3a38d7d1f031c7d27368676ec785ff7a2c72f2436e78fa9860db",
+     "source_hash": "9891848d199fd0e88ca7638cfff8d9d2c74b3b299c8b369cfa876337f62c7208",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-25T04:39:05Z",
+     "binding": "recorded_at_translation"
+    }
    },
    "claim": {
     "schema_version": 1,
@@ -14447,7 +14556,7 @@
     ],
     "published_at": "2026-09-20T07:29:38Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "9e379f552ba8fd1b2e4963dea423e2657728acaead3a320731c24e16bbe8947d",
     "revision": 1,
     "revisions": [],
@@ -15388,7 +15497,7 @@
     ],
     "published_at": "2026-09-18T23:06:09Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "e1045dd49c9c506aa125dc89f9b9535b709aab04125b6a216664a1ab9b237955",
     "revision": 1,
     "revisions": [],
@@ -15459,7 +15568,7 @@
     "reference_urls": [],
     "published_at": "2026-09-18T22:56:52Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "838a109954fac66997de062bfc81860bf68b52a169b92b0d4c85b6ff63890948",
     "revision": 1,
     "revisions": [],
@@ -15536,7 +15645,7 @@
     ],
     "published_at": "2026-09-18T22:54:46Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "292d61e75cc526d904f439ba4c60407a332e52241be549433bbb83dc14759b8d",
     "revision": 1,
     "revisions": [],
@@ -15903,7 +16012,7 @@
     ],
     "published_at": "2026-09-18T20:02:50Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "55f812e17835b89ef4f49deffcff5d355dc946c23a642d4987ea3383b0dbb690",
     "revision": 1,
     "revisions": [],
@@ -16486,7 +16595,7 @@
     "reference_urls": [],
     "published_at": "2026-09-18T16:23:44Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "2431cd37a9c66e86b07b1b27a38f4734e2c03ea200798c62cf7fc46cb61fab1e",
     "revision": 1,
     "revisions": [],
@@ -18210,7 +18319,7 @@
     "reference_urls": [],
     "published_at": "2026-09-18T02:00:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "381a93225754c54570a3e1d47dd91be41072204fec6106d5f7f3fa02292729a2",
     "revision": 1,
     "revisions": [],
@@ -18260,10 +18369,10 @@
        "affected_versions": "source_text"
       },
       "content_hash": "7b936a491156a716c28882cbd7aaa9f095ef79d2ff6c3592b4b6b159755b86db",
-      "page_hash": "6e0d4faded28852094e96321c7705ae71b1d1773cf8708157c0ece0e2d85a44a"
+      "page_hash": "837d8836938b58568eaf9d37271ea747a9e5379c64c779087bf448ea140010d5"
      },
-     "checked_at": "2026-09-24T00:46:31.163077Z",
-     "attempted_at": "2026-09-24T00:46:31.163077Z",
+     "checked_at": "2026-09-25T04:39:07.174825Z",
+     "attempted_at": "2026-09-25T04:39:07.174825Z",
      "status": "ok",
      "parser_version": "2026-09-20.1",
      "schema_version": 1,
@@ -18277,26 +18386,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.00519,
-        "percentile": 0.43118,
-        "date": "2026-09-23"
+        "probability": 0.00914,
+        "percentile": 0.58386,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      },
@@ -18305,26 +18414,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.00461,
-        "percentile": 0.39218,
-        "date": "2026-09-23"
+        "probability": 0.00676,
+        "percentile": 0.50106,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -19951,7 +20060,7 @@
     "reference_urls": [],
     "published_at": "2026-09-17T07:20:54Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "d71257a4b83004a0acf9ddb4454521b5ad315d6404ca01c26b4268b82ea620e6",
     "revision": 1,
     "revisions": [],
@@ -20022,7 +20131,7 @@
     "reference_urls": [],
     "published_at": "2026-09-17T05:59:43Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "8a8d942e00ddf397e56d52c3f9516292f765a6f2ebcdc9f946e6995c17f478c1",
     "revision": 1,
     "revisions": [],
@@ -21414,148 +21523,6 @@
    }
   },
   {
-   "id": "84eac3a794d7c1fe9d9e4276912e9642e7a9c30c13584a76139a2c0073f5b8c2",
-   "handle": "ransomlook",
-   "name": "ransomlook",
-   "text": "Manders By akira",
-   "url": "https://www.ransomlook.io//group/akira",
-   "created_at": "2026-09-16T17:42:54Z",
-   "tags": [
-    "ransomware",
-    "breach"
-   ],
-   "ingest_source": "site",
-   "text_zh": "曼德斯 作者：akira",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": [],
-   "evidence_status": "unverified_claim",
-   "source_item": {
-    "schema_version": 1,
-    "parser_version": "2026-09-20.1",
-    "rules_version": "2026-09-25.0",
-    "source_item_id": "ransomlook:84eac3a794d7c1fe9d9e4276912e9642e7a9c30c13584a76139a2c0073f5b8c2",
-    "source_id": "ransomlook",
-    "source_url": "https://www.ransomlook.io//group/akira",
-    "channel_url": null,
-    "reference_urls": [],
-    "published_at": "2026-09-16T17:42:54Z",
-    "first_seen_at": null,
-    "last_seen_at": null,
-    "content_hash": "6ffaaa481afe8aa052d69e3524d1eb33b242f5b3a375b975e726ee841ba7ca6a",
-    "revision": 1,
-    "revisions": [],
-    "translation": {
-     "text_hash": "860f1b4ee923d0b96bec9cc83ad1c04892645aa1e13848cdd4d236f5b41a176b",
-     "source_hash": "6ffaaa481afe8aa052d69e3524d1eb33b242f5b3a375b975e726ee841ba7ca6a",
-     "method": "machine_translation_or_source_text",
-     "translated_at": null,
-     "binding": "legacy_association; generation_time_unknown"
-    }
-   },
-   "claim": {
-    "schema_version": 1,
-    "parser_version": "2026-09-20.1",
-    "rules_version": "2026-09-25.0",
-    "claim_id": "8833f5d44f4d68344e9c9b48",
-    "source_item_ids": [
-     "ransomlook:84eac3a794d7c1fe9d9e4276912e9642e7a9c30c13584a76139a2c0073f5b8c2"
-    ],
-    "status": "unverified_claim",
-    "independent_confirmation": "unknown",
-    "subject": null,
-    "basis": "single_source_observation; no cross-source independence inferred"
-   },
-   "enrichment": {
-    "schema_version": 1,
-    "parser_version": "2026-09-20.1",
-    "rules_version": "2026-09-25.0",
-    "advisory": null,
-    "cves": []
-   }
-  },
-  {
-   "id": "4d23057cc02ced4c34d42e5f1c08695dbe793f2dc101946793da87f54d95a838",
-   "handle": "ransomlook",
-   "name": "ransomlook",
-   "text": "Blossomland Accounting By akira",
-   "url": "https://www.ransomlook.io//group/akira",
-   "created_at": "2026-09-16T17:42:53Z",
-   "tags": [
-    "ransomware",
-    "breach"
-   ],
-   "ingest_source": "site",
-   "text_zh": "Blossomland 會計 作者：akira",
-   "score": 3,
-   "critical": false,
-   "tier": "high",
-   "iocs": {
-    "cves": [],
-    "onions": [],
-    "domains": [],
-    "ips": [],
-    "hashes": [],
-    "urls": []
-   },
-   "self_reply": false,
-   "countries": [],
-   "evidence_status": "unverified_claim",
-   "source_item": {
-    "schema_version": 1,
-    "parser_version": "2026-09-20.1",
-    "rules_version": "2026-09-25.0",
-    "source_item_id": "ransomlook:4d23057cc02ced4c34d42e5f1c08695dbe793f2dc101946793da87f54d95a838",
-    "source_id": "ransomlook",
-    "source_url": "https://www.ransomlook.io//group/akira",
-    "channel_url": null,
-    "reference_urls": [],
-    "published_at": "2026-09-16T17:42:53Z",
-    "first_seen_at": null,
-    "last_seen_at": null,
-    "content_hash": "17926f1210bf324c4ef5e4805e53a1bfb433b9d0e3b2b3da0976cd4b6660d6d8",
-    "revision": 1,
-    "revisions": [],
-    "translation": {
-     "text_hash": "1107d1059270db8f778cacb357c8eb090e818a059747b40f374ff11363add945",
-     "source_hash": "17926f1210bf324c4ef5e4805e53a1bfb433b9d0e3b2b3da0976cd4b6660d6d8",
-     "method": "machine_translation_or_source_text",
-     "translated_at": null,
-     "binding": "legacy_association; generation_time_unknown"
-    }
-   },
-   "claim": {
-    "schema_version": 1,
-    "parser_version": "2026-09-20.1",
-    "rules_version": "2026-09-25.0",
-    "claim_id": "5a14bc82f0ee882610dbfb7c",
-    "source_item_ids": [
-     "ransomlook:4d23057cc02ced4c34d42e5f1c08695dbe793f2dc101946793da87f54d95a838"
-    ],
-    "status": "unverified_claim",
-    "independent_confirmation": "unknown",
-    "subject": null,
-    "basis": "single_source_observation; no cross-source independence inferred"
-   },
-   "enrichment": {
-    "schema_version": 1,
-    "parser_version": "2026-09-20.1",
-    "rules_version": "2026-09-25.0",
-    "advisory": null,
-    "cves": []
-   }
-  },
-  {
    "id": "md-117281316053755096",
    "handle": "GossiTheDog",
    "name": "GossiTheDog",
@@ -21668,7 +21635,7 @@
     ],
     "published_at": "2026-09-16T09:43:45Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "6dfafd4a88d1744d7e9197d25a3167c99f6233b739a1b8f3200b155eb547d076",
     "revision": 1,
     "revisions": [],
@@ -21739,7 +21706,7 @@
     "reference_urls": [],
     "published_at": "2026-09-16T07:00:47Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "c354d1c8d6004c7cf6bfab885b35cdafbb93f90f58332bdb59734fabd6226d5a",
     "revision": 1,
     "revisions": [],
@@ -21784,6 +21751,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.infostealers.com/feed/",
+   "text_zh": "Revolut 駭客利用資訊竊取器進行精心設計的社會工程",
+   "translation_source_hash": "edcde4601dadd5b737a42a407fd3617d147143fea4912f376033831b985ce7dd",
+   "translated_at": "2026-09-24T22:58:03Z",
    "score": 3,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -21797,9 +21767,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "Revolut 駭客利用資訊竊取器進行精心設計的社會工程",
-   "translation_source_hash": "edcde4601dadd5b737a42a407fd3617d147143fea4912f376033831b985ce7dd",
-   "translated_at": "2026-09-24T22:58:03Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -21812,7 +21779,7 @@
     "reference_urls": [],
     "published_at": "2026-09-15T17:31:58Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "edcde4601dadd5b737a42a407fd3617d147143fea4912f376033831b985ce7dd",
     "revision": 1,
     "revisions": [],
@@ -21889,7 +21856,7 @@
     ],
     "published_at": "2026-09-15T05:03:24Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "d0479cfff628fe70099f6848bb2b9aa4952933592287618a2c638ab1e6f0a4bf",
     "revision": 1,
     "revisions": [],
@@ -21964,7 +21931,7 @@
     ],
     "published_at": "2026-09-14T21:18:31Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "e32f91c554fb2d91343e0077d0321554f02cfa6f90a49d4005d6338794e73b59",
     "revision": 1,
     "revisions": [],
@@ -22009,6 +21976,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.infostealers.com/feed/",
+   "text_zh": "受感染的 Reddit 帳戶上的 HBO Max 廣告暴露了大規模的 PasteSwitch ClickFix 操作",
+   "translation_source_hash": "ef610545943bcaba35d46aa82e049588efdf4c63f696b0e5caf1f2cc52e52613",
+   "translated_at": "2026-09-24T22:58:05Z",
    "score": 3,
    "critical": true,
    "evidence_status": "needs_verification",
@@ -22022,9 +21992,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "受感染的 Reddit 帳戶上的 HBO Max 廣告暴露了大規模的 PasteSwitch ClickFix 操作",
-   "translation_source_hash": "ef610545943bcaba35d46aa82e049588efdf4c63f696b0e5caf1f2cc52e52613",
-   "translated_at": "2026-09-24T22:58:05Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -22037,7 +22004,7 @@
     "reference_urls": [],
     "published_at": "2026-09-14T14:36:46Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "ef610545943bcaba35d46aa82e049588efdf4c63f696b0e5caf1f2cc52e52613",
     "revision": 1,
     "revisions": [],
@@ -22110,7 +22077,7 @@
     "reference_urls": [],
     "published_at": "2026-09-14T10:31:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "3e9a1b1e8f8df3a85db6f4917eecb4a88e6da7f71ac97c2b6b668568f153d93b",
     "revision": 1,
     "revisions": [],
@@ -22160,10 +22127,10 @@
        "affected_versions": "source_text"
       },
       "content_hash": "29c17a6f10d558862b6ed193154135fb49dc781afef5fb99bd1dbea374038311",
-      "page_hash": "0ba5da09cae7ba8cb0d54a325b7b766f6efb6dbf65be0047d91417e0bd8708d9"
+      "page_hash": "4a4c8a7932e123800ffb116f04dd0940b2f190edf5376bef9cfbcbd0b3725150"
      },
-     "checked_at": "2026-09-24T00:46:31.163077Z",
-     "attempted_at": "2026-09-24T00:46:31.163077Z",
+     "checked_at": "2026-09-25T04:39:07.174825Z",
+     "attempted_at": "2026-09-25T04:39:07.174825Z",
      "status": "ok",
      "parser_version": "2026-09-20.1",
      "schema_version": 1,
@@ -22177,26 +22144,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.00095,
-        "percentile": 0.00749,
-        "date": "2026-09-23"
+        "probability": 0.00136,
+        "percentile": 0.02468,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      },
@@ -22205,26 +22172,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.00087,
-        "percentile": 0.00426,
-        "date": "2026-09-23"
+        "probability": 0.00125,
+        "percentile": 0.0187,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -22413,7 +22380,7 @@
     "reference_urls": [],
     "published_at": "2026-09-14T10:16:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "e82c125aaf2eaa4ee3c06256ddeed394b445357c123c2ff0a46eea2aaae90f4b",
     "revision": 1,
     "revisions": [],
@@ -22462,10 +22429,10 @@
        "affected_versions": "source_text"
       },
       "content_hash": "41c11094bf8cbc4df2051da51fb83b87123e93db9a34b9cebf90c9b4e2674a4c",
-      "page_hash": "606d50e9b8c669dea0454dcc998b4cb3cbc8f529694324c7f0830000c05101e3"
+      "page_hash": "00d1f9fa6a9a6ddf8f4bc28da6eebf3d9bf6140f975e1af8de9f76b275c109ee"
      },
-     "checked_at": "2026-09-24T00:46:31.163077Z",
-     "attempted_at": "2026-09-24T00:46:31.163077Z",
+     "checked_at": "2026-09-25T04:39:07.174825Z",
+     "attempted_at": "2026-09-25T04:39:07.174825Z",
      "status": "ok",
      "parser_version": "2026-09-20.1",
      "schema_version": 1,
@@ -22479,26 +22446,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.00339,
-        "percentile": 0.27473,
-        "date": "2026-09-23"
+        "probability": 0.00563,
+        "percentile": 0.4441,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -22544,7 +22511,7 @@
     "reference_urls": [],
     "published_at": "2026-09-14T07:57:06Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "2d500eb7fe94cfdb426f0d6ac75041e6521c90cc55d21ac248aeb104d8887ddc",
     "revision": 1,
     "revisions": [],
@@ -22589,6 +22556,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.infostealers.com/feed/",
+   "text_zh": "資訊竊取者每週報告：2026-09-07 – 2026-09-14",
+   "translation_source_hash": "62f1701b2aab71b900488adbc229bf1b4b8ff910731f116608ffbb9667a71829",
+   "translated_at": "2026-09-24T22:58:07Z",
    "score": 2,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -22602,9 +22572,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "資訊竊取者每週報告：2026-09-07 – 2026-09-14",
-   "translation_source_hash": "62f1701b2aab71b900488adbc229bf1b4b8ff910731f116608ffbb9667a71829",
-   "translated_at": "2026-09-24T22:58:07Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -22617,7 +22584,7 @@
     "reference_urls": [],
     "published_at": "2026-09-14T00:00:00Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "62f1701b2aab71b900488adbc229bf1b4b8ff910731f116608ffbb9667a71829",
     "revision": 1,
     "revisions": [],
@@ -23227,26 +23194,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.00337,
-        "percentile": 0.2728,
-        "date": "2026-09-23"
+        "probability": 0.0037,
+        "percentile": 0.28189,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -23293,7 +23260,7 @@
     "reference_urls": [],
     "published_at": "2026-09-11T06:52:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "0190411410659f6877660f0c1f2fc68cf6dd4cbc8446c371372944f1e8987e62",
     "revision": 1,
     "revisions": [],
@@ -23345,10 +23312,10 @@
        "affected_versions": "source_text"
       },
       "content_hash": "17ef35bb0ba529efd8172bf0f4dc6bb6fe27a98850811b10b53c2027bbc2329e",
-      "page_hash": "fec2ebbc8dc429ce4b015bf5bfcb893b1533aa473acb61aeebf8a948658bb906"
+      "page_hash": "e51f36ff99dd3fd8a48e2ab04d4c0c56e826f1ed10ee991f8fcc136125e9a960"
      },
-     "checked_at": "2026-09-24T00:46:31.163077Z",
-     "attempted_at": "2026-09-24T00:46:31.163077Z",
+     "checked_at": "2026-09-25T04:39:07.174825Z",
+     "attempted_at": "2026-09-25T04:39:07.174825Z",
      "status": "ok",
      "parser_version": "2026-09-20.1",
      "schema_version": 1,
@@ -23362,26 +23329,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.00249,
-        "percentile": 0.166,
-        "date": "2026-09-23"
+        "probability": 0.004,
+        "percentile": 0.3142,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      },
@@ -23390,26 +23357,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.00228,
-        "percentile": 0.1382,
-        "date": "2026-09-23"
+        "probability": 0.00356,
+        "percentile": 0.26539,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      },
@@ -23418,26 +23385,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.00229,
-        "percentile": 0.13942,
-        "date": "2026-09-23"
+        "probability": 0.00357,
+        "percentile": 0.26672,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      },
@@ -23446,26 +23413,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.00106,
-        "percentile": 0.01229,
-        "date": "2026-09-23"
+        "probability": 0.0016,
+        "percentile": 0.04351,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -23512,7 +23479,7 @@
     "reference_urls": [],
     "published_at": "2026-09-11T06:24:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "f6ff4a32b3d6cb696ff9c7094dc2ecbfaed013e6072b216ef0e80561183509bc",
     "revision": 1,
     "revisions": [],
@@ -23563,10 +23530,10 @@
        "affected_versions": "source_text"
       },
       "content_hash": "f3cdfb2b47b48be48a4f41873da7df21c0d5b672c24ab4a22c587b8955fc6810",
-      "page_hash": "94401b85dec3df06b4fba8baa9d7e224dd5292c945083d1891e3bdd0eb4d599e"
+      "page_hash": "73ff3aafe57359e1797ee02595942a53363063415c828a52d869bd6c9285eaa8"
      },
-     "checked_at": "2026-09-24T00:46:31.163077Z",
-     "attempted_at": "2026-09-24T00:46:31.163077Z",
+     "checked_at": "2026-09-25T04:39:07.174825Z",
+     "attempted_at": "2026-09-25T04:39:07.174825Z",
      "status": "ok",
      "parser_version": "2026-09-20.1",
      "schema_version": 1,
@@ -23580,26 +23547,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.00261,
-        "percentile": 0.18181,
-        "date": "2026-09-23"
+        "probability": 0.00436,
+        "percentile": 0.35215,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      },
@@ -23608,26 +23575,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.00375,
-        "percentile": 0.31375,
-        "date": "2026-09-23"
+        "probability": 0.00514,
+        "percentile": 0.41266,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      },
@@ -23636,26 +23603,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.00319,
-        "percentile": 0.25113,
-        "date": "2026-09-23"
+        "probability": 0.00541,
+        "percentile": 0.43002,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -23700,7 +23667,7 @@
     "reference_urls": [],
     "published_at": "2026-09-11T02:39:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "2b7c694f1e99004d854e11086a03505869cfa15bb1197e603227f613a599f1d6",
     "revision": 1,
     "revisions": [],
@@ -23844,7 +23811,7 @@
     "reference_urls": [],
     "published_at": "2026-09-10T03:32:43Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "80a8aefd27102af88b16eef9b04baa4f1414f2b4a1207cb265c694108a070379",
     "revision": 1,
     "revisions": [],
@@ -24134,7 +24101,7 @@
     "reference_urls": [],
     "published_at": "2026-09-09T07:06:46Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "4b47ccdee7c87d8ea3b2d188b0fbc1eca9918263fd26557bd5d688955713aa24",
     "revision": 1,
     "revisions": [],
@@ -24207,7 +24174,7 @@
     "reference_urls": [],
     "published_at": "2026-09-09T06:23:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "2e4637686253f2d45e74883b44fc2f1b21cf906967f5f31168ffbd5d01b85eab",
     "revision": 1,
     "revisions": [],
@@ -24256,10 +24223,10 @@
        "affected_versions": "unknown"
       },
       "content_hash": "135f0d7eb3873b12371bcfdd0f554fc4e1a9c4571c9549c9aef69e36c86b57dc",
-      "page_hash": "71fc9df3910cd6c28ef22bf46c0a7931eb0351c2506ab4b4d47d9013ad1ecda4"
+      "page_hash": "e8dca3ec0a4cba8101bd98cca2720edca7b234727c52d7b54085e0668c1a15ea"
      },
-     "checked_at": "2026-09-24T00:46:31.163077Z",
-     "attempted_at": "2026-09-24T00:46:31.163077Z",
+     "checked_at": "2026-09-25T04:39:07.174825Z",
+     "attempted_at": "2026-09-25T04:39:07.174825Z",
      "status": "ok",
      "parser_version": "2026-09-20.1",
      "schema_version": 1,
@@ -24273,26 +24240,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.00407,
-        "percentile": 0.34784,
-        "date": "2026-09-23"
+        "probability": 0.00611,
+        "percentile": 0.46931,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -24337,7 +24304,7 @@
     "reference_urls": [],
     "published_at": "2026-09-09T06:06:29Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "1380d3738b1b07bec1ff4fa3640636bb2a23c7761c94df5034ef3c0bb6ffbbf6",
     "revision": 1,
     "revisions": [],
@@ -24768,7 +24735,7 @@
     "reference_urls": [],
     "published_at": "2026-09-08T03:30:53Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "54d74a6da09034c889764e268106be44a8bca1696b6e184ba3025f83a93f6b85",
     "revision": 1,
     "revisions": [],
@@ -24909,7 +24876,7 @@
     "reference_urls": [],
     "published_at": "2026-09-07T03:42:20Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "ecc73bdc25bfa99fa42bde97344f1822031220ea9762ab64f210edde3be726bd",
     "revision": 1,
     "revisions": [],
@@ -24954,6 +24921,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.infostealers.com/feed/",
+   "text_zh": "資訊竊取者每週報告：2026-08-31 – 2026-09-07",
+   "translation_source_hash": "54e9716b8e551fa69d3ce2718aa160b85d1342db322b8c35e9ae8c7fbaf10732",
+   "translated_at": "2026-09-24T22:58:09Z",
    "score": 2,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -24967,9 +24937,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "資訊竊取者每週報告：2026-08-31 – 2026-09-07",
-   "translation_source_hash": "54e9716b8e551fa69d3ce2718aa160b85d1342db322b8c35e9ae8c7fbaf10732",
-   "translated_at": "2026-09-24T22:58:09Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -24982,7 +24949,7 @@
     "reference_urls": [],
     "published_at": "2026-09-07T00:00:00Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "54e9716b8e551fa69d3ce2718aa160b85d1342db322b8c35e9ae8c7fbaf10732",
     "revision": 1,
     "revisions": [],
@@ -26132,7 +26099,7 @@
     "reference_urls": [],
     "published_at": "2026-09-04T09:18:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "2cd4444646f2f4c78d2f3c63df716858dad527282192836cdb24caed8392e195",
     "revision": 1,
     "revisions": [],
@@ -26182,10 +26149,10 @@
        "affected_versions": "unknown"
       },
       "content_hash": "47d20f81e6446c613aed5beb3aed0dc8327e008a57e9f0e9d1fe109f85a698c4",
-      "page_hash": "4f7fd5bbc27ab0c0d0c94e1e25e5a3036d340b1c44a6754b51055452f4e89475"
+      "page_hash": "c746624394113497d98104d95fb8243c05d6b587de8d9ae0eac7a40238e5d25c"
      },
-     "checked_at": "2026-09-24T00:46:31.163077Z",
-     "attempted_at": "2026-09-24T00:46:31.163077Z",
+     "checked_at": "2026-09-25T04:39:07.174825Z",
+     "attempted_at": "2026-09-25T04:39:07.174825Z",
      "status": "ok",
      "parser_version": "2026-09-20.1",
      "schema_version": 1,
@@ -26199,26 +26166,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.00308,
-        "percentile": 0.23857,
-        "date": "2026-09-23"
+        "probability": 0.00543,
+        "percentile": 0.43167,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      },
@@ -26227,26 +26194,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.00263,
-        "percentile": 0.18523,
-        "date": "2026-09-23"
+        "probability": 0.0028,
+        "percentile": 0.1816,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -26291,7 +26258,7 @@
     "reference_urls": [],
     "published_at": "2026-09-04T06:57:08Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "861dcb6fdd454497f496ea61256124678ad1330732a9ebfe1a9b5cc3097e1d45",
     "revision": 1,
     "revisions": [],
@@ -26362,7 +26329,7 @@
     "reference_urls": [],
     "published_at": "2026-09-04T03:02:13Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "14d744133224eefd6734348c27cba498a9042a64f168fcc4c724a16ee18c3fa5",
     "revision": 1,
     "revisions": [],
@@ -26435,7 +26402,7 @@
     "reference_urls": [],
     "published_at": "2026-09-04T02:24:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "56159b26ac9a85730b1eee15417a3c7abc8498df2bd69832588284c1bd0626de",
     "revision": 1,
     "revisions": [],
@@ -26487,10 +26454,10 @@
        "affected_versions": "source_text"
       },
       "content_hash": "38a373f2adfabc0fab9c1d47abc79911871b63a9a99936ca3d9f4c410ab18f82",
-      "page_hash": "f7de6c68f08583e74cfcb42400a7e7ae2ffcb8b0217870587d688eac6080b480"
+      "page_hash": "f3d184e1f4d89eae29a7e7ae2fb980be503c1b3ee72955746430d0885fcad67b"
      },
-     "checked_at": "2026-09-24T00:46:31.163077Z",
-     "attempted_at": "2026-09-24T00:46:31.163077Z",
+     "checked_at": "2026-09-25T04:39:07.174825Z",
+     "attempted_at": "2026-09-25T04:39:07.174825Z",
      "status": "ok",
      "parser_version": "2026-09-20.1",
      "schema_version": 1,
@@ -26504,26 +26471,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.0035,
-        "percentile": 0.28732,
-        "date": "2026-09-23"
+        "probability": 0.0063,
+        "percentile": 0.47921,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      },
@@ -26532,26 +26499,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.00202,
-        "percentile": 0.10366,
-        "date": "2026-09-23"
+        "probability": 0.00329,
+        "percentile": 0.23204,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      },
@@ -26560,26 +26527,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.0035,
-        "percentile": 0.28731,
-        "date": "2026-09-23"
+        "probability": 0.0063,
+        "percentile": 0.47921,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      },
@@ -26588,26 +26555,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.00249,
-        "percentile": 0.16614,
-        "date": "2026-09-23"
+        "probability": 0.00408,
+        "percentile": 0.3228,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -26653,7 +26620,7 @@
     "reference_urls": [],
     "published_at": "2026-09-03T07:02:16Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "51e5194f65d6b8df380d04fcd58968989dc895303bbe183cc4b4459b2aee496a",
     "revision": 1,
     "revisions": [],
@@ -26726,7 +26693,7 @@
     "reference_urls": [],
     "published_at": "2026-09-03T04:29:49Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "0c9df5aeb36e59595587b2a9510f24bef15c15be6270052d62635514709f2771",
     "revision": 1,
     "revisions": [],
@@ -26797,7 +26764,7 @@
     "reference_urls": [],
     "published_at": "2026-09-02T02:55:11Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "34ab37481804c679392d926215da52e4496baa1b8ce44a48deece18b1a98a054",
     "revision": 1,
     "revisions": [],
@@ -26868,7 +26835,7 @@
     "reference_urls": [],
     "published_at": "2026-08-31T08:33:34Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "e496fd67d5f18556cac788fb38c810ce6c226311acd57025177186879c836052",
     "revision": 1,
     "revisions": [],
@@ -26939,7 +26906,7 @@
     "reference_urls": [],
     "published_at": "2026-08-31T03:25:55Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "8bf820c9111822b705d225df22633ff6abb056ef538a9e99278942be921d5597",
     "revision": 1,
     "revisions": [],
@@ -26984,6 +26951,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.infostealers.com/feed/",
+   "text_zh": "資訊竊取者每週報告：2026-08-24 – 2026-08-31",
+   "translation_source_hash": "4a6765564642b67cf217e8154e125e8c77c686272b9602ab16aec39391601bac",
+   "translated_at": "2026-09-24T22:58:10Z",
    "score": 2,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -26997,9 +26967,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "資訊竊取者每週報告：2026-08-24 – 2026-08-31",
-   "translation_source_hash": "4a6765564642b67cf217e8154e125e8c77c686272b9602ab16aec39391601bac",
-   "translated_at": "2026-09-24T22:58:10Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -27012,7 +26979,7 @@
     "reference_urls": [],
     "published_at": "2026-08-31T00:00:00Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "4a6765564642b67cf217e8154e125e8c77c686272b9602ab16aec39391601bac",
     "revision": 1,
     "revisions": [],
@@ -27314,7 +27281,7 @@
     "reference_urls": [],
     "published_at": "2026-08-28T04:40:09Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "67e5289b0346769fd5056ec3bb992fe29c731914c983b2252c3c87328e01d3ca",
     "revision": 1,
     "revisions": [],
@@ -27387,7 +27354,7 @@
     "reference_urls": [],
     "published_at": "2026-08-28T02:45:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "6aedcbbb2283e5bc511b63bb33af0d6098e407bab14e5d6b2ef21f7e472e70cc",
     "revision": 1,
     "revisions": [],
@@ -27436,10 +27403,10 @@
        "affected_versions": "source_text"
       },
       "content_hash": "2e1712b8a56e792c2b04d9d3e4a1d72fc6295b3dc77d8baf91f87ef33616760a",
-      "page_hash": "99984fb63316b8596aa8ef7e0ca8b2e902c6e262d95b91323f4096d25e8ab665"
+      "page_hash": "2af8a519295a8e8470cb69b1227ea3b4b4094a7fa50151cf6be340a8677925e0"
      },
-     "checked_at": "2026-09-24T00:46:31.163077Z",
-     "attempted_at": "2026-09-24T00:46:31.163077Z",
+     "checked_at": "2026-09-25T04:39:07.174825Z",
+     "attempted_at": "2026-09-25T04:39:07.174825Z",
      "status": "ok",
      "parser_version": "2026-09-20.1",
      "schema_version": 1,
@@ -27453,26 +27420,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.01497,
-        "percentile": 0.7311,
-        "date": "2026-09-23"
+        "probability": 0.02043,
+        "percentile": 0.80313,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -27899,7 +27866,7 @@
     "reference_urls": [],
     "published_at": "2026-08-27T11:17:09Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "5e8b0d67be19934ca6f0f6035f0ab5087b0c904862b3d0d1ef794e1d71b90c35",
     "revision": 1,
     "revisions": [],
@@ -27972,7 +27939,7 @@
     "reference_urls": [],
     "published_at": "2026-08-27T05:05:37Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "7fb885a99930f7d327c01baca4e8a1c5cde9993e9b5f8603a0088d5b98f8e82e",
     "revision": 1,
     "revisions": [],
@@ -28353,7 +28320,7 @@
     "reference_urls": [],
     "published_at": "2026-08-26T07:20:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "9f803eee0fb79754ef907ecf80ae89c52aa43dae6a962e86c31ad7ce747ea299",
     "revision": 1,
     "revisions": [],
@@ -28404,10 +28371,10 @@
        "affected_versions": "source_text"
       },
       "content_hash": "c7b81882377eb3c7eb13ca803c79ed0248c91d0ca2ef09144215d32bc12d4f19",
-      "page_hash": "cb7f086a4b951a00fcd2a80fa0e6f7b045bf3673f650dfe0520c96c80395818c"
+      "page_hash": "e7fe2d5efbae566a1eb335d3fb5d3ecba15c68c05976e3d1791e4c43effb6483"
      },
-     "checked_at": "2026-09-24T00:46:31.163077Z",
-     "attempted_at": "2026-09-24T00:46:31.163077Z",
+     "checked_at": "2026-09-25T04:39:07.174825Z",
+     "attempted_at": "2026-09-25T04:39:07.174825Z",
      "status": "ok",
      "parser_version": "2026-09-20.1",
      "schema_version": 1,
@@ -28421,26 +28388,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.00677,
-        "percentile": 0.50862,
-        "date": "2026-09-23"
+        "probability": 0.00895,
+        "percentile": 0.5776,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      },
@@ -28449,26 +28416,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.00372,
-        "percentile": 0.31102,
-        "date": "2026-09-23"
+        "probability": 0.0048,
+        "percentile": 0.38728,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      },
@@ -28477,26 +28444,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.00595,
-        "percentile": 0.47144,
-        "date": "2026-09-23"
+        "probability": 0.00786,
+        "percentile": 0.54195,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -28543,7 +28510,7 @@
     "reference_urls": [],
     "published_at": "2026-08-26T07:11:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "40d1838b99ff41fb518f3f8a4a3e2f3c7043b5f17072803f2b38b8dc0f5bc09a",
     "revision": 1,
     "revisions": [],
@@ -28592,10 +28559,10 @@
        "affected_versions": "source_text"
       },
       "content_hash": "e79151158acf18c6ab9ad07968ae2a484a3d534cae6d14469efdb97c435de4a2",
-      "page_hash": "197de2a925305dea01368d92a2ecfec5d9c2ec839a5eeb378a4c36876831b6f3"
+      "page_hash": "5c3aab0509fdd449122c4592b191dd604fb8ac0d0d845f33a1147db61e36690c"
      },
-     "checked_at": "2026-09-24T00:46:31.163077Z",
-     "attempted_at": "2026-09-24T00:46:31.163077Z",
+     "checked_at": "2026-09-25T04:39:07.174825Z",
+     "attempted_at": "2026-09-25T04:39:07.174825Z",
      "status": "ok",
      "parser_version": "2026-09-20.1",
      "schema_version": 1,
@@ -28609,26 +28576,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.00401,
-        "percentile": 0.34198,
-        "date": "2026-09-23"
+        "probability": 0.00503,
+        "percentile": 0.40368,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -28675,7 +28642,7 @@
     "reference_urls": [],
     "published_at": "2026-08-26T07:09:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "8f2574ade031170e2327734aa26b892c064ed34eb040e17d1732e5bae600a958",
     "revision": 1,
     "revisions": [],
@@ -28724,10 +28691,10 @@
        "affected_versions": "source_text"
       },
       "content_hash": "0915f2e137968f83d3e9cc03ab297dce57f33e686aecd387322556f09ce43d61",
-      "page_hash": "5983667443c8d9d5dd1d865e786808a444438099b06fcee367bbcdbce9aceb3a"
+      "page_hash": "26885c52b0d1d816c42bcfd6d3d9d231b24bb462d6ab10a2a19b0802af04a244"
      },
-     "checked_at": "2026-09-24T00:46:31.163077Z",
-     "attempted_at": "2026-09-24T00:46:31.163077Z",
+     "checked_at": "2026-09-25T04:39:07.174825Z",
+     "attempted_at": "2026-09-25T04:39:07.174825Z",
      "status": "ok",
      "parser_version": "2026-09-20.1",
      "schema_version": 1,
@@ -28741,26 +28708,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.0062,
-        "percentile": 0.48354,
-        "date": "2026-09-23"
+        "probability": 0.0082,
+        "percentile": 0.55365,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -28805,7 +28772,7 @@
     "reference_urls": [],
     "published_at": "2026-08-26T06:55:09Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "31cc5cf6c33f093ef17d6efec530ce6300a8c7a2353fb2e4362e7444adcec4f2",
     "revision": 1,
     "revisions": [],
@@ -28876,7 +28843,7 @@
     "reference_urls": [],
     "published_at": "2026-08-26T03:07:27Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "d7064b5469448bff87030eeaa7a54ad79d45a0e46346254501eebbc4c42a8f5e",
     "revision": 1,
     "revisions": [],
@@ -29169,7 +29136,7 @@
     "reference_urls": [],
     "published_at": "2026-08-25T14:29:10Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "35d3f7ebe184f8fe12a3758242cf33483dd689ec561a06813d8d154f2e009e59",
     "revision": 1,
     "revisions": [],
@@ -29228,6 +29195,9 @@
     "urls": []
    },
    "self_reply": false,
+   "text_zh": "敘利亞審訊室內部：被拘留者歸檔一名從憲兵部隊竊取的資訊竊取者",
+   "translation_source_hash": "3711dc0c2b60c8a00f1cddebf768702d825ec5b9c67820fd47cbd06be6940752",
+   "translated_at": "2026-09-25T04:39:06Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -29240,11 +29210,17 @@
     "reference_urls": [],
     "published_at": "2026-08-25T13:37:34Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "3711dc0c2b60c8a00f1cddebf768702d825ec5b9c67820fd47cbd06be6940752",
     "revision": 1,
     "revisions": [],
-    "translation": null
+    "translation": {
+     "text_hash": "8ca4f557a49ade9f356ddb0ab63bf7059f75cbb6478504851aba907a0d435cc2",
+     "source_hash": "3711dc0c2b60c8a00f1cddebf768702d825ec5b9c67820fd47cbd06be6940752",
+     "method": "machine_translation_or_source_text",
+     "translated_at": "2026-09-25T04:39:06Z",
+     "binding": "recorded_at_translation"
+    }
    },
    "claim": {
     "schema_version": 1,
@@ -29456,7 +29432,7 @@
     "reference_urls": [],
     "published_at": "2026-08-25T01:51:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "6c537f87a69fa2083631ddfdacba4b5b57510e6b008bcf2cc221ffd13a81b649",
     "revision": 1,
     "revisions": [],
@@ -29506,10 +29482,10 @@
        "affected_versions": "source_text"
       },
       "content_hash": "5aab3c55032c7d154443617d0726b4480878aba58ebb4c3b9857eb96437ee818",
-      "page_hash": "e80c9fd92079c7883a3a8617ae91b7afb488ab37cc289f5ec4801b4d501afd61"
+      "page_hash": "957f56af2ebfe087344fbc2282d53dbe05136809c8de7ee6462d3d2cd512611d"
      },
-     "checked_at": "2026-09-24T00:46:31.163077Z",
-     "attempted_at": "2026-09-24T00:46:31.163077Z",
+     "checked_at": "2026-09-25T04:39:07.174825Z",
+     "attempted_at": "2026-09-25T04:39:07.174825Z",
      "status": "ok",
      "parser_version": "2026-09-20.1",
      "schema_version": 1,
@@ -29523,26 +29499,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.00347,
-        "percentile": 0.28362,
-        "date": "2026-09-23"
+        "probability": 0.00635,
+        "percentile": 0.48144,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      },
@@ -29551,26 +29527,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.00159,
-        "percentile": 0.05445,
-        "date": "2026-09-23"
+        "probability": 0.00228,
+        "percentile": 0.1203,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -29688,7 +29664,7 @@
     "reference_urls": [],
     "published_at": "2026-08-24T02:49:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "0a1fc38e9d706c86abe54ecc8e2b1273d35a0056a066c0ecb440d817fae9dc88",
     "revision": 1,
     "revisions": [],
@@ -29737,10 +29713,10 @@
        "affected_versions": "source_text"
       },
       "content_hash": "592e882cb75062456b77f91dc558417f5924d490506edb60bcebe4d467bc3949",
-      "page_hash": "45837e0c9cf4448c50391a3445cb74452ae530c37d9879704af0991da18e6434"
+      "page_hash": "8483d63c1f128a2d6b96e4e4d325b26fd39418e9df9bdd3447f9de22ace552b4"
      },
-     "checked_at": "2026-09-24T00:46:31.163077Z",
-     "attempted_at": "2026-09-24T00:46:31.163077Z",
+     "checked_at": "2026-09-25T04:39:07.174825Z",
+     "attempted_at": "2026-09-25T04:39:07.174825Z",
      "status": "ok",
      "parser_version": "2026-09-20.1",
      "schema_version": 1,
@@ -29754,26 +29730,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.00311,
-        "percentile": 0.2418,
-        "date": "2026-09-23"
+        "probability": 0.00437,
+        "percentile": 0.35304,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -29820,7 +29796,7 @@
     "reference_urls": [],
     "published_at": "2026-08-24T02:06:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "4a3f74b9c6cba773f0201a9993cfb46362cd22eb6c6f60106ae3493da09ff593",
     "revision": 1,
     "revisions": [],
@@ -29869,10 +29845,10 @@
        "affected_versions": "source_text"
       },
       "content_hash": "1c6b39133218893866bdd06c65813323e4e5679df5cad4bceb08e3d7de35a7a1",
-      "page_hash": "9d961f183315e249c9a0cec684fc4d922c1a1fe1b727484cfbcce705f3139f75"
+      "page_hash": "d78d335a060decec92f836a569a2d4e23eeb0eeddcb405587b5b6a703ce97283"
      },
-     "checked_at": "2026-09-24T00:46:31.163077Z",
-     "attempted_at": "2026-09-24T00:46:31.163077Z",
+     "checked_at": "2026-09-25T04:39:07.174825Z",
+     "attempted_at": "2026-09-25T04:39:07.174825Z",
      "status": "ok",
      "parser_version": "2026-09-20.1",
      "schema_version": 1,
@@ -29886,26 +29862,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.00502,
-        "percentile": 0.41971,
-        "date": "2026-09-23"
+        "probability": 0.00676,
+        "percentile": 0.50106,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -29952,7 +29928,7 @@
     "reference_urls": [],
     "published_at": "2026-08-24T01:59:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "ea2c8e3f1063d5ffc3eaa05cdb77f3ce9634b9547809ae01027e02084f2a3a3f",
     "revision": 1,
     "revisions": [],
@@ -30001,10 +29977,10 @@
        "affected_versions": "source_text"
       },
       "content_hash": "ee7daefe7c28457d17da06bfd05ff4497ef77da4268d69dfd7abf7f6941001f8",
-      "page_hash": "a0b34716f857525c16bdd83172b40cc59282a4de7ca7a1d8087e3b599625f68b"
+      "page_hash": "9c0688c0a924e4970dc9f9156226b06265586637d431e2294b0c7db30e751652"
      },
-     "checked_at": "2026-09-24T00:46:31.163077Z",
-     "attempted_at": "2026-09-24T00:46:31.163077Z",
+     "checked_at": "2026-09-25T04:39:07.174825Z",
+     "attempted_at": "2026-09-25T04:39:07.174825Z",
      "status": "ok",
      "parser_version": "2026-09-20.1",
      "schema_version": 1,
@@ -30018,26 +29994,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.01545,
-        "percentile": 0.73913,
-        "date": "2026-09-23"
+        "probability": 0.02043,
+        "percentile": 0.80312,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -30084,7 +30060,7 @@
     "reference_urls": [],
     "published_at": "2026-08-24T01:57:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "79e72ec7b08bf4e3e72730b3f1442b72407633e11f5865fde143dbca9ff0e437",
     "revision": 1,
     "revisions": [],
@@ -30133,10 +30109,10 @@
        "affected_versions": "unknown"
       },
       "content_hash": "133f9b07d0d976d2a829949beef3f5a7ba21b8610a03745d57d1d7088acadf75",
-      "page_hash": "0b7197c2f1cf164342a0deea31d95a3d392e548becfc0f3f0aea463f8ff523da"
+      "page_hash": "70fd8f86437a4dba7928d967ecaa4cda1aee6a19a49e5ae63cceb7b302ebdd70"
      },
-     "checked_at": "2026-09-24T00:46:31.163077Z",
-     "attempted_at": "2026-09-24T00:46:31.163077Z",
+     "checked_at": "2026-09-25T04:39:07.174825Z",
+     "attempted_at": "2026-09-25T04:39:07.174825Z",
      "status": "ok",
      "parser_version": "2026-09-20.1",
      "schema_version": 1,
@@ -30150,8 +30126,8 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
@@ -30159,17 +30135,17 @@
       "epss": {
        "value": {
         "probability": 0.00335,
-        "percentile": 0.2699,
-        "date": "2026-09-23"
+        "percentile": 0.24092,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -30216,7 +30192,7 @@
     "reference_urls": [],
     "published_at": "2026-08-24T01:52:00Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "d1c7b85c129552d990e727b04bb1d1b8c13424b6b591258cd6b4ab8538357b1b",
     "revision": 1,
     "revisions": [],
@@ -30265,10 +30241,10 @@
        "affected_versions": "unknown"
       },
       "content_hash": "4e3de14d406485b1146a2f34f4438ffd1a6d8ffd354e32b9b57616ac54185dcd",
-      "page_hash": "f6f2ba4003a5d73767542d3a27111320c7cd5f817b0cc1917b03b091459dda34"
+      "page_hash": "37f4a49eb6c6f5c9fafec0e2877056d3a2246346c0998a498cdc7955fe1f3cfb"
      },
-     "checked_at": "2026-09-24T00:46:31.163077Z",
-     "attempted_at": "2026-09-24T00:46:31.163077Z",
+     "checked_at": "2026-09-25T04:39:07.174825Z",
+     "attempted_at": "2026-09-25T04:39:07.174825Z",
      "status": "ok",
      "parser_version": "2026-09-20.1",
      "schema_version": 1,
@@ -30282,8 +30258,8 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
@@ -30291,17 +30267,17 @@
       "epss": {
        "value": {
         "probability": 0.00234,
-        "percentile": 0.14639,
-        "date": "2026-09-23"
+        "percentile": 0.12764,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -30320,6 +30296,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.infostealers.com/feed/",
+   "text_zh": "資訊竊取者每週報告：2026-08-17 – 2026-08-24",
+   "translation_source_hash": "f41dd1336112bfb0e7f5745bf4a5b2e3c8162310884e3e3de5d106f33222452b",
+   "translated_at": "2026-09-24T22:58:13Z",
    "score": 2,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -30333,9 +30312,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "資訊竊取者每週報告：2026-08-17 – 2026-08-24",
-   "translation_source_hash": "f41dd1336112bfb0e7f5745bf4a5b2e3c8162310884e3e3de5d106f33222452b",
-   "translated_at": "2026-09-24T22:58:13Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -30348,7 +30324,7 @@
     "reference_urls": [],
     "published_at": "2026-08-24T00:00:00Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "f41dd1336112bfb0e7f5745bf4a5b2e3c8162310884e3e3de5d106f33222452b",
     "revision": 1,
     "revisions": [],
@@ -31238,7 +31214,7 @@
     "reference_urls": [],
     "published_at": "2026-08-20T07:05:38Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "126c37b6e5d91163eb80b2e13e0c49eb1ce17cf5906c2bd58b6076a0ee17745f",
     "revision": 1,
     "revisions": [],
@@ -31284,6 +31260,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.infostealers.com/feed/",
+   "text_zh": "分析 Stripe 供應商違規行為：已確認的供應商暴露情況以及 20,000 個受損 API 的索賠",
+   "translation_source_hash": "ca995a0b72e93e34eae8339605cfb5f1f45f3baa79d29daba3a166a4666c1c0e",
+   "translated_at": "2026-09-24T22:58:14Z",
    "score": 2,
    "critical": false,
    "evidence_status": "unverified_claim",
@@ -31297,9 +31276,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "分析 Stripe 供應商違規行為：已確認的供應商暴露情況以及 20,000 個受損 API 的索賠",
-   "translation_source_hash": "ca995a0b72e93e34eae8339605cfb5f1f45f3baa79d29daba3a166a4666c1c0e",
-   "translated_at": "2026-09-24T22:58:14Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -31312,7 +31288,7 @@
     "reference_urls": [],
     "published_at": "2026-08-19T10:14:54Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "ca995a0b72e93e34eae8339605cfb5f1f45f3baa79d29daba3a166a4666c1c0e",
     "revision": 1,
     "revisions": [],
@@ -31383,7 +31359,7 @@
     "reference_urls": [],
     "published_at": "2026-08-19T07:28:09Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "11e1a33b32bb8336e475df3926418e7312a0a7d0055cc753816974922a657a6a",
     "revision": 1,
     "revisions": [],
@@ -31429,6 +31405,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.infostealers.com/feed/",
+   "text_zh": "從 CI 管道到勒索軟體和漏洞：LiteLLM/Trivy 攻擊中的 6 個引人注目的漏洞",
+   "translation_source_hash": "4e912a75c35fb8d6a244f44689a46293259c524009c5e36c415ac0ceb72a3440",
+   "translated_at": "2026-09-24T22:58:15Z",
    "score": 6,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -31442,9 +31421,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "從 CI 管道到勒索軟體和漏洞：LiteLLM/Trivy 攻擊中的 6 個引人注目的漏洞",
-   "translation_source_hash": "4e912a75c35fb8d6a244f44689a46293259c524009c5e36c415ac0ceb72a3440",
-   "translated_at": "2026-09-24T22:58:15Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -31457,7 +31433,7 @@
     "reference_urls": [],
     "published_at": "2026-08-17T09:40:24Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "4e912a75c35fb8d6a244f44689a46293259c524009c5e36c415ac0ceb72a3440",
     "revision": 1,
     "revisions": [],
@@ -31579,10 +31555,10 @@
        "affected_versions": "source_text"
       },
       "content_hash": "19a77dd8d113afaa8a58b6e9fec4ce82f76829947a4c0c88a35c2ac300e5d248",
-      "page_hash": "e2512d1b72e9cec7addd1cb2ac943f211caea7787696787e2d5387505f2ea0a0"
+      "page_hash": "46d04c3167cb31cde537b1792bd57ddf3624a3a45e4666d0535f0784506bef64"
      },
-     "checked_at": "2026-09-24T00:46:31.163077Z",
-     "attempted_at": "2026-09-24T00:46:31.163077Z",
+     "checked_at": "2026-09-25T04:39:07.174825Z",
+     "attempted_at": "2026-09-25T04:39:07.174825Z",
      "status": "ok",
      "parser_version": "2026-09-20.1",
      "schema_version": 1,
@@ -31596,26 +31572,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.0065,
-        "percentile": 0.49753,
-        "date": "2026-09-23"
+        "probability": 0.00941,
+        "percentile": 0.59285,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -31660,7 +31636,7 @@
     "reference_urls": [],
     "published_at": "2026-08-13T07:26:47Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "185a6a90568a5e7f1d217256cc98b0733fa284d415edf75ddb52b23a5a97872e",
     "revision": 1,
     "revisions": [],
@@ -31732,7 +31708,7 @@
     "reference_urls": [],
     "published_at": "2026-08-12T06:58:23Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "a8391a5a75431e2adf46b089379ccc1930fd5a81f3e49871e3d514541cae21ca",
     "revision": 1,
     "revisions": [],
@@ -31854,10 +31830,10 @@
        "affected_versions": "unknown"
       },
       "content_hash": "96b1bb0d2f83c54e1ad5cf377457ee3da68c0db69badbee15fc82c6e240368bb",
-      "page_hash": "c5585a8e19b1f8085ff8b3d95646347a8db2dc83a2edd08255bf6567ba98f85b"
+      "page_hash": "938dddfe5fdfe0ef3520cae4d2e64aa889774490cd3142685e16f82ebd9f5991"
      },
-     "checked_at": "2026-09-24T00:46:31.163077Z",
-     "attempted_at": "2026-09-24T00:46:31.163077Z",
+     "checked_at": "2026-09-25T04:39:07.174825Z",
+     "attempted_at": "2026-09-25T04:39:07.174825Z",
      "status": "ok",
      "parser_version": "2026-09-20.1",
      "schema_version": 1,
@@ -31871,26 +31847,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.00297,
-        "percentile": 0.22588,
-        "date": "2026-09-23"
+        "probability": 0.00517,
+        "percentile": 0.41414,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -31985,10 +31961,10 @@
        "affected_versions": "source_text"
       },
       "content_hash": "5e339d378130e8f1cdcfaa7c12057e27e75ac382cc3b8860b6ee8e4cae12f693",
-      "page_hash": "d55cd2be4203700e96795221e50e5f62020c6f649344c357b8004b2be3da31e0"
+      "page_hash": "695f487df2a662c9fa6239a5ff97ff0d2fe00b6b6d1837273b5123719d520454"
      },
-     "checked_at": "2026-09-24T00:46:31.163077Z",
-     "attempted_at": "2026-09-24T00:46:31.163077Z",
+     "checked_at": "2026-09-25T04:39:07.174825Z",
+     "attempted_at": "2026-09-25T04:39:07.174825Z",
      "status": "ok",
      "parser_version": "2026-09-20.1",
      "schema_version": 1,
@@ -32002,26 +31978,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.00474,
-        "percentile": 0.40158,
-        "date": "2026-09-23"
+        "probability": 0.00644,
+        "percentile": 0.48636,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -32116,10 +32092,10 @@
        "affected_versions": "source_text"
       },
       "content_hash": "367dc8bcda023984ad136fd171e0e7f2ee40183e687c314695e27efd2c198b1c",
-      "page_hash": "b8767d804be210c40afebacf869b0618b65cd05e91430a13522d58c53d47defb"
+      "page_hash": "9ce96a572b2fdadca8ae01e87d82a38adf49dcaf9511a0ae3844d464504de123"
      },
-     "checked_at": "2026-09-24T00:46:31.163077Z",
-     "attempted_at": "2026-09-24T00:46:31.163077Z",
+     "checked_at": "2026-09-25T04:39:07.174825Z",
+     "attempted_at": "2026-09-25T04:39:07.174825Z",
      "status": "ok",
      "parser_version": "2026-09-20.1",
      "schema_version": 1,
@@ -32133,26 +32109,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.0041,
-        "percentile": 0.3496,
-        "date": "2026-09-23"
+        "probability": 0.00514,
+        "percentile": 0.41266,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -32197,7 +32173,7 @@
     "reference_urls": [],
     "published_at": "2026-08-07T07:04:48Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "1b793b3d6c4b046d93aed50b56d602f15a9692226dfa74c12c4bd64c25b53cc2",
     "revision": 1,
     "revisions": [],
@@ -32268,7 +32244,7 @@
     "reference_urls": [],
     "published_at": "2026-08-05T07:19:42Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "b5edde18bb4d9a0b8274db77cbe786bbe5351fa611059b17f2f3f93d3cf238a1",
     "revision": 1,
     "revisions": [],
@@ -32390,10 +32366,10 @@
        "affected_versions": "source_text"
       },
       "content_hash": "b02e76ef97ce1d45c6b7986794ce8202a78d0e78db05674ed574173a64c8db02",
-      "page_hash": "6d513066db2601cf094a5bce22f75c73b9625bc3c4ff9f8cb1a04a9c5df207a5"
+      "page_hash": "99209813f55abfb9d270e0bbe14aaee5c9c9b93d12f7d0c9ea57b1e78a2280d3"
      },
-     "checked_at": "2026-09-24T00:46:31.163077Z",
-     "attempted_at": "2026-09-24T00:46:31.163077Z",
+     "checked_at": "2026-09-25T04:39:07.174825Z",
+     "attempted_at": "2026-09-25T04:39:07.174825Z",
      "status": "ok",
      "parser_version": "2026-09-20.1",
      "schema_version": 1,
@@ -32407,26 +32383,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.00432,
-        "percentile": 0.3699,
-        "date": "2026-09-23"
+        "probability": 0.0063,
+        "percentile": 0.47921,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -32471,7 +32447,7 @@
     "reference_urls": [],
     "published_at": "2026-07-30T07:40:01Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "e28c9186aa1951f2e3778dfb842b34460076a572170422f2e650d73450ed3ffa",
     "revision": 1,
     "revisions": [],
@@ -32542,7 +32518,7 @@
     "reference_urls": [],
     "published_at": "2026-07-30T07:11:41Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "f52ffcc42e6c5cebdc932872fbf7f454230594abb2e168f85db04ef5890f06f6",
     "revision": 1,
     "revisions": [],
@@ -32664,10 +32640,10 @@
        "affected_versions": "unknown"
       },
       "content_hash": "0939cb5883c034fb5bb7f0dab46f9a7842547a05b5b21886875c890e04663c88",
-      "page_hash": "04d48ebad3c87d389192889db0e4de6552867734484a3093301b2056c5813070"
+      "page_hash": "f657aa812fe2d5c4902071645b39ad09f476f2b1d070c83b3c3452880a6843a6"
      },
-     "checked_at": "2026-09-24T00:46:31.163077Z",
-     "attempted_at": "2026-09-24T00:46:31.163077Z",
+     "checked_at": "2026-09-25T04:39:07.174825Z",
+     "attempted_at": "2026-09-25T04:39:07.174825Z",
      "status": "ok",
      "parser_version": "2026-09-20.1",
      "schema_version": 1,
@@ -32681,26 +32657,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.00383,
-        "percentile": 0.32246,
-        "date": "2026-09-23"
+        "probability": 0.00689,
+        "percentile": 0.50652,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      },
@@ -32709,26 +32685,26 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       },
       "epss": {
        "value": {
-        "probability": 0.0038,
-        "percentile": 0.31934,
-        "date": "2026-09-23"
+        "probability": 0.0057,
+        "percentile": 0.44775,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -32773,7 +32749,7 @@
     "reference_urls": [],
     "published_at": "2026-07-27T09:32:25Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "821a42f228c7276e0b92a32b29446371e035d6307026e0510c02e1f7a35295da",
     "revision": 1,
     "revisions": [],
@@ -32844,7 +32820,7 @@
     "reference_urls": [],
     "published_at": "2026-07-23T14:28:54Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "7acf53208b049332c5f8333070c539d0d83cb60b323c6666bd0fa41392939f29",
     "revision": 1,
     "revisions": [],
@@ -32917,7 +32893,7 @@
     "reference_urls": [],
     "published_at": "2026-07-23T08:30:24Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "8d13d9caabf0bfed0af1b9d45f7f5c6ab839356f030b07ae59b0e3fdc9acf015",
     "revision": 1,
     "revisions": [],
@@ -32988,7 +32964,7 @@
     "reference_urls": [],
     "published_at": "2026-07-20T10:58:51Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "98930a65533645f04bb3a99534eed43af406f30b7421a2b4def9acabb8790aad",
     "revision": 1,
     "revisions": [],
@@ -33059,7 +33035,7 @@
     "reference_urls": [],
     "published_at": "2026-07-20T07:00:33Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "ec59a852941008d056201d934a570e99be35b7c6eb72b903b3a654e05c382725",
     "revision": 1,
     "revisions": [],
@@ -33130,7 +33106,7 @@
     "reference_urls": [],
     "published_at": "2026-07-16T07:00:36Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "59d7a19cda048e32c646ed792701d79a88aaf7a2316185798a7eb50194978177",
     "revision": 1,
     "revisions": [],
@@ -33251,10 +33227,10 @@
        "affected_versions": "source_text"
       },
       "content_hash": "a7270a3a3dd1eb38c57f8b08aebad6905cc2dceb1ce5ef8ed8201820a773a16c",
-      "page_hash": "e2b0ef1ea1b18aecd7c41f0a33cbb16cea066b55928a83f2207979158e3cca63"
+      "page_hash": "c461a46b3e844fd4bce5882b8b6be0eec8aa6d62a62e2b4627c36d672c901c93"
      },
-     "checked_at": "2026-09-24T00:46:31.163077Z",
-     "attempted_at": "2026-09-24T00:46:31.163077Z",
+     "checked_at": "2026-09-25T04:39:07.174825Z",
+     "attempted_at": "2026-09-25T04:39:07.174825Z",
      "status": "ok",
      "parser_version": "2026-09-20.1",
      "schema_version": 1,
@@ -33268,8 +33244,8 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
@@ -33277,17 +33253,17 @@
       "epss": {
        "value": {
         "probability": 0.00543,
-        "percentile": 0.44546,
-        "date": "2026-09-23"
+        "percentile": 0.43167,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -33332,7 +33308,7 @@
     "reference_urls": [],
     "published_at": "2026-07-14T08:18:41Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "66bfdfa5407f19215f1e0d6d624e5f90ad4668b66264bd984e942e1f86da399d",
     "revision": 1,
     "revisions": [],
@@ -33403,7 +33379,7 @@
     "reference_urls": [],
     "published_at": "2026-07-13T07:48:51Z",
     "first_seen_at": "2026-09-20T20:30:39Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "8af4307fa7788fb45b9b24c1de8c5f84ec5bf7a54a709b88de681b1b43f8ab6c",
     "revision": 1,
     "revisions": [],
@@ -33524,10 +33500,10 @@
        "affected_versions": "source_text"
       },
       "content_hash": "c2a86854b5fb14100483aa1e8ab562bfc1539ff8f6fb35f49686883b3d5d01b2",
-      "page_hash": "3e299dd1845c6843f8887c7becaa7086ae3f98c0dcf06d0796dc725c3953d693"
+      "page_hash": "386452a4ed7f1499b21607265b6db7f73c1505b0fc71e123b749937dd222860b"
      },
-     "checked_at": "2026-09-24T00:46:31.163077Z",
-     "attempted_at": "2026-09-24T00:46:31.163077Z",
+     "checked_at": "2026-09-25T04:39:07.174825Z",
+     "attempted_at": "2026-09-25T04:39:07.174825Z",
      "status": "ok",
      "parser_version": "2026-09-20.1",
      "schema_version": 1,
@@ -33541,8 +33517,8 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
@@ -33550,17 +33526,17 @@
       "epss": {
        "value": {
         "probability": 0.00157,
-        "percentile": 0.05254,
-        "date": "2026-09-23"
+        "percentile": 0.04067,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -33656,10 +33632,10 @@
        "affected_versions": "unknown"
       },
       "content_hash": "7a871e88685a869d46a0283934e20f27419549abe2911222b523506c08b902ad",
-      "page_hash": "8183d90db0e29c65877472753f29f56806ac3feeae66d4ad3687c5e4ed2558dc"
+      "page_hash": "250408ef467727e8fe73ebce146ff88c3554c4ff7cb6f69899c8e4493c4c7d96"
      },
-     "checked_at": "2026-09-24T00:46:31.163077Z",
-     "attempted_at": "2026-09-24T00:46:31.163077Z",
+     "checked_at": "2026-09-25T04:39:07.174825Z",
+     "attempted_at": "2026-09-25T04:39:07.174825Z",
      "status": "ok",
      "parser_version": "2026-09-20.1",
      "schema_version": 1,
@@ -33673,8 +33649,8 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
@@ -33682,17 +33658,17 @@
       "epss": {
        "value": {
         "probability": 0.00341,
-        "percentile": 0.27736,
-        "date": "2026-09-23"
+        "percentile": 0.24825,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      },
@@ -33701,8 +33677,8 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
@@ -33710,17 +33686,17 @@
       "epss": {
        "value": {
         "probability": 0.0041,
-        "percentile": 0.35022,
-        "date": "2026-09-23"
+        "percentile": 0.32439,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -33739,6 +33715,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.group-ib.com/blog/rss.xml",
+   "text_zh": "RedHook 帶著危險的升級回歸",
+   "translation_source_hash": "cce76dac8fc5baaad05fcbab1876352be955ecefc5de8c0ade994968dddc4dd2",
+   "translated_at": "2026-09-24T22:58:17Z",
    "score": 0,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -33752,9 +33731,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "RedHook 帶著危險的升級回歸",
-   "translation_source_hash": "cce76dac8fc5baaad05fcbab1876352be955ecefc5de8c0ade994968dddc4dd2",
-   "translated_at": "2026-09-24T22:58:17Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -33767,7 +33743,7 @@
     "reference_urls": [],
     "published_at": "2026-07-09T07:01:53Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "cce76dac8fc5baaad05fcbab1876352be955ecefc5de8c0ade994968dddc4dd2",
     "revision": 1,
     "revisions": [],
@@ -33812,6 +33788,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.group-ib.com/blog/rss.xml",
+   "text_zh": "連接分散的蜘蛛：透過共享 TTP 定義網路犯罪集體",
+   "translation_source_hash": "49cf52fe212cc47718523ff3c536f60816c0f3533b9072f20d16db3cd8333730",
+   "translated_at": "2026-09-24T22:58:19Z",
    "score": 1,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -33825,9 +33804,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "連接分散的蜘蛛：透過共享 TTP 定義網路犯罪集體",
-   "translation_source_hash": "49cf52fe212cc47718523ff3c536f60816c0f3533b9072f20d16db3cd8333730",
-   "translated_at": "2026-09-24T22:58:19Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -33840,7 +33816,7 @@
     "reference_urls": [],
     "published_at": "2026-07-07T08:26:29Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "49cf52fe212cc47718523ff3c536f60816c0f3533b9072f20d16db3cd8333730",
     "revision": 1,
     "revisions": [],
@@ -33962,10 +33938,10 @@
        "affected_versions": "unknown"
       },
       "content_hash": "23bcf7fa2a7c657fd5c41d1903fb5af68a70da7e58bee849a38bf8c36660f8a5",
-      "page_hash": "a8d4e3a7e43895fc7275c56d7e74d7b689d533faeaf022fffcf42e5f0f041fd9"
+      "page_hash": "5d47c78233b0bb214e093bd3080f04d045a5c8d35bd79edb0dfeadd9bc40b92e"
      },
-     "checked_at": "2026-09-24T00:46:31.163077Z",
-     "attempted_at": "2026-09-24T00:46:31.163077Z",
+     "checked_at": "2026-09-25T04:39:07.174825Z",
+     "attempted_at": "2026-09-25T04:39:07.174825Z",
      "status": "ok",
      "parser_version": "2026-09-20.1",
      "schema_version": 1,
@@ -33979,8 +33955,8 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
@@ -33988,17 +33964,17 @@
       "epss": {
        "value": {
         "probability": 0.00689,
-        "percentile": 0.51377,
-        "date": "2026-09-23"
+        "percentile": 0.50652,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      },
@@ -34007,8 +33983,8 @@
       "kev": {
        "listed": false,
        "entry": null,
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "catalog_date": "2026-09-23T12:51:35.821Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "catalog_date": "2026-09-24T19:00:55.0481Z",
        "stale": false,
        "status": "ok",
        "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
@@ -34016,17 +33992,17 @@
       "epss": {
        "value": {
         "probability": 0.00563,
-        "percentile": 0.45651,
-        "date": "2026-09-23"
+        "percentile": 0.4441,
+        "date": "2026-09-24"
        },
-       "checked_at": "2026-09-24T00:46:31.163077Z",
-       "attempted_at": "2026-09-24T00:46:31.163077Z",
+       "checked_at": "2026-09-25T04:39:07.174825Z",
+       "attempted_at": "2026-09-25T04:39:07.174825Z",
        "status": "ok",
        "parser_version": "2026-09-20.1",
        "schema_version": 1,
        "revision": 1,
        "previous_hash": null,
-       "stale": true,
+       "stale": false,
        "source_url": "https://api.first.org/data/v1/epss"
       }
      }
@@ -34045,6 +34021,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.group-ib.com/blog/rss.xml",
+   "text_zh": "巴爾幹地區的網路釣魚：虛假交通罰款，真實損失",
+   "translation_source_hash": "981ac8ff32e055f3e6aa4f28bc5ae3f7ea5e5dda426878ca213bf7e1998247b5",
+   "translated_at": "2026-09-24T22:58:20Z",
    "score": 1,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -34058,9 +34037,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "巴爾幹地區的網路釣魚：虛假交通罰款，真實損失",
-   "translation_source_hash": "981ac8ff32e055f3e6aa4f28bc5ae3f7ea5e5dda426878ca213bf7e1998247b5",
-   "translated_at": "2026-09-24T22:58:20Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -34073,7 +34049,7 @@
     "reference_urls": [],
     "published_at": "2026-07-01T08:35:54Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "981ac8ff32e055f3e6aa4f28bc5ae3f7ea5e5dda426878ca213bf7e1998247b5",
     "revision": 1,
     "revisions": [],
@@ -34118,6 +34094,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.group-ib.com/blog/rss.xml",
+   "text_zh": "Millenium：RAT 被重寫，威脅倍增",
+   "translation_source_hash": "33c97a533c1a835778e6e3ca895eeabac3dea0da968c5d0aba7694b483e98213",
+   "translated_at": "2026-09-24T22:58:21Z",
    "score": 1,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -34131,9 +34110,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "Millenium：RAT 被重寫，威脅倍增",
-   "translation_source_hash": "33c97a533c1a835778e6e3ca895eeabac3dea0da968c5d0aba7694b483e98213",
-   "translated_at": "2026-09-24T22:58:21Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -34146,7 +34122,7 @@
     "reference_urls": [],
     "published_at": "2026-06-25T09:30:31Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "33c97a533c1a835778e6e3ca895eeabac3dea0da968c5d0aba7694b483e98213",
     "revision": 1,
     "revisions": [],
@@ -34191,6 +34167,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.group-ib.com/blog/rss.xml",
+   "text_zh": "在影響力面前做好準備：您的組織需要網路安全服務的 7 個訊號",
+   "translation_source_hash": "8a712b208071e1cde581476205051200c229771e4e69ec3f7f753aa6614f286a",
+   "translated_at": "2026-09-24T22:58:24Z",
    "score": 0,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -34204,9 +34183,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "在影響力面前做好準備：您的組織需要網路安全服務的 7 個訊號",
-   "translation_source_hash": "8a712b208071e1cde581476205051200c229771e4e69ec3f7f753aa6614f286a",
-   "translated_at": "2026-09-24T22:58:24Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -34219,7 +34195,7 @@
     "reference_urls": [],
     "published_at": "2026-06-23T07:26:43Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "8a712b208071e1cde581476205051200c229771e4e69ec3f7f753aa6614f286a",
     "revision": 1,
     "revisions": [],
@@ -34264,6 +34240,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.group-ib.com/blog/rss.xml",
+   "text_zh": "今年電子商務團隊的 10 個網路安全優先事項",
+   "translation_source_hash": "e82e3ccbc49ca73739245394589a493fc7ea0d18856c716f8b8e194fdff9dbd9",
+   "translated_at": "2026-09-24T22:58:25Z",
    "score": 0,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -34277,9 +34256,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "今年電子商務團隊的 10 個網路安全優先事項",
-   "translation_source_hash": "e82e3ccbc49ca73739245394589a493fc7ea0d18856c716f8b8e194fdff9dbd9",
-   "translated_at": "2026-09-24T22:58:25Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -34292,7 +34268,7 @@
     "reference_urls": [],
     "published_at": "2026-06-23T01:16:43Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "e82e3ccbc49ca73739245394589a493fc7ea0d18856c716f8b8e194fdff9dbd9",
     "revision": 1,
     "revisions": [],
@@ -34337,6 +34313,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.group-ib.com/blog/rss.xml",
+   "text_zh": "選擇事件回應固定器之前要問的 8 個問題",
+   "translation_source_hash": "913725bed248e14801936b61e7f0d7f7bac0a1de7588f8e2fb092f1cca08f4ec",
+   "translated_at": "2026-09-24T22:58:27Z",
    "score": 0,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -34350,9 +34329,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "選擇事件回應固定器之前要問的 8 個問題",
-   "translation_source_hash": "913725bed248e14801936b61e7f0d7f7bac0a1de7588f8e2fb092f1cca08f4ec",
-   "translated_at": "2026-09-24T22:58:27Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -34365,7 +34341,7 @@
     "reference_urls": [],
     "published_at": "2026-06-22T19:20:52Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "913725bed248e14801936b61e7f0d7f7bac0a1de7588f8e2fb092f1cca08f4ec",
     "revision": 1,
     "revisions": [],
@@ -34410,6 +34386,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.group-ib.com/blog/rss.xml",
+   "text_zh": "GitBait：針對墨西哥金融部門的網路釣魚",
+   "translation_source_hash": "5e95d8623db07c8b81f968a046774e2eb363036c5b30f92444ac5d07b03080c0",
+   "translated_at": "2026-09-24T22:58:29Z",
    "score": 1,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -34423,9 +34402,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "GitBait：針對墨西哥金融部門的網路釣魚",
-   "translation_source_hash": "5e95d8623db07c8b81f968a046774e2eb363036c5b30f92444ac5d07b03080c0",
-   "translated_at": "2026-09-24T22:58:29Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -34438,7 +34414,7 @@
     "reference_urls": [],
     "published_at": "2026-06-18T04:45:10Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "5e95d8623db07c8b81f968a046774e2eb363036c5b30f92444ac5d07b03080c0",
     "revision": 1,
     "revisions": [],
@@ -34483,6 +34459,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.group-ib.com/blog/rss.xml",
+   "text_zh": "GitBait：對墨西哥金融部門進行網路釣魚",
+   "translation_source_hash": "2f592e471a0b51ee7ac62fbeddff3f20548ceb573212712b90682a778ba402de",
+   "translated_at": "2026-09-24T22:58:30Z",
    "score": 1,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -34496,9 +34475,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "GitBait：對墨西哥金融部門進行網路釣魚",
-   "translation_source_hash": "2f592e471a0b51ee7ac62fbeddff3f20548ceb573212712b90682a778ba402de",
-   "translated_at": "2026-09-24T22:58:30Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -34511,7 +34487,7 @@
     "reference_urls": [],
     "published_at": "2026-06-17T06:57:41Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "2f592e471a0b51ee7ac62fbeddff3f20548ceb573212712b90682a778ba402de",
     "revision": 1,
     "revisions": [],
@@ -34556,6 +34532,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.group-ib.com/blog/rss.xml",
+   "text_zh": "狙擊手的巢穴：從品牌假冒到瀏覽器劫持和 CPA 欺詐",
+   "translation_source_hash": "e37efc06fbb71b49c1d1f304591e1a156cd2d68eac8d9de6c937c8585b3df9c0",
+   "translated_at": "2026-09-24T22:58:31Z",
    "score": 0,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -34569,9 +34548,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "狙擊手的巢穴：從品牌假冒到瀏覽器劫持和 CPA 欺詐",
-   "translation_source_hash": "e37efc06fbb71b49c1d1f304591e1a156cd2d68eac8d9de6c937c8585b3df9c0",
-   "translated_at": "2026-09-24T22:58:31Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -34584,7 +34560,7 @@
     "reference_urls": [],
     "published_at": "2026-06-11T07:51:27Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "e37efc06fbb71b49c1d1f304591e1a156cd2d68eac8d9de6c937c8585b3df9c0",
     "revision": 1,
     "revisions": [],
@@ -34629,6 +34605,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.group-ib.com/blog/rss.xml",
+   "text_zh": "SilabRAT，你的力量是什麼？",
+   "translation_source_hash": "af57cbfc57760ac36c3e456136c99ac055598bf421843549b038f4dd017226b0",
+   "translated_at": "2026-09-24T22:58:33Z",
    "score": 0,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -34642,9 +34621,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "SilabRAT，你的力量是什麼？",
-   "translation_source_hash": "af57cbfc57760ac36c3e456136c99ac055598bf421843549b038f4dd017226b0",
-   "translated_at": "2026-09-24T22:58:33Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -34657,7 +34633,7 @@
     "reference_urls": [],
     "published_at": "2026-06-10T07:33:39Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "af57cbfc57760ac36c3e456136c99ac055598bf421843549b038f4dd017226b0",
     "revision": 1,
     "revisions": [],
@@ -34702,6 +34678,9 @@
    ],
    "ingest_source": "site",
    "ingest_url": "https://www.group-ib.com/blog/rss.xml",
+   "text_zh": "錯誤 524 誘餌：揭露隱藏在錯誤頁面後面的全域詐騙操作",
+   "translation_source_hash": "5553dff87b359a3f551f5a3e5d7114178cb9cafdb989781b710ffbe9d3a4f3a5",
+   "translated_at": "2026-09-24T22:58:36Z",
    "score": 0,
    "critical": false,
    "evidence_status": "needs_verification",
@@ -34715,9 +34694,6 @@
     "urls": []
    },
    "self_reply": false,
-   "text_zh": "錯誤 524 誘餌：揭露隱藏在錯誤頁面後面的全域詐騙操作",
-   "translation_source_hash": "5553dff87b359a3f551f5a3e5d7114178cb9cafdb989781b710ffbe9d3a4f3a5",
-   "translated_at": "2026-09-24T22:58:36Z",
    "countries": [],
    "source_item": {
     "schema_version": 1,
@@ -34730,7 +34706,7 @@
     "reference_urls": [],
     "published_at": "2026-06-04T06:15:27Z",
     "first_seen_at": "2026-09-24T22:58:36Z",
-    "last_seen_at": "2026-09-24T22:58:36Z",
+    "last_seen_at": "2026-09-25T04:39:06Z",
     "content_hash": "5553dff87b359a3f551f5a3e5d7114178cb9cafdb989781b710ffbe9d3a4f3a5",
     "revision": 1,
     "revisions": [],
@@ -35173,8 +35149,8 @@
    "last_content_at": "2026-09-21T00:04:32Z",
    "endpoint": "held",
    "content": "stale",
-   "endpoint_age_hours": 91.55,
-   "content_age_hours": 96.17,
+   "endpoint_age_hours": 95.96,
+   "content_age_hours": 100.58,
    "last_attempt_at": "2026-09-21T04:41:30Z",
    "fetch_status": "ok_mastodon",
    "last_success_at": "2026-09-21T04:41:30Z"
@@ -35190,78 +35166,78 @@
    "last_content_at": "2026-09-24T21:44:56Z",
    "endpoint": "fresh",
    "content": "fresh",
-   "endpoint_age_hours": 1.27,
-   "content_age_hours": 2.49,
-   "last_attempt_at": "2026-09-24T22:58:36Z",
+   "endpoint_age_hours": 0.0,
+   "content_age_hours": 6.9,
+   "last_attempt_at": "2026-09-25T04:39:06Z",
    "fetch_status": "ok",
-   "last_success_at": "2026-09-24T22:58:36Z"
+   "last_success_at": "2026-09-25T04:39:06Z"
   },
   "databreaches": {
-   "last_attempt_at": "2026-09-24T22:58:36Z",
+   "last_attempt_at": "2026-09-25T04:39:06Z",
    "fetch_status": "ok",
-   "last_success_at": "2026-09-24T22:58:36Z",
+   "last_success_at": "2026-09-25T04:39:06Z",
    "last_content_at": "2026-09-24T21:07:38Z",
    "endpoint": "fresh",
    "content": "fresh",
-   "endpoint_age_hours": 1.27,
-   "content_age_hours": 3.12
+   "endpoint_age_hours": 0.0,
+   "content_age_hours": 7.52
   },
   "campuscodi": {
-   "last_content_at": "2026-09-24T04:13:54Z",
+   "last_content_at": "2026-09-25T04:26:31Z",
    "endpoint": "fresh",
    "content": "fresh",
-   "endpoint_age_hours": 1.27,
-   "content_age_hours": 20.01,
-   "last_attempt_at": "2026-09-24T22:58:36Z",
+   "endpoint_age_hours": 0.0,
+   "content_age_hours": 0.21,
+   "last_attempt_at": "2026-09-25T04:39:06Z",
    "fetch_status": "ok",
-   "last_success_at": "2026-09-24T22:58:36Z"
+   "last_success_at": "2026-09-25T04:39:06Z"
   },
   "GossiTheDog": {
    "last_content_at": "2026-09-24T20:39:14Z",
    "endpoint": "fresh",
    "content": "fresh",
-   "endpoint_age_hours": 1.27,
-   "content_age_hours": 3.59,
-   "last_attempt_at": "2026-09-24T22:58:36Z",
+   "endpoint_age_hours": 0.0,
+   "content_age_hours": 8.0,
+   "last_attempt_at": "2026-09-25T04:39:06Z",
    "fetch_status": "ok_mastodon",
-   "last_success_at": "2026-09-24T22:58:36Z"
+   "last_success_at": "2026-09-25T04:39:06Z"
   },
   "GroupIB_TI": {
    "last_content_at": "2026-09-24T06:24:21Z",
    "endpoint": "fresh",
    "content": "fresh",
-   "endpoint_age_hours": 1.27,
-   "content_age_hours": 17.84,
-   "last_attempt_at": "2026-09-24T22:58:36Z",
+   "endpoint_age_hours": 0.0,
+   "content_age_hours": 22.25,
+   "last_attempt_at": "2026-09-25T04:39:06Z",
    "fetch_status": "ok",
-   "last_success_at": "2026-09-24T22:58:36Z"
+   "last_success_at": "2026-09-25T04:39:06Z"
   },
   "therecord": {
-   "last_attempt_at": "2026-09-24T22:58:36Z",
+   "last_attempt_at": "2026-09-25T04:39:06Z",
    "fetch_status": "ok",
-   "last_success_at": "2026-09-24T22:58:36Z",
+   "last_success_at": "2026-09-25T04:39:06Z",
    "last_content_at": "2026-09-24T20:30:00Z",
    "endpoint": "fresh",
    "content": "fresh",
-   "endpoint_age_hours": 1.27,
-   "content_age_hours": 3.74
+   "endpoint_age_hours": 0.0,
+   "content_age_hours": 8.15
   },
   "infostealers": {
-   "last_attempt_at": "2026-09-24T22:58:36Z",
+   "last_attempt_at": "2026-09-25T04:39:06Z",
    "fetch_status": "ok",
-   "last_success_at": "2026-09-24T22:58:36Z",
+   "last_success_at": "2026-09-25T04:39:06Z",
    "last_content_at": "2026-09-21T00:00:00Z",
    "endpoint": "fresh",
    "content": "stale",
-   "endpoint_age_hours": 1.27,
-   "content_age_hours": 96.24
+   "endpoint_age_hours": 0.0,
+   "content_age_hours": 100.65
   },
   "Gi7w0rm": {
    "last_content_at": "2026-08-18T16:58:24Z",
    "endpoint": "held",
    "content": "stale",
-   "endpoint_age_hours": 1.27,
-   "content_age_hours": 895.27,
+   "endpoint_age_hours": 5.68,
+   "content_age_hours": 899.68,
    "last_attempt_at": "2026-09-24T22:58:36Z",
    "fetch_status": "ok_mastodon",
    "last_success_at": "2026-09-24T22:58:36Z"
@@ -35270,39 +35246,39 @@
    "last_content_at": "2026-09-24T07:00:00Z",
    "endpoint": "fresh",
    "content": "fresh",
-   "endpoint_age_hours": 1.27,
-   "content_age_hours": 17.24,
-   "last_attempt_at": "2026-09-24T22:58:36Z",
+   "endpoint_age_hours": 0.0,
+   "content_age_hours": 21.65,
+   "last_attempt_at": "2026-09-25T04:39:06Z",
    "fetch_status": "ok",
-   "last_success_at": "2026-09-24T22:58:36Z"
+   "last_success_at": "2026-09-25T04:39:06Z"
   },
   "DailyDarkWeb": {
    "last_content_at": "2026-08-20T01:38:57Z",
    "endpoint": "retired",
    "content": "stale",
    "endpoint_age_hours": null,
-   "content_age_hours": 862.59
+   "content_age_hours": 867.0
   },
   "vxunderground": {
    "last_content_at": "2026-08-19T06:09:14Z",
    "endpoint": "retired",
    "content": "stale",
    "endpoint_age_hours": null,
-   "content_age_hours": 882.09
+   "content_age_hours": 886.5
   },
   "MonThreat": {
    "last_content_at": "2026-08-19T17:51:27Z",
    "endpoint": "retired",
    "content": "stale",
    "endpoint_age_hours": null,
-   "content_age_hours": 870.39
+   "content_age_hours": 874.79
   },
   "TeamT5_Official": {
    "last_content_at": "2026-08-17T01:00:00Z",
    "endpoint": "retired",
    "content": "stale",
    "endpoint_age_hours": null,
-   "content_age_hours": 935.24
+   "content_age_hours": 939.65
   },
   "ransomwatcher": {
    "last_content_at": null,
@@ -35318,6 +35294,5 @@
    "endpoint_age_hours": null,
    "content_age_hours": null
   }
- },
- "rebuilt_at": "2026-09-25T00:14:37Z"
+ }
 }
