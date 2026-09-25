@@ -1,11 +1,11 @@
 # 維護者狀態清單
 
-更新：2026-09-25。這一頁只列**還沒做完的事**與**怎麼做**；已完成的工作與理由在各份 `docs/review-*` 文件與 PR 裡。狀態一變就更新這一頁（勾選、刪除或加日期），它才有用。
+更新：2026-09-25（Moondancer 已裁定）。這一頁只列**還沒做完的事**與**怎麼做**；已完成的工作與理由在各份 `docs/review-*` 文件與 PR 裡。狀態一變就更新這一頁（勾選、刪除或加日期），它才有用。
 
 ## 1. 待你決定
 
 - [ ] **公開一個下架聯絡信箱。** 放在網站頁尾與 README，讓權利人或作者能要求移除貼文；若日後加入任何 Bluesky 來源，Bluesky 開發者準則也要求這一項。決定信箱後交給 Claude 或自行加上。
-- [ ] **Moondancer 兩則標註（2026-09 樣本 #2、#22）。** 同一事件，目前 #22 pin、#2 不 pin；它是全語料 priority 唯一的 fn（recall 0.5）。統一後在 `data/evaluation-sample.json` 修正並提交，rescore 會自動重算。
+- [x] **Moondancer 兩則標註（2026-09 樣本 #2、#22）。** 2026-09-25 裁定兩則都 pin；規則新增「勒索軟體招募 affiliate」的置頂條件，priority 全語料與 active 皆 1.0／1.0。
 - [ ] **確認 Private vulnerability reporting 已開啟**（repo Settings → Code security）。`SECURITY.md` 指向它；Claude 無權限查看這個設定。
 
 ## 2. 待寄出的信
@@ -80,4 +80,4 @@ git checkout -- data/evaluation-results.json data/evaluation-corpus.json   # 若
 - **翻譯**用非官方的 Google 端點，偶爾失敗；每次抓取都會重試未翻譯的貼文，通常幾則空缺會在下一輪補上。
 - **SSRF 防護**擋不住 DNS rebinding（檢查與連線之間名稱改指向內網），`SECURITY.md` 已註明。
 - **Hackread** 的 robots.txt 不讓一般機器人抓 feed；**Brian Krebs、Jonathan Greig** 的社群帳號因實例條款或帳號設定不收。原因見新來源預檢。
-- **回歸閘門的 priority 下限**目前 (1.0, 0.5)：全語料只有 1 個 fn，靠 Moondancer 標註修正後應回升。
+- **priority 的標註很薄**：全語料只有 3 則人工 pin（active 2 則），所以 priority 的 1.0／1.0 下限很容易被一次標註改動打破；那時照 README 的慣例量測、寫明理由再調整下限。
