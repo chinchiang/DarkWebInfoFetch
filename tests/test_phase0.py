@@ -102,6 +102,17 @@ class PhaseZeroTests(unittest.TestCase):
         import build_release
         self.assertNotIn("data/takedowns.json", build_release.PUBLIC_FILES + build_release.OPTIONAL_PUBLIC_FILES)
 
+    def test_a_ransomware_affiliate_launch_is_pinned(self):
+        """RULES_VERSION 2026-09-25.0: the maintainer pinned both Moondancer
+        reports. A shape, not the group's name, so a different group's launch
+        pins too; recruiting for anything else does not."""
+        for text in ("🚨 Moondancer ransomware group recruiting affiliates on a cybercrime forum",
+                     'NEW RANSOMWARE OPERATION: "Nightjar" Launches Affiliate Recruitment Focused on Europe'):
+            with self.subTest(text=text[:40]):
+                self.assertTrue(feed.is_critical(text))
+                self.assertGreaterEqual(feed.score_post(text), feed.HIGH_SCORE)
+        self.assertFalse(feed.is_critical("Our partner programme is recruiting resellers across APAC"))
+
     def test_every_held_source_is_skipped_and_carries_its_own_terms(self):
         """DarkWebInformer joined ransomwarelive on hold on 2026-09-21. The
         registry used to derive licence fields from handle checks, so a

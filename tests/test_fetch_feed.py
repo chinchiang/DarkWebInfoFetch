@@ -1981,8 +1981,15 @@ class LabellingLoopTests(unittest.TestCase):
         # on a retired source, and the rule is not bent toward it. Two positive
         # labels is a thin floor: the next samples should add pins that are not
         # claims -- exploited-in-the-wild advisories, disclosures by the victim.
+        # The full-corpus priority recall floor returns to 1.0 (RULES_VERSION
+        # 2026-09-25.0). Its one false negative was the Moondancer affiliate
+        # launch, and the maintainer then pinned the second report of it too
+        # (2026-09-25), which would have made two. The affiliate-recruitment
+        # phrase in CRITICAL_RULES now pins both: full 3/3, active 2/2, nothing
+        # else in the corpus or the live feed matches it. Three positives is a
+        # thin floor; the monthly labels are what thicken it.
         floors = {
-            "": {"priority": (1.0, 0.5), "visibility": (0.89, 0.98), "taiwan_alert": (1.0, 1.0)},
+            "": {"priority": (1.0, 1.0), "visibility": (0.89, 0.98), "taiwan_alert": (1.0, 1.0)},
             "active_sources": {"priority": (1.0, 1.0), "visibility": (0.95, 0.97),
                                "taiwan_alert": (1.0, 1.0)},
         }

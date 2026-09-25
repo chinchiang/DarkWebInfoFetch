@@ -47,7 +47,7 @@ DATA_FILE = ROOT / "data" / "feed.json"
 TAKEDOWN_FILE = ROOT / "data" / "takedowns.json"
 METRICS_FILE = ROOT / "data" / "metrics.jsonl"
 RSS_FILE = ROOT / "feed.xml"
-RULES_VERSION = "2026-09-24.0"
+RULES_VERSION = "2026-09-25.0"
 SCHEMA_VERSION = 2
 
 # Dark-web-focused roster. category: core = 高度推薦(暗網專門),
@@ -656,6 +656,17 @@ CRITICAL_RULES = [
     # Administrative Access to <government ecosystem>" is a live compromise,
     # "Claims Access to Full UAE Citizen PII Database" is a claim about a dataset.
     # Feed-wide this qualified form matches nothing the rule above already had.
+    # A new ransomware operation recruiting affiliates is the start of a wave of
+    # intrusions, not a claim about one victim, and the maintainer pins it: the
+    # 2026-09 labels pinned both reports of the Moondancer launch (#2 and #22,
+    # ruled 2026-09-25). A shape, not a group name -- the names list stays
+    # rejected. Thin evidence, stated rather than hidden: over the whole
+    # 2026-09-25 corpus this phrase matches exactly those two posts, both about
+    # one event, and nothing in the live feed; it moves no visibility decision.
+    # Same footing as "cease and desist" in SIGNAL_RULES. The monthly labels
+    # are what will say whether it generalises.
+    re.compile(r"\brecruit\w*\s+(?:new\s+)?(?:ransomware\s+)?affiliates?\b|"
+               r"\baffiliate\s+(?:program(?:me)?|recruitment)\b", re.I),
     re.compile(r"\b(?:claim\w*|obtain\w*)\s+(?:to\s+have\s+)?"
                r"(?:persistent|root|admin\w*|initial|super\w*)[- ]?(?:level\s+)?access\b", re.I),
     # "Claims Massive Breach of Defense Contractor IMCO Group". The target must be
