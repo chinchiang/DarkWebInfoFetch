@@ -1,5 +1,7 @@
 # DARK//WATCH — 暗網威脅情資監控 / Dark Web Threat Intel Feed
 
+**維護者：待辦與待決事項見 [維護者狀態清單](docs/MAINTAINER-STATUS.zh-TW.md)。**
+
 2026-09-20 升級：已加入來源／聲稱版本、每來源新鮮度、TWCERT 正文欄位、CISA KEV／FIRST EPSS 快取，以及驗證後才發布的獨立產物。操作、資料契約與部署限制見 [階段 1 紀錄](docs/review-2026-09-20/phase-1-implementation.zh-TW.md)。下方歷史說明中的 Ransomware.live 現因再發布權限暫停；公開網站應改用白名單發布包，不再直接部署整個 repository。
 
 每日兩次(台北時間 04:23 與 12:30 觸發;GitHub 排程常延遲,實際約 06:00–07:00 與 16:30–17:30 完成)自動從精選的暗網/資安威脅情資
