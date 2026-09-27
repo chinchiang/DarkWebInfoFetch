@@ -178,6 +178,7 @@ class ReleaseTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "freshness gate"):
                 build_release.build(root, validate=False)
             self.assertEqual(pointer, (root / "build/current.json").read_bytes())
+            self.assertTrue(build_release.build(root, validate=False, freshness=False).is_dir())
             (first / "index.html").write_text("tampered")
             with self.assertRaises(ValueError):
                 build_release.verify(first)

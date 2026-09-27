@@ -1256,6 +1256,8 @@ python scripts/build_release.py
 Push 與 Pull Request 會由 `Validate DARKWATCH` workflow 自動執行同一組檢查;
 `fetch.yml` 在提交前、`publish.yml` 在部署前也會再跑一次。注意 GitHub 不會為
 `github-actions[bot]` 的 push 觸發 `validate.yml`,所以排程抓取的結果只由後兩者把關。
+`validate.yml` 以 `--skip-freshness` 建置,只檢查程式與資料格式;資料是否新鮮由
+`publish.yml` 與 `watchdog.yml` 把關,避免 fetch 尚未完成時讓無關的 PR 轉紅。
 
 ## 設定 / Setup
 
