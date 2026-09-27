@@ -79,7 +79,7 @@ def scan_public(stage, strict=True):
                 scan(value, name)
 
 
-def build(root=ROOT, output=None, validate=True):
+def build(root=ROOT, output=None, validate=True, freshness=True):
     root = Path(root).resolve()
     output = Path(output or root / "build").resolve()
     if validate:
@@ -122,7 +122,9 @@ def build(root=ROOT, output=None, validate=True):
         feed = json.loads((stage / "data/feed.json").read_text(encoding="utf-8"))
         if not feed.get("parser_version") or not feed.get("posts"):
             raise ValueError("Missing versioned evidence feed")
-        freshness_errors = check_freshness(feed)
+        # validate.yml grades the code, not the data: a stale feed there only means
+        # fetch.yml has not finished, and publish.yml plus watchdog.yml still gate it.
+        freshness_errors = check_freshness(feed) if freshness else []
         if freshness_errors:
             raise ValueError("Release freshness gate: " + "; ".join(freshness_errors))
         held = set(feed.get("publication_holds", []))
@@ -158,6 +160,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path)
     parser.add_argument("--rollback", action="store_true")
+    parser.add_argument("--skip-freshness", action="store_true",
+                        help="build without the data freshness gate; for code-only checks, never for publishing")
     args = parser.parse_args()
     output = (args.output or ROOT / "build").resolve()
     if args.rollback:
@@ -170,7 +174,7 @@ def main():
             raise ValueError("Rollback manifest mismatch")
         atomic_json(output / "current.json", previous)
     else:
-        target = build(output=output)
+        target = build(output=output, freshness=not args.skip_freshness)
     print(target)
     if os.environ.get("GITHUB_OUTPUT"):
         # The deploy job records what went live from these, since the artifact

@@ -183,7 +183,7 @@ class ReleaseTests(unittest.TestCase):
             original = build_release.build
             with patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}), \
                     patch.object(sys, "argv", ["build_release.py", "--output", str(root / "build")]), \
-                    patch.object(build_release, "build", lambda output=None: original(root, output=output, validate=False)):
+                    patch.object(build_release, "build", lambda output=None, freshness=True: original(root, output=output, validate=False, freshness=freshness)):
                 build_release.main()
             lines = dict(line.split("=", 1) for line in output.read_text(encoding="utf-8").splitlines())
             self.assertEqual(lines["fetched_at"], stamp)
