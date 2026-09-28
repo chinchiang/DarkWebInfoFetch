@@ -4,8 +4,8 @@
  "rules_version": "2026-09-25.0",
  "assessment_version": "2026-09-20.2",
  "signature_version": 2,
- "feed_hash": "be2f6d8b3f60180bb66de30c4a91bfe055e77bd950ffe1d65213dcb0f1a398fd",
- "generated_at": "2026-09-27T20:31:29.349396+00:00",
+ "feed_hash": "f182ee68d5622ab081c2c321c5b858d1b26d209195fdf4dc39f10962a07beebf",
+ "generated_at": "2026-09-28T04:44:33.460798+00:00",
  "mode": "shadow_candidates_manual_merge_only",
  "automatic_merge_enabled": false,
  "events": [
@@ -974,6 +974,61 @@
      "published_at": "2026-09-25T18:38:36Z",
      "observed_at": "2026-09-25T20:32:06Z",
      "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-0972ca7606566b55825cc40f",
+   "version": 1,
+   "source_item_ids": [
+    "gossithedog:md-117345515648892705"
+   ],
+   "history": [],
+   "content_signature": "077402bf62180907debfbf1803d5567723015f51f41261ec449a4434b49a9276",
+   "title": "CISA have added the Netscaler vulns to CISA KEV, US agencies have 3 days to do forensics on every device (a requirement). The forensics script is locked behind a fake NDA by the vendor for reasons unk",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "needs_verification",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "gossithedog:md-117345515648892705"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "gossithedog:md-117345515648892705",
+     "published_at": "2026-09-27T23:07:50Z",
+     "observed_at": "2026-09-28T04:43:50Z",
+     "status": "needs_verification"
     }
    ],
    "event_time": null,
@@ -2600,61 +2655,6 @@
     {
      "source_item_id": "gossithedog:md-117265558637503770",
      "published_at": "2026-09-13T20:13:43Z",
-     "observed_at": null,
-     "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-197a62f7b2784dbb63b6a4c9",
-   "version": 1,
-   "source_item_ids": [
-    "campuscodi:md-117127985024303912"
-   ],
-   "history": [],
-   "content_signature": "b9e7f4df378ba68b8a17b2caa6ddd62a13a8f80d8f97569bb61c83ce576af4a5",
-   "title": "A threat actor has targeted security researchers who attended the BlackHat and DEFCON security conferences, posing as a CoinDesk exec trying to organize a new conference https://www.huntress.com/blog/",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "needs_verification",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "reference",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
-    ],
-    "source_item_ids": [
-     "campuscodi:md-117127985024303912"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "campuscodi:md-117127985024303912",
-     "published_at": "2026-08-20T13:06:56Z",
      "observed_at": null,
      "status": "needs_verification"
     }
@@ -5765,6 +5765,79 @@
      "source_item_id": "infostealers:https://www.infostealers.com/?post_type=article&p=6770",
      "published_at": "2026-08-19T10:14:54Z",
      "observed_at": "2026-09-24T22:58:36Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-36ae5bd6cf17fbd827615fff",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:42c544c4933e70c1062cb74c6c5cd152d81720c9a967ac0b1a2c420c0189b74f"
+   ],
+   "history": [],
+   "content_signature": "bb148b4c209bd6704e889de9ed5d345c6d22389b354649e5a289aec63d83b3f3",
+   "title": "SiteProRentals By emperador",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:42c544c4933e70c1062cb74c6c5cd152d81720c9a967ac0b1a2c420c0189b74f"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "06e89ee70d970f402619",
+     "name": "SiteProRentals",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:42c544c4933e70c1062cb74c6c5cd152d81720c9a967ac0b1a2c420c0189b74f",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "SiteProRentals By emperador"
+    },
+    {
+     "entity_id": "da9fd7be89ba91c91deb",
+     "name": "emperador",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:42c544c4933e70c1062cb74c6c5cd152d81720c9a967ac0b1a2c420c0189b74f",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "SiteProRentals By emperador"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:42c544c4933e70c1062cb74c6c5cd152d81720c9a967ac0b1a2c420c0189b74f",
+     "published_at": "2026-09-28T01:27:00Z",
+     "observed_at": "2026-09-28T04:43:50Z",
      "status": "unverified_claim"
     }
    ],
@@ -15497,6 +15570,61 @@
    ]
   },
   {
+   "event_id": "evt-7c612f81091a57fc591e5b7d",
+   "version": 1,
+   "source_item_ids": [
+    "gossithedog:md-117345540231975640"
+   ],
+   "history": [],
+   "content_signature": "cd9bb66955002bae0f0e0532d0472039ca8c81e238690a4baa7d20bef12dd24c",
+   "title": "Also - running the checks in the NetScaler console misses prior semi successful attempts as it relies on logs not being rotated on the box — and the activity is several weeks old now due to Citrix tak",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "needs_verification",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "gossithedog:md-117345540231975640"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "gossithedog:md-117345540231975640",
+     "published_at": "2026-09-27T23:14:05Z",
+     "observed_at": "2026-09-28T04:43:50Z",
+     "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-7cdfbc2b229e6b12cc009949",
    "version": 2,
    "source_item_ids": [
@@ -16757,12 +16885,19 @@
   },
   {
    "event_id": "evt-879d877c24e0c4fda784dbd2",
-   "version": 1,
+   "version": 2,
    "source_item_ids": [
     "gossithedog:md-117343729453093307"
    ],
-   "history": [],
-   "content_signature": "bf4e382f55712678c32346f4a9a79eec4e1a1f4a3ef9478e01ef3fbfa732c1f0",
+   "history": [
+    {
+     "action": "content_changed",
+     "at": "2026-09-28T04:44:33.383789+00:00",
+     "version": 2,
+     "reason_code": "REASSESSMENT_REQUIRED"
+    }
+   ],
+   "content_signature": "5228ae0fbad630532fbcaa4d252534ab4c2dd256eb3364f31b1af09f4c2bee0c",
    "title": "Netscaler CVEs are out: https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX697096 Patch isn’t yet through QA at Citrix still, been a week The primary vulns being exploited are C",
    "assessment": {
     "assessment_version": "2026-09-20.2",
@@ -16777,13 +16912,17 @@
      "reported_signals": []
     },
     "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
+     "level": "asset_check",
+     "kev_cves": [
+      "CVE-2026-88771",
+      "CVE-2026-88772"
+     ],
      "active_enterprise_incident": null
     },
-    "priority": "reference",
+    "priority": "today_verify",
     "reason_codes": [
      "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "KEV_ASSET_CHECK_REQUIRED",
      "NO_INDEPENDENT_CONFIRMATION"
     ],
     "source_item_ids": [
@@ -22703,79 +22842,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-ba152980360241ea67fb5d23",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:8744754339f7f1e293b58f978eb24d42d2798498fc43ab2bb3c144fea038342c"
-   ],
-   "history": [],
-   "content_signature": "a5c065ea8b10d7e29a6a55aee0a6d6d2c8df2a845e69e90504a0ae754a746287",
-   "title": "Konnatus (usucapião legal services) By n0n",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:8744754339f7f1e293b58f978eb24d42d2798498fc43ab2bb3c144fea038342c"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "c990f8d2168318bb9bd0",
-     "name": "Konnatus (usucapião legal services)",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:8744754339f7f1e293b58f978eb24d42d2798498fc43ab2bb3c144fea038342c",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Konnatus (usucapião legal services) By n0n"
-    },
-    {
-     "entity_id": "14be165eb83a794abede",
-     "name": "n0n",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:8744754339f7f1e293b58f978eb24d42d2798498fc43ab2bb3c144fea038342c",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Konnatus (usucapião legal services) By n0n"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:8744754339f7f1e293b58f978eb24d42d2798498fc43ab2bb3c144fea038342c",
-     "published_at": "2026-09-18T16:05:28Z",
-     "observed_at": "2026-09-20T20:30:39Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-ba19b46338dd6f953b169ce2",
    "version": 1,
    "source_item_ids": [
@@ -24844,79 +24910,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-ce11b83520e0b43000dbb2c1",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:13ef375802ebe109dfcbdca43ad4451ae82d737ef405ec34a9593183a7bf2df8"
-   ],
-   "history": [],
-   "content_signature": "aee65f185846d668af0012dc8e527feb8e46214ed33818e94262a1d206c26d82",
-   "title": "BeLi Teacher / FSC education centers (AWS) By n0n",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:13ef375802ebe109dfcbdca43ad4451ae82d737ef405ec34a9593183a7bf2df8"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "70d8c23c1ad3e4b675ef",
-     "name": "BeLi Teacher / FSC education centers (AWS)",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:13ef375802ebe109dfcbdca43ad4451ae82d737ef405ec34a9593183a7bf2df8",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "BeLi Teacher / FSC education centers (AWS) By n0n"
-    },
-    {
-     "entity_id": "14be165eb83a794abede",
-     "name": "n0n",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:13ef375802ebe109dfcbdca43ad4451ae82d737ef405ec34a9593183a7bf2df8",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "BeLi Teacher / FSC education centers (AWS) By n0n"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:13ef375802ebe109dfcbdca43ad4451ae82d737ef405ec34a9593183a7bf2df8",
-     "published_at": "2026-09-18T16:05:55Z",
-     "observed_at": "2026-09-20T20:30:39Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-cee77b4ff9f704c66d55d85b",
    "version": 1,
    "source_item_ids": [
@@ -25526,6 +25519,61 @@
      "source_item_id": "gossithedog:md-117334248698229176",
      "published_at": "2026-09-25T23:22:30Z",
      "observed_at": "2026-09-26T04:37:51Z",
+     "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-d350eac85a56c39cd5465a71",
+   "version": 1,
+   "source_item_ids": [
+    "gossithedog:md-117345437208996876"
+   ],
+   "history": [],
+   "content_signature": "2686dad8cfded4f99aeb561b76ca19f8ad9c94b3c7c47b78b52093b9c2c97471",
+   "title": "100 sleep score",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "needs_verification",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "gossithedog:md-117345437208996876"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "gossithedog:md-117345437208996876",
+     "published_at": "2026-09-27T22:47:53Z",
+     "observed_at": "2026-09-28T04:43:50Z",
      "status": "needs_verification"
     }
    ],
@@ -26370,79 +26418,6 @@
      "source_item_id": "ransomlook:716f9e1001ba1e67d66f2fb8cd3793120fe432917d4db79d0b89b23ab4383861",
      "published_at": "2026-09-21T19:49:56Z",
      "observed_at": "2026-09-21T20:30:59Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-d924aa89c9bd18f60b67ffd9",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:ac6e17c5f8cc04d83532c89d8dd912c4a63d58af264305401b73072fda4fc5c2"
-   ],
-   "history": [],
-   "content_signature": "77e267b37142fd447af1f175ed8296508dffca67c019f9c6a80badc7ca19d6da",
-   "title": "Vietnamese betting operator (GC789 network / Boundless TE) By n0n",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:ac6e17c5f8cc04d83532c89d8dd912c4a63d58af264305401b73072fda4fc5c2"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "3d64a1e8148b6072bec4",
-     "name": "Vietnamese betting operator (GC789 network / Boundless TE)",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:ac6e17c5f8cc04d83532c89d8dd912c4a63d58af264305401b73072fda4fc5c2",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Vietnamese betting operator (GC789 network / Boundless TE) By n0n"
-    },
-    {
-     "entity_id": "14be165eb83a794abede",
-     "name": "n0n",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:ac6e17c5f8cc04d83532c89d8dd912c4a63d58af264305401b73072fda4fc5c2",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Vietnamese betting operator (GC789 network / Boundless TE) By n0n"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:ac6e17c5f8cc04d83532c89d8dd912c4a63d58af264305401b73072fda4fc5c2",
-     "published_at": "2026-09-18T16:06:19Z",
-     "observed_at": "2026-09-20T20:30:39Z",
      "status": "unverified_claim"
     }
    ],
@@ -29937,6 +29912,61 @@
    "cves": []
   },
   {
+   "event_id": "evt-f71b95f8d2d93284541af519",
+   "version": 1,
+   "source_item_ids": [
+    "campuscodi:6ab96cfaaddd4100010931e9"
+   ],
+   "history": [],
+   "content_signature": "44739211eaea5d22a94c3b2256680469754ef851a9bf75c44157597eb49977a5",
+   "title": "Risky Bulletin: Intel ends paid bug bounties",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "needs_verification",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "campuscodi:6ab96cfaaddd4100010931e9"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "campuscodi:6ab96cfaaddd4100010931e9",
+     "published_at": "2026-09-28T01:31:03Z",
+     "observed_at": "2026-09-28T04:43:50Z",
+     "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-f7f2502e660fb3a3e3318724",
    "version": 3,
    "source_item_ids": [
@@ -30956,5 +30986,5 @@
   "recall": null,
   "auto_merge_gate": "not_evaluated"
  },
- "feed_file_hash": "30013f1838333e4c1f2f800297b59e4c371a5f0c52dca258de615de5c8d0ec13"
+ "feed_file_hash": "fa069f18f8f90bc13bc21cf903e2efda2e59aa639596e09c1c874a30e77c6d6e"
 }
