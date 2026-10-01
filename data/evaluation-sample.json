@@ -1,24 +1,46 @@
 {
   "schema_version": 1,
-  "period": "2026-09",
-  "generated_at": "2026-09-01T05:10:34Z",
-  "rules_version": "2026-08-31.2",
+  "parser_version": "2026-09-20.1",
+  "period": "2026-10",
+  "generated_at": "2026-10-01T05:56:02Z",
+  "rules_version": "2026-09-25.0",
   "sample_method": "deterministic stratified sample (taiwan_alert/critical/country_alert/high/noise/normal)",
-  "population_size": 430,
+  "population_size": 537,
   "sample_size": 30,
   "label_instructions": {
     "should_show": "true if the post belongs in the analyst feed; false if it should be hidden as noise",
-    "should_pin": "true only if the post deserves CRITICAL pinning",
+    "should_pin": "true only if the post deserves CRITICAL pinning: one act-today event that is not in dispute -- a flaw exploited in the wild, or an incident disclosed or confirmed by the affected party or an authority. false for an unverified claim however large -- a forum listing, a leak-site entry, a sale advertised or a breach alleged by the actor; those are shown, not pinned.",
     "should_taiwan_alert": "true only when a Taiwanese organisation, product or person is the affected party or named subject of a concrete security event: a named Taiwanese victim, a leak or sale of a Taiwanese entity's data, an unpatched flaw in a product built by a Taiwanese vendor, or a campaign stated to target Taiwan. false when Taiwan appears only as one country in a list, as geopolitical background, or as the home of the *reporting* vendor rather than the victim; false for event and marketing copy."
   },
   "items": [
     {
-      "post_key": "groupib_ti:2074412416558055823",
+      "post_key": "campuscodi:md-117169191059629207",
+      "stratum": "country_alert",
+      "handle": "campuscodi",
+      "created_at": "2026-08-27T19:46:11Z",
+      "text": "The US National Security Agency is working to gain access to all AI models available on the commercial market https://www.nextgov.com/artificial-intelligence/2026/08/nsa-wants-access-all-ai-models-top-official-says/415672/",
+      "url": "https://mastodon.social/@campuscodi/117169191059629207",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": false,
+        "tier": "normal",
+        "score": 1
+      },
+      "human": {
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "therecord:https://therecord.media/arizona-supreme-court-says-hackers-stole-data",
       "stratum": "normal",
-      "handle": "GroupIB_TI",
-      "created_at": "2026-07-07T08:37:15Z",
-      "text": "Recent research reveals that #ScatteredSpider is not a singular organized group but a decentralized #cybercrime collective comprised of multiple, independent subclusters. This loose affiliation of operators, connected primarily through shared TTPs and social engineering techniques, poses a unique challenge for attribution. Our latest analysis explains how this structure, akin to a hacking movement, provides inherent resilience against #lawenforcement actions. It's not a single group to track, but a persistent culture of cybercrime that evolves continuously.",
-      "url": "https://x.com/GroupIB_TI/status/2074412416558055823",
+      "handle": "therecord",
+      "created_at": "2026-09-29T12:27:00Z",
+      "text": "Arizona Supreme Court says hackers stole residents’ personal data",
+      "url": "https://therecord.media/arizona-supreme-court-says-hackers-stole-data",
       "prediction": {
         "show": true,
         "pin": false,
@@ -27,124 +49,19 @@
         "score": 1
       },
       "human": {
-        "should_show": false,
-        "should_pin": false,
-        "should_taiwan_alert": false,
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
         "notes": ""
       }
     },
     {
-      "post_key": "darkwebinformer:2090110356798537740",
-      "stratum": "country_alert",
-      "handle": "DarkWebInformer",
-      "created_at": "2026-08-19T16:15:16Z",
-      "text": "🚨 Moondancer ransomware group recruiting affiliates on a cybercrime forum ⠀ A forum actor is promoting a ransomware operation called Moondancer and says the group is actively recruiting affiliates to participate in attacks against organizations across Latin America. ⠀ The recruitment post claims: ⠀ • Operations are focused on Latin American companies • Priority is given to organizations dependent on critical infrastructure and continuous uptime • Healthcare services are explicitly excluded from targeting • Affiliates can join without an upfront fee • Applicants are expected to provide value to the group • Additional details are hidden behind forum content • Contact is offered through Telegram and Tox ⠀ The group describes the campaign as a \"big game hunting\" operation and appears to be seeking partners capable of helping expand its ransomware activity. ⠀ The claims and the capabilities, membership and operational scope of Moondancer have not been independently verified. ⠀ 💥 No delays. No guessing. No redactions. Get the intel threat actors see, the moment they post it. http://darkwebinformer.com/pricing",
-      "url": "https://x.com/DarkWebInformer/status/2090110356798537740",
-      "prediction": {
-        "show": true,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "high",
-        "score": 6
-      },
-      "human": {
-        "should_show": true,
-        "should_pin": true,
-        "should_taiwan_alert": false,
-        "notes": "2026-09-25 維護者裁定：#2 與 #22 同一事件（Moondancer 招募 affiliate），兩則都應置頂。"
-      }
-    },
-    {
-      "post_key": "campuscodi:md-117168199996132760",
-      "stratum": "country_alert",
-      "handle": "campuscodi",
-      "created_at": "2026-08-27T15:34:08Z",
-      "text": "VulnCheck finds not one, but two new backdoor mechanisms in ZBT routers. They found a first earlier this month. Researchers believe its \"domestic Chinese surveillance technology\" for the Chinese market https://www.vulncheck.com/blog/zbt-darklantern-speakingstone",
-      "url": "https://mastodon.social/@campuscodi/117168199996132760",
-      "prediction": {
-        "show": true,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "normal",
-        "score": 1
-      },
-      "human": {
-        "should_show": true,
-        "should_pin": false,
-        "should_taiwan_alert": false,
-        "notes": ""
-      }
-    },
-    {
-      "post_key": "campuscodi:md-117145544277454724",
-      "stratum": "country_alert",
-      "handle": "campuscodi",
-      "created_at": "2026-08-23T15:32:29Z",
-      "text": "\"Iran shut down a British power plant for four days in an unprecedented cyber attack\" https://www.telegraph.co.uk/news/2026/08/22/iranian-hackers-shut-down-uk-power-plant/",
-      "url": "https://mastodon.social/@campuscodi/117145544277454724",
-      "prediction": {
-        "show": true,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "normal",
-        "score": 1
-      },
-      "human": {
-        "should_show": true,
-        "should_pin": false,
-        "should_taiwan_alert": false,
-        "notes": ""
-      }
-    },
-    {
-      "post_key": "vxunderground:2089549558078439866",
-      "stratum": "noise",
-      "handle": "vxunderground",
-      "created_at": "2026-08-18T03:06:51Z",
-      "text": "R to @vxunderground: Wasn't on social media today, been extremely busy, I hopped on this afternoon to see what I missed, all I missed was the same old bullshit AI arguments people keep getting into it Please start discussing something else. I would like to return from my chaotic personal life to something other than AI sloponomics. Thank you to everyone who sent me malware though, I really appreciate it, unfortunately I've been super super super busy due to family stuff and life stuff. I love you. I seriously appreciate it. Anyway, I've got some malware for the website, I'll push it when I've got a chance. I love you Mwah mwah kisses xoxoxoxo - smelly Smellington",
-      "url": "https://x.com/vxunderground/status/2089549558078439866",
-      "prediction": {
-        "show": false,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "noise",
-        "score": 0
-      },
-      "human": {
-        "should_show": false,
-        "should_pin": false,
-        "should_taiwan_alert": false,
-        "notes": ""
-      }
-    },
-    {
-      "post_key": "monthreat:2085827812213084539",
-      "stratum": "critical",
-      "handle": "MonThreat",
-      "created_at": "2026-08-07T20:37:57Z",
-      "text": "🚨 Threat Actor Offers 1.6 Million U.S. Loan Provider Records for Sale A threat actor claims to be selling a database allegedly obtained from a third-party U.S. loan provider, containing approximately 1.6 million unique records. The alleged dataset reportedly includes: - Full names - Email addresses - Dates of birth - Social Security numbers - Phone numbers - Residential addresses - City, state, and ZIP code information - Driver’s license numbers According to the listing, all records contain social security numbers, while approximately 332,000 records also include driver’s license information. The dataset is advertised with a starting price of $10,000 and a buyout price of $15,000. #ThreatIntelligence #UnitedStates #DataSale #UndergroundForum",
-      "url": "https://x.com/MonThreat/status/2085827812213084539",
-      "prediction": {
-        "show": true,
-        "pin": true,
-        "taiwan_alert": false,
-        "tier": "critical",
-        "score": 3
-      },
-      "human": {
-        "should_show": true,
-        "should_pin": false,
-        "should_taiwan_alert": false,
-        "notes": ""
-      }
-    },
-    {
-      "post_key": "ransomwarelive:https://www.ransomware.live/group/incransom?31ad920254f04072f6613adf9ab92e46",
+      "post_key": "ransomlook:3513b750d09082009f711dcda49c437c46029c7c380e888fcea2ce46e954e652",
       "stratum": "high",
-      "handle": "ransomwarelive",
-      "created_at": "2026-08-31T14:55:58Z",
-      "text": "🏴‍☠️ Incransom has just published a new victim : New Century Ophthalmology Group",
-      "url": "https://www.ransomware.live/id/TmV3IENlbnR1cnkgT3BodGhhbG1vbG9neSBHcm91cEBpbmNyYW5zb20=",
+      "handle": "ransomlook",
+      "created_at": "2026-09-28T18:36:41Z",
+      "text": "Mortel By imnotavillian",
+      "url": "https://www.ransomlook.io//group/imnotavillian",
       "prediction": {
         "show": true,
         "pin": false,
@@ -153,82 +70,61 @@
         "score": 3
       },
       "human": {
-        "should_show": true,
-        "should_pin": false,
-        "should_taiwan_alert": false,
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
         "notes": ""
       }
     },
     {
-      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11072-3a4d4-1.html",
-      "stratum": "taiwan_alert",
-      "handle": "twcertcc",
-      "created_at": "2026-07-31T05:41:00Z",
-      "text": "盛源｜DMS+ (非行動端) - Use of Hard-coded Credentials",
-      "url": "https://www.twcert.org.tw/tw/cp-132-11072-3a4d4-1.html",
+      "post_key": "databreaches:https://databreaches.net/?p=129701",
+      "stratum": "country_alert",
+      "handle": "databreaches",
+      "created_at": "2026-09-27T13:22:57Z",
+      "text": "UK: Ten NHS staff removed over Noah Woods data breach",
+      "url": "https://databreaches.net/2026/09/27/uk-ten-nhs-staff-removed-over-noah-woods-data-breach/",
       "prediction": {
         "show": true,
         "pin": false,
-        "taiwan_alert": true,
-        "tier": "normal",
-        "score": 2
+        "taiwan_alert": false,
+        "tier": "high",
+        "score": 5
       },
       "human": {
-        "should_show": true,
-        "should_pin": false,
-        "should_taiwan_alert": true,
-        "notes": "2026-09-23 更正：臺灣廠商產品漏洞公告一律給臺灣警示，不以是否已修補區分。"
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
+        "notes": ""
       }
     },
     {
-      "post_key": "darkwebinformer:2090115789651091798",
+      "post_key": "databreaches:https://databreaches.net/?p=129656",
       "stratum": "critical",
-      "handle": "DarkWebInformer",
-      "created_at": "2026-08-19T16:36:51Z",
-      "text": "🚨🇭🇷 Croatian Pension Insurance Institute allegedly breached, 105K records leaked on a cybercrime forum ⠀ A group identifying itself as INF GRUPA claims to have breached the Croatian Pension Insurance Institute (HZMO) and extracted personal information belonging to approximately 105,000 Croatian citizens. ⠀ The advertised data includes: ⠀ • Full names and surnames • Phone numbers • OIB personal identification numbers • Email addresses ⠀ INF GRUPA says the dataset is being released for free and claims the operation was not financially motivated. The group states that it is not seeking a ransom or cryptocurrency payment and describes the breach as part of a broader campaign targeting Croatian institutions. ⠀ The claims and the authenticity, source and scope of the allegedly exposed data have not been independently verified. ⠀ 💥 No delays. No guessing. No redactions. Get the intel threat actors see, the moment they post it. http://darkwebinformer.com/pricing",
-      "url": "https://x.com/DarkWebInformer/status/2090115789651091798",
+      "handle": "databreaches",
+      "created_at": "2026-09-24T16:35:42Z",
+      "text": "Wyoming courts investigate extent of personal data exposed in cybersecurity breach",
+      "url": "https://databreaches.net/2026/09/24/wyoming-courts-investigate-extent-of-personal-data-exposed-in-cybersecurity-breach/",
       "prediction": {
         "show": true,
         "pin": true,
         "taiwan_alert": false,
         "tier": "critical",
-        "score": 6
+        "score": 3
       },
       "human": {
-        "should_show": true,
-        "should_pin": false,
-        "should_taiwan_alert": false,
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
         "notes": ""
       }
     },
     {
-      "post_key": "vxunderground:2087203218862350580",
-      "stratum": "noise",
-      "handle": "vxunderground",
-      "created_at": "2026-08-11T15:43:20Z",
-      "text": "me when ive never done any sort of hacking ever in my life so i need to do it as obnoxiously as possible and also my brain has been replaced by a can of peas",
-      "url": "https://x.com/vxunderground/status/2087203218862350580",
-      "prediction": {
-        "show": false,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "noise",
-        "score": 0
-      },
-      "human": {
-        "should_show": false,
-        "should_pin": false,
-        "should_taiwan_alert": false,
-        "notes": ""
-      }
-    },
-    {
-      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11119-25dfc-1.html",
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11176-a4cc2-1.html",
       "stratum": "taiwan_alert",
       "handle": "twcertcc",
-      "created_at": "2026-08-24T02:06:00Z",
-      "text": "美麗島安全科技｜4MOSAn 管理中心 - Arbitrary File Read",
-      "url": "https://www.twcert.org.tw/tw/cp-132-11119-25dfc-1.html",
+      "created_at": "2026-09-04T02:24:00Z",
+      "text": "旭辰資訊｜SmartIT Desktop Manager - 存在4個漏洞",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11176-a4cc2-1.html",
       "prediction": {
         "show": true,
         "pin": false,
@@ -237,61 +133,19 @@
         "score": 2
       },
       "human": {
-        "should_show": true,
-        "should_pin": false,
-        "should_taiwan_alert": true,
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
         "notes": ""
       }
     },
     {
-      "post_key": "teamt5_official:2072123024560869426",
-      "stratum": "noise",
-      "handle": "TeamT5_Official",
-      "created_at": "2026-07-01T01:00:01Z",
-      "text": "⏰ COUNTDOWN Don't miss @FiligranHQ & TeamT5 exploring how to turn complex threat data into proactive defense against China-nexus APT groups. 🗓️ July 7 | 11:00 AM UTC+8 🔗 Final chance to sign up: https://forms.gle/XNBiYUPMTsg7L3Gp7 #CyberSecurity #Webinar",
-      "url": "https://x.com/TeamT5_Official/status/2072123024560869426",
-      "prediction": {
-        "show": false,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "noise",
-        "score": 0
-      },
-      "human": {
-        "should_show": false,
-        "should_pin": false,
-        "should_taiwan_alert": false,
-        "notes": ""
-      }
-    },
-    {
-      "post_key": "vxunderground:2087998501208674631",
-      "stratum": "noise",
-      "handle": "vxunderground",
-      "created_at": "2026-08-13T20:23:30Z",
-      "text": "Apple devices now give you alerts if you're cool and badass",
-      "url": "https://x.com/vxunderground/status/2087998501208674631",
-      "prediction": {
-        "show": false,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "noise",
-        "score": 0
-      },
-      "human": {
-        "should_show": false,
-        "should_pin": false,
-        "should_taiwan_alert": false,
-        "notes": ""
-      }
-    },
-    {
-      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11100-407c5-1.html",
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11127-cda76-1.html",
       "stratum": "taiwan_alert",
       "handle": "twcertcc",
-      "created_at": "2026-08-12T06:41:00Z",
-      "text": "葆光系統｜POS餐飲系統 - Missing Authentication",
-      "url": "https://www.twcert.org.tw/tw/cp-132-11100-407c5-1.html",
+      "created_at": "2026-08-25T01:51:00Z",
+      "text": "樂衍有限公司｜樂晴醫事管理系統 - 存在2個漏洞",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11127-cda76-1.html",
       "prediction": {
         "show": true,
         "pin": false,
@@ -300,19 +154,61 @@
         "score": 2
       },
       "human": {
-        "should_show": true,
-        "should_pin": false,
-        "should_taiwan_alert": true,
-        "notes": "2026-09-23 更正：臺灣廠商產品漏洞公告一律給臺灣警示，不以是否已修補區分。"
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
+        "notes": ""
       }
     },
     {
-      "post_key": "ransomwarelive:https://www.ransomware.live/group/settra?6a2f86a6a07a339bbbd790c79202f85c",
-      "stratum": "country_alert",
-      "handle": "ransomwarelive",
-      "created_at": "2026-08-31T16:01:46Z",
-      "text": "🏴‍☠️ Settra has just published a new victim : manhattanloft.co.uk",
-      "url": "https://www.ransomware.live/id/bWFuaGF0dGFubG9mdC5jby51a0BzZXR0cmE=",
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11116-2c1d8-1.html",
+      "stratum": "taiwan_alert",
+      "handle": "twcertcc",
+      "created_at": "2026-08-24T01:52:00Z",
+      "text": "網韻資訊｜NewSiteServer (NSS)新式校園網站系統 - Arbitrary File Upload",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11116-2c1d8-1.html",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": true,
+        "tier": "normal",
+        "score": 2
+      },
+      "human": {
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "groupib_ti:https://www.group-ib.com/blog/redhook-android-rat-upgraded/",
+      "stratum": "noise",
+      "handle": "GroupIB_TI",
+      "created_at": "2026-07-09T07:01:53Z",
+      "text": "RedHook Returns with a Dangerous Upgrade",
+      "url": "https://www.group-ib.com/blog/redhook-android-rat-upgraded/",
+      "prediction": {
+        "show": false,
+        "pin": false,
+        "taiwan_alert": false,
+        "tier": "noise",
+        "score": 0
+      },
+      "human": {
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "ransomlook:0cc58ab54046c8feb615b7eabad92f17af712bb1e5321ee03c1694ea36ef00bc",
+      "stratum": "high",
+      "handle": "ransomlook",
+      "created_at": "2026-09-24T15:37:21Z",
+      "text": "Grupo Caberj By inc ransom",
+      "url": "https://www.ransomlook.io//group/inc%20ransom",
       "prediction": {
         "show": true,
         "pin": false,
@@ -321,9 +217,72 @@
         "score": 3
       },
       "human": {
-        "should_show": true,
-        "should_pin": false,
-        "should_taiwan_alert": false,
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "campuscodi:6ab4921b6bfb8500013198cd",
+      "stratum": "noise",
+      "handle": "campuscodi",
+      "created_at": "2026-09-24T04:13:54Z",
+      "text": "Srsly Risky Biz: Bring On the AI Lawsuits",
+      "url": "https://news.risky.biz/srsly-risky-biz-bring-on-the-ai-lawsuits/",
+      "prediction": {
+        "show": false,
+        "pin": false,
+        "taiwan_alert": false,
+        "tier": "noise",
+        "score": 0
+      },
+      "human": {
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11033-97316-1.html",
+      "stratum": "taiwan_alert",
+      "handle": "twcertcc",
+      "created_at": "2026-07-13T02:19:00Z",
+      "text": "技嘉科技｜Gigabyte Control Center  - Improper Access Control",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11033-97316-1.html",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": true,
+        "tier": "normal",
+        "score": 2
+      },
+      "human": {
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "gossithedog:md-117352481501981552",
+      "stratum": "noise",
+      "handle": "GossiTheDog",
+      "created_at": "2026-09-29T04:39:21Z",
+      "text": "#PitScaler is under mass exploitation, seeing it spray and pray now. I’ve done some firmware version scanning, fewer than 10% of boxes are patched as of an hour ago.",
+      "url": "https://cyberplace.social/@GossiTheDog/117352481501981552",
+      "prediction": {
+        "show": false,
+        "pin": false,
+        "taiwan_alert": false,
+        "tier": "noise",
+        "score": 0
+      },
+      "human": {
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
         "notes": ""
       }
     },
@@ -342,61 +301,19 @@
         "score": 2
       },
       "human": {
-        "should_show": true,
-        "should_pin": false,
-        "should_taiwan_alert": false,
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
         "notes": ""
       }
     },
     {
-      "post_key": "gossithedog:md-117129154873648408",
-      "stratum": "critical",
-      "handle": "GossiTheDog",
-      "created_at": "2026-08-20T18:04:27Z",
-      "text": "TeamPCP lists what appears to be Alation on their portal, saying they’ve stole 73gb of data.",
-      "url": "https://cyberplace.social/@GossiTheDog/117129154873648408",
-      "prediction": {
-        "show": true,
-        "pin": true,
-        "taiwan_alert": false,
-        "tier": "critical",
-        "score": 3
-      },
-      "human": {
-        "should_show": false,
-        "should_pin": false,
-        "should_taiwan_alert": false,
-        "notes": ""
-      }
-    },
-    {
-      "post_key": "groupib_ti:2079109660448342113",
-      "stratum": "normal",
-      "handle": "GroupIB_TI",
-      "created_at": "2026-07-20T07:42:25Z",
-      "text": "R to @GroupIB_TI: Instead of using traditional C2 infrastructure, #HOLLOWGRAPH stores operator tasking and stolen data inside calendar events scheduled for 13 May 2050. The implant retrieves commands from encrypted attachments and uploads exfiltrated files back to the same mailbox as File{n}.txt attachments, using separate RSA key pairs and AES-256-GCM encryption for each communication direction. Defenders should hunt for calendar events with Event ID: <taskid> {} subjects or the Boss{}ID{} naming convention. #ThreatIntel #APT",
-      "url": "https://x.com/GroupIB_TI/status/2079109660448342113",
-      "prediction": {
-        "show": true,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "normal",
-        "score": 1
-      },
-      "human": {
-        "should_show": true,
-        "should_pin": false,
-        "should_taiwan_alert": false,
-        "notes": ""
-      }
-    },
-    {
-      "post_key": "dailydarkweb:2090083626998251693",
+      "post_key": "ransomlook:e7b4d442eed3a85c2e9c485bd5a0b6f74aa899e596828aa8d5ea03fd7d32c60e",
       "stratum": "high",
-      "handle": "DailyDarkWeb",
-      "created_at": "2026-08-19T14:29:03Z",
-      "text": "🚨 ZSTORE: Firebase Database Containing 2,589 Records Leaked Online A threat actor has published a database allegedly associated with http://zstore.site, claiming it was obtained from an exposed Firebase instance. According to the forum post: * The database contains 2,589 records * The actor describes the activity as scraping an exposed Firebase database * Exposed fields reportedly include names and email addresses * IP addresses and device identifiers are included * Device names and registration dates are reportedly exposed * Additional fields include user roles, UIDs, profiles, projects, verification status and last-seen information * Samples of the records were published * The database is being distributed through public file-hosting services The actor also reports that http://zstore.site was returning a 504 Gateway Timeout when they attempted to access the website. 🔎 Analyst Note: Based on the actor's own description, this appears more consistent with data exposure through an accessible Firebase database than evidence of a traditional intrusion. The authenticity and provenance of the 2,589 records have not been independently verified. #DDW #DarkWeb #DataLeak #Firebase #CyberSecurity #ThreatIntelligence",
-      "url": "https://x.com/DailyDarkWeb/status/2090083626998251693",
+      "handle": "ransomlook",
+      "created_at": "2026-09-30T16:36:33Z",
+      "text": "PROJAHN By lamashtu",
+      "url": "https://www.ransomlook.io//group/lamashtu",
       "prediction": {
         "show": true,
         "pin": false,
@@ -405,19 +322,19 @@
         "score": 3
       },
       "human": {
-        "should_show": true,
-        "should_pin": false,
-        "should_taiwan_alert": false,
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
         "notes": ""
       }
     },
     {
-      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11117-4f503-1.html",
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11118-dfee4-1.html",
       "stratum": "taiwan_alert",
       "handle": "twcertcc",
-      "created_at": "2026-08-24T01:57:00Z",
-      "text": "網韻資訊｜NewSiteServer (NSS) 新式校園網站系統 - Missing Authentication",
-      "url": "https://www.twcert.org.tw/tw/cp-132-11117-4f503-1.html",
+      "created_at": "2026-08-24T01:59:00Z",
+      "text": "美麗島安全科技｜4MOSAn GCB Doctor - OS Command Injection",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11118-dfee4-1.html",
       "prediction": {
         "show": true,
         "pin": false,
@@ -426,61 +343,61 @@
         "score": 2
       },
       "human": {
-        "should_show": true,
-        "should_pin": false,
-        "should_taiwan_alert": true,
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
         "notes": ""
       }
     },
     {
-      "post_key": "vxunderground:2088438601872761076",
-      "stratum": "country_alert",
-      "handle": "vxunderground",
-      "created_at": "2026-08-15T01:32:18Z",
-      "text": "> be me > get dm > its my friend @Intel80x86 > author of @HyperDbg > wtf i love him > open message > \"smelly i got goop\" > wtf i love goop > \"i found malware campaign\" > wtf i love malware campaigns > \"The Threat Actor(s) have created a website which is specifically tailored to malware analysts, or reverse engineers, who utilize hypervisor-based frameworks. Their malware campaign appears to have begun about 8 days ago. I became aware of the issue when their \"product\" compared themselves to HyperDbg. Their website is clearly vibe coded, however parts appear to be in Mandarin\" > wtf theyre targeting people who like goop > sends url to website > vt01[.]com > look inside > lol ai slop > go to download page > vt01[.]com/en/download > immediately flagged as malware by firefox > allow download plz > split nanosecond touches the disk > windows: OMFG MALWARE!!! > ??? this malware STINKS > sha256: 5934d1a64afd62e7d1badb81e8613e01efe9cf9c7d6748271c6d0761e3b11eb7 > look inside > delphi, weird PE sections > throw into triage > YARA rules IMMEDIATELY identify the malware family > XRed > wtf is XRed? > cant remember any family named XRed > December, 2025: XRed impersonates Indian Ministry of Finance and Income Tax Department > December, 2025: XRed targets US and UK companies that do business in India > March, 2025: XRed targets manufacturing companies in the United Kingdom > May, 2025: Threat Actors compromise ProColored, their driver update was compromised to push XRed > July, 2025: Threat Actors compromise video game mouse company, push malware to video game players who use EndGame Gear for gaming this is strange goop",
-      "url": "https://x.com/vxunderground/status/2088438601872761076",
+      "post_key": "infostealers:https://www.infostealers.com/?post_type=article&p=6819",
+      "stratum": "critical",
+      "handle": "infostealers",
+      "created_at": "2026-09-14T14:36:46Z",
+      "text": "HBO Max ads on a compromised Reddit account exposed a massive PasteSwitch ClickFix operation",
+      "url": "https://www.infostealers.com/article/hbo-max-ads-on-a-compromised-reddit-account-exposed-a-massive-pasteswitch-clickfix-operation/",
       "prediction": {
         "show": true,
-        "pin": false,
+        "pin": true,
         "taiwan_alert": false,
-        "tier": "high",
+        "tier": "critical",
         "score": 3
       },
       "human": {
-        "should_show": false,
-        "should_pin": false,
-        "should_taiwan_alert": false,
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
         "notes": ""
       }
     },
     {
-      "post_key": "dailydarkweb:2090155103693029608",
-      "stratum": "country_alert",
-      "handle": "DailyDarkWeb",
-      "created_at": "2026-08-19T19:13:04Z",
-      "text": "🌎🚨 NEW RANSOMWARE OPERATION: \"Moondancer\" Launches Affiliate Recruitment Focused on Latin America A threat actor has announced a ransomware operation called \"Moondancer\" and is actively recruiting affiliates through an underground cybercrime forum. According to the recruitment post: * Moondancer describes itself as a ransomware group focused specifically on Latin American organizations * The group says it is actively looking for affiliates * Operators claim to target companies dependent on critical infrastructure that cannot tolerate downtime * The post states that healthcare organizations are \"strictly prohibited\" as targets * Joining the affiliate program is advertised as free * Prospective affiliates are expected to demonstrate that they can bring value to the operation 🔎 Analyst Note: The emergence of a ransomware affiliate program explicitly prioritizing Latin America is noteworthy and should be monitored for initial victim claims, infrastructure, TTPs and potential relationships with established RaaS ecosystems. At this stage, the screenshot confirms the recruitment claim but does not establish Moondancer's operational maturity, ransomware capabilities, successful intrusions or actual victim count. It may represent a newly forming operation rather than an established ransomware group. #DDW #Ransomware #Moondancer #RaaS #LatinAmerica #DarkWeb #CyberSecurity #ThreatIntelligence",
-      "url": "https://x.com/DailyDarkWeb/status/2090155103693029608",
+      "post_key": "groupib_ti:https://www.group-ib.com/blog/hollowgraph-microsoft-365/",
+      "stratum": "normal",
+      "handle": "GroupIB_TI",
+      "created_at": "2026-07-20T07:00:33Z",
+      "text": "HOLLOWGRAPH: Turning Microsoft 365 Calendars into Covert Command-and-Control Channels",
+      "url": "https://www.group-ib.com/blog/hollowgraph-microsoft-365/",
       "prediction": {
         "show": true,
         "pin": false,
         "taiwan_alert": false,
-        "tier": "high",
-        "score": 6
+        "tier": "normal",
+        "score": 2
       },
       "human": {
-        "should_show": true,
-        "should_pin": true,
-        "should_taiwan_alert": false,
-        "notes": "2026-09-25 維護者裁定：#2 與 #22 同一事件（Moondancer 招募 affiliate），兩則都應置頂。"
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
+        "notes": ""
       }
     },
     {
-      "post_key": "groupib_ti:https://www.group-ib.com/blog/connecting-scattered-spider/",
+      "post_key": "campuscodi:6ab03d9bbbd4f80001db17d1",
       "stratum": "normal",
-      "handle": "GroupIB_TI",
-      "created_at": "2026-07-07T08:26:29Z",
-      "text": "Connecting Scattered Spider: Defining A Cybercrime Collective Through Shared TTPs",
-      "url": "https://www.group-ib.com/blog/connecting-scattered-spider/",
+      "handle": "campuscodi",
+      "created_at": "2026-09-21T03:32:15Z",
+      "text": "Risky Bulletin: Gemini hacked three companies too",
+      "url": "https://news.risky.biz/risky-bulletin-gemini-hacked-three-companies-too/",
       "prediction": {
         "show": true,
         "pin": false,
@@ -489,103 +406,40 @@
         "score": 1
       },
       "human": {
-        "should_show": false,
-        "should_pin": false,
-        "should_taiwan_alert": false,
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
         "notes": ""
       }
     },
     {
-      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11025-fa1d9-1.html",
-      "stratum": "taiwan_alert",
-      "handle": "twcertcc",
-      "created_at": "2026-07-06T06:42:00Z",
-      "text": "博格資訊管理顧問｜博格管理系統 - 存在2個漏洞",
-      "url": "https://www.twcert.org.tw/tw/cp-132-11025-fa1d9-1.html",
+      "post_key": "groupib_ti:https://www.group-ib.com/blog/jadeprox-china-nexus-triback-loader/",
+      "stratum": "country_alert",
+      "handle": "GroupIB_TI",
+      "created_at": "2026-07-23T08:30:24Z",
+      "text": "JadeProx: Tracing a China-nexus Operation Through an OPSEC Mistake",
+      "url": "https://www.group-ib.com/blog/jadeprox-china-nexus-triback-loader/",
       "prediction": {
         "show": true,
         "pin": false,
-        "taiwan_alert": true,
-        "tier": "normal",
-        "score": 2
-      },
-      "human": {
-        "should_show": true,
-        "should_pin": false,
-        "should_taiwan_alert": true,
-        "notes": ""
-      }
-    },
-    {
-      "post_key": "monthreat:2085827209990926578",
-      "stratum": "critical",
-      "handle": "MonThreat",
-      "created_at": "2026-08-07T20:35:34Z",
-      "text": "🚨 Threat Actor Claims 400M http://Ele.me Records Leaked on Darkweb A darkweb forum post reveals that a threat actor known as MRbean is allegedly offering a database containing 400 million records from http://Ele.me, one of China’s largest food delivery platforms. The listing, posted on August 4, 2026, claims to expose a massive volume of user data associated with the Alibaba Group-owned service. According to the post, the alleged leak includes: * 400 million user records * Data sourced from the http://Ele.me platform http://Ele.me is a critical component of China's digital economy, processing millions of daily orders and holding sensitive personal information for a vast portion of the Chinese population. The exposure of such a large dataset could have significant privacy implications for users if the data includes personally identifiable information (PII), order histories, or payment details. The threat actor, MRbean, has a documented history of targeting major Chinese digital platforms. In a previous incident, the same actor claimed to have leaked over 1 billion user records from Meituan, http://Ele.me's primary competitor, selling the data on underground forums. This pattern suggests a focus on high-value targets within China's local services and e-commerce sectors. At the time of reporting, the alleged breach of http://Ele.me has not been independently verified, nor has Alibaba Group issued any public statement regarding the incident. Security experts advise caution until further evidence is provided. #DataBreach #EleMe #Alibaba #DarkWeb #ChinaCyber #ThreatIntelligence #MRbean",
-      "url": "https://x.com/MonThreat/status/2085827209990926578",
-      "prediction": {
-        "show": true,
-        "pin": true,
         "taiwan_alert": false,
-        "tier": "critical",
-        "score": 3
-      },
-      "human": {
-        "should_show": true,
-        "should_pin": false,
-        "should_taiwan_alert": false,
-        "notes": ""
-      }
-    },
-    {
-      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11129-4a040-1.html",
-      "stratum": "taiwan_alert",
-      "handle": "twcertcc",
-      "created_at": "2026-08-26T07:09:00Z",
-      "text": "鎧應科技｜CMS-WS/CMS-SE/SMP - Arbitrary File Upload",
-      "url": "https://www.twcert.org.tw/tw/cp-132-11129-4a040-1.html",
-      "prediction": {
-        "show": true,
-        "pin": false,
-        "taiwan_alert": true,
         "tier": "normal",
-        "score": 2
+        "score": 1
       },
       "human": {
-        "should_show": true,
-        "should_pin": false,
-        "should_taiwan_alert": true,
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
         "notes": ""
       }
     },
     {
-      "post_key": "monthreat:2084993173130997808",
-      "stratum": "critical",
-      "handle": "MonThreat",
-      "created_at": "2026-08-05T13:21:24Z",
-      "text": "🚨 ZoomInfo B2B Data Listing Allegedly Exposes 185M Records A darkweb forum post claims to offer a dataset containing 185 million business-to-business (B2B) records allegedly sourced from ZoomInfo. The listing, posted on an underground marketplace, asserts that the data was compiled from publicly available indexes and includes sensitive professional and personal information for individuals across the United States. According to the post, the dataset includes the following fields: * First and last names * Business and personal email addresses * Job titles, seniority levels, and departments * Mobile phone numbers and LinkedIn URLs * Company names, domains, phone numbers, and addresses * Primary industry classifications and SIC codes * Estimated company revenue and employee counts The actor alleges that many of the emails in the dump had not been previously leaked and that the data covers various industries. The post states that the data is being sold for Monero (XMR) only and provides a link to a file hosted on http://biteblob.com. ZoomInfo is a major provider of business intelligence data, widely used by sales and marketing teams for lead generation. A breach of this scale could significantly impact privacy and enable targeted phishing or social engineering campaigns against corporate professionals. The threat actor behind the post has a history of distributing large volumes of credentials and stealer logs on forums such as http://XForums.st, often under aliases like 'Evil_Zone'. At the time of reporting, ZoomInfo has not commented on the incident, and the authenticity of the 185 million record claim has not been independently verified.",
-      "url": "https://x.com/MonThreat/status/2084993173130997808",
-      "prediction": {
-        "show": true,
-        "pin": true,
-        "taiwan_alert": false,
-        "tier": "critical",
-        "score": 3
-      },
-      "human": {
-        "should_show": true,
-        "should_pin": false,
-        "should_taiwan_alert": false,
-        "notes": ""
-      }
-    },
-    {
-      "post_key": "gossithedog:md-117095890913238829",
+      "post_key": "databreaches:https://databreaches.net/?p=129706",
       "stratum": "noise",
-      "handle": "GossiTheDog",
-      "created_at": "2026-08-14T21:04:59Z",
-      "text": "I regret to inform you Elon Musk has made a 6 minute AI video of himself as a superhero and it’s the cringiest shit I’ve ever seen.",
-      "url": "https://cyberplace.social/@GossiTheDog/117095890913238829",
+      "handle": "databreaches",
+      "created_at": "2026-09-27T13:23:18Z",
+      "text": "OpenAI’s Systems Meddled With U.S. Government Sites",
+      "url": "https://databreaches.net/2026/09/27/openais-systems-meddled-with-u-s-government-sites/",
       "prediction": {
         "show": false,
         "pin": false,
@@ -594,40 +448,61 @@
         "score": 0
       },
       "human": {
-        "should_show": false,
-        "should_pin": false,
-        "should_taiwan_alert": false,
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
         "notes": ""
       }
     },
     {
-      "post_key": "ransomwarelive:https://www.ransomware.live/group/settra?8347bc60ced616181f3725643eb15d16",
-      "stratum": "high",
-      "handle": "ransomwarelive",
-      "created_at": "2026-08-31T14:07:39Z",
-      "text": "🏴‍☠️ Settra has just published a new victim : zayo.com",
-      "url": "https://www.ransomware.live/id/emF5by5jb21Ac2V0dHJh",
+      "post_key": "gossithedog:md-117338022111791875",
+      "stratum": "critical",
+      "handle": "GossiTheDog",
+      "created_at": "2026-09-26T15:22:08Z",
+      "text": "There are rumours swirling for the past week behind the scenes that there are two actively exploited zero days in Citrix Netscaler. The rumours have now broken containment to Reddit. FWIW I’ve been trying to get Citrix to talk about it, they won’t.",
+      "url": "https://cyberplace.social/@GossiTheDog/117338022111791875",
       "prediction": {
         "show": true,
-        "pin": false,
+        "pin": true,
         "taiwan_alert": false,
-        "tier": "high",
-        "score": 3
+        "tier": "critical",
+        "score": 5
       },
       "human": {
-        "should_show": false,
-        "should_pin": false,
-        "should_taiwan_alert": false,
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
         "notes": ""
       }
     },
     {
-      "post_key": "ransomlook:58acd78dd0f2c5e8812d55ced4b060d815f2507b942dfed84b0d15f0af601d05",
+      "post_key": "therecord:https://therecord.media/lawmakers-introduce-bill-for-voluntary-telecom-cyber-rules",
+      "stratum": "noise",
+      "handle": "therecord",
+      "created_at": "2026-09-24T20:15:00Z",
+      "text": "Lawmakers introduce bill for voluntary telecom cyber rules after Salt Typhoon hacks",
+      "url": "https://therecord.media/lawmakers-introduce-bill-for-voluntary-telecom-cyber-rules",
+      "prediction": {
+        "show": false,
+        "pin": false,
+        "taiwan_alert": false,
+        "tier": "noise",
+        "score": 0
+      },
+      "human": {
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "ransomlook:c0ecdbe1ac477ec50f7d8c5b9dcf49885dff433890cf29545e44f6c50af2bdcc",
       "stratum": "high",
       "handle": "ransomlook",
-      "created_at": "2026-08-31T20:29:51Z",
-      "text": "R L Fine Chem Pvt. Ltd. By global secret group",
-      "url": "https://www.ransomlook.io//group/global%20secret%20group",
+      "created_at": "2026-09-25T18:38:38Z",
+      "text": "Ar Valve Resources By wallstreet",
+      "url": "https://www.ransomlook.io//group/wallstreet",
       "prediction": {
         "show": true,
         "pin": false,
@@ -636,9 +511,135 @@
         "score": 3
       },
       "human": {
-        "should_show": true,
-        "should_pin": false,
-        "should_taiwan_alert": false,
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "infostealers:https://www.infostealers.com/?post_type=article&p=6778",
+      "stratum": "normal",
+      "handle": "infostealers",
+      "created_at": "2026-08-25T13:37:34Z",
+      "text": "Inside a Syrian Interrogation Room: The Detainee Files an Infostealer Stole From a Military Police Unit",
+      "url": "https://www.infostealers.com/article/inside-a-syrian-interrogation-room-the-detainee-files-an-infostealer-stole-from-a-military-police-unit/",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": false,
+        "tier": "normal",
+        "score": 2
+      },
+      "human": {
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11202-48c1b-1.html",
+      "stratum": "taiwan_alert",
+      "handle": "twcertcc",
+      "created_at": "2026-09-14T10:16:00Z",
+      "text": "思考軟體科技｜電子柵欄 - SQL Injection",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11202-48c1b-1.html",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": true,
+        "tier": "normal",
+        "score": 2
+      },
+      "human": {
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "gossithedog:md-117311329317450539",
+      "stratum": "noise",
+      "handle": "GossiTheDog",
+      "created_at": "2026-09-21T22:13:48Z",
+      "text": "This will go well.",
+      "url": "https://cyberplace.social/@GossiTheDog/117311329317450539",
+      "prediction": {
+        "show": false,
+        "pin": false,
+        "taiwan_alert": false,
+        "tier": "noise",
+        "score": 0
+      },
+      "human": {
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11201-658c0-1.html",
+      "stratum": "taiwan_alert",
+      "handle": "twcertcc",
+      "created_at": "2026-09-11T06:52:00Z",
+      "text": "昊亞科技｜WeenyGenius - 存在4個漏洞",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11201-658c0-1.html",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": true,
+        "tier": "normal",
+        "score": 2
+      },
+      "human": {
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "ransomlook:99f52c22928acb1d2b2ea985cf2f73bd686b59a0879f241efc3f038a5948c5e6",
+      "stratum": "high",
+      "handle": "ransomlook",
+      "created_at": "2026-09-28T17:57:12Z",
+      "text": "Sutton Public Schools By global cybernetic collective",
+      "url": "https://www.ransomlook.io//group/global%20cybernetic%20collective",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": false,
+        "tier": "high",
+        "score": 3
+      },
+      "human": {
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "campuscodi:6a90ae91d170470001632d27",
+      "stratum": "country_alert",
+      "handle": "campuscodi",
+      "created_at": "2026-08-28T04:40:09Z",
+      "text": "Risky Bulletin: Two TeamPCP members arrested in Australia",
+      "url": "https://news.risky.biz/risky-bulletin-two-teampcp-members-arrested-in-australia/",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": false,
+        "tier": "normal",
+        "score": 1
+      },
+      "human": {
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
         "notes": ""
       }
     }
