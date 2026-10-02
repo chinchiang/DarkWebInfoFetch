@@ -4,8 +4,8 @@
  "rules_version": "2026-09-25.0",
  "assessment_version": "2026-09-20.2",
  "signature_version": 2,
- "feed_hash": "bfc1dea8459ce18f4930e91b87be0d19ba4d396780c1f7ccc3fb6022e767d0d6",
- "generated_at": "2026-10-01T20:36:40.554610+00:00",
+ "feed_hash": "1be1beedb69db989fb44c8598c3141e895a23c63534a79ffef4dbff28cc9bfb3",
+ "generated_at": "2026-10-02T04:40:50.155569+00:00",
  "mode": "shadow_candidates_manual_merge_only",
  "automatic_merge_enabled": false,
  "events": [
@@ -4140,6 +4140,61 @@
    "cves": []
   },
   {
+   "event_id": "evt-1edb838ffcf7c90628c08061",
+   "version": 1,
+   "source_item_ids": [
+    "campuscodi:6abec7b64960bc0001b01aeb"
+   ],
+   "history": [],
+   "content_signature": "7ca7d8784db71a287d6943f0c5a278b50355b96df96d8b12a658c51791043f8b",
+   "title": "Risky Bulletin: Authorities dismantle KillSec group, arrest members across Europe",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "needs_verification",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "campuscodi:6abec7b64960bc0001b01aeb"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "campuscodi:6abec7b64960bc0001b01aeb",
+     "published_at": "2026-10-02T03:09:30Z",
+     "observed_at": "2026-10-02T04:40:49Z",
+     "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-1f75312da7b867ea1b3ea74a",
    "version": 1,
    "source_item_ids": [
@@ -5596,6 +5651,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-286420c49aca9197e7a0329c",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:e863f2fe4f680d0a9da29f0a9d332215cc21eda2bebd9334fc9f88a9129ca93a"
+   ],
+   "history": [],
+   "content_signature": "1047a2922a329d958919fa0b9d7663e91ff8af13ce4ca6ac30b02b7c4ec4436a",
+   "title": "Slate Valley Unified School District By kairos",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:e863f2fe4f680d0a9da29f0a9d332215cc21eda2bebd9334fc9f88a9129ca93a"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "6e835fc57af87cafbe19",
+     "name": "Slate Valley Unified School District",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:e863f2fe4f680d0a9da29f0a9d332215cc21eda2bebd9334fc9f88a9129ca93a",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Slate Valley Unified School District By kairos"
+    },
+    {
+     "entity_id": "752115f45427e30c2306",
+     "name": "kairos",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:e863f2fe4f680d0a9da29f0a9d332215cc21eda2bebd9334fc9f88a9129ca93a",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Slate Valley Unified School District By kairos"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:e863f2fe4f680d0a9da29f0a9d332215cc21eda2bebd9334fc9f88a9129ca93a",
+     "published_at": "2026-10-01T20:42:25Z",
+     "observed_at": "2026-10-02T04:40:49Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-290ad84bdb71a1080bb546b6",
    "version": 1,
    "source_item_ids": [
@@ -6655,61 +6783,6 @@
     {
      "source_item_id": "campuscodi:md-117158735818055945",
      "published_at": "2026-08-25T23:27:16Z",
-     "observed_at": null,
-     "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-310d4937694311fffafd9f39",
-   "version": 1,
-   "source_item_ids": [
-    "gossithedog:md-117228976070155700"
-   ],
-   "history": [],
-   "content_signature": "20073b44ee681e1b8db07d426f77f94abba478c0a843c9b2b9b9e92e731577ed",
-   "title": "Following legal support, both Nitter and Xcancel are coming back online. Blogs later.",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "needs_verification",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "reference",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
-    ],
-    "source_item_ids": [
-     "gossithedog:md-117228976070155700"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "gossithedog:md-117228976070155700",
-     "published_at": "2026-09-07T09:10:17Z",
      "observed_at": null,
      "status": "needs_verification"
     }
@@ -9100,6 +9173,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-46940fa9c58769a1ebb2fe44",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:c05b49e1fd9f6d53c7223d6d668bf783e55943224d4dde3f7a128159753cb624"
+   ],
+   "history": [],
+   "content_signature": "99599763ed24ff2b43ca84e04e0c73e76bd024780fb793bfecb437d056e11415",
+   "title": "Hospital Hermilio Valdizán By ransomhouse",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:c05b49e1fd9f6d53c7223d6d668bf783e55943224d4dde3f7a128159753cb624"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "e586e14aa92d028878d5",
+     "name": "Hospital Hermilio Valdizán",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:c05b49e1fd9f6d53c7223d6d668bf783e55943224d4dde3f7a128159753cb624",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Hospital Hermilio Valdizán By ransomhouse"
+    },
+    {
+     "entity_id": "4d5c1d727294a736f8b1",
+     "name": "ransomhouse",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:c05b49e1fd9f6d53c7223d6d668bf783e55943224d4dde3f7a128159753cb624",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Hospital Hermilio Valdizán By ransomhouse"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:c05b49e1fd9f6d53c7223d6d668bf783e55943224d4dde3f7a128159753cb624",
+     "published_at": "2026-10-02T01:41:19Z",
+     "observed_at": "2026-10-02T04:40:49Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-47835a0f5459770102227b36",
    "version": 1,
    "source_item_ids": [
@@ -10200,62 +10346,6 @@
      "source_item_id": "ransomlook:7e4d6707e9b3e6888b4b0ff636b7a51c43cd0cacf0b0ee7e4f57c8e08d9b77c7",
      "published_at": "2026-09-28T20:39:32Z",
      "observed_at": "2026-09-29T04:40:51Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-4d7f861d55ea796b7b0a5489",
-   "version": 1,
-   "source_item_ids": [
-    "campuscodi:md-117128483839144888"
-   ],
-   "history": [],
-   "content_signature": "54dc94b13172a72f9e8aaf157168d97d439c6a2507364f694a5bba8c3d0f80cc",
-   "title": "Hackers are selling a phishing toolkit that can automatically enroll a hidden passkey on phished accounts Only $10k 😂 https://abnormal.ai/blog/iauthflow-v2-phishing-google-passkeys",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "campuscodi:md-117128483839144888"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "campuscodi:md-117128483839144888",
-     "published_at": "2026-08-20T15:13:48Z",
-     "observed_at": null,
      "status": "unverified_claim"
     }
    ],
@@ -13586,79 +13676,6 @@
      "source_item_id": "ransomlook:70e81d4bf947567b885cd4c7ddc2b1cec0b8b002fc659e90f525847404731195",
      "published_at": "2026-09-26T12:35:33Z",
      "observed_at": "2026-09-26T20:32:14Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-66b6c92f7dac4b2959690c8e",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:2ec94674cdbb24bf40a6eddd4e81fdb40c797a5344025e4fd955ea3325b86190"
-   ],
-   "history": [],
-   "content_signature": "211c1d9bd61cb8cf55d9416849f8e334c954da0471534800722daa6935e36107",
-   "title": "M****n By payoutsking",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:2ec94674cdbb24bf40a6eddd4e81fdb40c797a5344025e4fd955ea3325b86190"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "13b288f27456b81dc03b",
-     "name": "M****n",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:2ec94674cdbb24bf40a6eddd4e81fdb40c797a5344025e4fd955ea3325b86190",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "M****n By payoutsking"
-    },
-    {
-     "entity_id": "24fbd48e06447b26597c",
-     "name": "payoutsking",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:2ec94674cdbb24bf40a6eddd4e81fdb40c797a5344025e4fd955ea3325b86190",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "M****n By payoutsking"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:2ec94674cdbb24bf40a6eddd4e81fdb40c797a5344025e4fd955ea3325b86190",
-     "published_at": "2026-09-23T19:35:54Z",
-     "observed_at": "2026-09-24T00:46:30Z",
      "status": "unverified_claim"
     }
    ],
@@ -35679,5 +35696,5 @@
   "recall": null,
   "auto_merge_gate": "not_evaluated"
  },
- "feed_file_hash": "ae5e58b1221097182763c5147129624a5ab25198f0858725db07c025758f232d"
+ "feed_file_hash": "c280c2db5f67bfca139d7a3260e01cb5bbac3409a8b1ab3928115b68766693aa"
 }
