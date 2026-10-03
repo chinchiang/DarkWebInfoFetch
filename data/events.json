@@ -4,8 +4,8 @@
  "rules_version": "2026-09-25.0",
  "assessment_version": "2026-09-20.2",
  "signature_version": 2,
- "feed_hash": "fdb470a3722fe425b6a85e664e853cb7048e9fb7517ff54bab9033e37f1d63d7",
- "generated_at": "2026-10-02T20:34:48.353124+00:00",
+ "feed_hash": "0c4346aece58e8d023bbebd91806984f2a843c28b69ebeccc8c6a4ad11a91a36",
+ "generated_at": "2026-10-03T04:42:07.552599+00:00",
  "mode": "shadow_candidates_manual_merge_only",
  "automatic_merge_enabled": false,
  "events": [
@@ -828,6 +828,79 @@
      "source_item_id": "ransomlook:c2ac49402a34fdcb4762a459a2fea1ddf1554b4d07df510808cee817e81b3e74",
      "published_at": "2026-09-30T16:37:09Z",
      "observed_at": "2026-09-30T20:34:34Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-0763c64a46fef0c796f3979e",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:7e40d39446f9945c01c764e6f48c9deff6c672273b749207ac95c8832e4ac7b3"
+   ],
+   "history": [],
+   "content_signature": "bae954e8d4fd907d337794c866ba0920d74f1b06d10a45626f7c5c098e60de79",
+   "title": "Paessolucoes By panzer",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:7e40d39446f9945c01c764e6f48c9deff6c672273b749207ac95c8832e4ac7b3"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "2533891d923e98881eb6",
+     "name": "Paessolucoes",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:7e40d39446f9945c01c764e6f48c9deff6c672273b749207ac95c8832e4ac7b3",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Paessolucoes By panzer"
+    },
+    {
+     "entity_id": "c22aecb641e3cc15f1ef",
+     "name": "panzer",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:7e40d39446f9945c01c764e6f48c9deff6c672273b749207ac95c8832e4ac7b3",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Paessolucoes By panzer"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:7e40d39446f9945c01c764e6f48c9deff6c672273b749207ac95c8832e4ac7b3",
+     "published_at": "2026-10-03T01:32:36Z",
+     "observed_at": "2026-10-03T04:42:02Z",
      "status": "unverified_claim"
     }
    ],
@@ -11048,6 +11121,61 @@
    "cves": []
   },
   {
+   "event_id": "evt-4cb83751768d2e7704f89488",
+   "version": 1,
+   "source_item_ids": [
+    "therecord:https://therecord.media/judge-dismisses-spyware-case-brought-by-salvadoran-journalists"
+   ],
+   "history": [],
+   "content_signature": "cb95008c105f6e9762fbb792f3aa918e3fecb584afd39ec7de943464415ef2ce",
+   "title": "Judge dismisses spyware case brought by Salvadoran journalists targeted with Pegasus",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "needs_verification",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "therecord:https://therecord.media/judge-dismisses-spyware-case-brought-by-salvadoran-journalists"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "therecord:https://therecord.media/judge-dismisses-spyware-case-brought-by-salvadoran-journalists",
+     "published_at": "2026-10-02T20:30:00Z",
+     "observed_at": "2026-10-03T04:42:02Z",
+     "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-4ddf34693a78bfac07d7402e",
    "version": 1,
    "source_item_ids": [
@@ -11479,6 +11607,79 @@
      "source_item_id": "ransomlook:0da427e2cd636b4f129a4f1737c864a0c1e6b3604e980a65eeeebbeabeb99127",
      "published_at": "2026-09-24T19:38:20Z",
      "observed_at": "2026-09-24T20:34:00Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-528fbe5fd6743f55095bb475",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:0681215034175ca66f38cc58f3032650e914d5acb8e6f50b152c8f2b598b7f05"
+   ],
+   "history": [],
+   "content_signature": "14b07a2dccff1f692849c88dd08c33d7f4b9e424ec2c625c80c092371804cbef",
+   "title": "Mat Bao Corporation By rhysida",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:0681215034175ca66f38cc58f3032650e914d5acb8e6f50b152c8f2b598b7f05"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "02feb3892490c757cc98",
+     "name": "Mat Bao Corporation",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:0681215034175ca66f38cc58f3032650e914d5acb8e6f50b152c8f2b598b7f05",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Mat Bao Corporation By rhysida"
+    },
+    {
+     "entity_id": "4b6bdc080712a39a9c90",
+     "name": "rhysida",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:0681215034175ca66f38cc58f3032650e914d5acb8e6f50b152c8f2b598b7f05",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Mat Bao Corporation By rhysida"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:0681215034175ca66f38cc58f3032650e914d5acb8e6f50b152c8f2b598b7f05",
+     "published_at": "2026-10-02T22:39:59Z",
+     "observed_at": "2026-10-03T04:42:02Z",
      "status": "unverified_claim"
     }
    ],
@@ -12079,61 +12280,6 @@
      "source_item_id": "gossithedog:md-117373090409884785",
      "published_at": "2026-10-02T20:00:28Z",
      "observed_at": "2026-10-02T20:33:59Z",
-     "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-56b3586e444d9907db4db4b9",
-   "version": 1,
-   "source_item_ids": [
-    "gossithedog:md-117243077152728070"
-   ],
-   "history": [],
-   "content_signature": "8cc6ccac7b3081ace8f662deb8f4452510d81e3c59b6872c8168f8e246fbb451",
-   "title": "“Another new Apple Watch feature, “Siri Recap,” uses ambient listening to “take high-level notes” of your conversations, which can be reviewed in the Siri iOS app. These notes will automatically gener",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "needs_verification",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "reference",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
-    ],
-    "source_item_ids": [
-     "gossithedog:md-117243077152728070"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "gossithedog:md-117243077152728070",
-     "published_at": "2026-09-09T20:56:23Z",
-     "observed_at": "2026-09-20T20:30:39Z",
      "status": "needs_verification"
     }
    ],
@@ -16294,6 +16440,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-72d0f75dd9f7d55aab5b557b",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:08964995df6db868692ee0e7c24a91e7ece01802d62a4fd04e15f12b43bb230c"
+   ],
+   "history": [],
+   "content_signature": "2d3ba017a2831b9fa3d91b0a8c4c2bf6dbe9a34fbe83b3a51506b920d0204477",
+   "title": "Thai Lion Air By qilin",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:08964995df6db868692ee0e7c24a91e7ece01802d62a4fd04e15f12b43bb230c"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "0c6afbd93128a70b0baa",
+     "name": "Thai Lion Air",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:08964995df6db868692ee0e7c24a91e7ece01802d62a4fd04e15f12b43bb230c",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Thai Lion Air By qilin"
+    },
+    {
+     "entity_id": "cc96d1165a10e943a435",
+     "name": "qilin",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:08964995df6db868692ee0e7c24a91e7ece01802d62a4fd04e15f12b43bb230c",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Thai Lion Air By qilin"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:08964995df6db868692ee0e7c24a91e7ece01802d62a4fd04e15f12b43bb230c",
+     "published_at": "2026-10-02T22:39:56Z",
+     "observed_at": "2026-10-03T04:42:02Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-72fe9dd73ea5e142d418cb9d",
    "version": 1,
    "source_item_ids": [
@@ -19837,6 +20056,61 @@
    "cves": []
   },
   {
+   "event_id": "evt-88a8e42ab25cb5625f9759b5",
+   "version": 1,
+   "source_item_ids": [
+    "gossithedog:md-117374466859077507"
+   ],
+   "history": [],
+   "content_signature": "c2c5a9df9ac901cfb1e5ababdecda2e12387fc7fa31b9db7f583439de2a9242d",
+   "title": "Ah I see the Super Intelligence does a great job at summing up this Castle hacking scene where Nathan Fillion does his best not to wink at the camera and go full Captain Hammer as even he knows it suc",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "needs_verification",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "gossithedog:md-117374466859077507"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "gossithedog:md-117374466859077507",
+     "published_at": "2026-10-03T01:50:31Z",
+     "observed_at": "2026-10-03T04:42:02Z",
+     "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-88d148a06abbb9f2a6416864",
    "version": 1,
    "source_item_ids": [
@@ -19975,6 +20249,79 @@
      "source_item_id": "ransomlook:9592ba6eebc99d442cc9fc0c90283a32a567ff73a7f4d0085ba3bd0eea3a9040",
      "published_at": "2026-09-24T17:35:59Z",
      "observed_at": "2026-09-24T20:34:00Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-8927b0ebf1a78ee40496100d",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:2bc61eb0819df0d3ac59d81d9ad83ff71d3f7e104630badbfe23ef51a967c78c"
+   ],
+   "history": [],
+   "content_signature": "7c03c392ae1c52a2879b03f5e9c6f4e30c20daca01a9ce66fb0ba7a63f2e7289",
+   "title": "Forma Therapeutics Holdings, Inc. By nightspire",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:2bc61eb0819df0d3ac59d81d9ad83ff71d3f7e104630badbfe23ef51a967c78c"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "f63232de4476a3dc06ab",
+     "name": "Forma Therapeutics Holdings, Inc.",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:2bc61eb0819df0d3ac59d81d9ad83ff71d3f7e104630badbfe23ef51a967c78c",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Forma Therapeutics Holdings, Inc. By nightspire"
+    },
+    {
+     "entity_id": "dc7873d21097f85c6a7a",
+     "name": "nightspire",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:2bc61eb0819df0d3ac59d81d9ad83ff71d3f7e104630badbfe23ef51a967c78c",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Forma Therapeutics Holdings, Inc. By nightspire"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:2bc61eb0819df0d3ac59d81d9ad83ff71d3f7e104630badbfe23ef51a967c78c",
+     "published_at": "2026-10-03T03:46:45Z",
+     "observed_at": "2026-10-03T04:42:02Z",
      "status": "unverified_claim"
     }
    ],
@@ -20177,61 +20524,6 @@
      "published_at": "2026-09-29T08:40:30Z",
      "observed_at": "2026-09-29T20:36:41Z",
      "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-8a4cf7460670372c664e250b",
-   "version": 1,
-   "source_item_ids": [
-    "gossithedog:md-117248119459924189"
-   ],
-   "history": [],
-   "content_signature": "892d70f2553276adb924a568f52fa1945e44366f7bcb75c797e31a9faa1e5671",
-   "title": "Reddit is becoming post after post after post of people getting their computer infected via ClickFix. Legit websites everywhere getting hacked to serve the fake captcha prompts. What to do in business",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "needs_verification",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "reference",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
-    ],
-    "source_item_ids": [
-     "gossithedog:md-117248119459924189"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "gossithedog:md-117248119459924189",
-     "published_at": "2026-09-10T18:18:42Z",
-     "observed_at": "2026-09-20T20:30:39Z",
-     "status": "needs_verification"
     }
    ],
    "event_time": null,
@@ -27622,61 +27914,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-be42733a7549f12c0959f380",
-   "version": 1,
-   "source_item_ids": [
-    "gossithedog:md-117242425804927275"
-   ],
-   "history": [],
-   "content_signature": "a4e163bdd1fa3030c02358f7f8adcceb5920672e7f0d0dc66a2985cde6c576a7",
-   "title": "Apple named their new comms thing C2, lols",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "needs_verification",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "reference",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
-    ],
-    "source_item_ids": [
-     "gossithedog:md-117242425804927275"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "gossithedog:md-117242425804927275",
-     "published_at": "2026-09-09T18:10:44Z",
-     "observed_at": null,
-     "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-be9a9a68e3695a76d2c3811a",
    "version": 3,
    "source_item_ids": [
@@ -29029,6 +29266,61 @@
    "cves": []
   },
   {
+   "event_id": "evt-c847b276acbdb54e114e4c63",
+   "version": 1,
+   "source_item_ids": [
+    "gossithedog:md-117374427108683985"
+   ],
+   "history": [],
+   "content_signature": "8500d371583f0d5fc2e2297da9a91ffe2cffd7eb8f27076b14b7c58332f9a94a",
+   "title": "The Citrix support mitigations don’t appear to work, so admins are firewall blocking known IPs of threat actors as a mitigation 😅 What a mess. Lots of people noting they can’t actually reach Citrix su",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "needs_verification",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "gossithedog:md-117374427108683985"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "gossithedog:md-117374427108683985",
+     "published_at": "2026-10-03T01:40:24Z",
+     "observed_at": "2026-10-03T04:42:02Z",
+     "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-c89aba1402e530656468e408",
    "version": 1,
    "source_item_ids": [
@@ -30085,79 +30377,6 @@
      "published_at": "2026-09-16T07:00:47Z",
      "observed_at": "2026-09-20T20:30:39Z",
      "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-d0ba9e55ae517ccded4593f9",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:045126a67931cd57a2ca6d39292b0cfb6312b0242819671476e368df4e6d5e23"
-   ],
-   "history": [],
-   "content_signature": "47d8958167f65607867446dabc5219fb76341d79a7505a3727bb0e0d27c8ac7f",
-   "title": "www.francare.com By zawoo",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:045126a67931cd57a2ca6d39292b0cfb6312b0242819671476e368df4e6d5e23"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "24c2ac8154f97ba80c6b",
-     "name": "www.francare.com",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:045126a67931cd57a2ca6d39292b0cfb6312b0242819671476e368df4e6d5e23",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "www.francare.com By zawoo"
-    },
-    {
-     "entity_id": "b3234996df983ed15686",
-     "name": "zawoo",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:045126a67931cd57a2ca6d39292b0cfb6312b0242819671476e368df4e6d5e23",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "www.francare.com By zawoo"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:045126a67931cd57a2ca6d39292b0cfb6312b0242819671476e368df4e6d5e23",
-     "published_at": "2026-09-24T14:42:44Z",
-     "observed_at": "2026-09-24T20:34:00Z",
-     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -37041,5 +37260,5 @@
   "recall": null,
   "auto_merge_gate": "not_evaluated"
  },
- "feed_file_hash": "e3f0c17e75cc5368d617cce72909b5d6d093eda74397dc3e5baaba05eb6525f6"
+ "feed_file_hash": "499c92a53d281bba80754a97444f93d6dafa5d64a1107d301ad636017e772504"
 }
