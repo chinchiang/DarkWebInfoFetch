@@ -4,8 +4,8 @@
  "rules_version": "2026-09-25.0",
  "assessment_version": "2026-09-20.2",
  "signature_version": 2,
- "feed_hash": "0c4346aece58e8d023bbebd91806984f2a843c28b69ebeccc8c6a4ad11a91a36",
- "generated_at": "2026-10-03T04:42:07.552599+00:00",
+ "feed_hash": "1a76c0bffa2f83f1223e01bc152f132f2da632602ada90f897ab083899b9acf7",
+ "generated_at": "2026-10-03T21:28:24.311378+00:00",
  "mode": "shadow_candidates_manual_merge_only",
  "automatic_merge_enabled": false,
  "events": [
@@ -211,79 +211,6 @@
      "source_item_id": "ransomlook:e4afd86e9425b5070af3a5c8205da7120d5ecb5b3c221797eb45958d90636d95",
      "published_at": "2026-09-29T18:26:56Z",
      "observed_at": "2026-09-29T20:36:41Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-024f9bbb64cfcb63edeba943",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:0cc58ab54046c8feb615b7eabad92f17af712bb1e5321ee03c1694ea36ef00bc"
-   ],
-   "history": [],
-   "content_signature": "cb397b9e5e97b200beebffd935d5785033f3767ba34a7bdaafb5a0b5a0349c69",
-   "title": "Grupo Caberj By inc ransom",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:0cc58ab54046c8feb615b7eabad92f17af712bb1e5321ee03c1694ea36ef00bc"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "e6c48f158b82af23326a",
-     "name": "Grupo Caberj",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:0cc58ab54046c8feb615b7eabad92f17af712bb1e5321ee03c1694ea36ef00bc",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Grupo Caberj By inc ransom"
-    },
-    {
-     "entity_id": "31a8a432d8c95b5712d3",
-     "name": "inc ransom",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:0cc58ab54046c8feb615b7eabad92f17af712bb1e5321ee03c1694ea36ef00bc",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Grupo Caberj By inc ransom"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:0cc58ab54046c8feb615b7eabad92f17af712bb1e5321ee03c1694ea36ef00bc",
-     "published_at": "2026-09-24T15:37:21Z",
-     "observed_at": "2026-09-24T20:34:00Z",
      "status": "unverified_claim"
     }
    ],
@@ -1446,6 +1373,61 @@
    "cves": []
   },
   {
+   "event_id": "evt-0b32ff9bff6195b3f7114dbe",
+   "version": 1,
+   "source_item_ids": [
+    "databreaches:https://databreaches.net/?p=129802"
+   ],
+   "history": [],
+   "content_signature": "5526bec3ca00e03ffd9fdd1b602d12cda19527f22fcecac9a50a0a5d73d43470",
+   "title": "Senate passes bipartisan bill to bolster hospital cybersecurity",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "needs_verification",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "databreaches:https://databreaches.net/?p=129802"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "databreaches:https://databreaches.net/?p=129802",
+     "published_at": "2026-10-03T13:40:52Z",
+     "observed_at": "2026-10-03T21:27:41Z",
+     "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-0c70b3e92349e76e22662dc2",
    "version": 1,
    "source_item_ids": [
@@ -1512,61 +1494,6 @@
      "published_at": "2026-09-25T18:38:38Z",
      "observed_at": "2026-09-25T20:32:06Z",
      "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-0c92613eff984fd0b02f5e34",
-   "version": 1,
-   "source_item_ids": [
-    "gossithedog:md-117257445026411108"
-   ],
-   "history": [],
-   "content_signature": "13c6781d2996d46511d868ad784884dd98b688efdfb95ef0785d45c2deb1c2ea",
-   "title": "Mastodon now babe",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "needs_verification",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "reference",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
-    ],
-    "source_item_ids": [
-     "gossithedog:md-117257445026411108"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "gossithedog:md-117257445026411108",
-     "published_at": "2026-09-12T09:50:19Z",
-     "observed_at": null,
-     "status": "needs_verification"
     }
    ],
    "event_time": null,
@@ -2152,79 +2079,6 @@
      "source_item_id": "ransomlook:aca9dd1a636e280f2890ae91ec48cbb717dc7e66ddcebebfead0f4ae59d7d161",
      "published_at": "2026-09-26T12:35:20Z",
      "observed_at": "2026-09-26T20:32:14Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-0f17e75c9256ffd8fbddcb84",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:778831bc6b42379b82033fc148f70ee9554caec75c0006d5eaea6499124aeb30"
-   ],
-   "history": [],
-   "content_signature": "b36fcd1344e80ce63d634d60efcbefa3fc64ae5d284b533a67a8f7fbdd484f26",
-   "title": "Inversiones Bolívar By qilin",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:778831bc6b42379b82033fc148f70ee9554caec75c0006d5eaea6499124aeb30"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "e8607f6c8ef7aeb1834d",
-     "name": "Inversiones Bolívar",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:778831bc6b42379b82033fc148f70ee9554caec75c0006d5eaea6499124aeb30",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Inversiones Bolívar By qilin"
-    },
-    {
-     "entity_id": "cc96d1165a10e943a435",
-     "name": "qilin",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:778831bc6b42379b82033fc148f70ee9554caec75c0006d5eaea6499124aeb30",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Inversiones Bolívar By qilin"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:778831bc6b42379b82033fc148f70ee9554caec75c0006d5eaea6499124aeb30",
-     "published_at": "2026-09-24T16:37:08Z",
-     "observed_at": "2026-09-24T20:34:00Z",
      "status": "unverified_claim"
     }
    ],
@@ -3099,79 +2953,6 @@
      "published_at": "2026-09-29T18:39:39Z",
      "observed_at": "2026-09-29T20:36:41Z",
      "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-15f826691ce6cfa934988263",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:04fc32e016dfbf8eaa74fa1552bb407fd5b9960718d5f9549eb24942a6bc885e"
-   ],
-   "history": [],
-   "content_signature": "0f93207119adf8b3dfb09b7bb612966675b3d0087d3a74c3023a4989e87e425a",
-   "title": "Strack Companies By akira",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:04fc32e016dfbf8eaa74fa1552bb407fd5b9960718d5f9549eb24942a6bc885e"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "8deeed6d11562513eed3",
-     "name": "Strack Companies",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:04fc32e016dfbf8eaa74fa1552bb407fd5b9960718d5f9549eb24942a6bc885e",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Strack Companies By akira"
-    },
-    {
-     "entity_id": "8d8f469ed2ef36f53779",
-     "name": "akira",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:04fc32e016dfbf8eaa74fa1552bb407fd5b9960718d5f9549eb24942a6bc885e",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Strack Companies By akira"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:04fc32e016dfbf8eaa74fa1552bb407fd5b9960718d5f9549eb24942a6bc885e",
-     "published_at": "2026-09-24T16:36:27Z",
-     "observed_at": "2026-09-24T20:34:00Z",
-     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -4096,79 +3877,6 @@
      "published_at": "2026-09-17T07:20:54Z",
      "observed_at": "2026-09-20T20:30:39Z",
      "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-1b9a9415efbf20e54f5e2bb0",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:5eb77cdbe782d248bac723a5a40a995efe35212069de91322274f7cd0bb7b42f"
-   ],
-   "history": [],
-   "content_signature": "1dc984cd876d6a9d6bccb8341691978221c2b163a4c6925f22b74658ccb2af59",
-   "title": "FTAPI Software By the gentlemen",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:5eb77cdbe782d248bac723a5a40a995efe35212069de91322274f7cd0bb7b42f"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "21d00b52f35c6f33af33",
-     "name": "FTAPI Software",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:5eb77cdbe782d248bac723a5a40a995efe35212069de91322274f7cd0bb7b42f",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "FTAPI Software By the gentlemen"
-    },
-    {
-     "entity_id": "b87733d01fa6ca342586",
-     "name": "the gentlemen",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:5eb77cdbe782d248bac723a5a40a995efe35212069de91322274f7cd0bb7b42f",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "FTAPI Software By the gentlemen"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:5eb77cdbe782d248bac723a5a40a995efe35212069de91322274f7cd0bb7b42f",
-     "published_at": "2026-09-25T11:36:54Z",
-     "observed_at": "2026-09-25T20:32:06Z",
-     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -5507,79 +5215,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-23eb41659b1e6e118ea3c87c",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:3cb4fbc0513d22f7f1a012ff72680bb675dd2ce7d2f832aea502f31926f2eeab"
-   ],
-   "history": [],
-   "content_signature": "06704c5959901ad30f0af640101cb8dda9184d37f2f20d6812dc6f1f1ded19b7",
-   "title": "HEOLIS By zawoo",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:3cb4fbc0513d22f7f1a012ff72680bb675dd2ce7d2f832aea502f31926f2eeab"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "8b90516047e311939631",
-     "name": "HEOLIS",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:3cb4fbc0513d22f7f1a012ff72680bb675dd2ce7d2f832aea502f31926f2eeab",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "HEOLIS By zawoo"
-    },
-    {
-     "entity_id": "b3234996df983ed15686",
-     "name": "zawoo",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:3cb4fbc0513d22f7f1a012ff72680bb675dd2ce7d2f832aea502f31926f2eeab",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "HEOLIS By zawoo"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:3cb4fbc0513d22f7f1a012ff72680bb675dd2ce7d2f832aea502f31926f2eeab",
-     "published_at": "2026-09-24T14:42:45Z",
-     "observed_at": "2026-09-24T20:34:00Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-2421858c2fda45a48c06419b",
    "version": 1,
    "source_item_ids": [
@@ -6627,79 +6262,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-2c4d06bf25cd400464d3bcb8",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:e9118637b26315c9cf3f5986cd3cf722bcb6e89aa53fc05f39979ac91a094e13"
-   ],
-   "history": [],
-   "content_signature": "29a56cba3f758371ec3ca05eb79e76eef098cc499de770aeaf3b1d2d9c05e704",
-   "title": "Catholic University of El Salvador By wallstreet",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:e9118637b26315c9cf3f5986cd3cf722bcb6e89aa53fc05f39979ac91a094e13"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "7dca631e19fd6338e1a2",
-     "name": "Catholic University of El Salvador",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:e9118637b26315c9cf3f5986cd3cf722bcb6e89aa53fc05f39979ac91a094e13",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Catholic University of El Salvador By wallstreet"
-    },
-    {
-     "entity_id": "b632475d43377911e3b2",
-     "name": "wallstreet",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:e9118637b26315c9cf3f5986cd3cf722bcb6e89aa53fc05f39979ac91a094e13",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Catholic University of El Salvador By wallstreet"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:e9118637b26315c9cf3f5986cd3cf722bcb6e89aa53fc05f39979ac91a094e13",
-     "published_at": "2026-09-24T16:37:15Z",
-     "observed_at": "2026-09-24T20:34:00Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-2ce80f2c01c163b15a4fc25d",
    "version": 1,
    "source_item_ids": [
@@ -7230,79 +6792,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-3131a155ecddb751fb50d6ca",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:efce6bb877ce3af0031a1820d84a033f117fd0f7a022e0c658013124d557fb31"
-   ],
-   "history": [],
-   "content_signature": "73cdb0d215a3b206af62a21b16b2877e85f3a273a699e0cdf8ad6b5022e3f735",
-   "title": "Martin Lawrence Galleries By pear",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:efce6bb877ce3af0031a1820d84a033f117fd0f7a022e0c658013124d557fb31"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "782cbefeae962f35e836",
-     "name": "Martin Lawrence Galleries",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:efce6bb877ce3af0031a1820d84a033f117fd0f7a022e0c658013124d557fb31",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Martin Lawrence Galleries By pear"
-    },
-    {
-     "entity_id": "97cfbe87531abe0c6bac",
-     "name": "pear",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:efce6bb877ce3af0031a1820d84a033f117fd0f7a022e0c658013124d557fb31",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Martin Lawrence Galleries By pear"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:efce6bb877ce3af0031a1820d84a033f117fd0f7a022e0c658013124d557fb31",
-     "published_at": "2026-09-24T17:35:53Z",
-     "observed_at": "2026-09-24T20:34:00Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-315a8ae29e930f2045d1e1dd",
    "version": 1,
    "source_item_ids": [
@@ -7442,6 +6931,68 @@
      "published_at": "2026-09-26T12:35:18Z",
      "observed_at": "2026-09-26T20:32:14Z",
      "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-3176be9681599cfb4d1f9360",
+   "version": 1,
+   "source_item_ids": [
+    "databreaches:https://databreaches.net/?p=129804"
+   ],
+   "history": [],
+   "content_signature": "cac38fc4fb14f669cf05ea80b9b3cd11a248dee8c8a417d0e158354b10307e15",
+   "title": "Medical records giant Epic pauses product development to fix security bugs that risk patients’ data",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "needs_verification",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": [
+      {
+       "code": "reported_sensitive_data",
+       "source_item_id": "databreaches:https://databreaches.net/?p=129804",
+       "excerpt": "Medical records"
+      }
+     ]
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "REPORTED_SENSITIVE_DATA"
+    ],
+    "source_item_ids": [
+     "databreaches:https://databreaches.net/?p=129804"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "databreaches:https://databreaches.net/?p=129804",
+     "published_at": "2026-10-03T13:40:47Z",
+     "observed_at": "2026-10-03T21:27:41Z",
+     "status": "needs_verification"
     }
    ],
    "event_time": null,
@@ -7721,6 +7272,116 @@
      "published_at": "2026-09-30T04:15:27Z",
      "observed_at": "2026-09-30T04:41:39Z",
      "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-3260da57ae16dfd328d68b16",
+   "version": 1,
+   "source_item_ids": [
+    "databreaches:https://databreaches.net/?p=129797"
+   ],
+   "history": [],
+   "content_signature": "f70b612324331565d8128c29d98b8a6ea915cce3af14c36dbac558afa18550e6",
+   "title": "Fed employee repeatedly removed sensitive files, watchdog finds",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "needs_verification",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "databreaches:https://databreaches.net/?p=129797"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "databreaches:https://databreaches.net/?p=129797",
+     "published_at": "2026-10-03T13:41:04Z",
+     "observed_at": "2026-10-03T21:27:41Z",
+     "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-32b6c9a6827f8251650e79e1",
+   "version": 1,
+   "source_item_ids": [
+    "databreaches:https://databreaches.net/?p=129814"
+   ],
+   "history": [],
+   "content_signature": "3d52a8eedaf2f5d4cb3f973a0d6cf7a51442040dcf395ba6d9908eab920c9fb8",
+   "title": "The Italian Italy’s Data Protection Authority fines IQVIA €7 million over data protection breach",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "needs_verification",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "databreaches:https://databreaches.net/?p=129814"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "databreaches:https://databreaches.net/?p=129814",
+     "published_at": "2026-10-03T20:41:36Z",
+     "observed_at": "2026-10-03T21:27:41Z",
+     "status": "needs_verification"
     }
    ],
    "event_time": null,
@@ -9629,6 +9290,61 @@
    "cves": []
   },
   {
+   "event_id": "evt-44cea595aad06d3169d7b917",
+   "version": 1,
+   "source_item_ids": [
+    "databreaches:https://databreaches.net/?p=129800"
+   ],
+   "history": [],
+   "content_signature": "a0a3761202f71b30255ec51468d7f356f6de509f80c9425a48aff376c0a37345",
+   "title": "OpenAI faces California DOJ subpoena amid growing cybersecurity incident notices",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "needs_verification",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "databreaches:https://databreaches.net/?p=129800"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "databreaches:https://databreaches.net/?p=129800",
+     "published_at": "2026-10-03T13:41:12Z",
+     "observed_at": "2026-10-03T21:27:41Z",
+     "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-44fcc7b2873cc8efc1bff584",
    "version": 1,
    "source_item_ids": [
@@ -9988,6 +9704,79 @@
      "published_at": "2026-09-23T16:00:14Z",
      "observed_at": "2026-09-24T22:58:36Z",
      "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-478928bf8c9c7a66632cf32b",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:45229f02617783062d343fd956500201224b558ff4d0eb54cc72ce20d9b1685f"
+   ],
+   "history": [],
+   "content_signature": "e029d8cc0a4ebba30f3be16ece53cea67c2478496b317b52add590b4acfb383d",
+   "title": "SEVEN SEAS GROUP By spirals",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:45229f02617783062d343fd956500201224b558ff4d0eb54cc72ce20d9b1685f"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "e3b8aeeadc158f131936",
+     "name": "SEVEN SEAS GROUP",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:45229f02617783062d343fd956500201224b558ff4d0eb54cc72ce20d9b1685f",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "SEVEN SEAS GROUP By spirals"
+    },
+    {
+     "entity_id": "b959d0bb96d7eeb1f66d",
+     "name": "spirals",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:45229f02617783062d343fd956500201224b558ff4d0eb54cc72ce20d9b1685f",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "SEVEN SEAS GROUP By spirals"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:45229f02617783062d343fd956500201224b558ff4d0eb54cc72ce20d9b1685f",
+     "published_at": "2026-10-03T04:47:07Z",
+     "observed_at": "2026-10-03T21:27:41Z",
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -10639,6 +10428,68 @@
      "published_at": "2026-09-29T14:45:46Z",
      "observed_at": "2026-09-29T20:36:41Z",
      "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-4a17517d50a9bb11d89c775c",
+   "version": 1,
+   "source_item_ids": [
+    "databreaches:https://databreaches.net/?p=129806"
+   ],
+   "history": [],
+   "content_signature": "cc2b638911a4ea2fa2d3d95930a7bef1e605e4c6e8ef26362d0a0a2139f90251",
+   "title": "Over 543,000 valid credentials exposed in public GitHub repositories",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "needs_verification",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": [
+      {
+       "code": "reported_sensitive_data",
+       "source_item_id": "databreaches:https://databreaches.net/?p=129806",
+       "excerpt": "credentials"
+      }
+     ]
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "REPORTED_SENSITIVE_DATA"
+    ],
+    "source_item_ids": [
+     "databreaches:https://databreaches.net/?p=129806"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "databreaches:https://databreaches.net/?p=129806",
+     "published_at": "2026-10-03T13:40:56Z",
+     "observed_at": "2026-10-03T21:27:41Z",
+     "status": "needs_verification"
     }
    ],
    "event_time": null,
@@ -11469,152 +11320,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-50cee79ca0f9c8792fa64fb3",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:3cc46e7074da5ea8084ceb3c4977c41818c3027b8a793e415b9a4c60fefbc4f1"
-   ],
-   "history": [],
-   "content_signature": "b1dbd52a10ed5b190852510c690924f40801a80a4ee79c47bcdb494affb66679",
-   "title": "NEAD Pro By rhysida",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:3cc46e7074da5ea8084ceb3c4977c41818c3027b8a793e415b9a4c60fefbc4f1"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "087f940db49d2b06c513",
-     "name": "NEAD Pro",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:3cc46e7074da5ea8084ceb3c4977c41818c3027b8a793e415b9a4c60fefbc4f1",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "NEAD Pro By rhysida"
-    },
-    {
-     "entity_id": "4b6bdc080712a39a9c90",
-     "name": "rhysida",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:3cc46e7074da5ea8084ceb3c4977c41818c3027b8a793e415b9a4c60fefbc4f1",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "NEAD Pro By rhysida"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:3cc46e7074da5ea8084ceb3c4977c41818c3027b8a793e415b9a4c60fefbc4f1",
-     "published_at": "2026-09-24T19:38:57Z",
-     "observed_at": "2026-09-24T20:34:00Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-50e3f80e60e2d7140035122a",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:0da427e2cd636b4f129a4f1737c864a0c1e6b3604e980a65eeeebbeabeb99127"
-   ],
-   "history": [],
-   "content_signature": "c7d3373521fd2e65cbbdda725dfde149b9af5484fe02d63663fbe7e18c1feab8",
-   "title": "ukbjja.org By inc ransom",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:0da427e2cd636b4f129a4f1737c864a0c1e6b3604e980a65eeeebbeabeb99127"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "7f6baac61f799b909857",
-     "name": "ukbjja.org",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:0da427e2cd636b4f129a4f1737c864a0c1e6b3604e980a65eeeebbeabeb99127",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "ukbjja.org By inc ransom"
-    },
-    {
-     "entity_id": "31a8a432d8c95b5712d3",
-     "name": "inc ransom",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:0da427e2cd636b4f129a4f1737c864a0c1e6b3604e980a65eeeebbeabeb99127",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "ukbjja.org By inc ransom"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:0da427e2cd636b4f129a4f1737c864a0c1e6b3604e980a65eeeebbeabeb99127",
-     "published_at": "2026-09-24T19:38:20Z",
-     "observed_at": "2026-09-24T20:34:00Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-528fbe5fd6743f55095bb475",
    "version": 1,
    "source_item_ids": [
@@ -12288,79 +11993,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-56e08fad378a875394886af0",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:cf6b387c348818032ea987c95903034bdd5e68d1a57a42eeeace86a7c9d46d98"
-   ],
-   "history": [],
-   "content_signature": "abbf685714c6895325117d4bec8d55646df7a35ce1f6cb445c948081d2227f76",
-   "title": "efada.sa By krybit",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:cf6b387c348818032ea987c95903034bdd5e68d1a57a42eeeace86a7c9d46d98"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "8ad1572bcf10366c3d6c",
-     "name": "efada.sa",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:cf6b387c348818032ea987c95903034bdd5e68d1a57a42eeeace86a7c9d46d98",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "efada.sa By krybit"
-    },
-    {
-     "entity_id": "a05f8227e3524183516d",
-     "name": "krybit",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:cf6b387c348818032ea987c95903034bdd5e68d1a57a42eeeace86a7c9d46d98",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "efada.sa By krybit"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:cf6b387c348818032ea987c95903034bdd5e68d1a57a42eeeace86a7c9d46d98",
-     "published_at": "2026-09-24T21:44:56Z",
-     "observed_at": "2026-09-24T22:58:36Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-575e0bbedf947489368f78b3",
    "version": 1,
    "source_item_ids": [
@@ -12409,134 +12041,6 @@
      "published_at": "2026-10-02T19:01:08Z",
      "observed_at": "2026-10-02T20:33:59Z",
      "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-57bf299c7ad92548f200f284",
-   "version": 1,
-   "source_item_ids": [
-    "gossithedog:md-117254921415072388"
-   ],
-   "history": [],
-   "content_signature": "a253d0842f0ab5234b409503cd51067ab0814165596b059958d4a570e65cec41",
-   "title": "With this one, spot what happens to the CVSS score if you change Exploit Maturity from Unreported to Not Defined. Technically correct btw. From the trenches - I'm not sure vendors are rescoring CVSS s",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "needs_verification",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "reference",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
-    ],
-    "source_item_ids": [
-     "gossithedog:md-117254921415072388"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "gossithedog:md-117254921415072388",
-     "published_at": "2026-09-11T23:08:32Z",
-     "observed_at": "2026-09-20T20:30:39Z",
-     "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-582e79852db6dbcc2b46c10a",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:40e99aa5a49c025e0816f1fef34f7afec0406567813c22d28f4489918e014417"
-   ],
-   "history": [],
-   "content_signature": "fdbd692e49705b44583715cb57a8a44cb2e835bc65e08220ae3772bfd714482b",
-   "title": "Westside GI By pear",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:40e99aa5a49c025e0816f1fef34f7afec0406567813c22d28f4489918e014417"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "f570a34f8f78049199df",
-     "name": "Westside GI",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:40e99aa5a49c025e0816f1fef34f7afec0406567813c22d28f4489918e014417",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Westside GI By pear"
-    },
-    {
-     "entity_id": "97cfbe87531abe0c6bac",
-     "name": "pear",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:40e99aa5a49c025e0816f1fef34f7afec0406567813c22d28f4489918e014417",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Westside GI By pear"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:40e99aa5a49c025e0816f1fef34f7afec0406567813c22d28f4489918e014417",
-     "published_at": "2026-09-24T17:35:54Z",
-     "observed_at": "2026-09-24T20:34:00Z",
-     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -12665,6 +12169,79 @@
      "source_item_id": "groupib_ti:https://www.group-ib.com/blog/mssp-fraud-as-a-service/",
      "published_at": "2026-07-30T07:40:01Z",
      "observed_at": "2026-09-20T20:30:39Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-5a50a35f4eecc13612d18afc",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:5ead9bf1339f5e6465efcda54348988b24ead2dd35421825743cbbad4bd439ba"
+   ],
+   "history": [],
+   "content_signature": "d42e933c00e1cb1eb56e9c80306e6a01486639c31afe9e159e1776c93af46e82",
+   "title": "St. Francis Healthcare Systems of Hawaii By wallstreet",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:5ead9bf1339f5e6465efcda54348988b24ead2dd35421825743cbbad4bd439ba"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "e3f2815bd305f05d822b",
+     "name": "St. Francis Healthcare Systems of Hawaii",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:5ead9bf1339f5e6465efcda54348988b24ead2dd35421825743cbbad4bd439ba",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "St. Francis Healthcare Systems of Hawaii By wallstreet"
+    },
+    {
+     "entity_id": "b632475d43377911e3b2",
+     "name": "wallstreet",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:5ead9bf1339f5e6465efcda54348988b24ead2dd35421825743cbbad4bd439ba",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "St. Francis Healthcare Systems of Hawaii By wallstreet"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:5ead9bf1339f5e6465efcda54348988b24ead2dd35421825743cbbad4bd439ba",
+     "published_at": "2026-10-03T15:50:39Z",
+     "observed_at": "2026-10-03T21:27:41Z",
      "status": "unverified_claim"
     }
    ],
@@ -14689,79 +14266,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-686dbc95a3c3fcb57977fb1f",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:84a94e2feb5cae3b8400d99cf15621d1cb86b4e01cc5ca605f5437973228a7d1"
-   ],
-   "history": [],
-   "content_signature": "87251e9dc15d4ee1f802b5b31371180e2df29f030bf0b0dbe82a9fceac85baf6",
-   "title": "Magna Legal Services By storm",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:84a94e2feb5cae3b8400d99cf15621d1cb86b4e01cc5ca605f5437973228a7d1"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "b738b2abe2d9b96fbdd2",
-     "name": "Magna Legal Services",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:84a94e2feb5cae3b8400d99cf15621d1cb86b4e01cc5ca605f5437973228a7d1",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Magna Legal Services By storm"
-    },
-    {
-     "entity_id": "9a105749cfcbac2e07d7",
-     "name": "storm",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:84a94e2feb5cae3b8400d99cf15621d1cb86b4e01cc5ca605f5437973228a7d1",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Magna Legal Services By storm"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:84a94e2feb5cae3b8400d99cf15621d1cb86b4e01cc5ca605f5437973228a7d1",
-     "published_at": "2026-09-24T17:15:32Z",
-     "observed_at": "2026-09-24T20:34:00Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-68a29df63d40727d4325d175",
    "version": 1,
    "source_item_ids": [
@@ -15229,79 +14733,6 @@
      "source_item_id": "ransomlook:884ffd526281932c7fada12cd8d4f1a9cc23a37577490fcd425ae801e4974690",
      "published_at": "2026-09-28T20:39:36Z",
      "observed_at": "2026-09-29T04:40:51Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-6ae17575ac6d47496638ad48",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:c3f144995ad5080ca4d73e8609bb6401e8423e452262714e05ba4394bb53c497"
-   ],
-   "history": [],
-   "content_signature": "ed6821241c4a02c8596d4fafe8a7a209fdb7f7cc7386e738dd3e953eeedbaa4c",
-   "title": "Indroj Medical Group Inc. By pear",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:c3f144995ad5080ca4d73e8609bb6401e8423e452262714e05ba4394bb53c497"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "b7c9f08227191f90bf5f",
-     "name": "Indroj Medical Group Inc.",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:c3f144995ad5080ca4d73e8609bb6401e8423e452262714e05ba4394bb53c497",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Indroj Medical Group Inc. By pear"
-    },
-    {
-     "entity_id": "97cfbe87531abe0c6bac",
-     "name": "pear",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:c3f144995ad5080ca4d73e8609bb6401e8423e452262714e05ba4394bb53c497",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Indroj Medical Group Inc. By pear"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:c3f144995ad5080ca4d73e8609bb6401e8423e452262714e05ba4394bb53c497",
-     "published_at": "2026-09-24T17:35:52Z",
-     "observed_at": "2026-09-24T20:34:00Z",
      "status": "unverified_claim"
     }
    ],
@@ -16359,79 +15790,6 @@
      "source_item_id": "ransomlook:901cebd75619ae11c1075a22625693a2a1be95b6256306fd1a01eb62edcae1d1",
      "published_at": "2026-09-29T18:26:58Z",
      "observed_at": "2026-09-29T20:36:41Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-711362c353d41bc1c9f4c843",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:fdbb81b654ae1515296f832103e8513652da64c4465356dd36c3edd314708c8c"
-   ],
-   "history": [],
-   "content_signature": "555fd7bcf0985bc754cbdfec192d5abc5e1fa1ceef0bb2068215c023b26dc173",
-   "title": "Zig Inge Group By qilin",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:fdbb81b654ae1515296f832103e8513652da64c4465356dd36c3edd314708c8c"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "735b47910afdb58629c7",
-     "name": "Zig Inge Group",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:fdbb81b654ae1515296f832103e8513652da64c4465356dd36c3edd314708c8c",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Zig Inge Group By qilin"
-    },
-    {
-     "entity_id": "cc96d1165a10e943a435",
-     "name": "qilin",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:fdbb81b654ae1515296f832103e8513652da64c4465356dd36c3edd314708c8c",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Zig Inge Group By qilin"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:fdbb81b654ae1515296f832103e8513652da64c4465356dd36c3edd314708c8c",
-     "published_at": "2026-09-24T16:37:07Z",
-     "observed_at": "2026-09-24T20:34:00Z",
      "status": "unverified_claim"
     }
    ],
@@ -18966,79 +18324,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-83821cb12a80cff7722c6b0b",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:efa96c0f6613631e6e8ba4ade5047271e5283cf83a0bd03c89aea1a5abc1f215"
-   ],
-   "history": [],
-   "content_signature": "b8017560a206238ba47a513095224c332733d65d94afb856e117a89143c5cb56",
-   "title": "All Tech Machine & Engineering By qilin",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:efa96c0f6613631e6e8ba4ade5047271e5283cf83a0bd03c89aea1a5abc1f215"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "14afa95fe3e3342d3283",
-     "name": "All Tech Machine & Engineering",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:efa96c0f6613631e6e8ba4ade5047271e5283cf83a0bd03c89aea1a5abc1f215",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "All Tech Machine & Engineering By qilin"
-    },
-    {
-     "entity_id": "cc96d1165a10e943a435",
-     "name": "qilin",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:efa96c0f6613631e6e8ba4ade5047271e5283cf83a0bd03c89aea1a5abc1f215",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "All Tech Machine & Engineering By qilin"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:efa96c0f6613631e6e8ba4ade5047271e5283cf83a0bd03c89aea1a5abc1f215",
-     "published_at": "2026-09-24T16:37:09Z",
-     "observed_at": "2026-09-24T20:34:00Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-8397e5985b730991e2ecdc72",
    "version": 1,
    "source_item_ids": [
@@ -20001,6 +19286,61 @@
    "cves": []
   },
   {
+   "event_id": "evt-880d338b916b66a70a935839",
+   "version": 1,
+   "source_item_ids": [
+    "databreaches:https://databreaches.net/?p=129808"
+   ],
+   "history": [],
+   "content_signature": "7905169ac995cf3e91a51bfd4d8f3a05ba5d5c31561d6e1d69a36f17c2b12b43",
+   "title": "Metamask discloses security incident affecting its infrastructure",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "needs_verification",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "databreaches:https://databreaches.net/?p=129808"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "databreaches:https://databreaches.net/?p=129808",
+     "published_at": "2026-10-03T13:40:40Z",
+     "observed_at": "2026-10-03T21:27:41Z",
+     "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-888c109d9f1826305ed257bf",
    "version": 1,
    "source_item_ids": [
@@ -20176,79 +19516,6 @@
      "source_item_id": "ransomlook:e77a67eb6ea7907f9a17f777552a2a4eb175d1890793e276d1dd0cdeac26ba27",
      "published_at": "2026-09-28T19:44:17Z",
      "observed_at": "2026-09-28T20:34:53Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-88eba64a794449f54a56ede5",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:9592ba6eebc99d442cc9fc0c90283a32a567ff73a7f4d0085ba3bd0eea3a9040"
-   ],
-   "history": [],
-   "content_signature": "f7a3e267633effdbff02c903d0d9ea027d2bdd08858352a7d5608a99a141c895",
-   "title": "Final statement re PSA By shinyhunters",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:9592ba6eebc99d442cc9fc0c90283a32a567ff73a7f4d0085ba3bd0eea3a9040"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "4c85e696c81946898d0e",
-     "name": "Final statement re PSA",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:9592ba6eebc99d442cc9fc0c90283a32a567ff73a7f4d0085ba3bd0eea3a9040",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Final statement re PSA By shinyhunters"
-    },
-    {
-     "entity_id": "af2533600010441a9548",
-     "name": "shinyhunters",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:9592ba6eebc99d442cc9fc0c90283a32a567ff73a7f4d0085ba3bd0eea3a9040",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Final statement re PSA By shinyhunters"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:9592ba6eebc99d442cc9fc0c90283a32a567ff73a7f4d0085ba3bd0eea3a9040",
-     "published_at": "2026-09-24T17:35:59Z",
-     "observed_at": "2026-09-24T20:34:00Z",
      "status": "unverified_claim"
     }
    ],
@@ -21702,79 +20969,6 @@
      "source_item_id": "ransomlook:2937e507c46d75c15c1b7d8164149e78d802149769ef36d07d7c2e9c68cad822",
      "published_at": "2026-09-28T12:50:00Z",
      "observed_at": "2026-09-28T20:34:53Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-93aa021e25812561659a26b2",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:96eefc9fdba26705309cee885a74ece744c1b06fa669c40aebf71102b14f94df"
-   ],
-   "history": [],
-   "content_signature": "9d89272916616efd1a79b8f479c2c73386bc54b802b452161ab648cb314bf080",
-   "title": "Applied Composites By storm",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:96eefc9fdba26705309cee885a74ece744c1b06fa669c40aebf71102b14f94df"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "2b8287126cd112d66807",
-     "name": "Applied Composites",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:96eefc9fdba26705309cee885a74ece744c1b06fa669c40aebf71102b14f94df",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Applied Composites By storm"
-    },
-    {
-     "entity_id": "9a105749cfcbac2e07d7",
-     "name": "storm",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:96eefc9fdba26705309cee885a74ece744c1b06fa669c40aebf71102b14f94df",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Applied Composites By storm"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:96eefc9fdba26705309cee885a74ece744c1b06fa669c40aebf71102b14f94df",
-     "published_at": "2026-09-24T17:15:33Z",
-     "observed_at": "2026-09-24T20:34:00Z",
      "status": "unverified_claim"
     }
    ],
@@ -23780,79 +22974,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-a19ad62a305513ce97957836",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:ac5e0bd729b171c720023dbae58ca3574816ac685b37e5582dd7a20c1065a2b0"
-   ],
-   "history": [],
-   "content_signature": "65dad2cac75ab2042419283d427c5abea63e1114cc863fd0837b10e035207df0",
-   "title": "Wallatec By akira",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:ac5e0bd729b171c720023dbae58ca3574816ac685b37e5582dd7a20c1065a2b0"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "bdfe97e56b34c5734578",
-     "name": "Wallatec",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:ac5e0bd729b171c720023dbae58ca3574816ac685b37e5582dd7a20c1065a2b0",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Wallatec By akira"
-    },
-    {
-     "entity_id": "8d8f469ed2ef36f53779",
-     "name": "akira",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:ac5e0bd729b171c720023dbae58ca3574816ac685b37e5582dd7a20c1065a2b0",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Wallatec By akira"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:ac5e0bd729b171c720023dbae58ca3574816ac685b37e5582dd7a20c1065a2b0",
-     "published_at": "2026-09-24T16:36:26Z",
-     "observed_at": "2026-09-24T20:34:00Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-a2d9dc8fc1b370fe82e0928a",
    "version": 1,
    "source_item_ids": [
@@ -24911,61 +24032,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-a917078aa88a4b6bdf3f4496",
-   "version": 1,
-   "source_item_ids": [
-    "gossithedog:md-117254948950673134"
-   ],
-   "history": [],
-   "content_signature": "455ab92f14527cc2b6bd9e0fa570c5c257586953c7c2a1dec792fd0726a087a2",
-   "title": "Not particularly related to this one, but the new CVE scoring system basically lets vendors set Exploit Maturity for every vuln to Unreported, as there's almost always no exploits before patch - which",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "needs_verification",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "reference",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
-    ],
-    "source_item_ids": [
-     "gossithedog:md-117254948950673134"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "gossithedog:md-117254948950673134",
-     "published_at": "2026-09-11T23:15:32Z",
-     "observed_at": "2026-09-20T20:30:39Z",
-     "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-a9d6f8f50352686b9984d40d",
    "version": 1,
    "source_item_ids": [
@@ -25181,6 +24247,134 @@
     "CVE-2026-89174",
     "CVE-2026-89175"
    ]
+  },
+  {
+   "event_id": "evt-ab8054556156b40e1a19994d",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:bf204d2291f4ac7d3d29d14dfe47ce067d8281a68e48b6e4d0b1a1fde1417200"
+   ],
+   "history": [],
+   "content_signature": "8b6f1fe48703ce49f6ff9fc1ad90c4e60373effd30944fa6b2192f704d095f08",
+   "title": "World Cup 2034 By wallstreet",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:bf204d2291f4ac7d3d29d14dfe47ce067d8281a68e48b6e4d0b1a1fde1417200"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "9369fea9d6de87856fcd",
+     "name": "World Cup 2034",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:bf204d2291f4ac7d3d29d14dfe47ce067d8281a68e48b6e4d0b1a1fde1417200",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "World Cup 2034 By wallstreet"
+    },
+    {
+     "entity_id": "b632475d43377911e3b2",
+     "name": "wallstreet",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:bf204d2291f4ac7d3d29d14dfe47ce067d8281a68e48b6e4d0b1a1fde1417200",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "World Cup 2034 By wallstreet"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:bf204d2291f4ac7d3d29d14dfe47ce067d8281a68e48b6e4d0b1a1fde1417200",
+     "published_at": "2026-10-03T15:50:40Z",
+     "observed_at": "2026-10-03T21:27:41Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-abb38f686ae6c338b6610447",
+   "version": 1,
+   "source_item_ids": [
+    "databreaches:https://databreaches.net/?p=129810"
+   ],
+   "history": [],
+   "content_signature": "7ee8dbd989471706a76c7b05183824fadeaf3d1a4806c733d688d2771f499181",
+   "title": "DHS readies major cyber contract",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "needs_verification",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "databreaches:https://databreaches.net/?p=129810"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "databreaches:https://databreaches.net/?p=129810",
+     "published_at": "2026-10-03T14:22:55Z",
+     "observed_at": "2026-10-03T21:27:41Z",
+     "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
   },
   {
    "event_id": "evt-abbcfa10abc3d69d23b8feec",
@@ -25652,76 +24846,6 @@
    "event_time": null,
    "event_time_basis": "publication_time_is_not_incident_time",
    "cves": []
-  },
-  {
-   "event_id": "evt-af942d8bfbecd02837d16466",
-   "version": 3,
-   "source_item_ids": [
-    "gossithedog:md-117254839964813673"
-   ],
-   "history": [
-    {
-     "action": "content_changed",
-     "at": "2026-09-21T14:30:29.216319+00:00",
-     "version": 2,
-     "reason_code": "REASSESSMENT_REQUIRED"
-    },
-    {
-     "action": "content_changed",
-     "at": "2026-09-21T20:31:45.818794+00:00",
-     "version": 3,
-     "reason_code": "REASSESSMENT_REQUIRED"
-    }
-   ],
-   "content_signature": "5b99911025161ca7ba0a080722263e19e0bdfaebf187bba7ae9a33888efec6e1",
-   "title": "Palo-Alto are calling resellers and asking them to call customers to tell them to update their Palo-Alto PA and VM firewalls to cover CVE-2026-0310 - an unauthenticated XML parsing vulneraility which ",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "needs_verification",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "reference",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
-    ],
-    "source_item_ids": [
-     "gossithedog:md-117254839964813673"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "gossithedog:md-117254839964813673",
-     "published_at": "2026-09-11T22:47:49Z",
-     "observed_at": "2026-09-20T20:30:39Z",
-     "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": [
-    "CVE-2026-0310"
-   ]
   },
   {
    "event_id": "evt-b07e83b90656510ddff9e2ff",
@@ -26496,79 +25620,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-b50b1b7af698ba5b1fdc5d39",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:e70545215120631100c7066b82e4425a28ad7ae79d723f5ab68a893c67cf9405"
-   ],
-   "history": [],
-   "content_signature": "36a2fbe398abf9454e09fb52806f5a2d3777e87fadd4875a0a5324d6c5dee077",
-   "title": "corisricambi.it By lockbit5",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:e70545215120631100c7066b82e4425a28ad7ae79d723f5ab68a893c67cf9405"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "087955ebcc276f1305d0",
-     "name": "corisricambi.it",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:e70545215120631100c7066b82e4425a28ad7ae79d723f5ab68a893c67cf9405",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "corisricambi.it By lockbit5"
-    },
-    {
-     "entity_id": "3fb6eaab2668c3536d04",
-     "name": "lockbit5",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:e70545215120631100c7066b82e4425a28ad7ae79d723f5ab68a893c67cf9405",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "corisricambi.it By lockbit5"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:e70545215120631100c7066b82e4425a28ad7ae79d723f5ab68a893c67cf9405",
-     "published_at": "2026-09-24T17:35:48Z",
-     "observed_at": "2026-09-24T20:34:00Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-b566e4d7213b00c354e110ac",
    "version": 1,
    "source_item_ids": [
@@ -26624,6 +25675,79 @@
      "published_at": "2026-09-27T13:22:57Z",
      "observed_at": "2026-09-27T20:31:28Z",
      "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-b5c4ef3bc23c3212799f727d",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:2f09aa6c81df2d7023c663db0433e926c36e9add4aad2b50ea21929ae4f3ee77"
+   ],
+   "history": [],
+   "content_signature": "65c16845f475e32e2b4353c14880ddc922319b7e6b8b5fb0e6c42dcb3db40071",
+   "title": "Skaff Group By rhysida",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:2f09aa6c81df2d7023c663db0433e926c36e9add4aad2b50ea21929ae4f3ee77"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "f0a44cedbaaee94de1f4",
+     "name": "Skaff Group",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:2f09aa6c81df2d7023c663db0433e926c36e9add4aad2b50ea21929ae4f3ee77",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Skaff Group By rhysida"
+    },
+    {
+     "entity_id": "4b6bdc080712a39a9c90",
+     "name": "rhysida",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:2f09aa6c81df2d7023c663db0433e926c36e9add4aad2b50ea21929ae4f3ee77",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Skaff Group By rhysida"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:2f09aa6c81df2d7023c663db0433e926c36e9add4aad2b50ea21929ae4f3ee77",
+     "published_at": "2026-10-03T15:50:36Z",
+     "observed_at": "2026-10-03T21:27:41Z",
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -26832,14 +25956,14 @@
    "cves": []
   },
   {
-   "event_id": "evt-b83d2002438d8f6fc978f20f",
+   "event_id": "evt-b80db36960cd9f3eaf8f5134",
    "version": 1,
    "source_item_ids": [
-    "gossithedog:md-117254852750266793"
+    "ransomlook:43a2c2a11feb2e27b3390be86780a6dcc652917e2d47177017b11ab72ebaa307"
    ],
    "history": [],
-   "content_signature": "b1a70a029e8484b0cabe579a4d756b18fce13ede1f1e365f2d593f4c49ad640a",
-   "title": "I've been digging and I think it might be related to this https://github.com/libexpat/libexpat/pull/1321",
+   "content_signature": "2bf2f195ea75a2b29e19234a1733cebf905020fbd1ea12fad0b215639d5545ff",
+   "title": "Genesis Credit Management By qilin",
    "assessment": {
     "assessment_version": "2026-09-20.2",
     "relevance": {
@@ -26847,7 +25971,7 @@
      "enterprise_affected": null,
      "basis": "no_private_asset_or_supplier_context"
     },
-    "evidence_status": "needs_verification",
+    "evidence_status": "unverified_claim",
     "impact": {
      "level": "unknown",
      "reported_signals": []
@@ -26857,29 +25981,47 @@
      "kev_cves": [],
      "active_enterprise_incident": null
     },
-    "priority": "reference",
+    "priority": "today_verify",
     "reason_codes": [
      "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
     ],
     "source_item_ids": [
-     "gossithedog:md-117254852750266793"
+     "ransomlook:43a2c2a11feb2e27b3390be86780a6dcc652917e2d47177017b11ab72ebaa307"
     ],
     "source_assessment": "not_assessed",
     "human_override": false,
     "independent_confirmation_count": 0
    },
-   "entities": [],
+   "entities": [
+    {
+     "entity_id": "89e7707bc3b58b396c45",
+     "name": "Genesis Credit Management",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:43a2c2a11feb2e27b3390be86780a6dcc652917e2d47177017b11ab72ebaa307",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Genesis Credit Management By qilin"
+    },
+    {
+     "entity_id": "cc96d1165a10e943a435",
+     "name": "qilin",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:43a2c2a11feb2e27b3390be86780a6dcc652917e2d47177017b11ab72ebaa307",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Genesis Credit Management By qilin"
+    }
+   ],
    "country_roles": [],
    "source_count": 1,
    "observation_count": 1,
    "event_type": "reported_security_event",
    "timeline": [
     {
-     "source_item_id": "gossithedog:md-117254852750266793",
-     "published_at": "2026-09-11T22:51:04Z",
-     "observed_at": "2026-09-20T20:30:39Z",
-     "status": "needs_verification"
+     "source_item_id": "ransomlook:43a2c2a11feb2e27b3390be86780a6dcc652917e2d47177017b11ab72ebaa307",
+     "published_at": "2026-10-03T15:50:33Z",
+     "observed_at": "2026-10-03T21:27:41Z",
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -27136,79 +26278,6 @@
      "published_at": "2026-09-14T00:00:00Z",
      "observed_at": "2026-09-24T22:58:36Z",
      "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-ba36c3a200a8762efce31dd5",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:4663933611620279425b8f5c1a671ba121f94106479283f739e3c7442b354e39"
-   ],
-   "history": [],
-   "content_signature": "f2658675930418e09819133e829267f546f07f20ebb9c68bea7d827dbd6c2662",
-   "title": "pharma5.ma By inc ransom",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:4663933611620279425b8f5c1a671ba121f94106479283f739e3c7442b354e39"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "ab0a7ba747ac16e631c8",
-     "name": "pharma5.ma",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:4663933611620279425b8f5c1a671ba121f94106479283f739e3c7442b354e39",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "pharma5.ma By inc ransom"
-    },
-    {
-     "entity_id": "31a8a432d8c95b5712d3",
-     "name": "inc ransom",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:4663933611620279425b8f5c1a671ba121f94106479283f739e3c7442b354e39",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "pharma5.ma By inc ransom"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:4663933611620279425b8f5c1a671ba121f94106479283f739e3c7442b354e39",
-     "published_at": "2026-09-25T15:39:02Z",
-     "observed_at": "2026-09-25T20:32:06Z",
-     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -27558,79 +26627,6 @@
     "CVE-2026-14808",
     "CVE-2026-14809"
    ]
-  },
-  {
-   "event_id": "evt-bc3f11f21ddb78945f2481b9",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:4257d100b20c0a65526b59b59911eb44466226ab6043e382b30ea39ae438febd"
-   ],
-   "history": [],
-   "content_signature": "32ae476254aaf56c37b2ca1aded3db0552545bb3a4a3fcba6bb2e918a6b4c3ea",
-   "title": "bnlawmacau.com www.bn-ip.com By inc ransom",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:4257d100b20c0a65526b59b59911eb44466226ab6043e382b30ea39ae438febd"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "4858453ffd50068604fa",
-     "name": "bnlawmacau.com www.bn-ip.com",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:4257d100b20c0a65526b59b59911eb44466226ab6043e382b30ea39ae438febd",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "bnlawmacau.com www.bn-ip.com By inc ransom"
-    },
-    {
-     "entity_id": "31a8a432d8c95b5712d3",
-     "name": "inc ransom",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:4257d100b20c0a65526b59b59911eb44466226ab6043e382b30ea39ae438febd",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "bnlawmacau.com www.bn-ip.com By inc ransom"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:4257d100b20c0a65526b59b59911eb44466226ab6043e382b30ea39ae438febd",
-     "published_at": "2026-09-24T19:38:19Z",
-     "observed_at": "2026-09-24T20:34:00Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
   },
   {
    "event_id": "evt-bcfd088c900e5f42e68555ba",
@@ -28074,79 +27070,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-bec04d814e91d19ffd0ce611",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:48362909838497dfac18d0e389ab2db0e5b306e5ec98ff4eeffdad4f98f36d88"
-   ],
-   "history": [],
-   "content_signature": "dbb810cd5711e82b10e9c9b73b12bbf3ea29f7f4106b6b99abd536188715085e",
-   "title": "winfashion By dragonforce",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:48362909838497dfac18d0e389ab2db0e5b306e5ec98ff4eeffdad4f98f36d88"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "9b6a94508193b03a20b6",
-     "name": "winfashion",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:48362909838497dfac18d0e389ab2db0e5b306e5ec98ff4eeffdad4f98f36d88",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "winfashion By dragonforce"
-    },
-    {
-     "entity_id": "dfb2c571702b95798ff9",
-     "name": "dragonforce",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:48362909838497dfac18d0e389ab2db0e5b306e5ec98ff4eeffdad4f98f36d88",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "winfashion By dragonforce"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:48362909838497dfac18d0e389ab2db0e5b306e5ec98ff4eeffdad4f98f36d88",
-     "published_at": "2026-09-24T17:35:19Z",
-     "observed_at": "2026-09-24T20:34:00Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-bf9d86bd78ba567fc4f8b5a2",
    "version": 1,
    "source_item_ids": [
@@ -28338,79 +27261,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-c08e8c12704ac56bc186b187",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:f775478f496f46600a65af703660f107bf203910be1aa47587678e30197a8308"
-   ],
-   "history": [],
-   "content_signature": "c6a271e95d4c1b2f223d7d6331c2737589fe0acfcd2581a816f225a947956d85",
-   "title": "Dao Group By qilin",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:f775478f496f46600a65af703660f107bf203910be1aa47587678e30197a8308"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "6c9e13fe02e9c3896460",
-     "name": "Dao Group",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:f775478f496f46600a65af703660f107bf203910be1aa47587678e30197a8308",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Dao Group By qilin"
-    },
-    {
-     "entity_id": "cc96d1165a10e943a435",
-     "name": "qilin",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:f775478f496f46600a65af703660f107bf203910be1aa47587678e30197a8308",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Dao Group By qilin"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:f775478f496f46600a65af703660f107bf203910be1aa47587678e30197a8308",
-     "published_at": "2026-09-24T16:37:10Z",
-     "observed_at": "2026-09-24T20:34:00Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-c09882431ad55414e725f7ea",
    "version": 1,
    "source_item_ids": [
@@ -28550,6 +27400,62 @@
      "published_at": "2026-10-01T16:56:24Z",
      "observed_at": "2026-10-01T20:36:35Z",
      "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-c16350f125fae77ad4fbc319",
+   "version": 1,
+   "source_item_ids": [
+    "gossithedog:md-117376551242264364"
+   ],
+   "history": [],
+   "content_signature": "4e60701e33b2da2dcab0aac929af596b6e6dfab90759ff9ef299295a6f3aa775",
+   "title": "If anybody is wondering how I’m dealing with Netscaler vulns at dayjob, I’m not any more - about a year ago during the last round I started lobbying to swap the product to something else, which we sin",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "historical",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "HISTORICAL",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "gossithedog:md-117376551242264364"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "gossithedog:md-117376551242264364",
+     "published_at": "2026-10-03T10:40:36Z",
+     "observed_at": "2026-10-03T21:27:41Z",
+     "status": "historical"
     }
    ],
    "event_time": null,
@@ -30384,6 +29290,62 @@
    "cves": []
   },
   {
+   "event_id": "evt-d007754cbf5c68ec0106ce9a",
+   "version": 1,
+   "source_item_ids": [
+    "databreaches:https://databreaches.net/?p=129812"
+   ],
+   "history": [],
+   "content_signature": "b36b670864d785d92e43393f5497b9baf47a63bb09499513ba6825d74a21cd1b",
+   "title": "ShinyHunters hacker “Rey,” allegedly involved in FBI data theft, detained in Jordan",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "databreaches:https://databreaches.net/?p=129812"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "databreaches:https://databreaches.net/?p=129812",
+     "published_at": "2026-10-03T16:00:10Z",
+     "observed_at": "2026-10-03T21:27:41Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-d14a4c45e2d6828b0b4478e7",
    "version": 1,
    "source_item_ids": [
@@ -31056,79 +30018,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-d5189a3ab5ccdbe08944e704",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:4b760986a07f57cccefd66fc24c74fc04c0dd9c20eacac3e70b527231dc533f7"
-   ],
-   "history": [],
-   "content_signature": "0a66efca3d77a808d95446834ade9ff8b926e63f6a054c50259cce4ea6367cce",
-   "title": "agiliance.fr By zawoo",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:4b760986a07f57cccefd66fc24c74fc04c0dd9c20eacac3e70b527231dc533f7"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "ee9a6c8d2762fe580ae4",
-     "name": "agiliance.fr",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:4b760986a07f57cccefd66fc24c74fc04c0dd9c20eacac3e70b527231dc533f7",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "agiliance.fr By zawoo"
-    },
-    {
-     "entity_id": "b3234996df983ed15686",
-     "name": "zawoo",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:4b760986a07f57cccefd66fc24c74fc04c0dd9c20eacac3e70b527231dc533f7",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "agiliance.fr By zawoo"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:4b760986a07f57cccefd66fc24c74fc04c0dd9c20eacac3e70b527231dc533f7",
-     "published_at": "2026-09-24T14:42:46Z",
-     "observed_at": "2026-09-24T20:34:00Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-d640c6a361a11ba23d7dea53",
    "version": 1,
    "source_item_ids": [
@@ -31551,6 +30440,152 @@
      "published_at": "2026-07-30T07:11:41Z",
      "observed_at": "2026-09-20T20:30:39Z",
      "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-d9f127afb94138d77abcc5f3",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:46a0e800cb8387b6eb048d77c32587887e8ecf370ea7526bf89ac5d6476702c9"
+   ],
+   "history": [],
+   "content_signature": "95ceb548e5e6b9473e9fc586aaa27f44e1e035ce06ec8652e5f78ba5a09b767e",
+   "title": "Center State Engineering By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:46a0e800cb8387b6eb048d77c32587887e8ecf370ea7526bf89ac5d6476702c9"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "34a902584c33716ffb5a",
+     "name": "Center State Engineering",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:46a0e800cb8387b6eb048d77c32587887e8ecf370ea7526bf89ac5d6476702c9",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Center State Engineering By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:46a0e800cb8387b6eb048d77c32587887e8ecf370ea7526bf89ac5d6476702c9",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Center State Engineering By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:46a0e800cb8387b6eb048d77c32587887e8ecf370ea7526bf89ac5d6476702c9",
+     "published_at": "2026-10-03T18:02:09Z",
+     "observed_at": "2026-10-03T21:27:41Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-da1417a697a4fdfe756bbd89",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:a38d49bf07f9d47a441c8620e267eb1afe30654f4a76642c0a9a2f365c69f598"
+   ],
+   "history": [],
+   "content_signature": "0f2bf6a4bfd5b99221feb4a17434d895fcb75b7501d0b47c4df878c02da469b7",
+   "title": "A****n By payoutsking",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:a38d49bf07f9d47a441c8620e267eb1afe30654f4a76642c0a9a2f365c69f598"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "ea6459fcf14f1602deec",
+     "name": "A****n",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:a38d49bf07f9d47a441c8620e267eb1afe30654f4a76642c0a9a2f365c69f598",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "A****n By payoutsking"
+    },
+    {
+     "entity_id": "24fbd48e06447b26597c",
+     "name": "payoutsking",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:a38d49bf07f9d47a441c8620e267eb1afe30654f4a76642c0a9a2f365c69f598",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "A****n By payoutsking"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:a38d49bf07f9d47a441c8620e267eb1afe30654f4a76642c0a9a2f365c69f598",
+     "published_at": "2026-10-03T17:49:35Z",
+     "observed_at": "2026-10-03T21:27:41Z",
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -34752,79 +33787,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-f0bdb790e22fe1a6f2a9021a",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:346fc50b0b90659058e9c664d0f18d0971ea5f5b06571708ee4d3b24e7db92ba"
-   ],
-   "history": [],
-   "content_signature": "0b6ea1df9012baab5d9b0ca8e30993c270612bf008c08bfca90f57cdab29eadc",
-   "title": "welgenone.com By inc ransom",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:346fc50b0b90659058e9c664d0f18d0971ea5f5b06571708ee4d3b24e7db92ba"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "6f3e026ffe9019ed65bf",
-     "name": "welgenone.com",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:346fc50b0b90659058e9c664d0f18d0971ea5f5b06571708ee4d3b24e7db92ba",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "welgenone.com By inc ransom"
-    },
-    {
-     "entity_id": "31a8a432d8c95b5712d3",
-     "name": "inc ransom",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:346fc50b0b90659058e9c664d0f18d0971ea5f5b06571708ee4d3b24e7db92ba",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "welgenone.com By inc ransom"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:346fc50b0b90659058e9c664d0f18d0971ea5f5b06571708ee4d3b24e7db92ba",
-     "published_at": "2026-09-24T19:38:21Z",
-     "observed_at": "2026-09-24T20:34:00Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-f11b414c87e6eb35f581ddcc",
    "version": 1,
    "source_item_ids": [
@@ -36652,79 +35614,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-fc64a2c81698b5e00af21cf1",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:fc4aebf70b4225dbf468220f3da677f3d5b86e79019f0aabec0e5d23f4753bda"
-   ],
-   "history": [],
-   "content_signature": "cd8854db8fd91302fbddec74dc0071c51422ad0d91a3021db4cf2b11eed42b24",
-   "title": "Prater & Ridley Attorneys At Law By wallstreet",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:fc4aebf70b4225dbf468220f3da677f3d5b86e79019f0aabec0e5d23f4753bda"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "a9ecde5f0dcc416cc3e9",
-     "name": "Prater & Ridley Attorneys At Law",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:fc4aebf70b4225dbf468220f3da677f3d5b86e79019f0aabec0e5d23f4753bda",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Prater & Ridley Attorneys At Law By wallstreet"
-    },
-    {
-     "entity_id": "b632475d43377911e3b2",
-     "name": "wallstreet",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:fc4aebf70b4225dbf468220f3da677f3d5b86e79019f0aabec0e5d23f4753bda",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Prater & Ridley Attorneys At Law By wallstreet"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:fc4aebf70b4225dbf468220f3da677f3d5b86e79019f0aabec0e5d23f4753bda",
-     "published_at": "2026-09-24T17:36:01Z",
-     "observed_at": "2026-09-24T20:34:00Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-fc82ccb97541d7ddb3f48651",
    "version": 1,
    "source_item_ids": [
@@ -37260,5 +36149,5 @@
   "recall": null,
   "auto_merge_gate": "not_evaluated"
  },
- "feed_file_hash": "499c92a53d281bba80754a97444f93d6dafa5d64a1107d301ad636017e772504"
+ "feed_file_hash": "9ae5a703a7c710aecc6a353214718e9bd209907078be07304c567e7312202107"
 }
