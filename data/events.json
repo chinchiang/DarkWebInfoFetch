@@ -4,8 +4,8 @@
  "rules_version": "2026-09-25.0",
  "assessment_version": "2026-09-20.2",
  "signature_version": 2,
- "feed_hash": "9b4b4a54fff5a189298ade7649d45afb439c9d262683439bd88786b73486d981",
- "generated_at": "2026-10-04T21:10:06.302081+00:00",
+ "feed_hash": "1949ae616f47a6fb05b949dd36364ee2301241700fa857f11d88ffa400062928",
+ "generated_at": "2026-10-05T05:04:07.403910+00:00",
  "mode": "shadow_candidates_manual_merge_only",
  "automatic_merge_enabled": false,
  "events": [
@@ -3722,6 +3722,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-1988e341dae2d47bcfe51932",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:355111274719b6bfd6cb43ac95c70c16063d7585eb29d9795313aa4454c0329b"
+   ],
+   "history": [],
+   "content_signature": "ecd657a85c8d508f93c9a82e8ecf25bd9610f3c8daf531a22ff5e51380688e5e",
+   "title": "Silicon Valley Glass By play",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:355111274719b6bfd6cb43ac95c70c16063d7585eb29d9795313aa4454c0329b"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "099034d3979a7f176d33",
+     "name": "Silicon Valley Glass",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:355111274719b6bfd6cb43ac95c70c16063d7585eb29d9795313aa4454c0329b",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Silicon Valley Glass By play"
+    },
+    {
+     "entity_id": "aba4cc9b8af82df5d4ef",
+     "name": "play",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:355111274719b6bfd6cb43ac95c70c16063d7585eb29d9795313aa4454c0329b",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Silicon Valley Glass By play"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:355111274719b6bfd6cb43ac95c70c16063d7585eb29d9795313aa4454c0329b",
+     "published_at": "2026-10-04T22:53:30Z",
+     "observed_at": "2026-10-05T05:03:16Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-19cbb9a73dd9af7b0da2c3a3",
    "version": 3,
    "source_item_ids": [
@@ -4158,12 +4231,19 @@
   },
   {
    "event_id": "evt-1cb59bd44d53c0937dc91a78",
-   "version": 1,
+   "version": 2,
    "source_item_ids": [
     "gossithedog:md-117382034460841816"
    ],
-   "history": [],
-   "content_signature": "a160604b6422c03687e13fc4d59c92df207450a2c2d11cb9834bf820d83e762e",
+   "history": [
+    {
+     "action": "content_changed",
+     "at": "2026-10-05T05:04:07.345412+00:00",
+     "version": 2,
+     "reason_code": "REASSESSMENT_REQUIRED"
+    }
+   ],
+   "content_signature": "41de0b1e2357c942ba3855f3647b670b9144d23cb82c1deaee27bd0fe8684e95",
    "title": "The new Citrix Netscaler vuln from Friday is CVE-2026-88779, patch is out now and they recommend patching as soon as possible: https://support.citrix.com/support-home/kbsearch/article?articleNumber=CT",
    "assessment": {
     "assessment_version": "2026-09-20.2",
@@ -4180,7 +4260,8 @@
     "urgency": {
      "level": "asset_check",
      "kev_cves": [
-      "CVE-2025-6543"
+      "CVE-2025-6543",
+      "CVE-2026-88779"
      ],
      "active_enterprise_incident": null
     },
@@ -8506,14 +8587,14 @@
    "cves": []
   },
   {
-   "event_id": "evt-391e1a5a3a0d5b2355ceb348",
+   "event_id": "evt-3920337284d65f04706a2972",
    "version": 1,
    "source_item_ids": [
-    "gossithedog:md-117287461448410601"
+    "ransomlook:6fa918719c250c86673d6970b09be5e1164bbb9a383d01ea3228565a51ff62a9"
    ],
    "history": [],
-   "content_signature": "eed70b6da07e87b26762472cb3e64e385573cd28ac37501962a667bfe888a5e1",
-   "title": "pass the bong PS: Google fired this guy for misconduct, so Microsoft hired him.",
+   "content_signature": "147443426936f08a1860ff95caf0b3ff5f797aa6eaa85177d89ef9c366f7a9d0",
+   "title": "capitalbankhaiti.biz By lockbit5",
    "assessment": {
     "assessment_version": "2026-09-20.2",
     "relevance": {
@@ -8521,7 +8602,7 @@
      "enterprise_affected": null,
      "basis": "no_private_asset_or_supplier_context"
     },
-    "evidence_status": "needs_verification",
+    "evidence_status": "unverified_claim",
     "impact": {
      "level": "unknown",
      "reported_signals": []
@@ -8531,29 +8612,47 @@
      "kev_cves": [],
      "active_enterprise_incident": null
     },
-    "priority": "reference",
+    "priority": "today_verify",
     "reason_codes": [
      "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
     ],
     "source_item_ids": [
-     "gossithedog:md-117287461448410601"
+     "ransomlook:6fa918719c250c86673d6970b09be5e1164bbb9a383d01ea3228565a51ff62a9"
     ],
     "source_assessment": "not_assessed",
     "human_override": false,
     "independent_confirmation_count": 0
    },
-   "entities": [],
+   "entities": [
+    {
+     "entity_id": "69683d6d69dcb2b9454f",
+     "name": "capitalbankhaiti.biz",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:6fa918719c250c86673d6970b09be5e1164bbb9a383d01ea3228565a51ff62a9",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "capitalbankhaiti.biz By lockbit5"
+    },
+    {
+     "entity_id": "3fb6eaab2668c3536d04",
+     "name": "lockbit5",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:6fa918719c250c86673d6970b09be5e1164bbb9a383d01ea3228565a51ff62a9",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "capitalbankhaiti.biz By lockbit5"
+    }
+   ],
    "country_roles": [],
    "source_count": 1,
    "observation_count": 1,
    "event_type": "reported_security_event",
    "timeline": [
     {
-     "source_item_id": "gossithedog:md-117287461448410601",
-     "published_at": "2026-09-17T17:03:53Z",
-     "observed_at": "2026-09-20T20:30:39Z",
-     "status": "needs_verification"
+     "source_item_id": "ransomlook:6fa918719c250c86673d6970b09be5e1164bbb9a383d01ea3228565a51ff62a9",
+     "published_at": "2026-10-05T02:50:46Z",
+     "observed_at": "2026-10-05T05:03:16Z",
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -12136,68 +12235,6 @@
      "source_item_id": "gossithedog:md-117340122534586357",
      "published_at": "2026-09-27T00:16:18Z",
      "observed_at": "2026-09-27T04:38:40Z",
-     "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-56267f73a86a48837a8ad273",
-   "version": 1,
-   "source_item_ids": [
-    "gossithedog:md-117293827365729040"
-   ],
-   "history": [],
-   "content_signature": "1a1500e030b6c4a9be76fa7ccbcb710a1836e130c6100e5c5e8e8d43434b4870",
-   "title": "Root cause analysis for the air traffic control outage in the UK has been published, for anybody interested. Nothing to do with cybersecurity. It was just a software bug leading to data corruption for",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "needs_verification",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "reference",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
-    ],
-    "source_item_ids": [
-     "gossithedog:md-117293827365729040"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [
-    {
-     "country": "uk",
-     "role": "mention_only",
-     "source_item_id": "gossithedog:md-117293827365729040",
-     "basis": "legacy_country_match; subject_role_unknown"
-    }
-   ],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "gossithedog:md-117293827365729040",
-     "published_at": "2026-09-18T20:02:50Z",
-     "observed_at": "2026-09-20T20:30:39Z",
      "status": "needs_verification"
     }
    ],
@@ -17757,79 +17794,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-7e7936b061f2836f3661595d",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:638842e7b396a00e771420327d163a4fda60bff8171b6552121b72e9dd1462ae"
-   ],
-   "history": [],
-   "content_signature": "d1457319b5d4ccc9cd78602c59b13b91740b51a9479a9b084a5c0f60d388692c",
-   "title": "Breast Implant Center of Hawaii By wallstreet",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:638842e7b396a00e771420327d163a4fda60bff8171b6552121b72e9dd1462ae"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "5d46b3a3bee45881f9ac",
-     "name": "Breast Implant Center of Hawaii",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:638842e7b396a00e771420327d163a4fda60bff8171b6552121b72e9dd1462ae",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Breast Implant Center of Hawaii By wallstreet"
-    },
-    {
-     "entity_id": "b632475d43377911e3b2",
-     "name": "wallstreet",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:638842e7b396a00e771420327d163a4fda60bff8171b6552121b72e9dd1462ae",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Breast Implant Center of Hawaii By wallstreet"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:638842e7b396a00e771420327d163a4fda60bff8171b6552121b72e9dd1462ae",
-     "published_at": "2026-09-25T17:36:11Z",
-     "observed_at": "2026-09-25T20:32:06Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-803edb2048ab66c5bd3ac499",
    "version": 1,
    "source_item_ids": [
@@ -18939,68 +18903,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-85623ee40aa70633259b558d",
-   "version": 1,
-   "source_item_ids": [
-    "campuscodi:6a876e5f87a12e0001ca80a3"
-   ],
-   "history": [],
-   "content_signature": "7b8497c1ac28cc7f6ce73a7f51f6bc4f9ad35df290c9656ce4b0ccf493818564",
-   "title": "Risky Bulletin: Academics find source code overlaps between Geedge and China's Great Firewall",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "needs_verification",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "reference",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
-    ],
-    "source_item_ids": [
-     "campuscodi:6a876e5f87a12e0001ca80a3"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [
-    {
-     "country": "china",
-     "role": "mention_only",
-     "source_item_id": "campuscodi:6a876e5f87a12e0001ca80a3",
-     "basis": "legacy_country_match; subject_role_unknown"
-    }
-   ],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "campuscodi:6a876e5f87a12e0001ca80a3",
-     "published_at": "2026-08-21T02:55:41Z",
-     "observed_at": "2026-09-20T20:30:39Z",
-     "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-85667291e11347e82d508d38",
    "version": 1,
    "source_item_ids": [
@@ -19810,61 +19712,6 @@
      "published_at": "2026-10-03T03:46:45Z",
      "observed_at": "2026-10-03T04:42:02Z",
      "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-89ddb3eb3cfb6fb38a737290",
-   "version": 1,
-   "source_item_ids": [
-    "gossithedog:md-117292965860486399"
-   ],
-   "history": [],
-   "content_signature": "7cff648f1c6925bea4d6f0a434535444ddcc02952ca5d86340d5861e8c42e51c",
-   "title": "If you use MoveIT Transfer I recommend upgrading to 2025.1.6 or 2026.0.4 ASAP. They don’t appear to have issued any CVEs or advisories but I can see they’ve patched some serious security issues.",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "needs_verification",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "reference",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
-    ],
-    "source_item_ids": [
-     "gossithedog:md-117292965860486399"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "gossithedog:md-117292965860486399",
-     "published_at": "2026-09-18T16:23:44Z",
-     "observed_at": "2026-09-20T20:30:39Z",
-     "status": "needs_verification"
     }
    ],
    "event_time": null,
@@ -21847,6 +21694,79 @@
      "source_item_id": "ransomlook:73f0e2c9a20b598b58857d7931c75c9166be785d065155208180c4780680217f",
      "published_at": "2026-10-01T11:47:11Z",
      "observed_at": "2026-10-01T20:36:35Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-986657511a545357fca838a7",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:6dc8ef61550e2f28a0dc13fc516cfb82aa4915a5c66a27818de1e58321fff5f6"
+   ],
+   "history": [],
+   "content_signature": "ecbb7a1a1e003ab59b68790910fb14a089a4d94f7317ee04b76ee22b276feb0d",
+   "title": "Bold Spring Nursery By play",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:6dc8ef61550e2f28a0dc13fc516cfb82aa4915a5c66a27818de1e58321fff5f6"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "51272c670d44deecb977",
+     "name": "Bold Spring Nursery",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:6dc8ef61550e2f28a0dc13fc516cfb82aa4915a5c66a27818de1e58321fff5f6",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Bold Spring Nursery By play"
+    },
+    {
+     "entity_id": "aba4cc9b8af82df5d4ef",
+     "name": "play",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:6dc8ef61550e2f28a0dc13fc516cfb82aa4915a5c66a27818de1e58321fff5f6",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Bold Spring Nursery By play"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:6dc8ef61550e2f28a0dc13fc516cfb82aa4915a5c66a27818de1e58321fff5f6",
+     "published_at": "2026-10-04T22:53:31Z",
+     "observed_at": "2026-10-05T05:03:16Z",
      "status": "unverified_claim"
     }
    ],
@@ -36215,21 +36135,6 @@
  ],
  "candidates": [
   {
-   "pair_id": "3782a04d95de421f87d111c0",
-   "source_item_ids": [
-    "campuscodi:6a876e5f87a12e0001ca80a3",
-    "campuscodi:md-117133428978907757"
-   ],
-   "reasons": [
-    {
-     "code": "canonical_url",
-     "value": "https://news.risky.biz/risky-bulletin-academics-find-source-code-overlaps-between-geedge-and-chinas-great-firewall"
-    }
-   ],
-   "recommendation": "review_merge",
-   "auto_merged": false
-  },
-  {
    "pair_id": "92cdc0d3e946b5db1220237c",
    "source_item_ids": [
     "campuscodi:6a8e05357541a00001fe4a11",
@@ -36305,7 +36210,7 @@
    "auto_merged": false
   }
  ],
- "candidate_total": 6,
+ "candidate_total": 5,
  "candidates_truncated": false,
  "applied_decisions": {},
  "evaluation": {
@@ -36314,5 +36219,5 @@
   "recall": null,
   "auto_merge_gate": "not_evaluated"
  },
- "feed_file_hash": "6c9e07255efdd5e76d84cb6c340dcdf33e3b7485a58fc5e3b39830994c2dcef5"
+ "feed_file_hash": "bba339e2622c78c3de01ec2876763a3f0805bfc0141a410d7000d116922f5b86"
 }
