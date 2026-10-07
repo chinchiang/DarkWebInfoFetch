@@ -11,13 +11,16 @@ permissions:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "22"
       # The evaluation corpus is only rebuilt by evaluate.yml after a merge, and
       # that bot commit never reaches this workflow. So a labelling PR was checked
       # against the old corpus and passed, and the first run to see the new one
@@ -27,21 +30,15 @@ jobs:
       - name: Rescore the evaluation as the post-merge rescore will
         run: python scripts/evaluate_sample.py --score
       - name: Unit and data validation
-        run: |
-          python -m unittest discover -s tests -v
-          python scripts/validate_data.py
-          node --check private_app/app.js
-          node --check assets/reader.js
-          node tests/test_phase3_browser.mjs
-          node --check assets/events.js
-          node tests/test_phase2_browser.mjs
-          node --check assets/app.js
-          node --check assets/metrics.js
-          node --check assets/label.js
-          node tests/test_metrics_dashboard.mjs
-          node tests/test_phase0_browser.mjs
-          node tests/test_phase1_browser.mjs
-          # Freshness is a property of the data, not of this commit: on 09-24 this
-          # step went red only because it ran 83 s before fetch.yml refreshed the
-          # feed. publish.yml and watchdog.yml keep the gate.
-          python scripts/build_release.py --skip-freshness
+        env:
+          CI_VERBOSE: "1"
+        run: scripts/ci_check.sh
+      # Freshness is a property of the data, not of this commit: on 09-24 this
+      # step went red only because it ran 83 s before fetch.yml refreshed the
+      # feed. publish.yml and watchdog.yml keep the gate.
+      # The *_browser.mjs contracts run page scripts against DOM stubs; this
+      # loads the real pages in the runner's preinstalled Chrome.
+      - name: Reader journeys in headless Chrome
+        run: node tests/run_reader_e2e.mjs
+      - name: Build the release without the freshness gate
+        run: python scripts/build_release.py --skip-freshness

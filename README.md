@@ -4,10 +4,10 @@
 
 2026-09-20 升級：已加入來源／聲稱版本、每來源新鮮度、TWCERT 正文欄位、CISA KEV／FIRST EPSS 快取，以及驗證後才發布的獨立產物。操作、資料契約與部署限制見 [階段 1 紀錄](docs/review-2026-09-20/phase-1-implementation.zh-TW.md)。下方歷史說明中的 Ransomware.live 現因再發布權限暫停；公開網站應改用白名單發布包，不再直接部署整個 repository。
 
-每日兩次(台北時間 04:23 與 12:30 觸發;GitHub 排程常延遲,實際約 06:00–07:00 與 16:30–17:30 完成)自動從精選的暗網/資安威脅情資
+每日兩次(台北時間 04:23 與 12:30 觸發;GitHub 排程常延遲,2026-10 實測約 04:30–05:30 與 12:40–14:00 完成)自動從精選的暗網/資安威脅情資
 來源抓取最新貼文,並以中/英雙語互動網站呈現。
 Automatically fetches the latest posts from curated dark-web threat-intel
-sources twice daily (cron at 04:23 and 12:30 Taipei time, UTC+8; GitHub scheduling lag usually lands the refresh around 06:00–07:00 and 16:30–17:30), and
+sources twice daily (cron at 04:23 and 12:30 Taipei time, UTC+8; GitHub scheduling lag usually lands the refresh around 04:30–05:30 and 12:40–14:00, measured 2026-10), and
 presents them on an interactive bilingual (繁中/EN) website.
 
 ## 追蹤來源 / Tracked sources(8,以暗網為主 dark-web-focused)
@@ -69,19 +69,36 @@ retired 來源的貼文。不列入 `accounts_total`,以免永久失效的來源
 ## 架構 / How it works
 
 ```
-.github/workflows/fetch.yml   GitHub Actions cron(每日 04:23 / 12:30 UTC+8 觸發,
-                              預留 GitHub 排程延遲,約 05:00 / 13:00 完成更新)
-scripts/fetch_feed.py         抓取貼文 → data/feed.json(X API v2 或來源自家 RSS)
-data/feed.json                情資資料(自動 commit 更新)
-data/metrics.jsonl            每次執行的成功率/分級/噪音/警示/覆蓋率趨勢
-data/evaluation-sample.json   每月 30 則人工 ground-truth 樣本
-data/labelling-worksheet.json 盲標工作表(只有貼文,不含任何預測)
-data/evaluation-corpus.json   累積語料庫:歷次標註合併後的永久 ground truth
-feed.xml                      CRITICAL/HIGH RSS 2.0 輸出
-index.html                    主頁:最近 7 天的新貼文 + 國別警示列
-archive.html                  歷史頁:7 天以前的貼文
-metrics.html                  評鑑趨勢、資料品質、清理原因、來源健康與人工抽樣進度
-assets/style.css, app.js      兩頁共用的樣式與程式
+.github/workflows/fetch.yml     GitHub Actions cron(每日 04:23 / 12:30 UTC+8 觸發,
+                                預留 GitHub 排程延遲,約 05:00 / 13:00 完成更新)
+.github/workflows/publish.yml   抓取成功後建置白名單發布包並部署 Pages,回寫 publication.json
+.github/workflows/validate.yml  push / PR 檢查(scripts/ci_check.sh + 真瀏覽器 E2E)
+.github/workflows/watchdog.yml  每 8 小時獨立檢查資料與發布紀錄是否超過 26 小時
+.github/workflows/evaluate.yml  每月 1 日抽 30 則人工評鑑樣本;標註 commit 後重算
+scripts/fetch_feed.py           抓取貼文 → data/feed.json(X API v2 或來源自家 RSS)
+scripts/enrich_feed.py          TWCERT 正文、CISA KEV、FIRST EPSS 快取 → enrichment-cache.json
+scripts/build_events.py         保守的事件判定 → data/events.json
+scripts/build_reader.py         事件分流頁的索引與明細 → data/reader/
+scripts/build_release.py        驗證後建立白名單發布包(build/,不進 Git)
+scripts/validate_data.py        資料契約驗證;scripts/ci_check.sh 是所有 workflow 共用的檢查清單
+scripts/team_server.py          私有團隊工作台(只綁 127.0.0.1;private_app/ 為其前端)
+data/feed.json                  情資資料(自動 commit 更新)
+data/events.json, data/reader/  事件判定與分流頁資料
+data/metrics.jsonl              每次執行的成功率/分級/噪音/警示/覆蓋率趨勢
+data/publication.json           實際上線的發布紀錄(最多 30 筆)
+data/source-registry.json       來源登錄(授權、狀態)
+data/enrichment-cache.json      官方公告與 CVE 快取(不公開)
+data/takedowns.json             單則下架清單(不公開)
+data/evaluation-sample.json     每月 30 則人工 ground-truth 樣本
+data/labelling-worksheet.json   盲標工作表(只有貼文,不含任何預測)
+data/evaluation-corpus.json     累積語料庫:歷次標註合併後的永久 ground truth
+feed.xml                        CRITICAL/HIGH RSS 2.0 輸出
+index.html                      主頁:最近 7 天的新貼文 + 國別警示列
+archive.html                    歷史頁:7 天以前的貼文
+events.html                     事件分流(篩選、收藏、匯出 CSV/RSS)
+metrics.html                    評鑑趨勢、資料品質、清理原因、來源健康與人工抽樣進度
+label.html                      人工標註工作台(只在本機使用;發布包內為說明頁)
+assets/style.css, app.js        主頁與歷史頁共用的樣式與程式;events/reader/metrics/label.js 各頁專用
 ```
 
 - **抓取來源 / Data source**:設定了 `X_BEARER_TOKEN` secret 時使用官方
@@ -105,6 +122,12 @@ assets/style.css, app.js      兩頁共用的樣式與程式
   所以 7 天窗是保證,平坦上限只管封存深度。全站總量上限 1200 則。
   自家討論串最多 8 則,避免吃滿帳號額度;超過 120 天、外部討論串回覆、
   空殼短文及 60 天以上置頂貼文會在套用額度前移除。
+- **時間 / Timestamps**(2026-10-07):沒有時區的 RSS `pubDate` 一律拒收(`invalid_timestamp`),
+  除非該來源在 `ACCOUNTS` 以 `pubdate_zone` 宣告它的 feed 用哪個時區 —— 目前只有
+  `GroupIB_TI`(宣告為 UTC,與先前在 UTC runner 上的解讀相同)。否則同一則貼文在台北
+  筆電與 UTC runner 上會差 8 小時。比抓取時間晚 3 小時以內的「未來時間」視為來源時鐘偏差,
+  校正成抓取時間並保留(`CLOCK_SKEW_TOLERANCE`);超過才當成 `future_timestamp` 丟棄。
+  過去每輪約 15 則被丟的都是 RansomLook,領先 2–116 分鐘,台灣受害者也因此晚一輪才出現。
 - **網站 / Site**:中/英切換、分類/主題/帳號過濾、每 10 分鐘自動重新載入。
   主頁(`index.html`)顯示最近 7 天的新貼文,較舊貼文移至歷史頁
   (`archive.html`);**關鍵字搜尋永遠涵蓋全部貼文**(不受 7 天限制)。
@@ -1242,18 +1265,13 @@ assets/style.css, app.js      兩頁共用的樣式與程式
 ## 驗證 / Validation
 
 ```bash
-python -m unittest discover -s tests -v
-python scripts/validate_data.py
-node --check assets/app.js assets/metrics.js assets/label.js assets/events.js assets/reader.js private_app/app.js
-node tests/test_metrics_dashboard.mjs
-node tests/test_phase0_browser.mjs
-node tests/test_phase1_browser.mjs
-node tests/test_phase2_browser.mjs
-node tests/test_phase3_browser.mjs
+scripts/ci_check.sh                 # 單元測試、資料驗證、所有 JS 語法與介面契約
+node tests/run_reader_e2e.mjs       # 真瀏覽器(headless Chrome)五條使用流程;CHROME=… 可指定路徑
 python scripts/build_release.py
 ```
 
-Push 與 Pull Request 會由 `Validate DARKWATCH` workflow 自動執行同一組檢查;
+`scripts/ci_check.sh` 是唯一的檢查清單,所有 workflow 都呼叫它,不再各自抄一份。
+Push 與 Pull Request 會由 `Validate DARKWATCH` workflow 自動執行同一組檢查(含真瀏覽器 E2E);
 `fetch.yml` 在提交前、`publish.yml` 在部署前也會再跑一次。注意 GitHub 不會為
 `github-actions[bot]` 的 push 觸發 `validate.yml`,所以排程抓取的結果只由後兩者把關。
 `validate.yml` 以 `--skip-freshness` 建置,只檢查程式與資料格式;資料是否新鮮由
@@ -1266,9 +1284,9 @@ Push 與 Pull Request 會由 `Validate DARKWATCH` workflow 自動執行同一組
    沒有 token 時抓取各來源自家的 RSS/Atom(見上方「抓取來源」)。
    注意:**免費方案的 token 沒有用** —— 本 repo 目前設定的 token 每次執行都在
    使用者查詢階段收到 `HTTP 402 Payment Required`,然後退回自家 feed
-   (2026-08-28 實測)。要走 X API 需要 Basic 方案以上。八個來源中只有兩個
+   (2026-08-28 實測)。要走 X API 需要 Basic 方案以上。來源中只有兩個
    還是 X 帳號(`@DarkWebInformer`、`@campuscodi`;第三個 `@DailyDarkWeb` 已退休),
-   所以這條路徑能補的內容也有限。
+   而 `@DarkWebInformer` 目前暫停發布、不會被請求,所以這條路徑能補的內容也有限。
 2. **啟用排程 / Enable the schedule**:GitHub 的排程 workflow 只在
    **預設分支(main)** 上執行 —— 將本分支合併到 `main` 後,
    `fetch.yml` 會於每日約 05:00 與 13:00(UTC+8)自動執行

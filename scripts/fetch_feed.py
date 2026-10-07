@@ -124,6 +124,10 @@ ACCOUNTS = [
      "profile": "https://cyberplace.social/@GossiTheDog",
      "feeds": [("mastodon", "https://cyberplace.social/@GossiTheDog.rss")]},
     {"handle": "GroupIB_TI", "category": "strong",
+     # Its pubDate carries no zone ("Tue, 06 Oct 2026 08:15:29"). Read as
+     # UTC, which is what every stored GroupIB_TI post was parsed as on the
+     # UTC runner before zone-less dates were rejected (2026-10-07).
+     "pubdate_zone": "UTC",
      "profile": "https://www.group-ib.com/blog/",
      "feeds": [("site", "https://www.group-ib.com/blog/rss.xml")]},
     {"handle": "therecord", "category": "strong",
@@ -1608,12 +1612,28 @@ class SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
 OPENER = urllib.request.build_opener(SafeRedirectHandler)
 
 
-def http_get(url, headers=None, timeout=25):
+def http_get(url, headers=None, timeout=25, deadline=60):
+    """GET with a size cap and a wall-clock cap.
+
+    `timeout` is per socket operation, so a mirror dripping a byte every 20
+    seconds never trips it; `deadline` bounds the whole response instead,
+    which is what keeps one slow feed from eating the 15-minute job.
+    """
     check_destination(url)
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, **(headers or {})})
+    give_up = time.monotonic() + deadline
+    chunks, size = [], 0
     with OPENER.open(req, timeout=timeout) as resp:
         status = resp.status
-        body = resp.read(MAX_RESPONSE_BYTES + 1)
+        while size <= MAX_RESPONSE_BYTES:
+            if time.monotonic() > give_up:
+                raise TimeoutError(f"response not complete after {deadline}s: {url}")
+            chunk = resp.read(min(65536, MAX_RESPONSE_BYTES + 1 - size))
+            if not chunk:
+                break
+            chunks.append(chunk)
+            size += len(chunk)
+    body = b"".join(chunks)
     if len(body) > MAX_RESPONSE_BYTES:
         raise UpstreamRejected(f"response exceeds {MAX_RESPONSE_BYTES} bytes: {url}")
     return status, body
@@ -1669,6 +1689,30 @@ def classify(text, handle=""):
     return [tag for tag in TAG_ORDER if tag in tags] or ["other"]
 
 
+PUBDATE_ZONES = {"UTC": timezone.utc}
+
+
+def parse_rfc822(value, naive_zone=None):
+    """An RSS pubDate as an aware datetime; ValueError when it has no zone.
+
+    parsedate_to_datetime() returns a naive datetime for a date without a
+    zone, and iso() would then read it in the runner's local time: the same
+    item landed eight hours apart on a Taipei laptop and a UTC runner. RFC
+    5322 defines -0000 as UTC with no local-zone information, so that one
+    is kept; a date with no zone at all is rejected like an ISO one is,
+    unless the source declares the zone its feed writes in (`pubdate_zone`
+    in ACCOUNTS) -- that is a fact about one publisher, recorded once.
+    """
+    parsed = parsedate_to_datetime(value)
+    if parsed.tzinfo is None:
+        if re.search(r"-0000\s*$", value or ""):
+            naive_zone = timezone.utc
+        if naive_zone is None:
+            raise ValueError(f"pubDate without a timezone: {value!r}")
+        parsed = parsed.replace(tzinfo=naive_zone)
+    return parsed
+
+
 def iso(dt):
     return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -1680,16 +1724,21 @@ def fetch_via_x_api(token):
     headers = {"Authorization": f"Bearer {token}"}
     posts, status = [], {}
 
-    roster = x_accounts()
+    # Same policy as fetch_via_feeds: a held source is not requested at all,
+    # on either path, rather than fetched and thrown away in prepare_posts.
+    status.update({a["handle"]: "policy_hold" for a in x_accounts() if a.get("publication_hold")})
+    roster = [a for a in x_accounts() if not a.get("publication_hold")]
+    if not roster:
+        return [], status
     usernames = ",".join(a["handle"] for a in roster)
     url = ("https://api.x.com/2/users/by?usernames="
            f"{urllib.parse.quote(usernames)}&user.fields=name")
     try:
         _, body = http_get(url, headers)
         users = {u["username"].lower(): u for u in json.loads(body).get("data", [])}
-    except (urllib.error.URLError, urllib.error.HTTPError, json.JSONDecodeError, TimeoutError, OSError) as exc:
-        log(f"[x-api] user lookup failed: {exc}")
-        return [], {a["handle"]: "error" for a in roster}
+    except Exception as exc:  # any failure here means "use the feeds", never abort
+        log(f"[x-api] user lookup failed: {type(exc).__name__}: {exc}")
+        return [], {**status, **{a["handle"]: "error" for a in roster}}
 
     for account in roster:
         handle = account["handle"]
@@ -1711,8 +1760,8 @@ def fetch_via_x_api(token):
                 log("[x-api] rate limited, stopping early")
                 break
             continue
-        except (urllib.error.URLError, json.JSONDecodeError, TimeoutError, OSError) as exc:
-            log(f"[x-api] {handle}: {exc}")
+        except Exception as exc:  # UpstreamRejected, IncompleteRead, bad JSON shape...
+            log(f"[x-api] {handle}: {type(exc).__name__}: {exc}")
             status[handle] = "error"
             continue
 
@@ -1785,7 +1834,7 @@ def item_link(item):
     return (element.get("href") or "").strip() if element is not None else ""
 
 
-def parse_feed(xml_bytes, handle, kind="site"):
+def parse_feed(xml_bytes, handle, kind="site", naive_zone=None):
     """One parser for every source, because they all publish plain RSS.
 
     kind "mastodon" takes the post from <description>, because Mastodon
@@ -1805,7 +1854,7 @@ def parse_feed(xml_bytes, handle, kind="site"):
         if not link or not text:
             continue
         try:
-            created = iso(parsedate_to_datetime(first_text(item, "pubDate")))
+            created = iso(parse_rfc822(first_text(item, "pubDate"), naive_zone))
         except (TypeError, ValueError):
             created = first_text(item, ATOM + "updated", ATOM + "published").strip()
         # RSS guid is defined as a stable per-item identifier, which is
@@ -1847,7 +1896,8 @@ def fetch_via_feeds(accounts=None):
                 if code != 200 or not body.strip().startswith(b"<"):
                     status[handle] = f"http_{code}"
                     continue
-                account_posts = parse_feed(body, handle, kind)
+                account_posts = parse_feed(body, handle, kind,
+                                           PUBDATE_ZONES.get(account.get("pubdate_zone")))
             except urllib.error.HTTPError as exc:
                 status[handle] = f"http_{exc.code}"
                 continue
@@ -1891,13 +1941,25 @@ def fetch_via_feeds(accounts=None):
 
 # ------------------------------------------------------------------ merge
 
+class CorruptFeed(RuntimeError):
+    """data/feed.json exists but cannot be read back."""
+
+
 def load_existing():
-    if DATA_FILE.exists():
-        try:
-            return json.loads(DATA_FILE.read_text(encoding="utf-8"))
-        except (json.JSONDecodeError, OSError):
-            pass
-    return {}
+    """The committed feed, or {} on the very first run.
+
+    A file that exists but does not parse is an error, not an empty feed:
+    returning {} used to let the next fetch rebuild from the current RSS
+    window alone and commit that, silently dropping up to 120 days of
+    archive and every cached translation. Restore it from git instead.
+    """
+    if not DATA_FILE.exists():
+        return {}
+    try:
+        return json.loads(DATA_FILE.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, UnicodeDecodeError, OSError) as exc:
+        raise CorruptFeed(f"{DATA_FILE} is unreadable ({exc}); restore it with "
+                          "`git checkout -- data/feed.json`") from exc
 
 
 def translate_zh(text):
@@ -1914,8 +1976,9 @@ def translate_zh(text):
                 return None
             segments = json.loads(resp.read())[0] or []
         return "".join(seg[0] for seg in segments if seg and seg[0]) or None
-    except (urllib.error.URLError, urllib.error.HTTPError, json.JSONDecodeError,
-            IndexError, TypeError, TimeoutError, OSError):
+    except Exception:  # noqa: BLE001 -- unofficial endpoint; any failure is "retry next run"
+        # IncompleteRead, UnicodeDecodeError and a non-list reply (KeyError)
+        # used to escape this and abort prepare_posts, so the run wrote nothing.
         return None
 
 
@@ -1966,6 +2029,29 @@ def merge(existing_posts, new_posts):
     return sorted(merged, key=lambda p: p.get("created_at", ""), reverse=True)
 
 
+# How far ahead of the fetch a publisher's clock may run before the item is
+# treated as bad data rather than skew. Every future-dated item seen so far
+# came from ransomlook, 2 to 116 minutes ahead (2026-09 history); dropping
+# them held back up to two hours of leak-site listings, Taiwan victims
+# included, for a whole 8-16 hour fetch cycle.
+CLOCK_SKEW_TOLERANCE = timedelta(hours=3)
+
+
+def clamp_clock_skew(post, now):
+    """Pull a slightly-future created_at back to the fetch time.
+
+    The next fetch sees the same item with its upstream time, which is by
+    then in the past, and merge() takes that one, so the clamp lasts one
+    run. Beyond the tolerance the item still drops as future_timestamp.
+    """
+    parsed = parse_iso(post.get("created_at", ""))
+    if parsed and now + timedelta(minutes=5) < parsed <= now + CLOCK_SKEW_TOLERANCE:
+        log(f"[clean] clock skew: {post_key(post)} {post['created_at']} -> {iso(now)}")
+        post["created_at"] = iso(now)
+        return True
+    return False
+
+
 def clean_and_cap(posts, now=None):
     """Remove quality defects before account caps are applied."""
     now = now or datetime.now(timezone.utc)
@@ -1975,9 +2061,12 @@ def clean_and_cap(posts, now=None):
         if post.get("sample"):
             cleaned.append(post)
             continue
+        clamp_clock_skew(post, now)
         reason = junk_reason(post, now)
         if reason:
             dropped[reason] = dropped.get(reason, 0) + 1
+            if reason in ("future_timestamp", "invalid_timestamp"):
+                log(f"[clean] {reason}: {post_key(post)} {post.get('created_at')!r}")
             continue
         post["created_at"] = iso(parse_iso(post["created_at"]))
         cleaned.append(post)
@@ -1988,7 +2077,7 @@ def clean_and_cap(posts, now=None):
     # the total cap below trims the oldest tail.
     recent_cutoff = iso(now - timedelta(days=RECENT_WINDOW_DAYS))
     capped, per_account, per_recent, per_account_threads = [], {}, {}, {}
-    for post in cleaned:
+    for index, post in enumerate(cleaned):
         handle = post.get("handle", "")
         in_window = (post.get("created_at") or "") >= recent_cutoff
         if in_window:
@@ -2009,7 +2098,11 @@ def clean_and_cap(posts, now=None):
         if is_self_reply(post):
             per_account_threads[handle] = per_account_threads.get(handle, 0) + 1
         if len(capped) >= MAX_TOTAL_POSTS:
-            dropped["total_cap"] = len(cleaned) - len(capped)
+            # Only what was never looked at: posts already dropped by the
+            # per-account caps above are counted there.
+            remaining = len(cleaned) - index - 1
+            if remaining:
+                dropped["total_cap"] = remaining
             break
     return capped, dropped
 
@@ -2298,7 +2391,9 @@ def write_rss(feed):
         "CRITICAL and HIGH public threat-intelligence posts curated by DARK//WATCH. "
         "Verify against the original source before operational use."
     )
-    ET.SubElement(channel, "language").text = "zh-TW"
+    # The items are the posts' original text, which is English for every
+    # source but twcertcc; the zh-TW translations are not in this feed.
+    ET.SubElement(channel, "language").text = "en"
     built = parse_iso(feed.get("rebuilt_at") or feed.get("generated_at"))
     if built:
         ET.SubElement(channel, "lastBuildDate").text = format_datetime(built, usegmt=True)
@@ -2322,12 +2417,20 @@ def write_rss(feed):
         if created:
             ET.SubElement(item, "pubDate").text = format_datetime(created, usegmt=True)
     ET.indent(rss, space="  ")
-    RSS_FILE.write_bytes(ET.tostring(rss, encoding="utf-8", xml_declaration=True))
+    write_atomic(RSS_FILE, ET.tostring(rss, encoding="utf-8", xml_declaration=True))
+
+
+def write_atomic(path, data):
+    """Replace `path` in one step so a killed job never leaves half a file."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_bytes(data.encode("utf-8") if isinstance(data, str) else data)
+    os.replace(tmp, path)
 
 
 def write_feed(feed):
-    DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
-    DATA_FILE.write_text(json.dumps(feed, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    write_atomic(DATA_FILE, json.dumps(feed, ensure_ascii=False, indent=1) + "\n")
     write_rss(feed)
 
 

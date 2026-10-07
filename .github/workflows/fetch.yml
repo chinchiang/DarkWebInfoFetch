@@ -20,14 +20,19 @@ concurrency:
 
 jobs:
   fetch:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "22"
 
       - name: Fetch latest posts
         env:
@@ -41,26 +46,22 @@ jobs:
         run: python scripts/build_events.py
 
       - name: Validate generated artifacts
-        run: |
-          python -m unittest discover -s tests -v
-          python scripts/validate_data.py
-          node --check private_app/app.js
-          node --check assets/reader.js
-          node tests/test_phase3_browser.mjs
-          node --check assets/events.js
-          node tests/test_phase2_browser.mjs
-          node --check assets/app.js
-          node --check assets/metrics.js
-          node --check assets/label.js
-          # Same contract publish.yml runs. Left out here, a data-dependent
-          # failure surfaced only after the commit was pushed and then blocked
-          # every publish -- validate.yml never sees a bot push.
-          node tests/test_metrics_dashboard.mjs
-          node tests/test_phase0_browser.mjs
-          node tests/test_phase1_browser.mjs
+        # Same list publish.yml and validate.yml run. Left out here, a
+        # data-dependent failure surfaced only after the commit was pushed and
+        # then blocked every publish -- validate.yml never sees a bot push.
+        env:
+          CI_VERBOSE: "1"
+        run: scripts/ci_check.sh
 
       - name: Commit updated feed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          # The checkout keeps no credentials (persist-credentials: false), so
+          # the fetch and enrich steps, which parse untrusted RSS and HTML, never
+          # hold a token that can push. Only this step gets one.
+          git config --local http.https://github.com/.extraheader \
+            "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/reader data/events.json data/feed.json data/metrics.jsonl data/enrichment-cache.json data/source-registry.json feed.xml

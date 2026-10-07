@@ -386,8 +386,10 @@ def resolve_health_issue(token: str, body: str) -> bool:
 def main() -> int:
     failed = pipeline_failure()
     feed = load_feed()
-    if not feed and not failed:
-        return 0
+    if not feed:
+        # A missing or corrupt feed.json used to return 0 here in silence,
+        # which is the one state where every reader is looking at nothing.
+        failed = failed or "without a readable data/feed.json"
 
     body, unhealthy, has_alert = build_report(
         feed, failed=failed, run_url=os.environ.get("RUN_URL", "").strip() or None)

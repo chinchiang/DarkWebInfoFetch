@@ -7,18 +7,34 @@ const input=(id,value)=>{el(id).value=value;el(id).dispatchEvent(new frame.conte
 let navigation=0;
 async function page(path,ready) {const [pathname,hash]=path.split('#');await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('Frame navigation timeout')),20000);frame.onload=()=>{clearTimeout(timer);resolve();};frame.onerror=reject;frame.src='../'+pathname+'?e2e='+(++navigation)+(hash?'#'+hash:'');});await wait(ready);}
 const pass=name=>{output.textContent+='PASS '+name+'\n';};
+/* The journeys search for one CVE. It used to be a literal (CVE-2026-93467,
+   a TWCERT advisory from 2026-09-18) that would age out of the 120-day window
+   and fail every run after 2027-01-16. Pick it from the data instead: a CVE
+   carried by exactly one reader event, and present in the post feed. */
+let FIXTURE='';
+async function pickFixture(){
+  const [index,feed]=await Promise.all([fetch('../data/reader/index.json',{cache:'no-store'}).then(r=>r.json()),fetch('../data/feed.json',{cache:'no-store'}).then(r=>r.text())]);
+  const rows=index.rows.map(r=>JSON.stringify(r));
+  const counts=new Map();
+  for(const row of index.rows)for(const cve of row.cves||[])counts.set(cve,(counts.get(cve)||0)+1);
+  const pick=[...counts].map(([cve])=>cve).find(cve=>counts.get(cve)===1&&rows.filter(r=>r.includes(cve)).length===1&&feed.includes(cve));
+  assert(pick,'No CVE in the data identifies exactly one event');
+  return pick;
+}
+const finish=(ok)=>{document.title=ok?'E2E PASS':'E2E FAIL';document.body.dataset.result=ok?'pass':'fail';};
 document.getElementById('run').onclick=async()=>{
-  if(!['localhost','127.0.0.1'].includes(location.hostname)){output.textContent='Localhost only';return;}
+  if(!['localhost','127.0.0.1'].includes(location.hostname)){output.textContent='Localhost only';finish(false);return;}
   const backup=new Map(Object.keys(localStorage).filter(k=>k.startsWith('dw-')||k.startsWith('dw:')||k==='darkwatch-reader-v1').map(k=>[k,localStorage.getItem(k)]));
   document.getElementById('run').disabled=true;output.textContent='';
   try {
+    FIXTURE=await pickFixture();output.textContent+='Fixture '+FIXTURE+'\n';
     localStorage.removeItem('darkwatch-reader-v1');
     await page('events.html#scope=all',()=>!!frame.contentDocument.querySelector('[data-event]'));
     const initial=el('event-count').textContent;
     el('reader-lang').click();assert(el('event-count').textContent.match(/^\d+/)[0]===initial.match(/^\d+/)[0],'Language changed membership');
-    input('filter-q','CVE-2026-93467');await wait(()=>frame.contentDocument.querySelectorAll('[data-event]').length===1);
+    input('filter-q',FIXTURE);await wait(()=>frame.contentDocument.querySelectorAll('[data-event]').length===1);
     frame.contentDocument.querySelector('[data-event]').click();await wait(()=>!!el('detail-state'));
-    assert(el('event-detail').textContent.includes('CVE-2026-93467'),'Missing CVE detail');
+    assert(el('event-detail').textContent.includes(FIXTURE),'Missing CVE detail');
     assert(el('event-detail').textContent.includes('Original'),'English detail absent');
     el('reader-lang').click();await wait(()=>el('event-detail').textContent.includes('來源時間線'));
     pass('1. Bilingual search and event evidence');
@@ -31,10 +47,10 @@ document.getElementById('run').onclick=async()=>{
     assert(el('detail-state').value==='verify','Work state lost on reload');assert(el('detail-star').getAttribute('aria-pressed')==='true','Star lost on pagination/reload');
     pass('2. Persistent star and work state across pagination/reload');
 
-    el('clear-filters').click();input('filter-q','CVE-2026-93467');
+    el('clear-filters').click();input('filter-q',FIXTURE);
     frame.contentDocument.querySelector('details:not(.filter-panel)').open=true;
     input('watch-name','E2E local query');el('save-watch').click();input('filter-q','no-match-e2e');
-    el('watch-list').value='0';el('apply-watch').click();assert(el('filter-q').value==='CVE-2026-93467','Saved search failed');
+    el('watch-list').value='0';el('apply-watch').click();assert(el('filter-q').value===FIXTURE,'Saved search failed');
     el('share-filters').click();await wait(()=>!!el('share-url').value);
     const shared=el('share-url').value;
     assert(!shared.includes('work=')&&!shared.includes('star='),'Private state in shared URL');
@@ -46,7 +62,7 @@ document.getElementById('run').onclick=async()=>{
     assert(csv.includes(snapshot)&&rss.includes(snapshot)&&csv.includes(id)&&rss.includes(id),'Export snapshot/membership mismatch');
     win.URL.createObjectURL=create;win.HTMLAnchorElement.prototype.click=click;
     await page('events.html'+new URL(shared).hash,()=>frame.contentDocument.querySelectorAll('[data-event]').length===1);
-    assert(el('filter-q').value==='CVE-2026-93467','Shared filter not restored');
+    assert(el('filter-q').value===FIXTURE,'Shared filter not restored');
     pass('3. Saved search, share link, CSV/RSS snapshot alignment');
 
     const w=frame.contentWindow, originalFetch=w.fetch;
@@ -65,7 +81,7 @@ document.getElementById('run').onclick=async()=>{
     pass('4. Offline, invalid data, quota and corrupt storage recovery');
 
     await page('index.html',()=>frame.contentDocument.querySelectorAll('.post').length>0||!!el('feed')?.querySelector('article'));
-    input('search','CVE-2026-93467');el('lang-en').click();await wait(()=>el('feed').textContent.includes('93467'));
+    input('search',FIXTURE);el('lang-en').click();await wait(()=>el('feed').textContent.includes(FIXTURE.split('-').pop()));
     assert(!!frame.contentDocument.querySelector('a[href^="events.html#item="]'),'Home event navigation absent');
     await page('label.html',()=>!!frame.contentDocument.querySelector('.label-btn'));
     el('label-en').click();
@@ -78,7 +94,8 @@ document.getElementById('run').onclick=async()=>{
     assert(restored.getAttribute('aria-pressed')===pressed,'Local annotation lost');
     pass('5. Home search/navigation and local annotation reload/focus');
     output.textContent+='ALL FIVE JOURNEYS PASSED (automated; not human acceptance)\n';
-  } catch(error) {output.textContent+='FAIL '+error.message+'\n';}
+    finish(true);
+  } catch(error) {output.textContent+='FAIL '+error.message+'\n';finish(false);}
   finally {
     frame.src='about:blank';
     for(const k of Object.keys(localStorage))if(k.startsWith('dw-')||k.startsWith('dw:')||k==='darkwatch-reader-v1')localStorage.removeItem(k);
@@ -86,3 +103,5 @@ document.getElementById('run').onclick=async()=>{
     document.getElementById('run').disabled=false;
   }
 };
+/* ?autorun lets a headless browser in CI run the journeys without a click. */
+if(new URLSearchParams(location.search).has('autorun'))document.getElementById('run').click();

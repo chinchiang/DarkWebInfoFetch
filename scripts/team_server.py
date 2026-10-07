@@ -5,7 +5,7 @@ import json
 import os
 import re
 import sqlite3
-from http.cookies import SimpleCookie
+from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -67,7 +67,10 @@ def make_server(store, index, port=0):
 
         def token(self):
             cookie = SimpleCookie()
-            cookie.load(self.headers.get("Cookie", ""))
+            try:
+                cookie.load(self.headers.get("Cookie", ""))
+            except CookieError:
+                return ""  # a malformed header is "not signed in" (401), not a 500
             return cookie["dwteam"].value if "dwteam" in cookie else ""
 
         def dispatch(self, mutation=False):

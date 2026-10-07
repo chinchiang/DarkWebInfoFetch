@@ -13,7 +13,7 @@ concurrency:
 jobs:
   build:
     if: vars.ENABLE_PAGES_DEPLOYMENT == 'true' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
       release_id: ${{ steps.release.outputs.release_id }}
@@ -26,17 +26,12 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "22"
       - name: Verify code and browser contracts
-        run: |
-          python -m unittest discover -s tests
-          node tests/test_metrics_dashboard.mjs
-          node tests/test_phase0_browser.mjs
-          node tests/test_phase1_browser.mjs
-          node --check private_app/app.js
-          node --check assets/reader.js
-          node tests/test_phase3_browser.mjs
-          node --check assets/events.js
-          node tests/test_phase2_browser.mjs
+        # build_release.py validates the data itself.
+        run: scripts/ci_check.sh --no-data
       - name: Build allowlisted release
         id: release
         run: python scripts/build_release.py
@@ -48,7 +43,8 @@ jobs:
           path: ${{ steps.release.outputs.path }}
   deploy:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     permissions:
       pages: write
       id-token: write
@@ -72,10 +68,14 @@ jobs:
   # so feed.json and manifest.json inside it carry published_at: null. This
   # writes the answer back to main once it is known. A GITHUB_TOKEN push does
   # not trigger other workflows, so there is no loop; the data-writes group
-  # serialises it against the fetch and evaluation commits.
+  # serialises it against the fetch and evaluation commits. GitHub keeps only
+  # one *pending* run per group, so a record queued behind a running fetch can
+  # be replaced by a newer pending evaluation. That costs one entry in
+  # data/publication.json, not the deploy, and the next publish records again
+  # well inside the watchdog's 26 hours; the shared lock is worth more.
   record:
     needs: [build, deploy]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
       contents: write

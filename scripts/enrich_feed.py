@@ -305,8 +305,8 @@ def main():
     previous = copy.deepcopy(feed)
     rules.annotate(feed, previous, rules.source_registry(rules.ACCOUNTS, rules.RETIRED_ACCOUNTS, rules.RULES_VERSION))
     feed, cache = enrich(feed, load_cache(), args.refresh, args.transport)
-    (ROOT / "data" / "source-registry.json").write_text(json.dumps(feed["source_registry"], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    CACHE_FILE.write_text(json.dumps(cache, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    rules.write_atomic(ROOT / "data" / "source-registry.json", json.dumps(feed["source_registry"], ensure_ascii=False, indent=2) + "\n")
+    rules.write_atomic(CACHE_FILE, json.dumps(cache, ensure_ascii=False, indent=1) + "\n")
     rules.write_feed(feed)
     print(f"Enriched {len(feed['posts'])} posts; advisories: {len(cache['advisories'])}, EPSS lookups: {len(cache['epss'])}")
 

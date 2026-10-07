@@ -2488,8 +2488,12 @@ class SeedFallbackTests(unittest.TestCase):
     def test_the_fallback_covers_the_active_roster_exactly(self):
         """Sorted lists, not sets: a duplicated handle is as wrong as a missing
         one, and a source added to the Python roster has to show up here too."""
+        # A source on publication hold is not fetched, so its placeholder
+        # promised a first fetch that policy rules out (three did until
+        # 2026-10-07: DarkWebInformer, ransomwarelive, Gi7w0rm).
         self.assertEqual(sorted(p["handle"] for p in self.posts),
-                         sorted(a["handle"] for a in feed.ACCOUNTS))
+                         sorted(a["handle"] for a in feed.ACCOUNTS
+                                if not a.get("publication_hold")))
 
     def test_no_retired_source_is_promised_a_first_fetch(self):
         """The specific rot this class was written for. Implied by the test
@@ -3848,7 +3852,10 @@ class CorpusGateWiringTests(unittest.TestCase):
     def test_pull_requests_are_tested_against_the_rescored_corpus(self):
         text = (self.WORKFLOWS / "validate.yml").read_text(encoding="utf-8")
         rescore = text.find("python scripts/evaluate_sample.py --score")
-        tests = text.find("python -m unittest discover -s tests")
+        # The suite runs through scripts/ci_check.sh, the one shared list.
+        tests = text.find("scripts/ci_check.sh")
+        self.assertIn("unittest discover -s tests",
+                      (LIVE_FEED.parents[1] / "scripts" / "ci_check.sh").read_text(encoding="utf-8"))
         self.assertNotEqual(rescore, -1, "validate.yml no longer rebuilds the corpus")
         self.assertNotEqual(tests, -1)
         self.assertLess(rescore, tests, "the rescore must run before the tests that read it")
