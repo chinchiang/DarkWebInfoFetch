@@ -4,8 +4,8 @@
  "rules_version": "2026-09-25.0",
  "assessment_version": "2026-09-20.2",
  "signature_version": 2,
- "feed_hash": "40622f4ad59bb6aa939906dd4863e91270fe6f4393f161b62dabdadf32de098c",
- "generated_at": "2026-10-06T20:37:36.106324+00:00",
+ "feed_hash": "e3af2cea00236262dbbd29fd85f8ae095d20207b013e59ebbe224ab4570ec241",
+ "generated_at": "2026-10-07T04:43:36.504504+00:00",
  "mode": "shadow_candidates_manual_merge_only",
  "automatic_merge_enabled": false,
  "events": [
@@ -500,6 +500,61 @@
      "published_at": "2026-10-01T16:55:54Z",
      "observed_at": "2026-10-01T20:36:35Z",
      "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-05528ff68e2092d3ff91c79d",
+   "version": 1,
+   "source_item_ids": [
+    "databreaches:https://databreaches.net/?p=129865"
+   ],
+   "history": [],
+   "content_signature": "0af22a229ae8ea49934043894ade138b3ca4f6fd59a5490bae92c48404d95b84",
+   "title": "Engineer sentenced for locking over 3,000 devices on employer’s network",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "needs_verification",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "databreaches:https://databreaches.net/?p=129865"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "databreaches:https://databreaches.net/?p=129865",
+     "published_at": "2026-10-06T23:59:13Z",
+     "observed_at": "2026-10-07T04:43:32Z",
+     "status": "needs_verification"
     }
    ],
    "event_time": null,
@@ -1574,14 +1629,14 @@
    "cves": []
   },
   {
-   "event_id": "evt-0d1082fab37281b099eafb05",
+   "event_id": "evt-0d5764beea4c1c0e97e26ba8",
    "version": 1,
    "source_item_ids": [
-    "ransomlook:7e600355c4c2a0187558bdfebee8210984d77cc070852a17bc733bc850bcf74c"
+    "ransomlook:0d96f976c70a8bd2cd451fd7472ac445e25c5670f3b0113ba640f232b49315a8"
    ],
    "history": [],
-   "content_signature": "e7e0b0d7e345be16c2fa96e0c17ceeb937369d707901318ee6bf8f02b6c3e456",
-   "title": "LegalWise By the gentlemen",
+   "content_signature": "3aa760aec8c0a1a0bfad7c6820da7a81943c6b2b47f98768b79112d99608f596",
+   "title": "avsa.com.ar By lockbit5",
    "assessment": {
     "assessment_version": "2026-09-20.2",
     "relevance": {
@@ -1606,7 +1661,7 @@
      "UNVERIFIED_CLAIM"
     ],
     "source_item_ids": [
-     "ransomlook:7e600355c4c2a0187558bdfebee8210984d77cc070852a17bc733bc850bcf74c"
+     "ransomlook:0d96f976c70a8bd2cd451fd7472ac445e25c5670f3b0113ba640f232b49315a8"
     ],
     "source_assessment": "not_assessed",
     "human_override": false,
@@ -1614,20 +1669,20 @@
    },
    "entities": [
     {
-     "entity_id": "c2f2af1bfbd449055a01",
-     "name": "LegalWise",
+     "entity_id": "5130ff43a8201365d93e",
+     "name": "avsa.com.ar",
      "role": "claimed_victim",
-     "source_item_id": "ransomlook:7e600355c4c2a0187558bdfebee8210984d77cc070852a17bc733bc850bcf74c",
+     "source_item_id": "ransomlook:0d96f976c70a8bd2cd451fd7472ac445e25c5670f3b0113ba640f232b49315a8",
      "basis": "publisher_listing_syntax",
-     "excerpt": "LegalWise By the gentlemen"
+     "excerpt": "avsa.com.ar By lockbit5"
     },
     {
-     "entity_id": "b87733d01fa6ca342586",
-     "name": "the gentlemen",
+     "entity_id": "3fb6eaab2668c3536d04",
+     "name": "lockbit5",
      "role": "reported_actor",
-     "source_item_id": "ransomlook:7e600355c4c2a0187558bdfebee8210984d77cc070852a17bc733bc850bcf74c",
+     "source_item_id": "ransomlook:0d96f976c70a8bd2cd451fd7472ac445e25c5670f3b0113ba640f232b49315a8",
      "basis": "publisher_listing_syntax",
-     "excerpt": "LegalWise By the gentlemen"
+     "excerpt": "avsa.com.ar By lockbit5"
     }
    ],
    "country_roles": [],
@@ -1636,9 +1691,9 @@
    "event_type": "reported_security_event",
    "timeline": [
     {
-     "source_item_id": "ransomlook:7e600355c4c2a0187558bdfebee8210984d77cc070852a17bc733bc850bcf74c",
-     "published_at": "2026-09-29T16:36:42Z",
-     "observed_at": "2026-09-29T20:36:41Z",
+     "source_item_id": "ransomlook:0d96f976c70a8bd2cd451fd7472ac445e25c5670f3b0113ba640f232b49315a8",
+     "published_at": "2026-10-07T00:48:32Z",
+     "observed_at": "2026-10-07T04:43:32Z",
      "status": "unverified_claim"
     }
    ],
@@ -2453,79 +2508,6 @@
      "published_at": "2026-08-21T12:16:36Z",
      "observed_at": null,
      "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-11dee8c991363325d959a13b",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:3d87424c4a6c7ebcc665325ae817022172e523bd80ffb5eea781ba6732dee5b6"
-   ],
-   "history": [],
-   "content_signature": "fc0478882186f9d1f4315730348fdcdd5f8e1e6b814fe6c546eac7c66db90298",
-   "title": "Defencebit By the gentlemen",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:3d87424c4a6c7ebcc665325ae817022172e523bd80ffb5eea781ba6732dee5b6"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "d50c94a673ffedc38051",
-     "name": "Defencebit",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:3d87424c4a6c7ebcc665325ae817022172e523bd80ffb5eea781ba6732dee5b6",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Defencebit By the gentlemen"
-    },
-    {
-     "entity_id": "b87733d01fa6ca342586",
-     "name": "the gentlemen",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:3d87424c4a6c7ebcc665325ae817022172e523bd80ffb5eea781ba6732dee5b6",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Defencebit By the gentlemen"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:3d87424c4a6c7ebcc665325ae817022172e523bd80ffb5eea781ba6732dee5b6",
-     "published_at": "2026-09-29T16:49:37Z",
-     "observed_at": "2026-09-29T20:36:41Z",
-     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -6466,6 +6448,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-2e21bc7a4be568768a5ff060",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:090a3dcb60550362b2dd8b3922711a87b5a314d72d8dde711a84c747ea398abc"
+   ],
+   "history": [],
+   "content_signature": "22d777ed358320cfa9f2705c135c497e3a4ea38cfc0147e3b8777aee5533593e",
+   "title": "Smart Value By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:090a3dcb60550362b2dd8b3922711a87b5a314d72d8dde711a84c747ea398abc"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "faf9c9ec2aba2f9ff097",
+     "name": "Smart Value",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:090a3dcb60550362b2dd8b3922711a87b5a314d72d8dde711a84c747ea398abc",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Smart Value By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:090a3dcb60550362b2dd8b3922711a87b5a314d72d8dde711a84c747ea398abc",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Smart Value By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:090a3dcb60550362b2dd8b3922711a87b5a314d72d8dde711a84c747ea398abc",
+     "published_at": "2026-10-06T21:13:39Z",
+     "observed_at": "2026-10-07T04:43:32Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-2e27604bd878f06ac29b1948",
    "version": 1,
    "source_item_ids": [
@@ -7479,6 +7534,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-33dce90c47d05bc3906ee230",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:ddbccc42ca15895ba25b093978e247138fd37a72bdb2e225706a76dc8bf808c6"
+   ],
+   "history": [],
+   "content_signature": "92b45d2799348722f502007a27960d9ce38ef0594b51a4c9e28756988786a5ed",
+   "title": "Husky Ltee By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:ddbccc42ca15895ba25b093978e247138fd37a72bdb2e225706a76dc8bf808c6"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "2621ea68bf47440745ed",
+     "name": "Husky Ltee",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:ddbccc42ca15895ba25b093978e247138fd37a72bdb2e225706a76dc8bf808c6",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Husky Ltee By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:ddbccc42ca15895ba25b093978e247138fd37a72bdb2e225706a76dc8bf808c6",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Husky Ltee By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:ddbccc42ca15895ba25b093978e247138fd37a72bdb2e225706a76dc8bf808c6",
+     "published_at": "2026-10-06T22:01:17Z",
+     "observed_at": "2026-10-07T04:43:32Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-3463d85092474057ad2308dd",
    "version": 1,
    "source_item_ids": [
@@ -7791,6 +7919,79 @@
      "published_at": "2026-07-14T08:18:41Z",
      "observed_at": "2026-09-20T20:30:39Z",
      "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-36f03e666c9216774974c2e5",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:c4323855e6581e06b6ffc8c97f6c0772648614b91e1901c8402bf60f3a5f08e0"
+   ],
+   "history": [],
+   "content_signature": "5a134e28a60bab7196ee06a822171938c360f911a504f88dddd5b5fa30ba64ca",
+   "title": "TGN By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:c4323855e6581e06b6ffc8c97f6c0772648614b91e1901c8402bf60f3a5f08e0"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "43660d384efa578bb89c",
+     "name": "TGN",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:c4323855e6581e06b6ffc8c97f6c0772648614b91e1901c8402bf60f3a5f08e0",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "TGN By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:c4323855e6581e06b6ffc8c97f6c0772648614b91e1901c8402bf60f3a5f08e0",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "TGN By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:c4323855e6581e06b6ffc8c97f6c0772648614b91e1901c8402bf60f3a5f08e0",
+     "published_at": "2026-10-06T21:00:31Z",
+     "observed_at": "2026-10-07T04:43:32Z",
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -8471,14 +8672,14 @@
    ]
   },
   {
-   "event_id": "evt-3e64b8d344c159a699c9b3e2",
+   "event_id": "evt-3f57b4cb2d028e407ca9dc1f",
    "version": 1,
    "source_item_ids": [
-    "ransomlook:920b741f3b3d7c083f3b5e73207b2753597fad8ceb6304ac0c6a62ef3391faec"
+    "ransomlook:682dc13cc494e24578d0e3947954b9c670d9d4ac78204f0faa37f307afb9f337"
    ],
    "history": [],
-   "content_signature": "cb32b2a337da59e2d4e81d00a714aa6fe4c2126ae37e81f975aa8473a9391108",
-   "title": "Solaria By the gentlemen",
+   "content_signature": "f02334e9b4302affcc8fe4da077d14fc4ab4dd3fdaf5d2bb1ea040ccd76300df",
+   "title": "Potomac Animal Hospital By the gentlemen",
    "assessment": {
     "assessment_version": "2026-09-20.2",
     "relevance": {
@@ -8503,7 +8704,7 @@
      "UNVERIFIED_CLAIM"
     ],
     "source_item_ids": [
-     "ransomlook:920b741f3b3d7c083f3b5e73207b2753597fad8ceb6304ac0c6a62ef3391faec"
+     "ransomlook:682dc13cc494e24578d0e3947954b9c670d9d4ac78204f0faa37f307afb9f337"
     ],
     "source_assessment": "not_assessed",
     "human_override": false,
@@ -8511,20 +8712,20 @@
    },
    "entities": [
     {
-     "entity_id": "7f8485d67d5eecd2ffb9",
-     "name": "Solaria",
+     "entity_id": "176439531a8ba1e1b201",
+     "name": "Potomac Animal Hospital",
      "role": "claimed_victim",
-     "source_item_id": "ransomlook:920b741f3b3d7c083f3b5e73207b2753597fad8ceb6304ac0c6a62ef3391faec",
+     "source_item_id": "ransomlook:682dc13cc494e24578d0e3947954b9c670d9d4ac78204f0faa37f307afb9f337",
      "basis": "publisher_listing_syntax",
-     "excerpt": "Solaria By the gentlemen"
+     "excerpt": "Potomac Animal Hospital By the gentlemen"
     },
     {
      "entity_id": "b87733d01fa6ca342586",
      "name": "the gentlemen",
      "role": "reported_actor",
-     "source_item_id": "ransomlook:920b741f3b3d7c083f3b5e73207b2753597fad8ceb6304ac0c6a62ef3391faec",
+     "source_item_id": "ransomlook:682dc13cc494e24578d0e3947954b9c670d9d4ac78204f0faa37f307afb9f337",
      "basis": "publisher_listing_syntax",
-     "excerpt": "Solaria By the gentlemen"
+     "excerpt": "Potomac Animal Hospital By the gentlemen"
     }
    ],
    "country_roles": [],
@@ -8533,9 +8734,9 @@
    "event_type": "reported_security_event",
    "timeline": [
     {
-     "source_item_id": "ransomlook:920b741f3b3d7c083f3b5e73207b2753597fad8ceb6304ac0c6a62ef3391faec",
-     "published_at": "2026-09-29T17:01:41Z",
-     "observed_at": "2026-09-29T20:36:41Z",
+     "source_item_id": "ransomlook:682dc13cc494e24578d0e3947954b9c670d9d4ac78204f0faa37f307afb9f337",
+     "published_at": "2026-10-07T00:13:24Z",
+     "observed_at": "2026-10-07T04:43:32Z",
      "status": "unverified_claim"
     }
    ],
@@ -9070,6 +9271,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-45356a126645d0ec24e7b65c",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:7bd51b39777d00fada96a23dfc4f8d7e09c9da5daec7bcf7244b14bf9168832d"
+   ],
+   "history": [],
+   "content_signature": "a957e0feb87a24e9edc8c50b569017c5ea2a6e3eeabe6c2fe8e85810cc0606ad",
+   "title": "Majestic Holidays India Private Limited By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:7bd51b39777d00fada96a23dfc4f8d7e09c9da5daec7bcf7244b14bf9168832d"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "99dcec18586d350d01de",
+     "name": "Majestic Holidays India Private Limited",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:7bd51b39777d00fada96a23dfc4f8d7e09c9da5daec7bcf7244b14bf9168832d",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Majestic Holidays India Private Limited By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:7bd51b39777d00fada96a23dfc4f8d7e09c9da5daec7bcf7244b14bf9168832d",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Majestic Holidays India Private Limited By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:7bd51b39777d00fada96a23dfc4f8d7e09c9da5daec7bcf7244b14bf9168832d",
+     "published_at": "2026-10-07T00:25:41Z",
+     "observed_at": "2026-10-07T04:43:32Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-4582dae6dc3571085db531ee",
    "version": 1,
    "source_item_ids": [
@@ -9447,6 +9721,79 @@
      "published_at": "2026-10-06T15:23:11Z",
      "observed_at": "2026-10-06T20:36:46Z",
      "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-470b5bfe91793c9c3186fdc3",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:5756f6ebf5a7b43d215003754f3377372a470e6ebc90a660d003007da1058a28"
+   ],
+   "history": [],
+   "content_signature": "030ff040a95d8297f5bd90a555f998c446f6d518f8a6994d20ed297d511211a1",
+   "title": "All Souls St Gabriels School By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:5756f6ebf5a7b43d215003754f3377372a470e6ebc90a660d003007da1058a28"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "a95e2b03e77de6d539b2",
+     "name": "All Souls St Gabriels School",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:5756f6ebf5a7b43d215003754f3377372a470e6ebc90a660d003007da1058a28",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "All Souls St Gabriels School By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:5756f6ebf5a7b43d215003754f3377372a470e6ebc90a660d003007da1058a28",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "All Souls St Gabriels School By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:5756f6ebf5a7b43d215003754f3377372a470e6ebc90a660d003007da1058a28",
+     "published_at": "2026-10-06T23:25:41Z",
+     "observed_at": "2026-10-07T04:43:32Z",
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -9838,6 +10185,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-4896c718eacf2d177c7a459c",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:8337e218a821072e5a82faacf98e23220c011372d6d32ddc1bbaa4f28976752e"
+   ],
+   "history": [],
+   "content_signature": "21808fd2fb56a1b6ef33353c0e45b51bf05fada31dcaa3f38c885ab031498919",
+   "title": "Santee School District Foundation By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:8337e218a821072e5a82faacf98e23220c011372d6d32ddc1bbaa4f28976752e"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "cf43b9fa2c4d6ae69e7f",
+     "name": "Santee School District Foundation",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:8337e218a821072e5a82faacf98e23220c011372d6d32ddc1bbaa4f28976752e",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Santee School District Foundation By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:8337e218a821072e5a82faacf98e23220c011372d6d32ddc1bbaa4f28976752e",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Santee School District Foundation By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:8337e218a821072e5a82faacf98e23220c011372d6d32ddc1bbaa4f28976752e",
+     "published_at": "2026-10-06T23:00:28Z",
+     "observed_at": "2026-10-07T04:43:32Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-49007d22dab6fb94824818fa",
    "version": 1,
    "source_item_ids": [
@@ -10065,6 +10485,79 @@
      "published_at": "2026-09-29T21:59:41Z",
      "observed_at": "2026-09-30T04:41:39Z",
      "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-498d47ec774a2e78e24b14cf",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:9567df1f434cd9005c7de674ae5720358440d3af64640caca31da704f698997e"
+   ],
+   "history": [],
+   "content_signature": "59debad4094e4ef21b5fe1c188eaf8eab9c852c21fa521907d2df3f32753574e",
+   "title": "University of Buraimi By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:9567df1f434cd9005c7de674ae5720358440d3af64640caca31da704f698997e"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "c3ff824fcfd81fa7ee37",
+     "name": "University of Buraimi",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:9567df1f434cd9005c7de674ae5720358440d3af64640caca31da704f698997e",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "University of Buraimi By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:9567df1f434cd9005c7de674ae5720358440d3af64640caca31da704f698997e",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "University of Buraimi By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:9567df1f434cd9005c7de674ae5720358440d3af64640caca31da704f698997e",
+     "published_at": "2026-10-06T23:12:50Z",
+     "observed_at": "2026-10-07T04:43:32Z",
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -10616,6 +11109,79 @@
      "source_item_id": "ransomlook:0d04eaa0fcf75be4268274405562a63830e9cac830d28b4f196b1453ab9603e6",
      "published_at": "2026-10-02T20:37:34Z",
      "observed_at": "2026-10-02T20:33:59Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-4bddad72befc4c323f3000df",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:663b7ed3b2648f6e303dd5c60e265b533c72a9fd62b0dbdbf108eeacad33b134"
+   ],
+   "history": [],
+   "content_signature": "1b6cde9c269f56985329bc261a0d7de55569f1e8762099da6d4e31ffb8ef9bed",
+   "title": "Ansonia Public Schools By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:663b7ed3b2648f6e303dd5c60e265b533c72a9fd62b0dbdbf108eeacad33b134"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "7a5ee45abeef82f1cdb7",
+     "name": "Ansonia Public Schools",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:663b7ed3b2648f6e303dd5c60e265b533c72a9fd62b0dbdbf108eeacad33b134",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Ansonia Public Schools By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:663b7ed3b2648f6e303dd5c60e265b533c72a9fd62b0dbdbf108eeacad33b134",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Ansonia Public Schools By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:663b7ed3b2648f6e303dd5c60e265b533c72a9fd62b0dbdbf108eeacad33b134",
+     "published_at": "2026-10-06T23:12:49Z",
+     "observed_at": "2026-10-07T04:43:32Z",
      "status": "unverified_claim"
     }
    ],
@@ -11963,6 +12529,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-57e24885833028e45ee85702",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:5dad32659cf8c3413ba7ece31e26e2a7346e6b666153aa4cca0af2f3f87bf842"
+   ],
+   "history": [],
+   "content_signature": "5ed9757a8cf27385accf86a9872fda0baec96b160e9bb0e366f6bea74b891cf1",
+   "title": "Aquatech By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:5dad32659cf8c3413ba7ece31e26e2a7346e6b666153aa4cca0af2f3f87bf842"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "28544831fdfd118525ea",
+     "name": "Aquatech",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:5dad32659cf8c3413ba7ece31e26e2a7346e6b666153aa4cca0af2f3f87bf842",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Aquatech By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:5dad32659cf8c3413ba7ece31e26e2a7346e6b666153aa4cca0af2f3f87bf842",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Aquatech By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:5dad32659cf8c3413ba7ece31e26e2a7346e6b666153aa4cca0af2f3f87bf842",
+     "published_at": "2026-10-06T20:49:21Z",
+     "observed_at": "2026-10-07T04:43:32Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-5951304a9630e98c5bf0b6b1",
    "version": 1,
    "source_item_ids": [
@@ -13273,79 +13912,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-5ed3a94e3a9eb6ff09e70c0d",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:ef3fa8ed43f0454d0d7e4b5e5d403f608d61f17029702b2506c169df0c5ddd78"
-   ],
-   "history": [],
-   "content_signature": "1f1c02c5695b3aca8cf35225b5ac9e4fe6839bdb28f91d3b0d6d9e29688b5906",
-   "title": "Polikem By emperador",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:ef3fa8ed43f0454d0d7e4b5e5d403f608d61f17029702b2506c169df0c5ddd78"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "af293404de35d81e7d15",
-     "name": "Polikem",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:ef3fa8ed43f0454d0d7e4b5e5d403f608d61f17029702b2506c169df0c5ddd78",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Polikem By emperador"
-    },
-    {
-     "entity_id": "da9fd7be89ba91c91deb",
-     "name": "emperador",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:ef3fa8ed43f0454d0d7e4b5e5d403f608d61f17029702b2506c169df0c5ddd78",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Polikem By emperador"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:ef3fa8ed43f0454d0d7e4b5e5d403f608d61f17029702b2506c169df0c5ddd78",
-     "published_at": "2026-09-29T16:30:00Z",
-     "observed_at": "2026-09-29T20:36:41Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-5f255abdc7738d5a7a109a76",
    "version": 1,
    "source_item_ids": [
@@ -13650,6 +14216,79 @@
      "published_at": "2026-09-23T07:26:04Z",
      "observed_at": "2026-09-24T00:46:30Z",
      "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-6169eff870197576cd838be9",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:fe0b2fda727784716080c3fb040843eeefd9fe50327173317ea3a19bc6b683b3"
+   ],
+   "history": [],
+   "content_signature": "227458f174368f3b3d457f4c9d335ed9603032ee1aeaacbfba95ceafbf20aa14",
+   "title": "PIR Sales By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:fe0b2fda727784716080c3fb040843eeefd9fe50327173317ea3a19bc6b683b3"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "77dc11aa842ca10d2b26",
+     "name": "PIR Sales",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:fe0b2fda727784716080c3fb040843eeefd9fe50327173317ea3a19bc6b683b3",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "PIR Sales By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:fe0b2fda727784716080c3fb040843eeefd9fe50327173317ea3a19bc6b683b3",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "PIR Sales By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:fe0b2fda727784716080c3fb040843eeefd9fe50327173317ea3a19bc6b683b3",
+     "published_at": "2026-10-06T22:49:21Z",
+     "observed_at": "2026-10-07T04:43:32Z",
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -14627,6 +15266,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-68c84cfd801212d1b9da5748",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:dfbba39ff0b6a61438c6b99983b89a8ca6d510f8d6436b2daa8ecadef0900f67"
+   ],
+   "history": [],
+   "content_signature": "286001aad20f86b3b863c2600d10be8522260f4ad684a77f2100420deb1033e9",
+   "title": "Andersen Group By leakeddata",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:dfbba39ff0b6a61438c6b99983b89a8ca6d510f8d6436b2daa8ecadef0900f67"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "a4da2372ddec447302cc",
+     "name": "Andersen Group",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:dfbba39ff0b6a61438c6b99983b89a8ca6d510f8d6436b2daa8ecadef0900f67",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Andersen Group By leakeddata"
+    },
+    {
+     "entity_id": "cdc5826d1d293b271d57",
+     "name": "leakeddata",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:dfbba39ff0b6a61438c6b99983b89a8ca6d510f8d6436b2daa8ecadef0900f67",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Andersen Group By leakeddata"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:dfbba39ff0b6a61438c6b99983b89a8ca6d510f8d6436b2daa8ecadef0900f67",
+     "published_at": "2026-10-07T01:47:44Z",
+     "observed_at": "2026-10-07T04:43:32Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-68f138c0c6b20fd20fd5f876",
    "version": 1,
    "source_item_ids": [
@@ -15446,61 +16158,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-6ec1d07ac19b07ea0388c797",
-   "version": 1,
-   "source_item_ids": [
-    "gossithedog:md-117327929476065968"
-   ],
-   "history": [],
-   "content_signature": "fa0e820b19926074dcd08ac797e95b320ea612f3e78d13fc5aceaa79ef9f684f",
-   "title": "BBC News has 4 YouTube videos up in the past day about OpenAI hacking “governments”, with approaching a million views. If you want to know the technical details of this elite frontier AI hacking - the",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "needs_verification",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "reference",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
-    ],
-    "source_item_ids": [
-     "gossithedog:md-117327929476065968"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "gossithedog:md-117327929476065968",
-     "published_at": "2026-09-24T20:35:27Z",
-     "observed_at": "2026-09-24T22:58:36Z",
-     "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-6ed8b2ea641e64e2a2e58bc7",
    "version": 1,
    "source_item_ids": [
@@ -15941,61 +16598,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-72fe9dd73ea5e142d418cb9d",
-   "version": 1,
-   "source_item_ids": [
-    "gossithedog:md-117331560283812308"
-   ],
-   "history": [],
-   "content_signature": "49812aadb5f9d5fd96ff26212dcde81500e3752fca20e6fff5142fcc7f14f60b",
-   "title": "If you use KiteWorks I suggest you temporarily remove internet access now. https://www.heise.de/en/news/Imminent-Zero-Day-Attack-KiteWorks-Urges-Customers-to-Shut-Down-Servers-11466375.html",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "needs_verification",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "reference",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
-    ],
-    "source_item_ids": [
-     "gossithedog:md-117331560283812308"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "gossithedog:md-117331560283812308",
-     "published_at": "2026-09-25T11:58:48Z",
-     "observed_at": "2026-09-25T20:32:06Z",
-     "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-741f1081a3cb47d3004b3d5b",
    "version": 1,
    "source_item_ids": [
@@ -16275,61 +16877,6 @@
     {
      "source_item_id": "gossithedog:md-117332716656195380",
      "published_at": "2026-09-25T16:52:53Z",
-     "observed_at": "2026-09-25T20:32:06Z",
-     "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-757077e87eaf422f3a086451",
-   "version": 1,
-   "source_item_ids": [
-    "gossithedog:md-117331566221799593"
-   ],
-   "history": [],
-   "content_signature": "4b0a9340b2db89ba1ff2d47227fd4658523de89f7477ffde9d353d4b93d99bcc",
-   "title": "Kiteworks were the artist formerly known as Accellion, who got hit by cl0p extortion group with a zero day so hard they rebranded the company.",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "needs_verification",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "reference",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
-    ],
-    "source_item_ids": [
-     "gossithedog:md-117331566221799593"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "gossithedog:md-117331566221799593",
-     "published_at": "2026-09-25T12:00:19Z",
      "observed_at": "2026-09-25T20:32:06Z",
      "status": "needs_verification"
     }
@@ -16660,6 +17207,79 @@
      "source_item_id": "ransomlook:04ff72f3a2a2320c976f39d48d00bbdf1f6f307d2bed1981b962249ac14d1768",
      "published_at": "2026-10-02T10:43:19Z",
      "observed_at": "2026-10-02T20:33:59Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-7875195a2f1e447ebb1f09bb",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:48355983914e0a62dcd9e04817c35e0e75c04255670157314e0d1f38a88ef464"
+   ],
+   "history": [],
+   "content_signature": "5fc7f7215294093dff3728a4b33b9a23402c42a5944de3be4e615038c5badae3",
+   "title": "Skyplan Services By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:48355983914e0a62dcd9e04817c35e0e75c04255670157314e0d1f38a88ef464"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "a30e01cfa4e412fb64c7",
+     "name": "Skyplan Services",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:48355983914e0a62dcd9e04817c35e0e75c04255670157314e0d1f38a88ef464",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Skyplan Services By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:48355983914e0a62dcd9e04817c35e0e75c04255670157314e0d1f38a88ef464",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Skyplan Services By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:48355983914e0a62dcd9e04817c35e0e75c04255670157314e0d1f38a88ef464",
+     "published_at": "2026-10-06T21:37:04Z",
+     "observed_at": "2026-10-07T04:43:32Z",
      "status": "unverified_claim"
     }
    ],
@@ -18281,6 +18901,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-861966d98a21b7a0bbf798d8",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:8f1158843388a5c3fe38ed3124068be613745211c1ff1de60b8c74ce72e3e652"
+   ],
+   "history": [],
+   "content_signature": "6cfd2ee4381d051365ce55fcd9d0e9aebb479c65b238164093871f8dde9d0522",
+   "title": "AnyTech365 By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:8f1158843388a5c3fe38ed3124068be613745211c1ff1de60b8c74ce72e3e652"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "86c08aad9c827ee9cfde",
+     "name": "AnyTech365",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:8f1158843388a5c3fe38ed3124068be613745211c1ff1de60b8c74ce72e3e652",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "AnyTech365 By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:8f1158843388a5c3fe38ed3124068be613745211c1ff1de60b8c74ce72e3e652",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "AnyTech365 By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:8f1158843388a5c3fe38ed3124068be613745211c1ff1de60b8c74ce72e3e652",
+     "published_at": "2026-10-06T20:49:20Z",
+     "observed_at": "2026-10-07T04:43:32Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-864e350c9f9e96cf4ea1f734",
    "version": 1,
    "source_item_ids": [
@@ -19707,6 +20400,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-8fa814020df563f48a0e68c8",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:fba8161ca5561d3878c5459bb36303b63b63a0816aa31851b3a4e283a8c6a111"
+   ],
+   "history": [],
+   "content_signature": "6672ada47a05e4366f2e43a431d0efcc23a738bb8970053112849cc2b408b187",
+   "title": "Galil Engineering By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:fba8161ca5561d3878c5459bb36303b63b63a0816aa31851b3a4e283a8c6a111"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "4bd4cdd87df8c9752624",
+     "name": "Galil Engineering",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:fba8161ca5561d3878c5459bb36303b63b63a0816aa31851b3a4e283a8c6a111",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Galil Engineering By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:fba8161ca5561d3878c5459bb36303b63b63a0816aa31851b3a4e283a8c6a111",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Galil Engineering By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:fba8161ca5561d3878c5459bb36303b63b63a0816aa31851b3a4e283a8c6a111",
+     "published_at": "2026-10-06T21:13:40Z",
+     "observed_at": "2026-10-07T04:43:32Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-8fde0d7578fd5a7bc8acebff",
    "version": 1,
    "source_item_ids": [
@@ -20233,6 +20999,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-9612e8729d5d548781ece3bf",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:f05ad07771a6882fee9101b4370827b00719969de4fab638436dc9362fa5b2a2"
+   ],
+   "history": [],
+   "content_signature": "cc90702a4fc27c13b16c9fd0492cf5baf869aaa208e9af68b2626d852ba3e2b9",
+   "title": "Ability Enterprise By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:f05ad07771a6882fee9101b4370827b00719969de4fab638436dc9362fa5b2a2"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "ee809eecbee1e0624225",
+     "name": "Ability Enterprise",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:f05ad07771a6882fee9101b4370827b00719969de4fab638436dc9362fa5b2a2",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Ability Enterprise By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:f05ad07771a6882fee9101b4370827b00719969de4fab638436dc9362fa5b2a2",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Ability Enterprise By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:f05ad07771a6882fee9101b4370827b00719969de4fab638436dc9362fa5b2a2",
+     "published_at": "2026-10-07T00:00:40Z",
+     "observed_at": "2026-10-07T04:43:32Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-961e7549833eeb4dc3ea948c",
    "version": 1,
    "source_item_ids": [
@@ -20353,6 +21192,79 @@
      "source_item_id": "ransomlook:4f61ec9b60cf07e3bcb5d61c53f25ebaa13f06d6c210f09a58f44c4dfab03ee2",
      "published_at": "2026-09-29T17:38:04Z",
      "observed_at": "2026-09-29T20:36:41Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-9811311e9ab6da3ed0ac55cc",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:50492d579a8cf5461a3baa0fd1ac1dbd09896c928b3a1a435d9f3991270c3523"
+   ],
+   "history": [],
+   "content_signature": "ccb3e771619b4dd6db607ffacdb0ee195d4fa2372245d300ab17e406b37a65ea",
+   "title": "Asessippi Ski Resort By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:50492d579a8cf5461a3baa0fd1ac1dbd09896c928b3a1a435d9f3991270c3523"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "0998ea3d8bc0fa04f65e",
+     "name": "Asessippi Ski Resort",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:50492d579a8cf5461a3baa0fd1ac1dbd09896c928b3a1a435d9f3991270c3523",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Asessippi Ski Resort By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:50492d579a8cf5461a3baa0fd1ac1dbd09896c928b3a1a435d9f3991270c3523",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Asessippi Ski Resort By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:50492d579a8cf5461a3baa0fd1ac1dbd09896c928b3a1a435d9f3991270c3523",
+     "published_at": "2026-10-06T22:36:34Z",
+     "observed_at": "2026-10-07T04:43:32Z",
      "status": "unverified_claim"
     }
    ],
@@ -20572,6 +21484,79 @@
      "source_item_id": "ransomlook:6dc8ef61550e2f28a0dc13fc516cfb82aa4915a5c66a27818de1e58321fff5f6",
      "published_at": "2026-10-04T22:53:31Z",
      "observed_at": "2026-10-05T05:03:16Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-989c48c54cbb5c2b69c2015e",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:d2f04237ddb77a539355881f80316a91d919c61a16867b812651c6ca8af3593f"
+   ],
+   "history": [],
+   "content_signature": "3633650de991f269b4084948d98571604e10070705d417d261e376eeeaf32a22",
+   "title": "Polishing Proz By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:d2f04237ddb77a539355881f80316a91d919c61a16867b812651c6ca8af3593f"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "8d5c6216621bf615bba0",
+     "name": "Polishing Proz",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:d2f04237ddb77a539355881f80316a91d919c61a16867b812651c6ca8af3593f",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Polishing Proz By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:d2f04237ddb77a539355881f80316a91d919c61a16867b812651c6ca8af3593f",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Polishing Proz By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:d2f04237ddb77a539355881f80316a91d919c61a16867b812651c6ca8af3593f",
+     "published_at": "2026-10-06T23:50:10Z",
+     "observed_at": "2026-10-07T04:43:32Z",
      "status": "unverified_claim"
     }
    ],
@@ -21884,6 +22869,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-a173c89872d27e8fe933554e",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:649af782db6d029aec1b2015c0250cd83a20ae2ba0aba5293c0877d32c930795"
+   ],
+   "history": [],
+   "content_signature": "0649f9dad42b060f71a5dea3ad6323b83318b5621d551a670312ee0b2c45dd3d",
+   "title": "Beni Suef Technological University – BTU By umbra",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:649af782db6d029aec1b2015c0250cd83a20ae2ba0aba5293c0877d32c930795"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "686584b926b3b1b68455",
+     "name": "Beni Suef Technological University – BTU",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:649af782db6d029aec1b2015c0250cd83a20ae2ba0aba5293c0877d32c930795",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Beni Suef Technological University – BTU By umbra"
+    },
+    {
+     "entity_id": "a2659b7e6b802fa73ad7",
+     "name": "umbra",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:649af782db6d029aec1b2015c0250cd83a20ae2ba0aba5293c0877d32c930795",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Beni Suef Technological University – BTU By umbra"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:649af782db6d029aec1b2015c0250cd83a20ae2ba0aba5293c0877d32c930795",
+     "published_at": "2026-10-07T00:48:41Z",
+     "observed_at": "2026-10-07T04:43:32Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-a18fda7e7b9c88c6bc5bf374",
    "version": 1,
    "source_item_ids": [
@@ -22049,79 +23107,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-a47949af70f7db603f693078",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:3de9738ead2fab81990813c9bd27030f17dda55598f41241041d9fab65e38714"
-   ],
-   "history": [],
-   "content_signature": "ee6a0b8395a73504875e5124ce0375934ca63bb1bd58e4ab432c654872cc3271",
-   "title": "Samwumed By the gentlemen",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:3de9738ead2fab81990813c9bd27030f17dda55598f41241041d9fab65e38714"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "d810db2b7f2410fbe2ae",
-     "name": "Samwumed",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:3de9738ead2fab81990813c9bd27030f17dda55598f41241041d9fab65e38714",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Samwumed By the gentlemen"
-    },
-    {
-     "entity_id": "b87733d01fa6ca342586",
-     "name": "the gentlemen",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:3de9738ead2fab81990813c9bd27030f17dda55598f41241041d9fab65e38714",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Samwumed By the gentlemen"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:3de9738ead2fab81990813c9bd27030f17dda55598f41241041d9fab65e38714",
-     "published_at": "2026-09-29T16:49:39Z",
-     "observed_at": "2026-09-29T20:36:41Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-a52e77ed675a90e4042888cb",
    "version": 1,
    "source_item_ids": [
@@ -22170,6 +23155,79 @@
      "published_at": "2026-09-28T19:30:00Z",
      "observed_at": "2026-09-28T20:34:53Z",
      "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-a58f59b123c498d7186f5cc5",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:073259c40229b20697340200041c054344b144af6d4dd9cbd1e1bf5d3505d426"
+   ],
+   "history": [],
+   "content_signature": "0725a0a36c0444892e6976ea41e80750e0f4609965a02f16571348da102a4a61",
+   "title": "Machine sro By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:073259c40229b20697340200041c054344b144af6d4dd9cbd1e1bf5d3505d426"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "4917e6b657d0dc24b530",
+     "name": "Machine sro",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:073259c40229b20697340200041c054344b144af6d4dd9cbd1e1bf5d3505d426",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Machine sro By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:073259c40229b20697340200041c054344b144af6d4dd9cbd1e1bf5d3505d426",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Machine sro By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:073259c40229b20697340200041c054344b144af6d4dd9cbd1e1bf5d3505d426",
+     "published_at": "2026-10-06T23:50:07Z",
+     "observed_at": "2026-10-07T04:43:32Z",
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -24320,6 +25378,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-b652ab9ae13dfdf8b4482140",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:e54ac96ec6e279762829ae52de668e178601399a685d5c7ded6c946ccf08b2ed"
+   ],
+   "history": [],
+   "content_signature": "a38ff0cc4d23ae62ec20f3f807bf0e00f3d02ee28e6d673017a1a97746f85826",
+   "title": "Habbas Associates By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:e54ac96ec6e279762829ae52de668e178601399a685d5c7ded6c946ccf08b2ed"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "47a4a164b65b2230a4e2",
+     "name": "Habbas Associates",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:e54ac96ec6e279762829ae52de668e178601399a685d5c7ded6c946ccf08b2ed",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Habbas Associates By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:e54ac96ec6e279762829ae52de668e178601399a685d5c7ded6c946ccf08b2ed",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Habbas Associates By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:e54ac96ec6e279762829ae52de668e178601399a685d5c7ded6c946ccf08b2ed",
+     "published_at": "2026-10-06T22:25:03Z",
+     "observed_at": "2026-10-07T04:43:32Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-b79966e61cb5821948aa906e",
    "version": 1,
    "source_item_ids": [
@@ -24521,79 +25652,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-b8ff22ee076182b21be51b9f",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:a0c6748135341d1a424a5b01a0f94a98c5689531e206f940e72cdf4a1ac37051"
-   ],
-   "history": [],
-   "content_signature": "3fdd5d5b138f2d1febd2b90f2dd677c3c7d1972fbcae855b6d8ba75340b462bf",
-   "title": "Webb Electric Company of Florida By the gentlemen",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:a0c6748135341d1a424a5b01a0f94a98c5689531e206f940e72cdf4a1ac37051"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "3602529a052bc80aa267",
-     "name": "Webb Electric Company of Florida",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:a0c6748135341d1a424a5b01a0f94a98c5689531e206f940e72cdf4a1ac37051",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Webb Electric Company of Florida By the gentlemen"
-    },
-    {
-     "entity_id": "b87733d01fa6ca342586",
-     "name": "the gentlemen",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:a0c6748135341d1a424a5b01a0f94a98c5689531e206f940e72cdf4a1ac37051",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Webb Electric Company of Florida By the gentlemen"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:a0c6748135341d1a424a5b01a0f94a98c5689531e206f940e72cdf4a1ac37051",
-     "published_at": "2026-09-29T17:01:42Z",
-     "observed_at": "2026-09-29T20:36:41Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-b983bcdf9b10dea69ac9ea18",
    "version": 1,
    "source_item_ids": [
@@ -24777,6 +25835,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-ba37c7f8cb08e2fe46a9476b",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:d9d7311170cb103a59969c7b459c5bdab10ceeba1989d90e9fe506af84d6161b"
+   ],
+   "history": [],
+   "content_signature": "9c17a67469c99115b45570fbfd60ee06212c5b0b56f33f89d4eb4bcfba079487",
+   "title": "All Smiles Dental of Falls Church By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:d9d7311170cb103a59969c7b459c5bdab10ceeba1989d90e9fe506af84d6161b"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "9d79c93492f80bb0a400",
+     "name": "All Smiles Dental of Falls Church",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:d9d7311170cb103a59969c7b459c5bdab10ceeba1989d90e9fe506af84d6161b",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "All Smiles Dental of Falls Church By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:d9d7311170cb103a59969c7b459c5bdab10ceeba1989d90e9fe506af84d6161b",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "All Smiles Dental of Falls Church By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:d9d7311170cb103a59969c7b459c5bdab10ceeba1989d90e9fe506af84d6161b",
+     "published_at": "2026-10-07T00:13:22Z",
+     "observed_at": "2026-10-07T04:43:32Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-ba64f4fda057e8fa4bad3070",
    "version": 1,
    "source_item_ids": [
@@ -24825,6 +25956,79 @@
      "published_at": "2026-09-25T15:00:00Z",
      "observed_at": "2026-09-25T20:32:06Z",
      "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-ba6790fa1896b1e9c81044b6",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:3ad974983a2c9a84757d36c9afee3db3246a6df04955bfe21576b7581caf953f"
+   ],
+   "history": [],
+   "content_signature": "78004f774442a7c8656a22773ba30fb77d24ebe4228eb5ea189c93a5dc5e7948",
+   "title": "Ciftay Insaat Taahhut Ve Ticaret Anonim Sirketi By qilin",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:3ad974983a2c9a84757d36c9afee3db3246a6df04955bfe21576b7581caf953f"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "3ea36091ec65cb51204c",
+     "name": "Ciftay Insaat Taahhut Ve Ticaret Anonim Sirketi",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:3ad974983a2c9a84757d36c9afee3db3246a6df04955bfe21576b7581caf953f",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Ciftay Insaat Taahhut Ve Ticaret Anonim Sirketi By qilin"
+    },
+    {
+     "entity_id": "cc96d1165a10e943a435",
+     "name": "qilin",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:3ad974983a2c9a84757d36c9afee3db3246a6df04955bfe21576b7581caf953f",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Ciftay Insaat Taahhut Ve Ticaret Anonim Sirketi By qilin"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:3ad974983a2c9a84757d36c9afee3db3246a6df04955bfe21576b7581caf953f",
+     "published_at": "2026-10-06T21:49:01Z",
+     "observed_at": "2026-10-07T04:43:32Z",
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -25475,6 +26679,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-be9551cb2ce56405df85f48b",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:a8c713afe38a3fdb9675385430a0ffd9d5a4b844bfff3333c58c33393d2964ed"
+   ],
+   "history": [],
+   "content_signature": "0e2ba9854f6a5170f5846ec38d238be77bd4a64ec4cc0b1453386aa4685ae73d",
+   "title": "SAS H2O MICHEL By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:a8c713afe38a3fdb9675385430a0ffd9d5a4b844bfff3333c58c33393d2964ed"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "6be7a1dc34d01d2ae6b1",
+     "name": "SAS H2O MICHEL",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:a8c713afe38a3fdb9675385430a0ffd9d5a4b844bfff3333c58c33393d2964ed",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "SAS H2O MICHEL By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:a8c713afe38a3fdb9675385430a0ffd9d5a4b844bfff3333c58c33393d2964ed",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "SAS H2O MICHEL By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:a8c713afe38a3fdb9675385430a0ffd9d5a4b844bfff3333c58c33393d2964ed",
+     "published_at": "2026-10-06T22:01:18Z",
+     "observed_at": "2026-10-07T04:43:32Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-be9a9a68e3695a76d2c3811a",
    "version": 3,
    "source_item_ids": [
@@ -25891,6 +27168,79 @@
      "published_at": "2026-09-23T06:06:38Z",
      "observed_at": "2026-09-24T00:46:30Z",
      "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-bff4814de53cae0f10213212",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:1839ac100337d7645f4c81831a01b0b1a554274c012c618d3a6547b035b912b4"
+   ],
+   "history": [],
+   "content_signature": "2acd29686b50bda5dce30916977567dc1da0345461d8efcb3c2f4a6164e879c6",
+   "title": "Alcoholics Anonymous By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:1839ac100337d7645f4c81831a01b0b1a554274c012c618d3a6547b035b912b4"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "aeb0ddd178593cd9cbf6",
+     "name": "Alcoholics Anonymous",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:1839ac100337d7645f4c81831a01b0b1a554274c012c618d3a6547b035b912b4",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Alcoholics Anonymous By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:1839ac100337d7645f4c81831a01b0b1a554274c012c618d3a6547b035b912b4",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Alcoholics Anonymous By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:1839ac100337d7645f4c81831a01b0b1a554274c012c618d3a6547b035b912b4",
+     "published_at": "2026-10-07T00:00:39Z",
+     "observed_at": "2026-10-07T04:43:32Z",
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -26646,14 +27996,14 @@
    "cves": []
   },
   {
-   "event_id": "evt-c79823c05b2ac0a57563fbab",
+   "event_id": "evt-c5cef95d22d42041ab4e1f72",
    "version": 1,
    "source_item_ids": [
-    "ransomlook:5b711cf7bd0fe4d1e8c0b62d03767e698f5ee2661ca9e63f38f4697af3c80f23"
+    "ransomlook:364a0a278b7e821af02595b7313d99ffc26051cab9232c855b991a977b5a29fa"
    ],
    "history": [],
-   "content_signature": "9c907e6c7cfabbdd857fe2aef4f4629c1ecefed3c047e3a5f4b7a99692b1fa80",
-   "title": "Groupe Proxitel By vexy",
+   "content_signature": "d5983797821ac036c4558e9d4f091c616007b2466943171af53255773c6d3dc0",
+   "title": "grunenwald.com By lockbit5",
    "assessment": {
     "assessment_version": "2026-09-20.2",
     "relevance": {
@@ -26678,7 +28028,7 @@
      "UNVERIFIED_CLAIM"
     ],
     "source_item_ids": [
-     "ransomlook:5b711cf7bd0fe4d1e8c0b62d03767e698f5ee2661ca9e63f38f4697af3c80f23"
+     "ransomlook:364a0a278b7e821af02595b7313d99ffc26051cab9232c855b991a977b5a29fa"
     ],
     "source_assessment": "not_assessed",
     "human_override": false,
@@ -26686,20 +28036,20 @@
    },
    "entities": [
     {
-     "entity_id": "305075806444cc69a434",
-     "name": "Groupe Proxitel",
+     "entity_id": "f6c54349dde0e935d1aa",
+     "name": "grunenwald.com",
      "role": "claimed_victim",
-     "source_item_id": "ransomlook:5b711cf7bd0fe4d1e8c0b62d03767e698f5ee2661ca9e63f38f4697af3c80f23",
+     "source_item_id": "ransomlook:364a0a278b7e821af02595b7313d99ffc26051cab9232c855b991a977b5a29fa",
      "basis": "publisher_listing_syntax",
-     "excerpt": "Groupe Proxitel By vexy"
+     "excerpt": "grunenwald.com By lockbit5"
     },
     {
-     "entity_id": "21d7f8b7916f4b17da1e",
-     "name": "vexy",
+     "entity_id": "3fb6eaab2668c3536d04",
+     "name": "lockbit5",
      "role": "reported_actor",
-     "source_item_id": "ransomlook:5b711cf7bd0fe4d1e8c0b62d03767e698f5ee2661ca9e63f38f4697af3c80f23",
+     "source_item_id": "ransomlook:364a0a278b7e821af02595b7313d99ffc26051cab9232c855b991a977b5a29fa",
      "basis": "publisher_listing_syntax",
-     "excerpt": "Groupe Proxitel By vexy"
+     "excerpt": "grunenwald.com By lockbit5"
     }
    ],
    "country_roles": [],
@@ -26708,9 +28058,82 @@
    "event_type": "reported_security_event",
    "timeline": [
     {
-     "source_item_id": "ransomlook:5b711cf7bd0fe4d1e8c0b62d03767e698f5ee2661ca9e63f38f4697af3c80f23",
-     "published_at": "2026-09-29T15:47:40Z",
-     "observed_at": "2026-09-29T20:36:41Z",
+     "source_item_id": "ransomlook:364a0a278b7e821af02595b7313d99ffc26051cab9232c855b991a977b5a29fa",
+     "published_at": "2026-10-07T00:48:33Z",
+     "observed_at": "2026-10-07T04:43:32Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-c6a011912add23a8ce0f49b9",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:2b59dfeb92a01b37e5b81ab2cefa9ea3e0c1614bc8f70b224692679fd4f9cbc0"
+   ],
+   "history": [],
+   "content_signature": "bbe9458253f0923fa78490c31a310b763578da30f21d566e64d35d98978c52e9",
+   "title": "The Law Office of James R Walsh By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:2b59dfeb92a01b37e5b81ab2cefa9ea3e0c1614bc8f70b224692679fd4f9cbc0"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "e7db655a23ec7853f0e6",
+     "name": "The Law Office of James R Walsh",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:2b59dfeb92a01b37e5b81ab2cefa9ea3e0c1614bc8f70b224692679fd4f9cbc0",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "The Law Office of James R Walsh By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:2b59dfeb92a01b37e5b81ab2cefa9ea3e0c1614bc8f70b224692679fd4f9cbc0",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "The Law Office of James R Walsh By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:2b59dfeb92a01b37e5b81ab2cefa9ea3e0c1614bc8f70b224692679fd4f9cbc0",
+     "published_at": "2026-10-07T00:13:23Z",
+     "observed_at": "2026-10-07T04:43:32Z",
      "status": "unverified_claim"
     }
    ],
@@ -27241,6 +28664,79 @@
      "source_item_id": "ransomlook:de9b2af1e1d9d8165ce0a272b2714a8a6e58b18ffeaf84b93ac9a8aa14a798fc",
      "published_at": "2026-10-01T16:55:55Z",
      "observed_at": "2026-10-01T20:36:35Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-cd39b6ff687f92b385804908",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:ffdafe79dfd7442712c41b247c76bd0a64ed4310caf53971eb1fbbe8f0c0a44d"
+   ],
+   "history": [],
+   "content_signature": "eac8041bab66e952d62a77c26b8bf20591a1f9425dbc8f15ddaf5380e227a99a",
+   "title": "Rag Electric By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:ffdafe79dfd7442712c41b247c76bd0a64ed4310caf53971eb1fbbe8f0c0a44d"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "5e3d68eda02ffe41b492",
+     "name": "Rag Electric",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:ffdafe79dfd7442712c41b247c76bd0a64ed4310caf53971eb1fbbe8f0c0a44d",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Rag Electric By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:ffdafe79dfd7442712c41b247c76bd0a64ed4310caf53971eb1fbbe8f0c0a44d",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Rag Electric By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:ffdafe79dfd7442712c41b247c76bd0a64ed4310caf53971eb1fbbe8f0c0a44d",
+     "published_at": "2026-10-06T23:37:44Z",
+     "observed_at": "2026-10-07T04:43:32Z",
      "status": "unverified_claim"
     }
    ],
@@ -27967,6 +29463,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-d337481916ac0983657db90d",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:2c66d6b1219b1bff950b3b4486bce42ce4e3610ec774a8c5f301c3b8d297543a"
+   ],
+   "history": [],
+   "content_signature": "7c7c1367d96157ea5646317a8c972ab49dad1c4453f62f4ab489101c0fd5df0b",
+   "title": "Refako Autodele By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:2c66d6b1219b1bff950b3b4486bce42ce4e3610ec774a8c5f301c3b8d297543a"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "55901c2d807bf0f4e3ea",
+     "name": "Refako Autodele",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:2c66d6b1219b1bff950b3b4486bce42ce4e3610ec774a8c5f301c3b8d297543a",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Refako Autodele By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:2c66d6b1219b1bff950b3b4486bce42ce4e3610ec774a8c5f301c3b8d297543a",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Refako Autodele By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:2c66d6b1219b1bff950b3b4486bce42ce4e3610ec774a8c5f301c3b8d297543a",
+     "published_at": "2026-10-06T21:37:01Z",
+     "observed_at": "2026-10-07T04:43:32Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-d33ceab74dd24585c59aee0b",
    "version": 1,
    "source_item_ids": [
@@ -28393,6 +29962,152 @@
      "source_item_id": "ransomlook:2aea40e11b7f24fc90d57041461623d8da5fa78acc8b1df60e0ce4d900b21b06",
      "published_at": "2026-09-29T19:27:54Z",
      "observed_at": "2026-09-29T20:36:41Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-d58ba8e8cfc5c2c812a442ea",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:de39f534034bcbbe721a477c3452f7fa2920b470a25022422b2b68d2b04a7d64"
+   ],
+   "history": [],
+   "content_signature": "6dcd700f71037a34c0ee0b0cafd94a3746c934b649828f2c0fd0ef62387212bb",
+   "title": "Mabris By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:de39f534034bcbbe721a477c3452f7fa2920b470a25022422b2b68d2b04a7d64"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "9aa7b8f0f64fdf082474",
+     "name": "Mabris",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:de39f534034bcbbe721a477c3452f7fa2920b470a25022422b2b68d2b04a7d64",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Mabris By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:de39f534034bcbbe721a477c3452f7fa2920b470a25022422b2b68d2b04a7d64",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Mabris By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:de39f534034bcbbe721a477c3452f7fa2920b470a25022422b2b68d2b04a7d64",
+     "published_at": "2026-10-07T00:00:38Z",
+     "observed_at": "2026-10-07T04:43:32Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-d5b60e05d2fb008b04d7a948",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:ca679023dbcbecf2dc688ad0e7a49e93456a66e1e37acc26073874ed46fd7cdf"
+   ],
+   "history": [],
+   "content_signature": "a7509c4f41e2f38b46852683f8d057f12435ec6f7af46c0679e82f94128e26ce",
+   "title": "Northwestern Polytechnic By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:ca679023dbcbecf2dc688ad0e7a49e93456a66e1e37acc26073874ed46fd7cdf"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "43b9b03b87dac128df4f",
+     "name": "Northwestern Polytechnic",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:ca679023dbcbecf2dc688ad0e7a49e93456a66e1e37acc26073874ed46fd7cdf",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Northwestern Polytechnic By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:ca679023dbcbecf2dc688ad0e7a49e93456a66e1e37acc26073874ed46fd7cdf",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Northwestern Polytechnic By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:ca679023dbcbecf2dc688ad0e7a49e93456a66e1e37acc26073874ed46fd7cdf",
+     "published_at": "2026-10-06T23:50:08Z",
+     "observed_at": "2026-10-07T04:43:32Z",
      "status": "unverified_claim"
     }
    ],
@@ -29104,6 +30819,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-dc1296a686f2982ec8063c7b",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:97090eb3af6d0d6312f0977b2bfc26363ede9c1ec20009eb7ca3b99eb43cd55b"
+   ],
+   "history": [],
+   "content_signature": "e07f92f33ca2273b541c1c46f5cdf61056ff5d8dbd222cc3f2d4b4e64a679c1b",
+   "title": "MercyMed of Columbus By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:97090eb3af6d0d6312f0977b2bfc26363ede9c1ec20009eb7ca3b99eb43cd55b"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "7f6f92c6cbb7f4d24b39",
+     "name": "MercyMed of Columbus",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:97090eb3af6d0d6312f0977b2bfc26363ede9c1ec20009eb7ca3b99eb43cd55b",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "MercyMed of Columbus By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:97090eb3af6d0d6312f0977b2bfc26363ede9c1ec20009eb7ca3b99eb43cd55b",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "MercyMed of Columbus By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:97090eb3af6d0d6312f0977b2bfc26363ede9c1ec20009eb7ca3b99eb43cd55b",
+     "published_at": "2026-10-06T22:12:51Z",
+     "observed_at": "2026-10-07T04:43:32Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-dc5a0b4daaf62edd2815ca83",
    "version": 1,
    "source_item_ids": [
@@ -29459,6 +31247,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-de5d2630552b82aa1906c801",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:bff5c532cbd7c22ea14a6c88e4d730552713e8fb212560de624a7a99e11d302b"
+   ],
+   "history": [],
+   "content_signature": "4a3b662dc69bc7f6db169cf0dd9ddd2421bc5337d221824bff86ac9688b4b096",
+   "title": "KOOKABARRA JUICE By vexy",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:bff5c532cbd7c22ea14a6c88e4d730552713e8fb212560de624a7a99e11d302b"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "bb401a0cc8f7f2ced822",
+     "name": "KOOKABARRA JUICE",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:bff5c532cbd7c22ea14a6c88e4d730552713e8fb212560de624a7a99e11d302b",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "KOOKABARRA JUICE By vexy"
+    },
+    {
+     "entity_id": "21d7f8b7916f4b17da1e",
+     "name": "vexy",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:bff5c532cbd7c22ea14a6c88e4d730552713e8fb212560de624a7a99e11d302b",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "KOOKABARRA JUICE By vexy"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:bff5c532cbd7c22ea14a6c88e4d730552713e8fb212560de624a7a99e11d302b",
+     "published_at": "2026-10-07T00:48:42Z",
+     "observed_at": "2026-10-07T04:43:32Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-df15c67364d2181f1011b59b",
    "version": 1,
    "source_item_ids": [
@@ -29763,6 +31624,79 @@
      "published_at": "2026-10-02T20:16:56Z",
      "observed_at": "2026-10-02T20:33:59Z",
      "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-e0faa540160c6e263a69b5fd",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:037c9a850ec5400bdedce7df5097d66d6fcf8ee136148c5c187945ea46e4f7bc"
+   ],
+   "history": [],
+   "content_signature": "df9fbfeaef55dc7f4d0e8911657b686663d55f171cab0eee517b2eeae5af1b83",
+   "title": "Kooltronic By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:037c9a850ec5400bdedce7df5097d66d6fcf8ee136148c5c187945ea46e4f7bc"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "dfdd6781d5eb591f0860",
+     "name": "Kooltronic",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:037c9a850ec5400bdedce7df5097d66d6fcf8ee136148c5c187945ea46e4f7bc",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Kooltronic By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:037c9a850ec5400bdedce7df5097d66d6fcf8ee136148c5c187945ea46e4f7bc",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Kooltronic By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:037c9a850ec5400bdedce7df5097d66d6fcf8ee136148c5c187945ea46e4f7bc",
+     "published_at": "2026-10-06T21:25:00Z",
+     "observed_at": "2026-10-07T04:43:32Z",
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -30299,74 +32233,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-e3eafa0df52ba7c00c409a6c",
-   "version": 1,
-   "source_item_ids": [
-    "campuscodi:md-117133428978907757"
-   ],
-   "history": [],
-   "content_signature": "20243c98e23a721567372c68fdba08d1904cfbe2002cbb98d80965277fdb0cc5",
-   "title": "-Academics find source code overlaps between Geedge and China's Great Firewall -Hackers breach Latvia's road traffic agency -US warns of AI attacks on Siemens PLCs -Hacking tool enrolls an attacker's ",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "needs_verification",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "reference",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
-    ],
-    "source_item_ids": [
-     "campuscodi:md-117133428978907757"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [
-    {
-     "country": "china",
-     "role": "mention_only",
-     "source_item_id": "campuscodi:md-117133428978907757",
-     "basis": "legacy_country_match; subject_role_unknown"
-    },
-    {
-     "country": "usa",
-     "role": "mention_only",
-     "source_item_id": "campuscodi:md-117133428978907757",
-     "basis": "legacy_country_match; subject_role_unknown"
-    }
-   ],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "campuscodi:md-117133428978907757",
-     "published_at": "2026-08-21T12:11:24Z",
-     "observed_at": null,
-     "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-e4b1af65fd5b1b4916edc242",
    "version": 1,
    "source_item_ids": [
@@ -30528,79 +32394,6 @@
    ]
   },
   {
-   "event_id": "evt-e8527baf0142e148a6fc52d8",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:17ccdc10e19e35bc118b7911c583542cd8254e796b03d1e1e898523a65e18516"
-   ],
-   "history": [],
-   "content_signature": "8e4484a6d049904808464ac0103aec85633293582f0bdff36a12d81e5297868a",
-   "title": "Edcon By the gentlemen",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:17ccdc10e19e35bc118b7911c583542cd8254e796b03d1e1e898523a65e18516"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "3fc32edb786f80587e4c",
-     "name": "Edcon",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:17ccdc10e19e35bc118b7911c583542cd8254e796b03d1e1e898523a65e18516",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Edcon By the gentlemen"
-    },
-    {
-     "entity_id": "b87733d01fa6ca342586",
-     "name": "the gentlemen",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:17ccdc10e19e35bc118b7911c583542cd8254e796b03d1e1e898523a65e18516",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "Edcon By the gentlemen"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:17ccdc10e19e35bc118b7911c583542cd8254e796b03d1e1e898523a65e18516",
-     "published_at": "2026-09-29T16:49:38Z",
-     "observed_at": "2026-09-29T20:36:41Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-e8a557b25171b0cfbe7a98a5",
    "version": 1,
    "source_item_ids": [
@@ -30656,6 +32449,79 @@
      "published_at": "2026-08-23T15:32:29Z",
      "observed_at": null,
      "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-e8aeb3f3240b47b82afdfa7e",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:b8decf9920e1dd852f5b54437a811f92a2736eb7ef87aa2963f3a646aba62132"
+   ],
+   "history": [],
+   "content_signature": "1b675f5050aec7e06de85896ada260223daebda86d49792c0f3d007ab81e7929",
+   "title": "Palma By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:b8decf9920e1dd852f5b54437a811f92a2736eb7ef87aa2963f3a646aba62132"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "d27401c995de2d81e8a1",
+     "name": "Palma",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:b8decf9920e1dd852f5b54437a811f92a2736eb7ef87aa2963f3a646aba62132",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Palma By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:b8decf9920e1dd852f5b54437a811f92a2736eb7ef87aa2963f3a646aba62132",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Palma By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:b8decf9920e1dd852f5b54437a811f92a2736eb7ef87aa2963f3a646aba62132",
+     "published_at": "2026-10-06T22:25:04Z",
+     "observed_at": "2026-10-07T04:43:32Z",
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -30952,6 +32818,79 @@
    "cves": [
     "CVE-2026-82082"
    ]
+  },
+  {
+   "event_id": "evt-ea1bb16c5298b10b6a529db9",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:56418ad33fa66aa844d1094a2e9dd7d5c43d93741261c52bfafe5d0deb3ed38c"
+   ],
+   "history": [],
+   "content_signature": "c83fcc1b1c79f92f4f6a5890ab9ca7893e788d9b49d2973062e330dddfe0286b",
+   "title": "Jentech Precision Industrial By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:56418ad33fa66aa844d1094a2e9dd7d5c43d93741261c52bfafe5d0deb3ed38c"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "fa1189164b49d4801a95",
+     "name": "Jentech Precision Industrial",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:56418ad33fa66aa844d1094a2e9dd7d5c43d93741261c52bfafe5d0deb3ed38c",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Jentech Precision Industrial By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:56418ad33fa66aa844d1094a2e9dd7d5c43d93741261c52bfafe5d0deb3ed38c",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Jentech Precision Industrial By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:56418ad33fa66aa844d1094a2e9dd7d5c43d93741261c52bfafe5d0deb3ed38c",
+     "published_at": "2026-10-06T23:00:29Z",
+     "observed_at": "2026-10-07T04:43:32Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
   },
   {
    "event_id": "evt-ead1d3446da1b114b307fffe",
@@ -31597,6 +33536,79 @@
    ]
   },
   {
+   "event_id": "evt-ef8b7c25a7916a10e92edd95",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:9ddc1c4524fcec76e505690367f4406a8fd2c480a78d4464bc08362e17efd931"
+   ],
+   "history": [],
+   "content_signature": "e0806e651ce93c43b8130b60b97a5aa800325d537ff756b8c0164f3daac011fa",
+   "title": "Greenbrook Engineering By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:9ddc1c4524fcec76e505690367f4406a8fd2c480a78d4464bc08362e17efd931"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "ab017bb13f0ae1c61d55",
+     "name": "Greenbrook Engineering",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:9ddc1c4524fcec76e505690367f4406a8fd2c480a78d4464bc08362e17efd931",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Greenbrook Engineering By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:9ddc1c4524fcec76e505690367f4406a8fd2c480a78d4464bc08362e17efd931",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Greenbrook Engineering By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:9ddc1c4524fcec76e505690367f4406a8fd2c480a78d4464bc08362e17efd931",
+     "published_at": "2026-10-06T21:00:32Z",
+     "observed_at": "2026-10-07T04:43:32Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-f0afa35f8604700ce6675baa",
    "version": 1,
    "source_item_ids": [
@@ -31878,61 +33890,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-f17b37ccc86bcdcf95ff8e53",
-   "version": 1,
-   "source_item_ids": [
-    "gossithedog:md-117327944364788188"
-   ],
-   "history": [],
-   "content_signature": "dff55147d72d179f462574c873d5c6944d1ebe74eea8ed1cc791e51af44e48b2",
-   "title": "Scientists online are busy dunking of some reporting that AI has made a DNA breakthrough. It hasn’t. This is a pattern which keeps repeating and repeating and repeating across fields, where AI orgs do",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "needs_verification",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "reference",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
-    ],
-    "source_item_ids": [
-     "gossithedog:md-117327944364788188"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "gossithedog:md-117327944364788188",
-     "published_at": "2026-09-24T20:39:14Z",
-     "observed_at": "2026-09-24T22:58:36Z",
-     "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-f2f6131dcd88dc4e4a37eba7",
    "version": 1,
    "source_item_ids": [
@@ -32053,6 +34010,79 @@
      "source_item_id": "ransomlook:55906bd0992fa92d667d9e73d1f369dda297ded7ac128b464fff13f871690ca1",
      "published_at": "2026-10-05T21:24:39Z",
      "observed_at": "2026-10-06T04:42:46Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-f367a9c08ea0884d4a5d0e7f",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:53382e9ad37b6c61c357f7a029f125226f83b8496bad573b748e55810b01abb3"
+   ],
+   "history": [],
+   "content_signature": "cb64da10f24267f5a191481ea4229d297d6479b3c40332dad0f94d6c21dc34f5",
+   "title": "Maverick Desk By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:53382e9ad37b6c61c357f7a029f125226f83b8496bad573b748e55810b01abb3"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "ef6b0b24a267e96a4637",
+     "name": "Maverick Desk",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:53382e9ad37b6c61c357f7a029f125226f83b8496bad573b748e55810b01abb3",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Maverick Desk By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:53382e9ad37b6c61c357f7a029f125226f83b8496bad573b748e55810b01abb3",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Maverick Desk By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:53382e9ad37b6c61c357f7a029f125226f83b8496bad573b748e55810b01abb3",
+     "published_at": "2026-10-06T23:37:43Z",
+     "observed_at": "2026-10-07T04:43:32Z",
      "status": "unverified_claim"
     }
    ],
@@ -34233,5 +36263,5 @@
   "recall": null,
   "auto_merge_gate": "not_evaluated"
  },
- "feed_file_hash": "b8f449696a4253c1ae8200bd70b4e3f72bdbb0f5b5eb51821ace122e3c98fab8"
+ "feed_file_hash": "a39d9c85535d33536d16cfc75c5a2a22ee062bbb0c23caa55109eb948b78bb7a"
 }
