@@ -3848,7 +3848,10 @@ class CorpusGateWiringTests(unittest.TestCase):
     def test_pull_requests_are_tested_against_the_rescored_corpus(self):
         text = (self.WORKFLOWS / "validate.yml").read_text(encoding="utf-8")
         rescore = text.find("python scripts/evaluate_sample.py --score")
-        tests = text.find("python -m unittest discover -s tests")
+        # The suite runs through scripts/ci_check.sh, the one shared list.
+        tests = text.find("scripts/ci_check.sh")
+        self.assertIn("unittest discover -s tests",
+                      (LIVE_FEED.parents[1] / "scripts" / "ci_check.sh").read_text(encoding="utf-8"))
         self.assertNotEqual(rescore, -1, "validate.yml no longer rebuilds the corpus")
         self.assertNotEqual(tests, -1)
         self.assertLess(rescore, tests, "the rescore must run before the tests that read it")

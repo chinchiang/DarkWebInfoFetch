@@ -111,6 +111,11 @@ except (ValueError, json.JSONDecodeError) as exc:
 for message in takedown_errors([p for p in posts if not p.get("sample")], TAKEDOWNS):
     fail(message)
 thread_counts = Counter()
+# Age is judged at the moment the feed was cleaned, not when this runs: the
+# validator runs again in publish.yml (and on a manual dispatch hours later),
+# and a post that crossed the 120-day line in between is not "retained junk".
+CLEANED_AT = max((t for t in (parse_iso(feed.get("fetched_at")), parse_iso(feed.get("rebuilt_at"))) if t),
+                 default=None)
 for index, post in enumerate(posts):
     label = f"post[{index}] {post.get('handle')}:{post.get('id')}"
     key = post_key(post)
@@ -130,8 +135,8 @@ for index, post in enumerate(posts):
                 fail(f"{label}: {field} differs from current derivation")
     account_counts[post.get("handle", "")] += 1
     thread_counts[post.get("handle", "")] += int(bool(post.get("self_reply")))
-    if junk_reason(post):
-        fail(f"{label}: retained junk ({junk_reason(post)})")
+    if junk_reason(post, CLEANED_AT):
+        fail(f"{label}: retained junk ({junk_reason(post, CLEANED_AT)})")
     score = post.get("score")
     if not isinstance(score, int) or score < 0:
         fail(f"{label}: invalid score")

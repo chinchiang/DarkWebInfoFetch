@@ -66,6 +66,11 @@ def main():
         if not args.url.startswith("https://"):
             raise SystemExit("Probe URL must use HTTPS")
         with urllib.request.urlopen(args.url, timeout=20) as response:
+            # urlopen follows redirects, so the HTTPS check above only
+            # covers the first hop; a probe that ends on plain HTTP is not
+            # evidence about the HTTPS site.
+            if not response.geturl().startswith("https://"):
+                raise SystemExit(f"Probe was redirected off HTTPS: {response.geturl()}")
             body = response.read(16 * 1024 * 1024 + 1)
             if len(body) > 16 * 1024 * 1024:
                 raise ValueError("Feed too large")
