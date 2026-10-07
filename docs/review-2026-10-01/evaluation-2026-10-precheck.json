@@ -1,0 +1,704 @@
+{
+  "schema_version": 1,
+  "period": "2026-10",
+  "sample_generated_at": "2026-10-01T05:56:02Z",
+  "sample_rules_version": "2026-09-25.0",
+  "precheck_at": "2026-10-01T06:45:00Z",
+  "method": "Claude 以盲讀方式（只看 post_key、來源、日期、原文、URL，不看 prediction/stratum/tier/score）依樣本內 label_instructions 回答三題，並套用 2026-09 維護者裁定（未證實聲稱不置頂；臺灣廠商產品漏洞公告一律給臺灣警示；廠商行銷與個人閒聊隱藏），全部答完才與規則預測比對。作答前參考了語料庫中過去的人工標註以校準上述裁定，其中 #1、#30 兩則本身已有人工顯示標註。這是第二位標註者的替代品，不是人工 ground truth；不寫入 data/evaluation-sample.json 的 human 欄位。",
+  "summary": {
+    "items": 30,
+    "agree_should_show": 25,
+    "agree_should_pin": 26,
+    "agree_should_taiwan_alert": 30,
+    "precheck_counts": {
+      "show": 29,
+      "pin": 3,
+      "taiwan": 7
+    },
+    "rules_counts": {
+      "show": 24,
+      "pin": 3,
+      "taiwan": 7
+    },
+    "policy_question": "should_pin：標註說明把「受害方或主管機關證實的事件」列為可置頂，預檢因此置頂 #2（亞利桑那最高法院證實資料遭竊），但 9 月人工未置頂同類的 Veikkaus 事件；請人工裁定受害方證實的一般外洩是否置頂。"
+  },
+  "items": [
+    {
+      "n": 1,
+      "post_key": "campuscodi:md-117169191059629207",
+      "handle": "campuscodi",
+      "created_at": "2026-08-27T19:46:11Z",
+      "url": "https://mastodon.social/@campuscodi/117169191059629207",
+      "stratum": "country_alert",
+      "rules_tier": "normal",
+      "rules_score": 1,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [],
+      "precheck_reason": "NSA 要求取得所有商用 AI 模型的存取權：政策新聞，值得看，非事件。"
+    },
+    {
+      "n": 2,
+      "post_key": "therecord:https://therecord.media/arizona-supreme-court-says-hackers-stole-data",
+      "handle": "therecord",
+      "created_at": "2026-09-29T12:27:00Z",
+      "url": "https://therecord.media/arizona-supreme-court-says-hackers-stole-data",
+      "stratum": "normal",
+      "rules_tier": "normal",
+      "rules_score": 1,
+      "precheck": {
+        "should_show": true,
+        "should_pin": true,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [
+        "should_pin"
+      ],
+      "precheck_reason": "亞利桑那州最高法院自己證實居民資料遭竊：受害方確認的事件，依標註說明屬可置頂。"
+    },
+    {
+      "n": 3,
+      "post_key": "ransomlook:3513b750d09082009f711dcda49c437c46029c7c380e888fcea2ce46e954e652",
+      "handle": "ransomlook",
+      "created_at": "2026-09-28T18:36:41Z",
+      "url": "https://www.ransomlook.io//group/imnotavillian",
+      "stratum": "high",
+      "rules_tier": "high",
+      "rules_score": 3,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [],
+      "precheck_reason": "勒索軟體外洩站列出受害者 Mortel：行為者聲稱，顯示不置頂。"
+    },
+    {
+      "n": 4,
+      "post_key": "databreaches:https://databreaches.net/?p=129701",
+      "handle": "databreaches",
+      "created_at": "2026-09-27T13:22:57Z",
+      "url": "https://databreaches.net/2026/09/27/uk-ten-nhs-staff-removed-over-noah-woods-data-breach/",
+      "stratum": "country_alert",
+      "rules_tier": "high",
+      "rules_score": 5,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [],
+      "precheck_reason": "NHS 因 Noah Woods 資料外洩撤換十名員工：已發生事件的後續人事處置，非今日必須處理。"
+    },
+    {
+      "n": 5,
+      "post_key": "databreaches:https://databreaches.net/?p=129656",
+      "handle": "databreaches",
+      "created_at": "2026-09-24T16:35:42Z",
+      "url": "https://databreaches.net/2026/09/24/wyoming-courts-investigate-extent-of-personal-data-exposed-in-cybersecurity-breach/",
+      "stratum": "critical",
+      "rules_tier": "critical",
+      "rules_score": 3,
+      "precheck": {
+        "should_show": true,
+        "should_pin": true,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": true,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [],
+      "precheck_reason": "懷俄明州法院證實資安事件並調查個資外洩範圍：受害方確認的事件，依標註說明屬可置頂。"
+    },
+    {
+      "n": 6,
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11176-a4cc2-1.html",
+      "handle": "twcertcc",
+      "created_at": "2026-09-04T02:24:00Z",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11176-a4cc2-1.html",
+      "stratum": "taiwan_alert",
+      "rules_tier": "normal",
+      "rules_score": 2,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true
+      },
+      "disagreement": [],
+      "precheck_reason": "TWCERT：旭辰資訊 SmartIT Desktop Manager 4 個漏洞；臺灣廠商產品漏洞一律給臺灣警示；未述及在野利用。"
+    },
+    {
+      "n": 7,
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11127-cda76-1.html",
+      "handle": "twcertcc",
+      "created_at": "2026-08-25T01:51:00Z",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11127-cda76-1.html",
+      "stratum": "taiwan_alert",
+      "rules_tier": "normal",
+      "rules_score": 2,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true
+      },
+      "disagreement": [],
+      "precheck_reason": "TWCERT：樂衍 樂晴醫事管理系統 2 個漏洞；臺灣廠商產品漏洞；未述及在野利用。"
+    },
+    {
+      "n": 8,
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11116-2c1d8-1.html",
+      "handle": "twcertcc",
+      "created_at": "2026-08-24T01:52:00Z",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11116-2c1d8-1.html",
+      "stratum": "taiwan_alert",
+      "rules_tier": "normal",
+      "rules_score": 2,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true
+      },
+      "disagreement": [],
+      "precheck_reason": "TWCERT：網韻資訊 NSS 校園網站系統任意檔案上傳；臺灣廠商產品漏洞；未述及在野利用。"
+    },
+    {
+      "n": 9,
+      "post_key": "groupib_ti:https://www.group-ib.com/blog/redhook-android-rat-upgraded/",
+      "handle": "GroupIB_TI",
+      "created_at": "2026-07-09T07:01:53Z",
+      "url": "https://www.group-ib.com/blog/redhook-android-rat-upgraded/",
+      "stratum": "noise",
+      "rules_tier": "noise",
+      "rules_score": 0,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": false,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [
+        "should_show"
+      ],
+      "precheck_reason": "Group-IB：RedHook Android RAT 升級，惡意程式研究（同主題推文 9 月人工標為顯示）。"
+    },
+    {
+      "n": 10,
+      "post_key": "ransomlook:0cc58ab54046c8feb615b7eabad92f17af712bb1e5321ee03c1694ea36ef00bc",
+      "handle": "ransomlook",
+      "created_at": "2026-09-24T15:37:21Z",
+      "url": "https://www.ransomlook.io//group/inc%20ransom",
+      "stratum": "high",
+      "rules_tier": "high",
+      "rules_score": 3,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [],
+      "precheck_reason": "INC Ransom 外洩站列出 Grupo Caberj：行為者聲稱，顯示不置頂。"
+    },
+    {
+      "n": 11,
+      "post_key": "campuscodi:6ab4921b6bfb8500013198cd",
+      "handle": "campuscodi",
+      "created_at": "2026-09-24T04:13:54Z",
+      "url": "https://news.risky.biz/srsly-risky-biz-bring-on-the-ai-lawsuits/",
+      "stratum": "noise",
+      "rules_tier": "noise",
+      "rules_score": 0,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": false,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [
+        "should_show"
+      ],
+      "precheck_reason": "Risky Biz 評論：AI 訴訟，政策評論，與既有 Srsly Risky Biz 標註一致為顯示。"
+    },
+    {
+      "n": 12,
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11033-97316-1.html",
+      "handle": "twcertcc",
+      "created_at": "2026-07-13T02:19:00Z",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11033-97316-1.html",
+      "stratum": "taiwan_alert",
+      "rules_tier": "normal",
+      "rules_score": 2,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true
+      },
+      "disagreement": [],
+      "precheck_reason": "TWCERT：技嘉 Gigabyte Control Center 存取控制不當；臺灣廠商產品漏洞。"
+    },
+    {
+      "n": 13,
+      "post_key": "gossithedog:md-117352481501981552",
+      "handle": "GossiTheDog",
+      "created_at": "2026-09-29T04:39:21Z",
+      "url": "https://cyberplace.social/@GossiTheDog/117352481501981552",
+      "stratum": "noise",
+      "rules_tier": "noise",
+      "rules_score": 0,
+      "precheck": {
+        "should_show": true,
+        "should_pin": true,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": false,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [
+        "should_show",
+        "should_pin"
+      ],
+      "precheck_reason": "PitScaler 遭大規模利用、修補率不到一成：在野利用中的漏洞，今日必須處理。"
+    },
+    {
+      "n": 14,
+      "post_key": "campuscodi:md-117173003320864745",
+      "handle": "campuscodi",
+      "created_at": "2026-08-28T11:55:41Z",
+      "url": "https://mastodon.social/@campuscodi/117173003320864745",
+      "stratum": "country_alert",
+      "rules_tier": "normal",
+      "rules_score": 2,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [],
+      "precheck_reason": "campuscodi 每日新聞條列（含水務軟體供應商入侵、Moobot 原始碼外洩）：彙整，顯示不置頂。"
+    },
+    {
+      "n": 15,
+      "post_key": "ransomlook:e7b4d442eed3a85c2e9c485bd5a0b6f74aa899e596828aa8d5ea03fd7d32c60e",
+      "handle": "ransomlook",
+      "created_at": "2026-09-30T16:36:33Z",
+      "url": "https://www.ransomlook.io//group/lamashtu",
+      "stratum": "high",
+      "rules_tier": "high",
+      "rules_score": 3,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [],
+      "precheck_reason": "Lamashtu 外洩站列出 PROJAHN：行為者聲稱，顯示不置頂。"
+    },
+    {
+      "n": 16,
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11118-dfee4-1.html",
+      "handle": "twcertcc",
+      "created_at": "2026-08-24T01:59:00Z",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11118-dfee4-1.html",
+      "stratum": "taiwan_alert",
+      "rules_tier": "normal",
+      "rules_score": 2,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true
+      },
+      "disagreement": [],
+      "precheck_reason": "TWCERT：美麗島安全科技 4MOSAn GCB Doctor OS 指令注入；臺灣廠商產品漏洞。"
+    },
+    {
+      "n": 17,
+      "post_key": "infostealers:https://www.infostealers.com/?post_type=article&p=6819",
+      "handle": "infostealers",
+      "created_at": "2026-09-14T14:36:46Z",
+      "url": "https://www.infostealers.com/article/hbo-max-ads-on-a-compromised-reddit-account-exposed-a-massive-pasteswitch-clickfix-operation/",
+      "stratum": "critical",
+      "rules_tier": "critical",
+      "rules_score": 3,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": true,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [
+        "should_pin"
+      ],
+      "precheck_reason": "Infostealers：遭入侵 Reddit 帳號投放 HBO Max 廣告導向 PasteSwitch ClickFix：真實攻擊活動研究。"
+    },
+    {
+      "n": 18,
+      "post_key": "groupib_ti:https://www.group-ib.com/blog/hollowgraph-microsoft-365/",
+      "handle": "GroupIB_TI",
+      "created_at": "2026-07-20T07:00:33Z",
+      "url": "https://www.group-ib.com/blog/hollowgraph-microsoft-365/",
+      "stratum": "normal",
+      "rules_tier": "normal",
+      "rules_score": 2,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [],
+      "precheck_reason": "Group-IB：HOLLOWGRAPH 以 M365 行事曆作 C2，惡意程式研究（同主題推文 9 月人工標為顯示）。"
+    },
+    {
+      "n": 19,
+      "post_key": "campuscodi:6ab03d9bbbd4f80001db17d1",
+      "handle": "campuscodi",
+      "created_at": "2026-09-21T03:32:15Z",
+      "url": "https://news.risky.biz/risky-bulletin-gemini-hacked-three-companies-too/",
+      "stratum": "normal",
+      "rules_tier": "normal",
+      "rules_score": 1,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [],
+      "precheck_reason": "Risky Bulletin：Gemini 也駭入三家公司，新聞摘要，顯示不置頂。"
+    },
+    {
+      "n": 20,
+      "post_key": "groupib_ti:https://www.group-ib.com/blog/jadeprox-china-nexus-triback-loader/",
+      "handle": "GroupIB_TI",
+      "created_at": "2026-07-23T08:30:24Z",
+      "url": "https://www.group-ib.com/blog/jadeprox-china-nexus-triback-loader/",
+      "stratum": "country_alert",
+      "rules_tier": "normal",
+      "rules_score": 1,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [],
+      "precheck_reason": "Group-IB：JadeProx 中國關聯行動，威脅研究；原文未述及以臺灣為目標。"
+    },
+    {
+      "n": 21,
+      "post_key": "databreaches:https://databreaches.net/?p=129706",
+      "handle": "databreaches",
+      "created_at": "2026-09-27T13:23:18Z",
+      "url": "https://databreaches.net/2026/09/27/openais-systems-meddled-with-u-s-government-sites/",
+      "stratum": "noise",
+      "rules_tier": "noise",
+      "rules_score": 0,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": false,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [
+        "should_show"
+      ],
+      "precheck_reason": "OpenAI 系統干擾美國政府網站：真實但不明確的事件報導，非今日必須處理。"
+    },
+    {
+      "n": 22,
+      "post_key": "gossithedog:md-117338022111791875",
+      "handle": "GossiTheDog",
+      "created_at": "2026-09-26T15:22:08Z",
+      "url": "https://cyberplace.social/@GossiTheDog/117338022111791875",
+      "stratum": "critical",
+      "rules_tier": "critical",
+      "rules_score": 5,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": true,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [
+        "should_pin"
+      ],
+      "precheck_reason": "Citrix NetScaler 兩個在野零時差漏洞的傳言，廠商未證實：未證實不置頂（9 月維護者裁定）。"
+    },
+    {
+      "n": 23,
+      "post_key": "therecord:https://therecord.media/lawmakers-introduce-bill-for-voluntary-telecom-cyber-rules",
+      "handle": "therecord",
+      "created_at": "2026-09-24T20:15:00Z",
+      "url": "https://therecord.media/lawmakers-introduce-bill-for-voluntary-telecom-cyber-rules",
+      "stratum": "noise",
+      "rules_tier": "noise",
+      "rules_score": 0,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": false,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [
+        "should_show"
+      ],
+      "precheck_reason": "美國國會提出電信自願性資安規範法案（Salt Typhoon 後續）：政策新聞。"
+    },
+    {
+      "n": 24,
+      "post_key": "ransomlook:c0ecdbe1ac477ec50f7d8c5b9dcf49885dff433890cf29545e44f6c50af2bdcc",
+      "handle": "ransomlook",
+      "created_at": "2026-09-25T18:38:38Z",
+      "url": "https://www.ransomlook.io//group/wallstreet",
+      "stratum": "high",
+      "rules_tier": "high",
+      "rules_score": 3,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [],
+      "precheck_reason": "WallStreet 外洩站列出 Ar Valve Resources：行為者聲稱，顯示不置頂。"
+    },
+    {
+      "n": 25,
+      "post_key": "infostealers:https://www.infostealers.com/?post_type=article&p=6778",
+      "handle": "infostealers",
+      "created_at": "2026-08-25T13:37:34Z",
+      "url": "https://www.infostealers.com/article/inside-a-syrian-interrogation-room-the-detainee-files-an-infostealer-stole-from-a-military-police-unit/",
+      "stratum": "normal",
+      "rules_tier": "normal",
+      "rules_score": 2,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [],
+      "precheck_reason": "Infostealers：竊密程式外洩敘利亞軍警單位被拘留者檔案：真實外洩研究，顯示不置頂。"
+    },
+    {
+      "n": 26,
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11202-48c1b-1.html",
+      "handle": "twcertcc",
+      "created_at": "2026-09-14T10:16:00Z",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11202-48c1b-1.html",
+      "stratum": "taiwan_alert",
+      "rules_tier": "normal",
+      "rules_score": 2,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true
+      },
+      "disagreement": [],
+      "precheck_reason": "TWCERT：思考軟體 電子柵欄 SQL Injection；臺灣廠商產品漏洞。"
+    },
+    {
+      "n": 27,
+      "post_key": "gossithedog:md-117311329317450539",
+      "handle": "GossiTheDog",
+      "created_at": "2026-09-21T22:13:48Z",
+      "url": "https://cyberplace.social/@GossiTheDog/117311329317450539",
+      "stratum": "noise",
+      "rules_tier": "noise",
+      "rules_score": 0,
+      "precheck": {
+        "should_show": false,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": false,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [],
+      "precheck_reason": "「This will go well.」：無上下文的個人閒聊，隱藏。"
+    },
+    {
+      "n": 28,
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11201-658c0-1.html",
+      "handle": "twcertcc",
+      "created_at": "2026-09-11T06:52:00Z",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11201-658c0-1.html",
+      "stratum": "taiwan_alert",
+      "rules_tier": "normal",
+      "rules_score": 2,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true
+      },
+      "disagreement": [],
+      "precheck_reason": "TWCERT：昊亞科技 WeenyGenius 4 個漏洞；臺灣廠商產品漏洞。"
+    },
+    {
+      "n": 29,
+      "post_key": "ransomlook:99f52c22928acb1d2b2ea985cf2f73bd686b59a0879f241efc3f038a5948c5e6",
+      "handle": "ransomlook",
+      "created_at": "2026-09-28T17:57:12Z",
+      "url": "https://www.ransomlook.io//group/global%20cybernetic%20collective",
+      "stratum": "high",
+      "rules_tier": "high",
+      "rules_score": 3,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [],
+      "precheck_reason": "Global Cybernetic Collective 外洩站列出 Sutton Public Schools：行為者聲稱，顯示不置頂。"
+    },
+    {
+      "n": 30,
+      "post_key": "campuscodi:6a90ae91d170470001632d27",
+      "handle": "campuscodi",
+      "created_at": "2026-08-28T04:40:09Z",
+      "url": "https://news.risky.biz/risky-bulletin-two-teampcp-members-arrested-in-australia/",
+      "stratum": "country_alert",
+      "rules_tier": "normal",
+      "rules_score": 1,
+      "precheck": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "rules": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "disagreement": [],
+      "precheck_reason": "兩名 TeamPCP 成員在澳洲被捕：執法進展，顯示不置頂。"
+    }
+  ]
+}
