@@ -4,8 +4,8 @@
  "rules_version": "2026-09-25.0",
  "assessment_version": "2026-09-20.2",
  "signature_version": 2,
- "feed_hash": "e3af2cea00236262dbbd29fd85f8ae095d20207b013e59ebbe224ab4570ec241",
- "generated_at": "2026-10-07T04:43:36.504504+00:00",
+ "feed_hash": "738bbd6a3a08e6bb8c5008318d6f122f66c7f1b5c6e5ef646bee92261668afb2",
+ "generated_at": "2026-10-07T05:53:15.732714+00:00",
  "mode": "shadow_candidates_manual_merge_only",
  "automatic_merge_enabled": false,
  "events": [
@@ -14600,6 +14600,79 @@
      "published_at": "2026-10-05T15:05:00Z",
      "observed_at": "2026-10-06T04:42:46Z",
      "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-649320231b898b76830c4619",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:4775effd5e9c2305a098eb2be06853a5bd18485830e75d8af31a56b953ae46c5"
+   ],
+   "history": [],
+   "content_signature": "e35bbb7e3210744ccd82d40a62f3ab6e6231f26779f670ae54330d40798e8df9",
+   "title": "Merrill Iron & Steel By payoutsking",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:4775effd5e9c2305a098eb2be06853a5bd18485830e75d8af31a56b953ae46c5"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "cf1b13bb5f710126d03c",
+     "name": "Merrill Iron & Steel",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:4775effd5e9c2305a098eb2be06853a5bd18485830e75d8af31a56b953ae46c5",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Merrill Iron & Steel By payoutsking"
+    },
+    {
+     "entity_id": "24fbd48e06447b26597c",
+     "name": "payoutsking",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:4775effd5e9c2305a098eb2be06853a5bd18485830e75d8af31a56b953ae46c5",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Merrill Iron & Steel By payoutsking"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:4775effd5e9c2305a098eb2be06853a5bd18485830e75d8af31a56b953ae46c5",
+     "published_at": "2026-10-07T05:53:09Z",
+     "observed_at": "2026-10-07T05:53:14Z",
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -36263,5 +36336,5 @@
   "recall": null,
   "auto_merge_gate": "not_evaluated"
  },
- "feed_file_hash": "a39d9c85535d33536d16cfc75c5a2a22ee062bbb0c23caa55109eb948b78bb7a"
+ "feed_file_hash": "cb2b6fba0062fe01d1e45a84333ea4980e6ad395604aaeae74e4c378f08cae05"
 }
