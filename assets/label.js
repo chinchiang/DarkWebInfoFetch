@@ -220,8 +220,9 @@ document.addEventListener("click", ev => {
     const { key, field, value } = btn.dataset;
     const answer = state.answers[key] || (state.answers[key] = {});
     const next = value === "1";
-    answer[field] = answer[field] === next ? undefined : next;
-    if (answer[field] === undefined) delete answer[field];
+    /* null, not delete: "cleared" has to survive a reload, or the seeding
+       below refills it from the committed label and the click is lost */
+    answer[field] = answer[field] === next ? null : next;
     saveAnswers();
     renderProgress();
     renderItems();
@@ -304,7 +305,7 @@ fetch("data/evaluation-sample.json", { cache: "no-store" })
       const human = item.human || {};
       const local = state.answers[item.post_key] || (state.answers[item.post_key] = {});
       FIELDS.forEach(f => {
-        if (typeof local[f.key] !== "boolean" && typeof human[f.key] === "boolean") local[f.key] = human[f.key];
+        if (!(f.key in local) && typeof human[f.key] === "boolean") local[f.key] = human[f.key];
       });
       if (!local.notes && human.notes) local.notes = human.notes;
     });
