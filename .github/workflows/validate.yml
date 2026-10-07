@@ -36,5 +36,9 @@ jobs:
       # Freshness is a property of the data, not of this commit: on 09-24 this
       # step went red only because it ran 83 s before fetch.yml refreshed the
       # feed. publish.yml and watchdog.yml keep the gate.
+      # The *_browser.mjs contracts run page scripts against DOM stubs; this
+      # loads the real pages in the runner's preinstalled Chrome.
+      - name: Reader journeys in headless Chrome
+        run: node tests/run_reader_e2e.mjs
       - name: Build the release without the freshness gate
         run: python scripts/build_release.py --skip-freshness
