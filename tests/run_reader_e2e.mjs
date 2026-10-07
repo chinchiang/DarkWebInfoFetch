@@ -50,14 +50,16 @@ const profile = fs.mkdtempSync(path.join(os.tmpdir(), "darkwatch-e2e-"));
 const chrome = spawn(chromePath(), [
   "--headless=new", "--no-sandbox", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
   `--user-data-dir=${profile}`, "--remote-debugging-port=0", "about:blank",
-], { stdio: ["ignore", "ignore", "pipe"] });
+], { stdio: ["ignore", "ignore", "ignore"], detached: true });
 
 async function cleanup() {
   // Wait for Chrome to exit before removing its profile: it keeps writing
   // there for a moment after the signal, and rmSync then fails ENOTEMPTY.
   const exited = chrome.exitCode !== null ? Promise.resolve()
     : new Promise(resolve => chrome.once("exit", resolve));
-  chrome.kill("SIGKILL");
+  // Its own process group (detached), so the renderer and helper processes
+  // go too; killing only the browser left them writing into the profile.
+  try { process.kill(-chrome.pid, "SIGKILL"); } catch { chrome.kill("SIGKILL"); }
   await Promise.race([exited, new Promise(r => setTimeout(r, 5000))]);
   server.close();
   try {
