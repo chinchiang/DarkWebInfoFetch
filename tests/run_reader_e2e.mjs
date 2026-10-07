@@ -52,10 +52,19 @@ const chrome = spawn(chromePath(), [
   `--user-data-dir=${profile}`, "--remote-debugging-port=0", "about:blank",
 ], { stdio: ["ignore", "ignore", "pipe"] });
 
-function cleanup() {
+async function cleanup() {
+  // Wait for Chrome to exit before removing its profile: it keeps writing
+  // there for a moment after the signal, and rmSync then fails ENOTEMPTY.
+  const exited = chrome.exitCode !== null ? Promise.resolve()
+    : new Promise(resolve => chrome.once("exit", resolve));
   chrome.kill("SIGKILL");
+  await Promise.race([exited, new Promise(r => setTimeout(r, 5000))]);
   server.close();
-  fs.rmSync(profile, { recursive: true, force: true });
+  try {
+    fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  } catch (error) {
+    console.error(`could not remove ${profile}: ${error.message}`);  // never the result
+  }
 }
 
 async function devtoolsPort() {
@@ -111,6 +120,6 @@ try {
 } catch (error) {
   console.error(error.message);
 } finally {
-  cleanup();
+  await cleanup();
 }
 process.exit(exitCode);
