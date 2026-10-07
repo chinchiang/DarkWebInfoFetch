@@ -7,8 +7,8 @@
 - [ ] **公開一個下架聯絡信箱。** 放在網站頁尾與 README，讓權利人或作者能要求移除貼文；若日後加入任何 Bluesky 來源，Bluesky 開發者準則也要求這一項。決定信箱後交給 Claude 或自行加上。
 - [x] **Moondancer 兩則標註（2026-09 樣本 #2、#22）。** 2026-09-25 裁定兩則都 pin；規則新增「勒索軟體招募 affiliate」的置頂條件，priority 全語料與 active 皆 1.0／1.0。
 - [ ] **確認 Private vulnerability reporting 已開啟**（repo Settings → Code security）。`SECURITY.md` 指向它；Claude 無權限查看這個設定。
-- [ ] **標註 10 月樣本（#77），之後才看預檢 PR #78。** 標題型來源的評分、新來源的 precision／recall、#78 列的規則候選（「mass exploitation」、`rumour`）都卡在這裡。
-- [ ] **合併 Dependabot PR #79（Pages actions v5）後手動跑一次 `publish.yml`**（Actions → Publish validated public release → Run workflow）。PR 上的檢查不會跑到 deploy，綠勾不代表發布沒問題；審查時沒看到不相容的變更。
+- [x] **標註 10 月樣本（#77），之後才看預檢 PR #78。** 2026-10-07 完成（#81、#78 已合併）；10 月樣本 visibility／priority／taiwan_alert 皆 1.0／1.0。 標題型來源的評分、新來源的 precision／recall、#78 列的規則候選（「mass exploitation」、`rumour`）都卡在這裡。
+- [x] **合併 Dependabot PR #79（Pages actions v5）後手動跑一次 `publish.yml`**（2026-10-07 完成，發布成功）（Actions → Publish validated public release → Run workflow）。PR 上的檢查不會跑到 deploy，綠勾不代表發布沒問題；審查時沒看到不相容的變更。
 - [ ] **要不要設跨故障域的監控？** `watchdog.yml` 也跑在 GitHub Actions 上，2026-10-05 runner 沒接到工作時，抓取失敗、`notify_health` 也沒跑。若要真正獨立，用外部服務（例如 UptimeRobot、Healthchecks.io）每小時探測 `data/feed.json` 的 `fetched_at`；要用哪一家、通知寄到哪裡需要你決定。
 - [ ] **repo 成長**：目前 pack 約 32 MB，每天約 +0.36 MB（一年約 130 MB），主要是每天兩次 commit 的 `data/`。短期不影響；若要處理，選項是把產生的資料移到獨立的 data 分支，或定期壓縮歷史（改寫歷史，需要你同意）。舊的 6 MB `mascot.png` 只存在歷史中。
 
