@@ -80,10 +80,39 @@
       "first_seen_period": "2026-08",
       "human": {
         "should_taiwan_alert": false,
-        "should_show": true
+        "should_show": true,
+        "should_pin": false
       },
       "labelled_by": "rules author (census of all 430 feed posts, blind worksheet)",
-      "labelled_via": "all posts in data/feed.json"
+      "labelled_via": "all posts in data/feed.json",
+      "stratum": "country_alert",
+      "labelled_period": "2026-10"
+    },
+    {
+      "post_key": "campuscodi:6ab03d9bbbd4f80001db17d1",
+      "handle": "campuscodi",
+      "text": "Risky Bulletin: Gemini hacked three companies too",
+      "first_seen_period": "2026-10",
+      "human": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "stratum": "normal",
+      "labelled_period": "2026-10"
+    },
+    {
+      "post_key": "campuscodi:6ab4921b6bfb8500013198cd",
+      "handle": "campuscodi",
+      "text": "Srsly Risky Biz: Bring On the AI Lawsuits",
+      "first_seen_period": "2026-10",
+      "human": {
+        "should_show": false,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "stratum": "noise",
+      "labelled_period": "2026-10"
     },
     {
       "post_key": "campuscodi:md-117030505061653013",
@@ -491,10 +520,13 @@
       "first_seen_period": "2026-08",
       "human": {
         "should_taiwan_alert": false,
-        "should_show": true
+        "should_show": true,
+        "should_pin": false
       },
       "labelled_by": "rules author (census of all 430 feed posts, blind worksheet)",
-      "labelled_via": "all posts in data/feed.json"
+      "labelled_via": "all posts in data/feed.json",
+      "stratum": "country_alert",
+      "labelled_period": "2026-10"
     },
     {
       "post_key": "campuscodi:md-117172996169548801",
@@ -521,7 +553,7 @@
       "labelled_by": "rules author (census of all 430 feed posts, blind worksheet)",
       "labelled_via": "all posts in data/feed.json",
       "stratum": "country_alert",
-      "labelled_period": "2026-09"
+      "labelled_period": "2026-10"
     },
     {
       "post_key": "campuscodi:md-117173017501839920",
@@ -1650,6 +1682,45 @@
       "labelled_via": "all posts in data/feed.json"
     },
     {
+      "post_key": "databreaches:https://databreaches.net/?p=129656",
+      "handle": "databreaches",
+      "text": "Wyoming courts investigate extent of personal data exposed in cybersecurity breach",
+      "first_seen_period": "2026-10",
+      "human": {
+        "should_show": true,
+        "should_pin": true,
+        "should_taiwan_alert": false
+      },
+      "stratum": "critical",
+      "labelled_period": "2026-10"
+    },
+    {
+      "post_key": "databreaches:https://databreaches.net/?p=129701",
+      "handle": "databreaches",
+      "text": "UK: Ten NHS staff removed over Noah Woods data breach",
+      "first_seen_period": "2026-10",
+      "human": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "stratum": "country_alert",
+      "labelled_period": "2026-10"
+    },
+    {
+      "post_key": "databreaches:https://databreaches.net/?p=129706",
+      "handle": "databreaches",
+      "text": "OpenAI’s Systems Meddled With U.S. Government Sites",
+      "first_seen_period": "2026-10",
+      "human": {
+        "should_show": false,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "stratum": "noise",
+      "labelled_period": "2026-10"
+    },
+    {
       "post_key": "gi7w0rm:2064692911862628757",
       "handle": "Gi7w0rm",
       "text": "Playing around with affiliate marketing platforms. Proud to share that I have officially converted 40$ of traffic into 0.03 $ revenue... No idea how affiliate marketing is supposed to generate money if you dont do dirty tricks...",
@@ -2607,6 +2678,45 @@
       "labelled_via": "all posts in data/feed.json"
     },
     {
+      "post_key": "gossithedog:md-117311329317450539",
+      "handle": "GossiTheDog",
+      "text": "This will go well.",
+      "first_seen_period": "2026-10",
+      "human": {
+        "should_show": false,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "stratum": "noise",
+      "labelled_period": "2026-10"
+    },
+    {
+      "post_key": "gossithedog:md-117338022111791875",
+      "handle": "GossiTheDog",
+      "text": "There are rumours swirling for the past week behind the scenes that there are two actively exploited zero days in Citrix Netscaler. The rumours have now broken containment to Reddit. FWIW I’ve been trying to get Citrix to talk about it, they won’t.",
+      "first_seen_period": "2026-10",
+      "human": {
+        "should_show": true,
+        "should_pin": true,
+        "should_taiwan_alert": false
+      },
+      "stratum": "critical",
+      "labelled_period": "2026-10"
+    },
+    {
+      "post_key": "gossithedog:md-117352481501981552",
+      "handle": "GossiTheDog",
+      "text": "#PitScaler is under mass exploitation, seeing it spray and pray now. I’ve done some firmware version scanning, fewer than 10% of boxes are patched as of an hour ago.",
+      "first_seen_period": "2026-10",
+      "human": {
+        "should_show": false,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "stratum": "noise",
+      "labelled_period": "2026-10"
+    },
+    {
       "post_key": "groupib_ti:2064614121539289411",
       "handle": "GroupIB_TI",
       "text": "#SilabRAT is a newly emerging Malware-as-a-Service (#MaaS) platform developed by the threat actor \"o1oo1\" and advertised on underground forums since late 2025. Sold for $5,000 per month, the Remote Access Trojan (#RAT) combines credential theft, session hijacking, HVNC access, Chrome App-Bound Encryption bypasses using COM elevation, and cryptocurrency-focused tooling into a single platform built for financially motivated cybercrime.",
@@ -2946,10 +3056,13 @@
       "first_seen_period": "2026-08",
       "human": {
         "should_taiwan_alert": false,
-        "should_show": true
+        "should_show": true,
+        "should_pin": false
       },
       "labelled_by": "rules author (census of all 430 feed posts, blind worksheet)",
-      "labelled_via": "all posts in data/feed.json"
+      "labelled_via": "all posts in data/feed.json",
+      "stratum": "normal",
+      "labelled_period": "2026-10"
     },
     {
       "post_key": "groupib_ti:https://www.group-ib.com/blog/incident-response-questions/",
@@ -2970,10 +3083,13 @@
       "first_seen_period": "2026-08",
       "human": {
         "should_taiwan_alert": false,
-        "should_show": true
+        "should_show": true,
+        "should_pin": false
       },
       "labelled_by": "rules author (census of all 430 feed posts, blind worksheet)",
-      "labelled_via": "all posts in data/feed.json"
+      "labelled_via": "all posts in data/feed.json",
+      "stratum": "country_alert",
+      "labelled_period": "2026-10"
     },
     {
       "post_key": "groupib_ti:https://www.group-ib.com/blog/millenium-rat-maas/",
@@ -3054,10 +3170,13 @@
       "first_seen_period": "2026-08",
       "human": {
         "should_taiwan_alert": false,
-        "should_show": true
+        "should_show": false,
+        "should_pin": false
       },
       "labelled_by": "rules author (census of all 430 feed posts, blind worksheet)",
-      "labelled_via": "all posts in data/feed.json"
+      "labelled_via": "all posts in data/feed.json",
+      "stratum": "noise",
+      "labelled_period": "2026-10"
     },
     {
       "post_key": "groupib_ti:https://www.group-ib.com/blog/scalable-bridges-ciaops-library/",
@@ -3118,6 +3237,32 @@
       },
       "labelled_by": "rules author (census of all 430 feed posts, blind worksheet)",
       "labelled_via": "all posts in data/feed.json"
+    },
+    {
+      "post_key": "infostealers:https://www.infostealers.com/?post_type=article&p=6778",
+      "handle": "infostealers",
+      "text": "Inside a Syrian Interrogation Room: The Detainee Files an Infostealer Stole From a Military Police Unit",
+      "first_seen_period": "2026-10",
+      "human": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "stratum": "normal",
+      "labelled_period": "2026-10"
+    },
+    {
+      "post_key": "infostealers:https://www.infostealers.com/?post_type=article&p=6819",
+      "handle": "infostealers",
+      "text": "HBO Max ads on a compromised Reddit account exposed a massive PasteSwitch ClickFix operation",
+      "first_seen_period": "2026-10",
+      "human": {
+        "should_show": true,
+        "should_pin": true,
+        "should_taiwan_alert": false
+      },
+      "stratum": "critical",
+      "labelled_period": "2026-10"
     },
     {
       "post_key": "monthreat:2081755158292136413",
@@ -3835,6 +3980,19 @@
       "labelled_via": "all posts in data/feed.json"
     },
     {
+      "post_key": "ransomlook:0cc58ab54046c8feb615b7eabad92f17af712bb1e5321ee03c1694ea36ef00bc",
+      "handle": "ransomlook",
+      "text": "Grupo Caberj By inc ransom",
+      "first_seen_period": "2026-10",
+      "human": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "stratum": "high",
+      "labelled_period": "2026-10"
+    },
+    {
       "post_key": "ransomlook:0d250ded4087db0fa1c40bea112b43c06720adc3b311bca4d24f765e0614109d",
       "handle": "ransomlook",
       "text": "Country Oaks Veterinary Clinic By orova",
@@ -3970,6 +4128,19 @@
       },
       "labelled_by": "rules author (census extended to the 87 posts that arrived after 2026-08-29, blind worksheet)",
       "labelled_via": "all posts in data/feed.json"
+    },
+    {
+      "post_key": "ransomlook:3513b750d09082009f711dcda49c437c46029c7c380e888fcea2ce46e954e652",
+      "handle": "ransomlook",
+      "text": "Mortel By imnotavillian",
+      "first_seen_period": "2026-10",
+      "human": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "stratum": "high",
+      "labelled_period": "2026-10"
     },
     {
       "post_key": "ransomlook:3f69e3ef8ae33a8946c343599887c5fcdc33682e596dbdd368f383ebb71fa7a2",
@@ -4327,6 +4498,19 @@
       "labelled_via": "all posts in data/feed.json"
     },
     {
+      "post_key": "ransomlook:99f52c22928acb1d2b2ea985cf2f73bd686b59a0879f241efc3f038a5948c5e6",
+      "handle": "ransomlook",
+      "text": "Sutton Public Schools By global cybernetic collective",
+      "first_seen_period": "2026-10",
+      "human": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "stratum": "high",
+      "labelled_period": "2026-10"
+    },
+    {
       "post_key": "ransomlook:9a92d251507835f28e2bd25951a5f826a2e58347cb29ca8c0fbd157da96ed909",
       "handle": "ransomlook",
       "text": "LGG Advisors By qilin",
@@ -4563,6 +4747,19 @@
       },
       "labelled_by": "rules author (census extended to the 87 posts that arrived after 2026-08-29, blind worksheet)",
       "labelled_via": "all posts in data/feed.json"
+    },
+    {
+      "post_key": "ransomlook:c0ecdbe1ac477ec50f7d8c5b9dcf49885dff433890cf29545e44f6c50af2bdcc",
+      "handle": "ransomlook",
+      "text": "Ar Valve Resources By wallstreet",
+      "first_seen_period": "2026-10",
+      "human": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "stratum": "high",
+      "labelled_period": "2026-10"
     },
     {
       "post_key": "ransomlook:c116618fb6e3bbb7b9068a217fc0c55917f11ed2b4d903225a21ec135a698a4c",
@@ -4806,6 +5003,19 @@
       },
       "labelled_by": "rules author (census of all 430 feed posts, blind worksheet)",
       "labelled_via": "all posts in data/feed.json"
+    },
+    {
+      "post_key": "ransomlook:e7b4d442eed3a85c2e9c485bd5a0b6f74aa899e596828aa8d5ea03fd7d32c60e",
+      "handle": "ransomlook",
+      "text": "PROJAHN By lamashtu",
+      "first_seen_period": "2026-10",
+      "human": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "stratum": "high",
+      "labelled_period": "2026-10"
     },
     {
       "post_key": "ransomlook:eb00e018496e4f02c8a2141b29349e83530557e6c1ad5f80bebecd5ca79def4a",
@@ -6312,6 +6522,32 @@
       "labelled_via": "all posts in data/feed.json"
     },
     {
+      "post_key": "therecord:https://therecord.media/arizona-supreme-court-says-hackers-stole-data",
+      "handle": "therecord",
+      "text": "Arizona Supreme Court says hackers stole residents’ personal data",
+      "first_seen_period": "2026-10",
+      "human": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "stratum": "normal",
+      "labelled_period": "2026-10"
+    },
+    {
+      "post_key": "therecord:https://therecord.media/lawmakers-introduce-bill-for-voluntary-telecom-cyber-rules",
+      "handle": "therecord",
+      "text": "Lawmakers introduce bill for voluntary telecom cyber rules after Salt Typhoon hacks",
+      "first_seen_period": "2026-10",
+      "human": {
+        "should_show": false,
+        "should_pin": false,
+        "should_taiwan_alert": false
+      },
+      "stratum": "noise",
+      "labelled_period": "2026-10"
+    },
+    {
       "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11025-fa1d9-1.html",
       "handle": "twcertcc",
       "text": "博格資訊管理顧問｜博格管理系統 - 存在2個漏洞",
@@ -6345,10 +6581,13 @@
       "first_seen_period": "2026-08",
       "human": {
         "should_taiwan_alert": true,
-        "should_show": true
+        "should_show": true,
+        "should_pin": false
       },
       "labelled_by": "rules author (census of all 430 feed posts, blind worksheet)",
-      "labelled_via": "all posts in data/feed.json"
+      "labelled_via": "all posts in data/feed.json",
+      "stratum": "taiwan_alert",
+      "labelled_period": "2026-10"
     },
     {
       "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11035-5c640-1.html",
@@ -6461,7 +6700,7 @@
       "labelled_by": "rules author (census of all 430 feed posts, blind worksheet)",
       "labelled_via": "all posts in data/feed.json",
       "stratum": "taiwan_alert",
-      "labelled_period": "2026-08"
+      "labelled_period": "2026-10"
     },
     {
       "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11117-4f503-1.html",
@@ -6485,10 +6724,13 @@
       "first_seen_period": "2026-08",
       "human": {
         "should_taiwan_alert": true,
-        "should_show": true
+        "should_show": true,
+        "should_pin": false
       },
       "labelled_by": "rules author (census of all 430 feed posts, blind worksheet)",
-      "labelled_via": "all posts in data/feed.json"
+      "labelled_via": "all posts in data/feed.json",
+      "stratum": "taiwan_alert",
+      "labelled_period": "2026-10"
     },
     {
       "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11119-25dfc-1.html",
@@ -6527,10 +6769,13 @@
       "first_seen_period": "2026-08",
       "human": {
         "should_taiwan_alert": true,
-        "should_show": true
+        "should_show": true,
+        "should_pin": false
       },
       "labelled_by": "rules author (census of all 430 feed posts, blind worksheet)",
-      "labelled_via": "all posts in data/feed.json"
+      "labelled_via": "all posts in data/feed.json",
+      "stratum": "taiwan_alert",
+      "labelled_period": "2026-10"
     },
     {
       "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11129-4a040-1.html",
@@ -6585,6 +6830,45 @@
       },
       "labelled_by": "rules author (census of all 430 feed posts, blind worksheet)",
       "labelled_via": "all posts in data/feed.json"
+    },
+    {
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11176-a4cc2-1.html",
+      "handle": "twcertcc",
+      "text": "旭辰資訊｜SmartIT Desktop Manager - 存在4個漏洞",
+      "first_seen_period": "2026-10",
+      "human": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true
+      },
+      "stratum": "taiwan_alert",
+      "labelled_period": "2026-10"
+    },
+    {
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11201-658c0-1.html",
+      "handle": "twcertcc",
+      "text": "昊亞科技｜WeenyGenius - 存在4個漏洞",
+      "first_seen_period": "2026-10",
+      "human": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true
+      },
+      "stratum": "taiwan_alert",
+      "labelled_period": "2026-10"
+    },
+    {
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11202-48c1b-1.html",
+      "handle": "twcertcc",
+      "text": "思考軟體科技｜電子柵欄 - SQL Injection",
+      "first_seen_period": "2026-10",
+      "human": {
+        "should_show": true,
+        "should_pin": false,
+        "should_taiwan_alert": true
+      },
+      "stratum": "taiwan_alert",
+      "labelled_period": "2026-10"
     },
     {
       "post_key": "vxunderground:2084665555001201031",
@@ -7121,8 +7405,8 @@
       "labelled_via": "all posts in data/feed.json"
     }
   ],
-  "updated_at": "2026-10-07T05:44:39Z",
-  "size": 560,
+  "updated_at": "2026-10-07T06:37:37Z",
+  "size": 580,
   "parser_version": "2026-09-20.1",
   "rules_version": "2026-09-25.0"
 }

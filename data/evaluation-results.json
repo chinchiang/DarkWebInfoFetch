@@ -2,72 +2,72 @@
   "schema_version": 1,
   "parser_version": "2026-09-20.1",
   "period": "2026-10",
-  "scored_at": "2026-10-07T05:44:39Z",
+  "scored_at": "2026-10-07T06:37:37Z",
   "rules_version": "2026-09-25.0",
   "sampled_under_rules_version": "2026-09-25.0",
   "sample_size": 30,
-  "labeled": 0,
-  "coverage": 0.0,
+  "labeled": 30,
+  "coverage": 1.0,
   "tasks": {
     "visibility": {
-      "labeled": 0,
-      "tp": 0,
+      "labeled": 30,
+      "tp": 24,
       "fp": 0,
       "fn": 0,
-      "tn": 0,
-      "precision": null,
-      "recall": null
+      "tn": 6,
+      "precision": 1.0,
+      "recall": 1.0
     },
     "priority": {
-      "labeled": 0,
-      "tp": 0,
-      "fp": 0,
-      "fn": 0,
-      "tn": 0,
-      "precision": null,
-      "recall": null
-    },
-    "taiwan_alert": {
-      "labeled": 0,
-      "tp": 0,
-      "fp": 0,
-      "fn": 0,
-      "tn": 0,
-      "precision": null,
-      "recall": null
-    }
-  },
-  "corpus": {
-    "corpus_size": 560,
-    "visibility": {
-      "labeled": 544,
-      "tp": 393,
-      "fp": 42,
-      "fn": 6,
-      "tn": 103,
-      "precision": 0.9034,
-      "recall": 0.985
-    },
-    "priority": {
-      "labeled": 85,
+      "labeled": 30,
       "tp": 3,
       "fp": 0,
       "fn": 0,
-      "tn": 82,
+      "tn": 27,
       "precision": 1.0,
       "recall": 1.0
     },
     "taiwan_alert": {
-      "labeled": 543,
-      "tp": 20,
+      "labeled": 30,
+      "tp": 7,
       "fp": 0,
       "fn": 0,
-      "tn": 523,
+      "tn": 23,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "corpus": {
+    "corpus_size": 580,
+    "visibility": {
+      "labeled": 564,
+      "tp": 408,
+      "fp": 42,
+      "fn": 5,
+      "tn": 109,
+      "precision": 0.9067,
+      "recall": 0.9879
+    },
+    "priority": {
+      "labeled": 113,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "tn": 107,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "taiwan_alert": {
+      "labeled": 563,
+      "tp": 23,
+      "fp": 0,
+      "fn": 0,
+      "tn": 540,
       "precision": 1.0,
       "recall": 1.0
     },
     "active_sources": {
-      "corpus_size": 405,
+      "corpus_size": 425,
       "retired_excluded": 155,
       "retired_handles": [
         "CTI_Alerts",
@@ -78,33 +78,33 @@
         "vxunderground"
       ],
       "visibility": {
-        "labeled": 389,
-        "tp": 315,
+        "labeled": 409,
+        "tp": 330,
         "fp": 15,
-        "fn": 6,
-        "tn": 53,
-        "precision": 0.9545,
-        "recall": 0.9813
+        "fn": 5,
+        "tn": 59,
+        "precision": 0.9565,
+        "recall": 0.9851
       },
       "priority": {
-        "labeled": 53,
-        "tp": 2,
+        "labeled": 81,
+        "tp": 5,
         "fp": 0,
         "fn": 0,
-        "tn": 51,
+        "tn": 76,
         "precision": 1.0,
         "recall": 1.0
       },
       "taiwan_alert": {
-        "labeled": 388,
-        "tp": 20,
+        "labeled": 408,
+        "tp": 23,
         "fp": 0,
         "fn": 0,
-        "tn": 368,
+        "tn": 385,
         "precision": 1.0,
         "recall": 1.0
       }
     }
   },
-  "corpus_size": 560
+  "corpus_size": 580
 }
