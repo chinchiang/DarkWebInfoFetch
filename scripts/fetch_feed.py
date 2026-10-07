@@ -2391,7 +2391,9 @@ def write_rss(feed):
         "CRITICAL and HIGH public threat-intelligence posts curated by DARK//WATCH. "
         "Verify against the original source before operational use."
     )
-    ET.SubElement(channel, "language").text = "zh-TW"
+    # The items are the posts' original text, which is English for every
+    # source but twcertcc; the zh-TW translations are not in this feed.
+    ET.SubElement(channel, "language").text = "en"
     built = parse_iso(feed.get("rebuilt_at") or feed.get("generated_at"))
     if built:
         ET.SubElement(channel, "lastBuildDate").text = format_datetime(built, usegmt=True)

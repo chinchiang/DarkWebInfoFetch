@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -77,6 +78,18 @@ def scan_public(stage, strict=True):
                 continue
             for value in values:
                 scan(value, name)
+        elif file.suffix == ".xml":
+            # RSS is generated from the same records, so a private field that
+            # leaked into one would surface here as an element.
+            try:
+                root = ET.fromstring(file.read_bytes())
+            except ET.ParseError:
+                if strict:
+                    raise
+                continue
+            tags = {element.tag.rsplit("}", 1)[-1] for element in root.iter()}
+            if PRIVATE_KEYS.intersection(tags):
+                raise ValueError("Private collaboration fields in public artifact: " + name)
 
 
 def build(root=ROOT, output=None, validate=True, freshness=True):
@@ -90,6 +103,10 @@ def build(root=ROOT, output=None, validate=True, freshness=True):
     with tempfile.TemporaryDirectory(dir=output, prefix="candidate-") as temporary:
         stage = Path(temporary)
         for name in PUBLIC_FILES:
+            # copyfile follows links, so a symlinked data/feed.json would ship
+            # whatever private file it points at under an allowlisted name.
+            if (root / name).is_symlink():
+                raise ValueError(f"Public file cannot be a symlink: {name}")
             target = stage / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(root / name, target)
@@ -118,7 +135,7 @@ def build(root=ROOT, output=None, validate=True, freshness=True):
             if file.is_file() and not file.is_symlink() and file.name in PUBLIC_ASSETS:
                 shutil.copyfile(file, assets / file.name)
         # Evaluation source text remains internal; never deploy the repository root.
-        (stage / "label.html").write_text('<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>內部標註工作台</title><h1>標註資料僅供內部使用</h1><p>公開發布包不包含人工樣本或永久語料。請在受控的本機工作區開啟標註工作台。</p><p>Labelling stays in a local checkout: <code>git pull</code>, then <code>python -m http.server 8765 --bind 127.0.0.1</code> and open <code>http://127.0.0.1:8765/label.html</code>.</p><a href="index.html">返回情資列表</a></html>', encoding="utf-8")
+        (stage / "label.html").write_text('<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; base-uri \'none\'; form-action \'none\'"><meta name="viewport" content="width=device-width"><title>內部標註工作台</title><h1>標註資料僅供內部使用</h1><p>公開發布包不包含人工樣本或永久語料。請在受控的本機工作區開啟標註工作台。</p><p>Labelling stays in a local checkout: <code>git pull</code>, then <code>python -m http.server 8765 --bind 127.0.0.1</code> and open <code>http://127.0.0.1:8765/label.html</code>.</p><a href="index.html">返回情資列表</a></html>', encoding="utf-8")
         feed = json.loads((stage / "data/feed.json").read_text(encoding="utf-8"))
         if not feed.get("parser_version") or not feed.get("posts"):
             raise ValueError("Missing versioned evidence feed")

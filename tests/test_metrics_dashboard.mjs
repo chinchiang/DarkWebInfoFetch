@@ -47,6 +47,7 @@ function loadDashboard(lang, extraMetrics = [], theme = "light") {
 
   global.document = {
     documentElement: { dataset: {}, lang: "" },
+    querySelectorAll: () => [],
     getElementById(id) {
       if (!els.has(id)) els.set(id, element(id));
       return els.get(id);

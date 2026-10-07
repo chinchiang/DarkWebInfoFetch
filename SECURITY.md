@@ -64,8 +64,9 @@ pages — is chosen by a third party.
   any SQLite file) must never ship. `data/publication.json` records what
   actually went live. A way to get a private file into the artifact, or to make
   the site claim a publication that did not happen, is in scope.
-- **Publication holds.** Sources under `publication_hold` (currently
-  Ransomware.live and DarkWebInformer) must not appear in the feed, RSS, CSV,
+- **Publication holds.** Sources under `publication_hold` (the current list is
+  `publication_holds` in `data/feed.json`; as of 2026-10-07 Ransomware.live,
+  DarkWebInformer and Gi7w0rm) must not appear in the feed, RSS, CSV,
   events or reader output. A path that leaks their content into the public
   artifact is a policy breach we treat as a security issue.
 - **The private workbench.** Authentication is per account with
@@ -100,6 +101,8 @@ pages — is chosen by a third party.
 ## Threat model in one line
 
 Every RSS document, post, link and advisory page is attacker-chosen; the
-Actions runner holds a write token; the public artifact must contain only what
+Actions runner holds a write token (only in the commit step: checkouts keep no
+credentials, so the steps that parse feeds never see it); the public artifact
+must contain only what
 the allowlist says. Nothing else is trusted either, but those are the inputs
 an attacker controls and the assets they would want.

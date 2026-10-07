@@ -320,6 +320,13 @@ const I18N = {
     catLabel: "分類", tagLabel: "主題",
     catAll: "全部", catCore: "高度推薦", catStrong: "強力推薦", catExtra: "補充推薦", catZh: "中文情資",
     catRetired: "已停止收錄",
+    pagesNav: "頁面",
+    tabTriage: "今日分流",
+    footEvents: "事件分流",
+    footMetrics: "評鑑儀表板",
+    footLabel: "人工標註（僅限本機工作區）",
+    eventAssessment: "事件判定",
+    accountHeld: "再發布權限待確認 · 已暫停",
     tagNames: { ransomware: "勒索軟體", breach: "資料外洩", market: "暗網市場", malware: "惡意軟體", vuln: "漏洞/利用", darkweb: "Onion/Tor", phishing: "網路釣魚", apt: "APT", ddos: "DDoS", credential: "帳密", access: "初始存取", crypto: "加密資產", incident: "資安事件", supplychain: "供應鏈", ai: "AI 安全", fraud: "詐騙", lawenforcement: "執法行動", other: "其他" },
     sortLabel: "排序", sortPriority: "🔴 CRITICAL 置頂", sortLatest: "最新",
     priorityBadge: "⚡ 高優先", criticalBadge: "🔴 極重要",
@@ -337,7 +344,7 @@ const I18N = {
     kwLabel: "★ 關注關鍵字",
     kwPlaceholder: "輸入關鍵字後按 Enter 加入…",
     kwRemove: "移除",
-    alertHit: (name, n) => `警示:偵測到 ${n} 則與「${name}」相關的情資 — 點擊只看相關貼文`,
+    alertHit: (name, n) => `警示:偵測到 ${n} 則與「${name}」相關的情資 — 點選只看相關貼文`,
     alertNone: name => `目前沒有與「${name}」相關的情資`,
     alertView: "只看相關貼文", alertClear: "✕ 清除篩選,顯示全部",
     watchTag: name => `${name}相關`,
@@ -374,6 +381,13 @@ const I18N = {
     catLabel: "Category", tagLabel: "Topic",
     catAll: "All", catCore: "Top picks", catStrong: "Strong", catExtra: "Extra", catZh: "Chinese",
     catRetired: "retired",
+    pagesNav: "Pages",
+    tabTriage: "Daily triage",
+    footEvents: "Events",
+    footMetrics: "Evaluation dashboard",
+    footLabel: "Labelling (local checkout only)",
+    eventAssessment: "Event assessment",
+    accountHeld: "Paused: redistribution permission pending",
     tagNames: { ransomware: "Ransomware", breach: "Data breach", market: "Dark market", malware: "Malware", vuln: "Vuln/Exploit", darkweb: "Onion/Tor", phishing: "Phishing", apt: "APT", ddos: "DDoS", credential: "Credentials", access: "Initial access", crypto: "Crypto theft", incident: "Incident", supplychain: "Supply chain", ai: "AI security", fraud: "Fraud", lawenforcement: "Law enforcement", other: "Other" },
     sortLabel: "Sort", sortPriority: "🔴 CRITICAL first", sortLatest: "Latest",
     priorityBadge: "⚡ PRIORITY", criticalBadge: "🔴 CRITICAL",
@@ -418,8 +432,10 @@ const I18N = {
    that -- @DailyDarkWeb, @vxunderground and @MonThreat, retired months ago --
    two more sent the reader to x.com for sources that publish on a Mastodon
    instance, and four active sources had no placeholder at all, among them both
-   leak-site trackers. It is one post per *active* source now, asserted handle
-   for handle and URL for URL against the Python roster by SeedFallbackTests,
+   leak-site trackers. It is one post per *active* source now -- not retired
+   and not on publication hold, since a held source is not fetched either --
+   asserted handle for handle and URL for URL against the Python roster by
+   SeedFallbackTests,
    which is the only thing that will keep it true: nothing a reader does reaches
    this code path, so it cannot rot loudly.
 
@@ -442,14 +458,6 @@ const SEED = {
   generated_at: "2026-07-11T00:00:00Z",
   source: "sample",
   posts: [
-    { id: "s1", handle: "DarkWebInformer", name: "Dark Web Informer", sample: true,
-      tier: "high", score: 5, countries: [],
-      text: "[Sample 示範] Data breach / leak alert placeholder — IOC and dark web market updates from @DarkWebInformer will appear here after the first scheduled fetch.",
-      url: "https://x.com/DarkWebInformer", created_at: "2026-07-10T22:10:00Z", tags: ["breach", "market", "darkweb"] },
-    { id: "s2", handle: "ransomwarelive", name: "Ransomware.live", sample: true,
-      tier: "high", score: 5, countries: [],
-      text: "[Sample 示範] Ransomware victim placeholder — each leak-site listing @ransomwarelive publishes will appear here after the first scheduled fetch.",
-      url: "https://www.ransomware.live/", created_at: "2026-07-10T21:40:00Z", tags: ["ransomware", "breach"] },
     { id: "s3", handle: "ransomlook", name: "RansomLook", sample: true,
       tier: "high", score: 6, countries: [],
       text: "[Sample 示範] Leak-site and forum tracking placeholder — ransomware victims and underground forum posts indexed by @ransomlook will appear here after the first scheduled fetch.",
@@ -466,10 +474,6 @@ const SEED = {
       tier: "high", score: 3, countries: [],
       text: "[Sample 示範] Vendor research placeholder — APT campaign and malware writeups from @GroupIB_TI will appear here after the first scheduled fetch.",
       url: "https://www.group-ib.com/blog/", created_at: "2026-07-10T15:30:00Z", tags: ["malware", "apt"] },
-    { id: "s7", handle: "Gi7w0rm", name: "Gi7w0rm", sample: true,
-      tier: "high", score: 5, countries: [],
-      text: "[Sample 示範] Researcher notes placeholder — malware and data leak findings from @Gi7w0rm will appear here after the first scheduled fetch.",
-      url: "https://infosec.exchange/@Gi7w0rm", created_at: "2026-07-10T12:45:00Z", tags: ["breach", "malware"] },
     /* countries stays empty here as it does on every sample, and this is the
        only field in the seed that is not what the fetcher would return:
        classify_countries() gives ["taiwan"] for any twcertcc post scoring this
@@ -653,6 +657,10 @@ function renderStatic() {
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const val = L[el.dataset.i18n];
     if (typeof val === "string") el.textContent = val;
+  });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => {
+    const val = L[el.dataset.i18nAria];
+    if (typeof val === "string") el.setAttribute("aria-label", val);
   });
   $("hero-title").innerHTML = L.titleHtml;
   $("search").placeholder = L.searchPlaceholder;
@@ -876,17 +884,20 @@ function renderAccounts() {
        its handle in place of a name and no description. Silently omitting it is
        how the roster and the site drifted in the first place. */
     const desc = meta.desc ? meta.desc[state.lang] : "";
-    html += `<button class="account${off ? " account-off" : ""}" data-account="${handle}" style="--acc:${CATEGORY_STYLE(meta.category).color}"` +
+    const healthText = off ? L.catRetired : held ? status : status + " · " + failures;
+    html += `<button class="account${off ? " account-off" : ""}" data-account="${escapeHtml(handle)}" style="--acc:${CATEGORY_STYLE(meta.category).color}"` +
       ` aria-pressed="${state.account === handle}">` +
       `<span class="acc-head">` +
         `<span class="ava" aria-hidden="true">${escapeHtml(handle[0].toUpperCase())}</span>` +
-        `<span class="handle">@${handle}</span>` +
+        `<span class="handle">@${escapeHtml(handle)}</span>` +
         `<span class="cat">${escapeHtml(off ? L.catRetired : (catNames[meta.category] || meta.category || ""))}</span>` +
-        `<span class="health ${dot}" title="${escapeHtml(off ? L.catRetired : held ? status : status + " · " + failures)}">●</span>` +
+        /* colour and a tooltip are not a state a screen reader can hear */
+        `<span class="health ${dot}" title="${escapeHtml(healthText)}"><span aria-hidden="true">●</span><span class="visually-hidden">${escapeHtml(healthText)}</span></span>` +
       `</span>` +
-      `<div class="desc">${escapeHtml(desc)}</div>` +
-      `<div class="source-freshness">${escapeHtml(sourceFreshnessText(handle))}</div>` +
-      `<div class="count">${escapeHtml((state.data.publication_holds || []).includes(handle) ? (state.lang === "zh" ? "再發布權限待確認 · 已暫停" : "Paused: redistribution permission pending") : L.postsCount(counts[handle] || 0))}</div>` +
+      /* spans, not divs: a <button> may only hold phrasing content */
+      `<span class="desc">${escapeHtml(desc)}</span>` +
+      `<span class="source-freshness">${escapeHtml(sourceFreshnessText(handle))}</span>` +
+      `<span class="count">${escapeHtml(held ? L.accountHeld : L.postsCount(counts[handle] || 0))}</span>` +
       `</button>`;
   }
   $("account-list").innerHTML = html;
@@ -1009,7 +1020,7 @@ function renderFeed() {
       (p.handle === "ransomlook" ? `<p class="evidence-note"><a href="https://www.ransomlook.io/about" target="_blank" rel="noopener noreferrer">Source: RansomLook · CC BY 4.0</a> · ${state.lang === "zh" ? "已加分類；譯文為機器翻譯" : "Classification added; translations are machine-generated"}</p>` : "") +
       `<p class="card-text">${linkify(bodyText)}</p>` +
       iocButtons(p, L) +
-      '<a class="event-link" href="events.html#item=' + encodeURIComponent(p.source_item?.source_item_id || (p.handle.toLowerCase() + ':' + p.id)) + '">事件判定 / Event assessment</a>' +
+      '<a class="event-link" href="events.html#item=' + encodeURIComponent(p.source_item?.source_item_id || (p.handle.toLowerCase() + ':' + p.id)) + '">' + escapeHtml(t().eventAssessment) + '</a>' +
       renderEvidence(p) +
       `<div class="card-foot">${tags}${transUi}` +
         actions +
@@ -1085,6 +1096,25 @@ function renderAll() {
   renderFeed();
 }
 
+/* Every re-render rewrites the controls it draws, so the button a keyboard
+   user just pressed is gone and focus falls to <body>: starring a card sent
+   them back to the top of the page. Find the control's replacement by the
+   same data attribute (or id) and put focus back on it. */
+const FOCUS_KEYS = ["favorite", "orig", "chip", "account"];
+function keepFocus(render) {
+  const el = document.activeElement;
+  const key = el && el.dataset ? FOCUS_KEYS.find(k => el.dataset[k] !== undefined) : null;
+  const value = key ? el.dataset[key] : null;
+  const id = el && el.id;
+  render();
+  if (!el || document.contains(el)) return;
+  const attr = key && "data-" + key.replace(/[A-Z]/g, c => "-" + c.toLowerCase());
+  const next = key
+    ? [...document.querySelectorAll(`[${attr}]`)].find(n => n.dataset[key] === value)
+    : (id ? document.getElementById(id) : null);
+  if (next) next.focus();
+}
+
 /* ================= events ================= */
 document.addEventListener("click", ev => {
   const fav = ev.target.closest("[data-favorite]");
@@ -1092,7 +1122,7 @@ document.addEventListener("click", ev => {
     const key = fav.dataset.favorite;
     state.favorites.has(key) ? state.favorites.delete(key) : state.favorites.add(key);
     savePref("dw-favorites", JSON.stringify([...state.favorites]));
-    renderTools(); renderFeed();
+    keepFocus(() => { renderTools(); renderFeed(); });
     return;
   }
   const copy = ev.target.closest("[data-copy-ioc]");
@@ -1123,7 +1153,7 @@ document.addEventListener("click", ev => {
   if (orig) {
     const id = orig.dataset.orig;
     state.showOrig.has(id) ? state.showOrig.delete(id) : state.showOrig.add(id);
-    renderFeed();
+    keepFocus(renderFeed);
     return;
   }
   const chip = ev.target.closest("[data-chip]");
@@ -1134,14 +1164,14 @@ document.addEventListener("click", ev => {
     else if (kind === "noise") state.showNoise = !state.showNoise;
     else if (kind === "sort") { state.sort = value; savePref("dw-sort", value); }
     resetLimit();
-    renderChips(); renderFeed();
+    keepFocus(() => { renderChips(); renderFeed(); });
     return;
   }
   const acc = ev.target.closest("[data-account]");
   if (acc) {
     state.account = state.account === acc.dataset.account ? null : acc.dataset.account;
     resetLimit();
-    renderAccounts(); renderFeed();
+    keepFocus(() => { renderAccounts(); renderFeed(); });
   }
 });
 let searchTimer = 0;
@@ -1250,21 +1280,41 @@ function publishedLabel(d) {
 }
 
 /* ================= live data + clock ================= */
+/* The feed changes twice a day and is ~1.5 MB. "no-cache" revalidates, so an
+   unchanged file comes back as a 304 instead of a full download ("no-store"
+   forbade that); a hidden tab does not poll at all and catches up when it is
+   shown again; and an unchanged feed is not re-rendered, because a re-render
+   closes an open <select> and moves a screen reader's place. */
+const LIVE_EVERY_MS = 10 * 60 * 1000;
+let liveLoadedAt = 0;
+function feedStamp(data) {
+  return data ? [data.fetched_at, data.generated_at, data.rebuilt_at, data.published_at].join("|") : "";
+}
 async function loadLive() {
+  if (document.hidden && liveLoadedAt) return;
   try {
-    const resp = await fetch("data/feed.json", { cache: "no-store" });
+    const resp = await fetch("data/feed.json", { cache: "no-cache" });
     if (!resp.ok) return;
     const data = await resp.json();
     if (data && Array.isArray(data.posts) && data.posts.length) {
-      state.data = data;
+      let publication = null;
       try {
-        const pub = await fetch("data/publication.json", { cache: "no-store" });
-        state.publication = pub.ok ? await pub.json() : null;
-      } catch (err) { state.publication = null; }
-      renderAll();
+        const pub = await fetch("data/publication.json", { cache: "no-cache" });
+        publication = pub.ok ? await pub.json() : null;
+      } catch (err) { publication = null; }
+      const unchanged = liveLoadedAt && feedStamp(data) === feedStamp(state.data) &&
+        JSON.stringify(publication) === JSON.stringify(state.publication);
+      liveLoadedAt = Date.now();
+      if (unchanged) return;
+      state.data = data;
+      state.publication = publication;
+      keepFocus(renderAll);
     }
   } catch (err) { /* offline / preview mode — keep seed data */ }
 }
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && Date.now() - liveLoadedAt >= LIVE_EVERY_MS) loadLive();
+});
 function tickClock() {
   $("clock").textContent = new Date().toISOString().slice(0, 19).replace("T", " ") + " UTC";
 }
@@ -1297,4 +1347,4 @@ renderAll();
 tickClock();
 setInterval(tickClock, 1000);
 loadLive();
-setInterval(loadLive, 10 * 60 * 1000);
+setInterval(loadLive, LIVE_EVERY_MS);

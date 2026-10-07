@@ -130,8 +130,15 @@ class Store:
             candidate = password_hash(password, row["salt"] if row else "00" * 16)
             valid = row and row["active"] and hmac.compare_digest(candidate, row["password"])
             if not valid:
+                # A fixed five-minute window from the first failure. Pushing
+                # until_at forward on every failure let anything on the machine
+                # keep an analyst locked out indefinitely with one wrong
+                # password every few minutes; the server is loopback-only, so
+                # every peer is 127.0.0.1 and the peer bucket cannot tell
+                # callers apart. A fixed window still caps guessing at five
+                # tries per five minutes.
                 for bucket in buckets:
-                    db.execute("INSERT INTO attempts VALUES(?,1,?) ON CONFLICT(bucket) DO UPDATE SET failures=CASE WHEN until_at<=? THEN 1 ELSE failures+1 END,until_at=?", (bucket, now + 300, now, now + 300))
+                    db.execute("INSERT INTO attempts VALUES(?,1,?) ON CONFLICT(bucket) DO UPDATE SET failures=CASE WHEN until_at<=? THEN 1 ELSE failures+1 END,until_at=CASE WHEN until_at<=? THEN ? ELSE until_at END", (bucket, now + 300, now, now, now + 300))
                 self.audit(db, "unauthenticated", "login_failed", sha(name), {})
             else:
                 db.execute("DELETE FROM sessions WHERE expires<=?", (now,))

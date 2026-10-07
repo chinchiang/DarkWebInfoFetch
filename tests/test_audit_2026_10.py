@@ -197,5 +197,70 @@ class WorkflowHardeningTests(unittest.TestCase):
                 self.assertIn("scripts/ci_check.sh", (self.WORKFLOWS / name).read_text(encoding="utf-8"))
 
 
+class TeamAndReleaseTests(unittest.TestCase):
+    def setUp(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        from scripts.team_store import Store, TeamError
+        self.TeamError = TeamError
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.store = Store(Path(self.tmp.name) / "team.sqlite3")
+
+    def test_failures_during_a_lockout_do_not_extend_it(self):
+        clock = [1_000_000.0]
+        with patch("scripts.team_store.time.time", side_effect=lambda: clock[0]):
+            for _ in range(5):
+                with self.assertRaises(self.TeamError):
+                    self.store.login("victim", "wrong-password", "127.0.0.1")
+            clock[0] += 290
+            with self.assertRaises(self.TeamError) as err:
+                self.store.login("victim", "wrong-password", "127.0.0.1")
+            self.assertEqual(err.exception.status, 429)
+            clock[0] += 20  # 310 s after the first failure: the window is over
+            with self.assertRaises(self.TeamError) as err:
+                self.store.login("victim", "wrong-password", "127.0.0.1")
+            self.assertEqual(err.exception.status, 401)
+
+    def test_malformed_cookie_is_unauthenticated(self):
+        import http.client
+        import threading
+        from scripts.team_server import make_server
+        server = make_server(self.store, {})
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        from http.cookies import CookieError, SimpleCookie
+        # Which headers SimpleCookie rejects differs by Python version, so
+        # make it reject this one and check the server's answer.
+        with patch.object(SimpleCookie, "load", side_effect=CookieError("Illegal key")):
+            conn = http.client.HTTPConnection("127.0.0.1", server.server_port, timeout=5)
+            conn.request("GET", "/api/me", headers={"Cookie": "dwteam=x"})
+            status = conn.getresponse().status
+            conn.close()
+        self.assertEqual(status, 401)
+
+    def test_release_refuses_a_symlinked_public_file(self):
+        from scripts.build_release import PUBLIC_FILES, build
+        root = Path(self.tmp.name) / "public"
+        for name in PUBLIC_FILES:
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("test", encoding="utf-8")
+        secret = Path(self.tmp.name) / "secret.json"
+        secret.write_text('{"posts": []}', encoding="utf-8")
+        (root / "data/feed.json").unlink()
+        (root / "data/feed.json").symlink_to(secret)
+        with self.assertRaisesRegex(ValueError, "symlink"):
+            build(root, validate=False)
+
+    def test_release_scans_rss_for_private_fields(self):
+        from scripts.build_release import scan_public
+        stage = Path(self.tmp.name) / "stage"
+        stage.mkdir()
+        (stage / "feed.xml").write_bytes(b"<rss><channel><item><notes>x</notes></item></channel></rss>")
+        with self.assertRaisesRegex(ValueError, "Private"):
+            scan_public(stage)
+
+
 if __name__ == "__main__":
     unittest.main()

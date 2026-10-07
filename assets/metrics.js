@@ -27,7 +27,7 @@ const FLAGS = {
 const TEXT = {
   zh: {
     title: "評鑑與資料品質趨勢", subtitle: "把成功率、分級分布、噪音、標籤覆蓋、觀測值覆蓋、翻譯率、警示量、清理原因與人工 ground truth 放在同一個可稽核閉環。",
-    back: "返回情資流", dark: "◐ 深色", light: "☀ 亮色", trend: "自動指標趨勢", trendNote: "比例以每次執行當下的保留資料為分母;規則版本變更會保留在紀錄中。點圖例可隱藏或顯示單一條線。",
+    back: "返回情資流", footEvents: "事件分流", footFeed: "情資列表", dark: "◐ 深色", light: "☀ 亮色", trend: "自動指標趨勢", trendNote: "比例以每次執行當下的保留資料為分母;規則版本變更會保留在紀錄中。點圖例可隱藏或顯示單一條線。",
     health: "來源帳號健康", human: "每月人工抽樣", history: "最近執行紀錄", noData: "尚無足夠資料。",
     countries: "十國警示量(最近一次執行)",
     countryNote: "情資流的警示列一次只看一個國別,這裡是十國全貌。",
@@ -77,7 +77,7 @@ const TEXT = {
   },
   en: {
     title: "Evaluation & data-quality trends", subtitle: "A traceable loop covering source success, tier distribution, noise, tag coverage, observable coverage, translation, alert volume, what was discarded and human ground truth.",
-    back: "Back to feed", dark: "◐ Dark", light: "☀ Light", trend: "Automated metric trends", trendNote: "Each rate uses the retained dataset for that run. Rule-version changes remain visible in history. Click a legend entry to hide or show that line.",
+    back: "Back to feed", footEvents: "Events", footFeed: "Threat feed", dark: "◐ Dark", light: "☀ Light", trend: "Automated metric trends", trendNote: "Each rate uses the retained dataset for that run. Rule-version changes remain visible in history. Click a legend entry to hide or show that line.",
     health: "Source account health", human: "Monthly human sample", history: "Recent run history", noData: "Not enough data yet.",
     countries: "Country alert volume (latest run)",
     countryNote: "The feed's alert bar watches one country at a time; this is all ten.",
@@ -354,7 +354,8 @@ function render() {
   document.documentElement.dataset.theme = state.theme;
   $("metric-title").textContent = L.title; $("metric-subtitle").textContent = L.subtitle;
   $("cards-title").textContent = L.cardsTitle;
-  $("back-link").textContent = L.back; $("trend-title").textContent = L.trend; $("trend-note").textContent = L.trendNote;
+  $("back-link").textContent = L.back;
+  $("foot-events").textContent = L.footEvents; $("foot-feed").textContent = L.footFeed; $("trend-title").textContent = L.trend; $("trend-note").textContent = L.trendNote;
   $("health-title").textContent = L.health; $("human-title").textContent = L.human; $("history-title").textContent = L.history;
   $("country-title").textContent = L.countries; $("country-note").textContent = L.countryNote;
   $("dropped-title").textContent = L.dropped; $("dropped-note").textContent = L.droppedNote;
@@ -370,9 +371,9 @@ function render() {
 
 async function load() {
   const [metrics, feed, evaluation] = await Promise.allSettled([
-    fetch("data/metrics.jsonl", { cache: "no-store" }).then(r => r.ok ? r.text() : ""),
-    fetch("data/feed.json", { cache: "no-store" }).then(r => r.ok ? r.json() : {}),
-    fetch("data/evaluation-results.json", { cache: "no-store" }).then(r => r.ok ? r.json() : {}),
+    fetch("data/metrics.jsonl", { cache: "no-cache" }).then(r => r.ok ? r.text() : ""),
+    fetch("data/feed.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {}),
+    fetch("data/evaluation-results.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {}),
   ]);
   if (metrics.status === "fulfilled") state.metrics = metrics.value.split(/\r?\n/).filter(Boolean).flatMap(line => {
     try { return [JSON.parse(line)]; } catch (e) { return []; }
@@ -382,6 +383,11 @@ async function load() {
   render();
 }
 
+/* Same as app.js: the web fonts are preloaded so they do not block first
+   paint, and CSP forbids the inline onload that would usually promote them. */
+document.querySelectorAll('link[rel="preload"][as="style"]').forEach(link => {
+  link.rel = "stylesheet";
+});
 $("metric-zh").addEventListener("click", () => { state.lang = "zh"; save("dw-lang", "zh"); render(); });
 $("metric-en").addEventListener("click", () => { state.lang = "en"; save("dw-lang", "en"); render(); });
 /* delegated: the legend is rebuilt on every render */

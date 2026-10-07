@@ -2488,8 +2488,12 @@ class SeedFallbackTests(unittest.TestCase):
     def test_the_fallback_covers_the_active_roster_exactly(self):
         """Sorted lists, not sets: a duplicated handle is as wrong as a missing
         one, and a source added to the Python roster has to show up here too."""
+        # A source on publication hold is not fetched, so its placeholder
+        # promised a first fetch that policy rules out (three did until
+        # 2026-10-07: DarkWebInformer, ransomwarelive, Gi7w0rm).
         self.assertEqual(sorted(p["handle"] for p in self.posts),
-                         sorted(a["handle"] for a in feed.ACCOUNTS))
+                         sorted(a["handle"] for a in feed.ACCOUNTS
+                                if not a.get("publication_hold")))
 
     def test_no_retired_source_is_promised_a_first_fetch(self):
         """The specific rot this class was written for. Implied by the test

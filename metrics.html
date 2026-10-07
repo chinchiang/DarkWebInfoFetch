@@ -11,7 +11,8 @@
 <link rel="icon" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap"></noscript>
 <link rel="stylesheet" href="assets/style.css">
 <link rel="alternate" type="application/rss+xml" title="DARK//WATCH High-priority Intel" href="feed.xml">
 </head>
@@ -78,8 +79,8 @@
 </main>
 
 <footer>
-  <a href="events.html">事件分流 / Events</a>
-  <p>DARK//WATCH · <a href="index.html">Threat feed</a> · <a href="feed.xml">RSS</a></p>
+  <a href="events.html" id="foot-events">事件分流</a>
+  <p>DARK//WATCH · <a href="index.html" id="foot-feed">情資列表</a> · <a href="feed.xml">RSS</a></p>
 </footer>
 <script src="assets/metrics.js"></script>
 </body>
