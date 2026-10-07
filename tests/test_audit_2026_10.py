@@ -167,7 +167,7 @@ class WorkflowHardeningTests(unittest.TestCase):
     WORKFLOWS = Path(__file__).resolve().parents[1] / ".github" / "workflows"
 
     def test_runner_image_is_pinned(self):
-        """ubuntu-latest moved to Ubuntu 26 on 2026-10-19; move on purpose."""
+        """ubuntu-latest moves to Ubuntu 26 from 2026-10-19; move on purpose."""
         for path in self.WORKFLOWS.glob("*.yml"):
             with self.subTest(workflow=path.name):
                 self.assertNotIn("ubuntu-latest", path.read_text(encoding="utf-8"))
