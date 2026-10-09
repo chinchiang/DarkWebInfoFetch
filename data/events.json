@@ -4,8 +4,8 @@
  "rules_version": "2026-09-25.0",
  "assessment_version": "2026-09-20.2",
  "signature_version": 2,
- "feed_hash": "0a89d31dc50742ffca3d7dfdf0e695de4a6112cd2d946e6e6ce6b2d662bfeb3e",
- "generated_at": "2026-10-08T20:37:35.496913+00:00",
+ "feed_hash": "5979340d9f0bb1a68e4126eafae7e9a3a1122c6632175dad2de889da8329bc14",
+ "generated_at": "2026-10-09T04:44:52.126601+00:00",
  "mode": "shadow_candidates_manual_merge_only",
  "automatic_merge_enabled": false,
  "events": [
@@ -362,12 +362,19 @@
   },
   {
    "event_id": "evt-03ffa449adc2a736076ceb9c",
-   "version": 1,
+   "version": 2,
    "source_item_ids": [
     "ransomlook:6e97b7dfba9d1194eb5947319acd72b106026d0b93ded5e2956287ddb6acc68c"
    ],
-   "history": [],
-   "content_signature": "6c4b748d25f315b9ddd8d2b78d3807f5186489a7bc15d1d46bc5a1e6ebabd410",
+   "history": [
+    {
+     "action": "content_changed",
+     "at": "2026-10-09T04:44:52.039075+00:00",
+     "version": 2,
+     "reason_code": "REASSESSMENT_REQUIRED"
+    }
+   ],
+   "content_signature": "54b428db6c6583cd2660bf761def18ba81892f9467dace6e645c3a39fa8f11b8",
    "title": "FSE, Cairo University By umbra",
    "assessment": {
     "assessment_version": "2026-09-20.2",
@@ -424,8 +431,81 @@
    "timeline": [
     {
      "source_item_id": "ransomlook:6e97b7dfba9d1194eb5947319acd72b106026d0b93ded5e2956287ddb6acc68c",
-     "published_at": "2026-10-08T20:36:23Z",
+     "published_at": "2026-10-08T22:25:58Z",
      "observed_at": "2026-10-08T20:37:31Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-0429f4526223c635adc9b3a5",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:143fcf45c1feda410568bd620ff7f868c8783e761c3ed84cf7abde0148784c67"
+   ],
+   "history": [],
+   "content_signature": "a588391016bad5cbbb53423debefd86d3a2f3b0400c124ab9a6c33fb84bcf19e",
+   "title": "KC Pharmaceuticals, Inc By nightspire",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:143fcf45c1feda410568bd620ff7f868c8783e761c3ed84cf7abde0148784c67"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "0c1d1c07377e3fed8778",
+     "name": "KC Pharmaceuticals, Inc",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:143fcf45c1feda410568bd620ff7f868c8783e761c3ed84cf7abde0148784c67",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "KC Pharmaceuticals, Inc By nightspire"
+    },
+    {
+     "entity_id": "dc7873d21097f85c6a7a",
+     "name": "nightspire",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:143fcf45c1feda410568bd620ff7f868c8783e761c3ed84cf7abde0148784c67",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "KC Pharmaceuticals, Inc By nightspire"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:143fcf45c1feda410568bd620ff7f868c8783e761c3ed84cf7abde0148784c67",
+     "published_at": "2026-10-09T02:19:34Z",
+     "observed_at": "2026-10-09T04:44:14Z",
      "status": "unverified_claim"
     }
    ],
@@ -794,79 +874,6 @@
      "published_at": "2026-08-25T11:59:17Z",
      "observed_at": null,
      "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-0652c80d4178d57f8782248a",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:c2ac49402a34fdcb4762a459a2fea1ddf1554b4d07df510808cee817e81b3e74"
-   ],
-   "history": [],
-   "content_signature": "53efc752fd42e1831b370c44f19418ad6520d2c02fa00f2c010739c4488234c0",
-   "title": "assist2enjoy.be By safepay",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:c2ac49402a34fdcb4762a459a2fea1ddf1554b4d07df510808cee817e81b3e74"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "2bd2a7931e1393f5998a",
-     "name": "assist2enjoy.be",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:c2ac49402a34fdcb4762a459a2fea1ddf1554b4d07df510808cee817e81b3e74",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "assist2enjoy.be By safepay"
-    },
-    {
-     "entity_id": "26c85499054233497d63",
-     "name": "safepay",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:c2ac49402a34fdcb4762a459a2fea1ddf1554b4d07df510808cee817e81b3e74",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "assist2enjoy.be By safepay"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:c2ac49402a34fdcb4762a459a2fea1ddf1554b4d07df510808cee817e81b3e74",
-     "published_at": "2026-09-30T16:37:09Z",
-     "observed_at": "2026-09-30T20:34:34Z",
-     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -2381,61 +2388,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-11cf1ca366fca7b9aefa8f0d",
-   "version": 1,
-   "source_item_ids": [
-    "campuscodi:md-117133449404373875"
-   ],
-   "history": [],
-   "content_signature": "ba70f24129eb10384e31de1e9a01c06e1de37902ed057d03131f1e60286deddc",
-   "title": "-New SilkParasite group -Cloudflare saw no Spectre attacks -New CDN Tsunami attack -New GitLab, Zimbra, and MLflow exploitation -Researchers lose access to OpenAI TAC -New SpecterOps and Uber tools -Y",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "needs_verification",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "reference",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
-    ],
-    "source_item_ids": [
-     "campuscodi:md-117133449404373875"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "campuscodi:md-117133449404373875",
-     "published_at": "2026-08-21T12:16:36Z",
-     "observed_at": null,
-     "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-12c52c63aeffda5c96b8a01c",
    "version": 1,
    "source_item_ids": [
@@ -3429,6 +3381,79 @@
      "source_item_id": "ransomlook:9543d4f53d9742688abce9ccc569e41e6c6acc7b456ec7fbea9c70712d3b1d24",
      "published_at": "2026-10-08T03:43:34Z",
      "observed_at": "2026-10-08T04:43:23Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-195c6cb3fbb3eed071237dd9",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:c57c80b5aae44dc827e145a2f538fc050cd386ab4ebb11fec625cc52a7969643"
+   ],
+   "history": [],
+   "content_signature": "1575aee275e2f3fb60acfd3be026ca1089b11a40a85b30fa6516b148834e32d1",
+   "title": "Heidi's Events & Catering, Inc. By nightspire",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:c57c80b5aae44dc827e145a2f538fc050cd386ab4ebb11fec625cc52a7969643"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "d1e367bb92d5141262f6",
+     "name": "Heidi's Events & Catering, Inc.",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:c57c80b5aae44dc827e145a2f538fc050cd386ab4ebb11fec625cc52a7969643",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Heidi's Events & Catering, Inc. By nightspire"
+    },
+    {
+     "entity_id": "dc7873d21097f85c6a7a",
+     "name": "nightspire",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:c57c80b5aae44dc827e145a2f538fc050cd386ab4ebb11fec625cc52a7969643",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Heidi's Events & Catering, Inc. By nightspire"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:c57c80b5aae44dc827e145a2f538fc050cd386ab4ebb11fec625cc52a7969643",
+     "published_at": "2026-10-09T03:24:54Z",
+     "observed_at": "2026-10-09T04:44:14Z",
      "status": "unverified_claim"
     }
    ],
@@ -4732,6 +4757,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-2173ca51771e640336e4cc37",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:1060573776c87a7efde8466b9b865be1321434388cdfac47b6373c90703e540c"
+   ],
+   "history": [],
+   "content_signature": "deaa4f6159a22cecfd8531d4973c5f8445b76452094de35220f2a5dfbba2b1d0",
+   "title": "MCM Telecom By qilin",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:1060573776c87a7efde8466b9b865be1321434388cdfac47b6373c90703e540c"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "4f27018ff58e27d8e133",
+     "name": "MCM Telecom",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:1060573776c87a7efde8466b9b865be1321434388cdfac47b6373c90703e540c",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "MCM Telecom By qilin"
+    },
+    {
+     "entity_id": "cc96d1165a10e943a435",
+     "name": "qilin",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:1060573776c87a7efde8466b9b865be1321434388cdfac47b6373c90703e540c",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "MCM Telecom By qilin"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:1060573776c87a7efde8466b9b865be1321434388cdfac47b6373c90703e540c",
+     "published_at": "2026-10-08T23:24:53Z",
+     "observed_at": "2026-10-09T04:44:14Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-217e0938d0c759c03ec2b3e2",
    "version": 3,
    "source_item_ids": [
@@ -5558,12 +5656,19 @@
   },
   {
    "event_id": "evt-27d0f9223dc1682397855b9b",
-   "version": 1,
+   "version": 2,
    "source_item_ids": [
     "ransomlook:bcaa73d4567e0b87ede9dd1108eec66339f272e08102c9de201c1a19f418d925"
    ],
-   "history": [],
-   "content_signature": "e3eca8bd55a2e7745d22f3b3d0cc15c4597a906a1a5a351b2f167c3d8840804f",
+   "history": [
+    {
+     "action": "content_changed",
+     "at": "2026-10-09T04:44:52.039932+00:00",
+     "version": 2,
+     "reason_code": "REASSESSMENT_REQUIRED"
+    }
+   ],
+   "content_signature": "ce6e382de6c21a9ef689b9efc4d06b2d0c142d6f3bb23243cdc619d4ede228a8",
    "title": "IIT Roorkee By umbra",
    "assessment": {
     "assessment_version": "2026-09-20.2",
@@ -5620,7 +5725,7 @@
    "timeline": [
     {
      "source_item_id": "ransomlook:bcaa73d4567e0b87ede9dd1108eec66339f272e08102c9de201c1a19f418d925",
-     "published_at": "2026-10-08T20:36:23Z",
+     "published_at": "2026-10-08T22:25:59Z",
      "observed_at": "2026-10-08T20:37:31Z",
      "status": "unverified_claim"
     }
@@ -6297,12 +6402,19 @@
   },
   {
    "event_id": "evt-2cd0110ab86cddb51ea5835e",
-   "version": 1,
+   "version": 2,
    "source_item_ids": [
     "ransomlook:605e96add04aa6d9ed576e3c87be91267c54f0abce5ed65c10ef09a22de3c53e"
    ],
-   "history": [],
-   "content_signature": "5217a24ab05a82815c41f027de640cd1159114b6484f5659c7a03809f7da929a",
+   "history": [
+    {
+     "action": "content_changed",
+     "at": "2026-10-09T04:44:52.040063+00:00",
+     "version": 2,
+     "reason_code": "REASSESSMENT_REQUIRED"
+    }
+   ],
+   "content_signature": "a3d54f4f623d7efe30084cb422029b31900e52654e1410166b691f3b330f95b8",
    "title": "SOCOCO By umbra",
    "assessment": {
     "assessment_version": "2026-09-20.2",
@@ -6359,7 +6471,7 @@
    "timeline": [
     {
      "source_item_id": "ransomlook:605e96add04aa6d9ed576e3c87be91267c54f0abce5ed65c10ef09a22de3c53e",
-     "published_at": "2026-10-08T20:36:23Z",
+     "published_at": "2026-10-08T22:26:04Z",
      "observed_at": "2026-10-08T20:37:31Z",
      "status": "unverified_claim"
     }
@@ -6498,12 +6610,19 @@
   },
   {
    "event_id": "evt-2d5cd6a3f4c33afa2440047d",
-   "version": 1,
+   "version": 2,
    "source_item_ids": [
     "ransomlook:4cd0f98f7cf2b0331bcbc72c4842cef3b1dd6c277070df72fd2914642904d859"
    ],
-   "history": [],
-   "content_signature": "93ad6adaf2562d82563bdf7ca374a783cee2ff2c432faa914964068ca16cf678",
+   "history": [
+    {
+     "action": "content_changed",
+     "at": "2026-10-09T04:44:52.040099+00:00",
+     "version": 2,
+     "reason_code": "REASSESSMENT_REQUIRED"
+    }
+   ],
+   "content_signature": "8ee55b63426916d48ea8dd81e8e39371c732b3839d7b86003a3964f3c9b3fe1e",
    "title": "Baker McKenzie By leakeddata",
    "assessment": {
     "assessment_version": "2026-09-20.2",
@@ -6560,7 +6679,7 @@
    "timeline": [
     {
      "source_item_id": "ransomlook:4cd0f98f7cf2b0331bcbc72c4842cef3b1dd6c277070df72fd2914642904d859",
-     "published_at": "2026-10-08T20:36:23Z",
+     "published_at": "2026-10-08T22:25:28Z",
      "observed_at": "2026-10-08T20:37:31Z",
      "status": "unverified_claim"
     }
@@ -8414,6 +8533,61 @@
      "source_item_id": "campuscodi:6abdac2c34b98000017dcc13",
      "published_at": "2026-10-01T02:59:49Z",
      "observed_at": "2026-10-01T04:41:34Z",
+     "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-3aaff87636007f7a7a92624b",
+   "version": 1,
+   "source_item_ids": [
+    "gossithedog:md-117407569203073142"
+   ],
+   "history": [],
+   "content_signature": "2721b9dbb3c0a2f03a51147b4e12600313d6aa599bd5d2bcaeeee87c3410c8a2",
+   "title": "Btw Citrix patched this in their hosted cloud offering earlier today, then marked it as not vulnerable. It was.",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "needs_verification",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "gossithedog:md-117407569203073142"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "gossithedog:md-117407569203073142",
+     "published_at": "2026-10-08T22:08:52Z",
+     "observed_at": "2026-10-09T04:44:14Z",
      "status": "needs_verification"
     }
    ],
@@ -11694,12 +11868,19 @@
   },
   {
    "event_id": "evt-4ef186e274c7b9696480b9bc",
-   "version": 1,
+   "version": 2,
    "source_item_ids": [
     "ransomlook:597cbdcfeb7778b2894a7b7614fc122ada8dc545aacfefd263e4a1ccdcc83461"
    ],
-   "history": [],
-   "content_signature": "47a291f4e1b7e33f9e25df6c15cf41dc57f6f95a1e5f814a965de7a5d71c906b",
+   "history": [
+    {
+     "action": "content_changed",
+     "at": "2026-10-09T04:44:52.040964+00:00",
+     "version": 2,
+     "reason_code": "REASSESSMENT_REQUIRED"
+    }
+   ],
+   "content_signature": "c6e54710d327af7bb1ad071f8461f1d4a1f320cb0d21e467c9b0eb3b4045f2c3",
    "title": "Manipal Academy of Higher Edu By umbra",
    "assessment": {
     "assessment_version": "2026-09-20.2",
@@ -11756,7 +11937,7 @@
    "timeline": [
     {
      "source_item_id": "ransomlook:597cbdcfeb7778b2894a7b7614fc122ada8dc545aacfefd263e4a1ccdcc83461",
-     "published_at": "2026-10-08T20:36:23Z",
+     "published_at": "2026-10-08T22:26:01Z",
      "observed_at": "2026-10-08T20:37:31Z",
      "status": "unverified_claim"
     }
@@ -14433,6 +14614,152 @@
    "cves": []
   },
   {
+   "event_id": "evt-618742c7d7f6821f07718185",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:dff7790c9324181e60ad093cb8a5db7bbc1c0687611bf3ef8da8ad86b1fe0a07"
+   ],
+   "history": [],
+   "content_signature": "61eed72391c050f70893dcf505166764c6603082291419c42879096b5799429c",
+   "title": "Mäntelhaus Kaiser GmbH & Co. KG By nightspire",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:dff7790c9324181e60ad093cb8a5db7bbc1c0687611bf3ef8da8ad86b1fe0a07"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "dcbe5696faf9f721cac2",
+     "name": "Mäntelhaus Kaiser GmbH & Co. KG",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:dff7790c9324181e60ad093cb8a5db7bbc1c0687611bf3ef8da8ad86b1fe0a07",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Mäntelhaus Kaiser GmbH & Co. KG By nightspire"
+    },
+    {
+     "entity_id": "dc7873d21097f85c6a7a",
+     "name": "nightspire",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:dff7790c9324181e60ad093cb8a5db7bbc1c0687611bf3ef8da8ad86b1fe0a07",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Mäntelhaus Kaiser GmbH & Co. KG By nightspire"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:dff7790c9324181e60ad093cb8a5db7bbc1c0687611bf3ef8da8ad86b1fe0a07",
+     "published_at": "2026-10-09T04:20:31Z",
+     "observed_at": "2026-10-09T04:44:14Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-620127f728e0ea5714be7ef0",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:c5fc19e8ecacb40bfa3b5eab47a9dba471b655ed68eef1487556ebfc40aef103"
+   ],
+   "history": [],
+   "content_signature": "a704dfe2bafaeec176ea27a0d096703b2a106edd682fd9b3a7e03ed351c586e1",
+   "title": "O'Hagan Meyer By leakeddata",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:c5fc19e8ecacb40bfa3b5eab47a9dba471b655ed68eef1487556ebfc40aef103"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "d77ce2126003047d1f2a",
+     "name": "O'Hagan Meyer",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:c5fc19e8ecacb40bfa3b5eab47a9dba471b655ed68eef1487556ebfc40aef103",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "O'Hagan Meyer By leakeddata"
+    },
+    {
+     "entity_id": "cdc5826d1d293b271d57",
+     "name": "leakeddata",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:c5fc19e8ecacb40bfa3b5eab47a9dba471b655ed68eef1487556ebfc40aef103",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "O'Hagan Meyer By leakeddata"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:c5fc19e8ecacb40bfa3b5eab47a9dba471b655ed68eef1487556ebfc40aef103",
+     "published_at": "2026-10-09T00:20:35Z",
+     "observed_at": "2026-10-09T04:44:14Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-6263b96bfb8a2814c5539fa8",
    "version": 1,
    "source_item_ids": [
@@ -14554,6 +14881,79 @@
      "published_at": "2026-07-01T08:35:54Z",
      "observed_at": "2026-09-24T22:58:36Z",
      "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-63262a7ee51f54d9d410a020",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:dfb493c4eb292a886fcf183c0c3bea57a5ede289b3671e282152e26ea19b4739"
+   ],
+   "history": [],
+   "content_signature": "fe39ccffdfb1184015bbbecdf6f7c0df78299c6d4351baef304d011c69d8c2bb",
+   "title": "INAPI By nightspire",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:dfb493c4eb292a886fcf183c0c3bea57a5ede289b3671e282152e26ea19b4739"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "ffa902d6640b725d489e",
+     "name": "INAPI",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:dfb493c4eb292a886fcf183c0c3bea57a5ede289b3671e282152e26ea19b4739",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "INAPI By nightspire"
+    },
+    {
+     "entity_id": "dc7873d21097f85c6a7a",
+     "name": "nightspire",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:dfb493c4eb292a886fcf183c0c3bea57a5ede289b3671e282152e26ea19b4739",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "INAPI By nightspire"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:dfb493c4eb292a886fcf183c0c3bea57a5ede289b3671e282152e26ea19b4739",
+     "published_at": "2026-10-09T03:24:57Z",
+     "observed_at": "2026-10-09T04:44:14Z",
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -15147,6 +15547,79 @@
      "published_at": "2026-10-06T14:52:00Z",
      "observed_at": "2026-10-06T20:36:46Z",
      "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-6805e1463218878ee049940e",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:99526abe4d4dc5599d61a440eaae1b4df7fbdddd1b1180eb167955da68409ebc"
+   ],
+   "history": [],
+   "content_signature": "b89c380d88b2e231f7d7acc0f2294091c185915ecace692c1d2acf1afb695064",
+   "title": "Valvorobica Industirale S.p.A By nightspire",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:99526abe4d4dc5599d61a440eaae1b4df7fbdddd1b1180eb167955da68409ebc"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "6d7ddf0cb61a0078de1f",
+     "name": "Valvorobica Industirale S.p.A",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:99526abe4d4dc5599d61a440eaae1b4df7fbdddd1b1180eb167955da68409ebc",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Valvorobica Industirale S.p.A By nightspire"
+    },
+    {
+     "entity_id": "dc7873d21097f85c6a7a",
+     "name": "nightspire",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:99526abe4d4dc5599d61a440eaae1b4df7fbdddd1b1180eb167955da68409ebc",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Valvorobica Industirale S.p.A By nightspire"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:99526abe4d4dc5599d61a440eaae1b4df7fbdddd1b1180eb167955da68409ebc",
+     "published_at": "2026-10-09T02:19:35Z",
+     "observed_at": "2026-10-09T04:44:14Z",
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -16404,79 +16877,6 @@
      "source_item_id": "ransomlook:e93b27397ac264e963e2d3023ddfa6a6503484d822ec02e12bd97ec46e289766",
      "published_at": "2026-10-01T17:33:22Z",
      "observed_at": "2026-10-01T20:36:35Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-6e9afa19ca5310abeeaf902e",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:8220672c75363faa3ac312b3341bf744a414bbc57b582992280fe00ddebfda0b"
-   ],
-   "history": [],
-   "content_signature": "b9646c5d82d5bc9f21fddf8139f6a16f7e6d10e4bf0afcbaded71f3ca39e1df3",
-   "title": "econ-tec.com By safepay",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:8220672c75363faa3ac312b3341bf744a414bbc57b582992280fe00ddebfda0b"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "c5d2438a32e4745e9448",
-     "name": "econ-tec.com",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:8220672c75363faa3ac312b3341bf744a414bbc57b582992280fe00ddebfda0b",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "econ-tec.com By safepay"
-    },
-    {
-     "entity_id": "26c85499054233497d63",
-     "name": "safepay",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:8220672c75363faa3ac312b3341bf744a414bbc57b582992280fe00ddebfda0b",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "econ-tec.com By safepay"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:8220672c75363faa3ac312b3341bf744a414bbc57b582992280fe00ddebfda0b",
-     "published_at": "2026-09-30T16:37:10Z",
-     "observed_at": "2026-09-30T20:34:34Z",
      "status": "unverified_claim"
     }
    ],
@@ -19673,6 +20073,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-8a01af399f9b73af9e8d0080",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:39eec3bf0b66d59dee85997316c80aa6810e838b9ae565fb02d3d6f339710291"
+   ],
+   "history": [],
+   "content_signature": "de35ac6bebcf0703a40a8b33f5368d58c6224fff7c118b6016307e7516e857a6",
+   "title": "Sangre de Cristo Arts and Conference Center By nightspire",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:39eec3bf0b66d59dee85997316c80aa6810e838b9ae565fb02d3d6f339710291"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "38b609ee7fb90166ff08",
+     "name": "Sangre de Cristo Arts and Conference Center",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:39eec3bf0b66d59dee85997316c80aa6810e838b9ae565fb02d3d6f339710291",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Sangre de Cristo Arts and Conference Center By nightspire"
+    },
+    {
+     "entity_id": "dc7873d21097f85c6a7a",
+     "name": "nightspire",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:39eec3bf0b66d59dee85997316c80aa6810e838b9ae565fb02d3d6f339710291",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Sangre de Cristo Arts and Conference Center By nightspire"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:39eec3bf0b66d59dee85997316c80aa6810e838b9ae565fb02d3d6f339710291",
+     "published_at": "2026-10-09T03:24:53Z",
+     "observed_at": "2026-10-09T04:44:14Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-8ac44d69a5faab97e0e57a95",
    "version": 1,
    "source_item_ids": [
@@ -21265,6 +21738,79 @@
      "source_item_id": "ransomlook:df70417661b922b4004e15b9157a1f28044f1fdfdfc5170c4b9519ddba0d4e0b",
      "published_at": "2026-10-01T15:49:02Z",
      "observed_at": "2026-10-01T20:36:35Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-9845875ce9ae5ef58712aec1",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:247b0f98510af2672ba83dae6f1e07127104f850894636aa7c1874684ef2ddab"
+   ],
+   "history": [],
+   "content_signature": "4ee6bbe7ba46b7b00d2c2fd7fd2c440a1ec6ffcded1275b57f40f34cf619530a",
+   "title": "Medcom Tech Information By nightspire",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:247b0f98510af2672ba83dae6f1e07127104f850894636aa7c1874684ef2ddab"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "ada42ef6c5171657af7c",
+     "name": "Medcom Tech Information",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:247b0f98510af2672ba83dae6f1e07127104f850894636aa7c1874684ef2ddab",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Medcom Tech Information By nightspire"
+    },
+    {
+     "entity_id": "dc7873d21097f85c6a7a",
+     "name": "nightspire",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:247b0f98510af2672ba83dae6f1e07127104f850894636aa7c1874684ef2ddab",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Medcom Tech Information By nightspire"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:247b0f98510af2672ba83dae6f1e07127104f850894636aa7c1874684ef2ddab",
+     "published_at": "2026-10-09T03:24:56Z",
+     "observed_at": "2026-10-09T04:44:14Z",
      "status": "unverified_claim"
     }
    ],
@@ -24563,6 +25109,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-b1e452a89bde408044751b2d",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:ab2ec4cae033b5695dc218b45f405efb069e1e83a7a080ae6d9bfcf520002541"
+   ],
+   "history": [],
+   "content_signature": "ca691bc378bb6e8b6abfaf2909bfb91c71d4a0ca154582d65f15ef1816215a9d",
+   "title": "WAGA Enterprises Architects LLC By nightspire",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:ab2ec4cae033b5695dc218b45f405efb069e1e83a7a080ae6d9bfcf520002541"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "321ad0f44ee532b1828a",
+     "name": "WAGA Enterprises Architects LLC",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:ab2ec4cae033b5695dc218b45f405efb069e1e83a7a080ae6d9bfcf520002541",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "WAGA Enterprises Architects LLC By nightspire"
+    },
+    {
+     "entity_id": "dc7873d21097f85c6a7a",
+     "name": "nightspire",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:ab2ec4cae033b5695dc218b45f405efb069e1e83a7a080ae6d9bfcf520002541",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "WAGA Enterprises Architects LLC By nightspire"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:ab2ec4cae033b5695dc218b45f405efb069e1e83a7a080ae6d9bfcf520002541",
+     "published_at": "2026-10-09T03:24:55Z",
+     "observed_at": "2026-10-09T04:44:14Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-b2154c3df56e23d401f74ddd",
    "version": 1,
    "source_item_ids": [
@@ -24628,6 +25247,79 @@
      "source_item_id": "ransomlook:eb47a4fb28550d9166de74d6146be0b9798dbb5f0a76bbc48f70b42384e9500a",
      "published_at": "2026-10-08T03:43:33Z",
      "observed_at": "2026-10-08T04:43:23Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-b286cfed25f62af634b1c0f1",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:f03f44ce6fa23b0debae93cea0a0852c53bafed1251985564fae29d3f060e6c0"
+   ],
+   "history": [],
+   "content_signature": "815331487dfa2c4b003eb58e2152973f737cfd5f9a538114aec4a49c97355103",
+   "title": "Vietnam SuperPort By nightspire",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:f03f44ce6fa23b0debae93cea0a0852c53bafed1251985564fae29d3f060e6c0"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "fe00e28f6644787a87f7",
+     "name": "Vietnam SuperPort",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:f03f44ce6fa23b0debae93cea0a0852c53bafed1251985564fae29d3f060e6c0",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Vietnam SuperPort By nightspire"
+    },
+    {
+     "entity_id": "dc7873d21097f85c6a7a",
+     "name": "nightspire",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:f03f44ce6fa23b0debae93cea0a0852c53bafed1251985564fae29d3f060e6c0",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Vietnam SuperPort By nightspire"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:f03f44ce6fa23b0debae93cea0a0852c53bafed1251985564fae29d3f060e6c0",
+     "published_at": "2026-10-09T03:24:53Z",
+     "observed_at": "2026-10-09T04:44:14Z",
      "status": "unverified_claim"
     }
    ],
@@ -27837,12 +28529,19 @@
   },
   {
    "event_id": "evt-c16fa05605b3ea0189aa3f15",
-   "version": 1,
+   "version": 2,
    "source_item_ids": [
     "ransomlook:ffed0f28cc6376e58fe90855e545352275f647f779dc1e9ec78edd346da9e1ba"
    ],
-   "history": [],
-   "content_signature": "8e8f79a78c6e23c94178d31963706ff427ed3c1974656c5462f71b21ccd86817",
+   "history": [
+    {
+     "action": "content_changed",
+     "at": "2026-10-09T04:44:52.043750+00:00",
+     "version": 2,
+     "reason_code": "REASSESSMENT_REQUIRED"
+    }
+   ],
+   "content_signature": "679c8a1df544533f3c98b1d0371b6a946c4486f8e454de4d7f83501be22f486f",
    "title": "Boullard Musique By payload",
    "assessment": {
     "assessment_version": "2026-09-20.2",
@@ -27899,7 +28598,7 @@
    "timeline": [
     {
      "source_item_id": "ransomlook:ffed0f28cc6376e58fe90855e545352275f647f779dc1e9ec78edd346da9e1ba",
-     "published_at": "2026-10-08T20:36:23Z",
+     "published_at": "2026-10-08T21:27:43Z",
      "observed_at": "2026-10-08T20:37:31Z",
      "status": "unverified_claim"
     }
@@ -29483,6 +30182,63 @@
    "event_time": null,
    "event_time_basis": "publication_time_is_not_incident_time",
    "cves": []
+  },
+  {
+   "event_id": "evt-cd88e2b490acfc0cd7d998aa",
+   "version": 1,
+   "source_item_ids": [
+    "gossithedog:md-117407564606000783"
+   ],
+   "history": [],
+   "content_signature": "78e74674c9f2a222e09af1f2c77d7c5f871754f77fbe5109541b5b3617dceaa6",
+   "title": "There’s yet another Citrix Netscaler vuln (new patch today) which allows unauth RCE - CVE-2026-107406 Same attack surface (SAML) as two of the other vulns exploited in the wild during the past month.",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "needs_verification",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "gossithedog:md-117407564606000783"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "gossithedog:md-117407564606000783",
+     "published_at": "2026-10-08T22:07:42Z",
+     "observed_at": "2026-10-09T04:44:14Z",
+     "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": [
+    "CVE-2026-107406"
+   ]
   },
   {
    "event_id": "evt-cda0f8ae7adfbad11c95da3c",
@@ -37166,5 +37922,5 @@
   "recall": null,
   "auto_merge_gate": "not_evaluated"
  },
- "feed_file_hash": "8f756f9191ad46e8ee0bd9b413b73826605e67b112883455c3b3de8b51459a99"
+ "feed_file_hash": "501985541f1df7e7e21dbb1f7da6f6567149e6b8e1efaf2a9c92abff06f40652"
 }
