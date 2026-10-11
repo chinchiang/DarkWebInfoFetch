@@ -4,8 +4,8 @@
  "rules_version": "2026-09-25.0",
  "assessment_version": "2026-09-20.2",
  "signature_version": 2,
- "feed_hash": "f55556939bb592e0349f405fa4b54d14056835c7a51fa6c7cadc49c4a8bfa42b",
- "generated_at": "2026-10-10T20:35:04.377567+00:00",
+ "feed_hash": "b0e14a62c4612831db3ccade4d4e0ae9f0ec820479caf60a1e1a498cd28bcb30",
+ "generated_at": "2026-10-11T04:42:55.779490+00:00",
  "mode": "shadow_candidates_manual_merge_only",
  "automatic_merge_enabled": false,
  "events": [
@@ -267,6 +267,79 @@
      "published_at": "2026-10-06T12:01:01Z",
      "observed_at": "2026-10-06T20:36:46Z",
      "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-026c7ed377b9e9e28b9c0e9d",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:28632cd3307107137a8916857ba978b77a1f8977e56332938e369742ee10696a"
+   ],
+   "history": [],
+   "content_signature": "288caada114152c2321a39c7bdd115c2dddf90e06937c9a44259a2f1fda7bf61",
+   "title": "Supreme Energy By panzer",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:28632cd3307107137a8916857ba978b77a1f8977e56332938e369742ee10696a"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "c33e942604a344874c8b",
+     "name": "Supreme Energy",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:28632cd3307107137a8916857ba978b77a1f8977e56332938e369742ee10696a",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Supreme Energy By panzer"
+    },
+    {
+     "entity_id": "c22aecb641e3cc15f1ef",
+     "name": "panzer",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:28632cd3307107137a8916857ba978b77a1f8977e56332938e369742ee10696a",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Supreme Energy By panzer"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:28632cd3307107137a8916857ba978b77a1f8977e56332938e369742ee10696a",
+     "published_at": "2026-10-11T04:22:46Z",
+     "observed_at": "2026-10-11T04:42:52Z",
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -5425,6 +5498,61 @@
    "cves": []
   },
   {
+   "event_id": "evt-26348fd0b100a79ef560117f",
+   "version": 1,
+   "source_item_ids": [
+    "gossithedog:md-117419271060902017"
+   ],
+   "history": [],
+   "content_signature": "344aea7a4b644819bfc11efbe593fe71abb62994b0bc6a988ad8878bdafa6d87",
+   "title": "A 16 year old boy hacked an internal Microsoft system called TITAN with 17 trillion records as it didn’t validate JWT signatures at all, accepted ‘admin’ as authentication without a password and was i",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "needs_verification",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "gossithedog:md-117419271060902017"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "gossithedog:md-117419271060902017",
+     "published_at": "2026-10-10T23:44:48Z",
+     "observed_at": "2026-10-11T04:42:52Z",
+     "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-26a6013ba369852271dcb6f1",
    "version": 1,
    "source_item_ids": [
@@ -6869,6 +6997,79 @@
      "published_at": "2026-10-06T04:00:00Z",
      "observed_at": "2026-10-06T20:36:46Z",
      "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-2e9e5b0f34f2abef8300f4de",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:5cce70c97f0d696c47d35bf3fc3604323f960661e450828f2522b2b107bc3780"
+   ],
+   "history": [],
+   "content_signature": "b016c97b0e7bc6c9727fb683acb78394c37a00724857dd1e4980a6fdbc75464e",
+   "title": "MoneyGram By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:5cce70c97f0d696c47d35bf3fc3604323f960661e450828f2522b2b107bc3780"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "8139e763e2cd1cef18ea",
+     "name": "MoneyGram",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:5cce70c97f0d696c47d35bf3fc3604323f960661e450828f2522b2b107bc3780",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "MoneyGram By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:5cce70c97f0d696c47d35bf3fc3604323f960661e450828f2522b2b107bc3780",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "MoneyGram By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:5cce70c97f0d696c47d35bf3fc3604323f960661e450828f2522b2b107bc3780",
+     "published_at": "2026-10-11T00:02:35Z",
+     "observed_at": "2026-10-11T04:42:52Z",
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -8348,6 +8549,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-38a0b97495785f3f9109f683",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:a835f120c217c7ec3554ad629b9bc36dcb662e62da80abdb73bb0c8bee7efdf9"
+   ],
+   "history": [],
+   "content_signature": "08af7e71e91f286a25aa79c638e984b4e58a75ab927c62bc98e9fe8bbe6835ce",
+   "title": "Placer AI By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:a835f120c217c7ec3554ad629b9bc36dcb662e62da80abdb73bb0c8bee7efdf9"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "0455ecae420f95098666",
+     "name": "Placer AI",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:a835f120c217c7ec3554ad629b9bc36dcb662e62da80abdb73bb0c8bee7efdf9",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Placer AI By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:a835f120c217c7ec3554ad629b9bc36dcb662e62da80abdb73bb0c8bee7efdf9",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Placer AI By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:a835f120c217c7ec3554ad629b9bc36dcb662e62da80abdb73bb0c8bee7efdf9",
+     "published_at": "2026-10-10T23:49:45Z",
+     "observed_at": "2026-10-11T04:42:52Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-3920337284d65f04706a2972",
    "version": 1,
    "source_item_ids": [
@@ -9813,61 +10087,6 @@
      "source_item_id": "gossithedog:md-117393955138170345",
      "published_at": "2026-10-06T12:26:38Z",
      "observed_at": "2026-10-06T20:36:46Z",
-     "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-45f2a7995ba47eca6801ae72",
-   "version": 1,
-   "source_item_ids": [
-    "databreaches:https://databreaches.net/?p=129644"
-   ],
-   "history": [],
-   "content_signature": "278799636c33f13fccdf8de9820b57bfeca46763d2ca6a0b62467e1c11820b96",
-   "title": "Latvia arrests suspected hacker for electronics repair company breach",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "needs_verification",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "reference",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
-    ],
-    "source_item_ids": [
-     "databreaches:https://databreaches.net/?p=129644"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "databreaches:https://databreaches.net/?p=129644",
-     "published_at": "2026-09-23T15:51:59Z",
-     "observed_at": "2026-09-24T22:58:36Z",
      "status": "needs_verification"
     }
    ],
@@ -20201,76 +20420,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-879d877c24e0c4fda784dbd2",
-   "version": 2,
-   "source_item_ids": [
-    "gossithedog:md-117343729453093307"
-   ],
-   "history": [
-    {
-     "action": "content_changed",
-     "at": "2026-09-28T04:44:33.383789+00:00",
-     "version": 2,
-     "reason_code": "REASSESSMENT_REQUIRED"
-    }
-   ],
-   "content_signature": "5228ae0fbad630532fbcaa4d252534ab4c2dd256eb3364f31b1af09f4c2bee0c",
-   "title": "Netscaler CVEs are out: https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX697096 Patch isn’t yet through QA at Citrix still, been a week The primary vulns being exploited are C",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "needs_verification",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "asset_check",
-     "kev_cves": [
-      "CVE-2026-88771",
-      "CVE-2026-88772"
-     ],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "KEV_ASSET_CHECK_REQUIRED",
-     "NO_INDEPENDENT_CONFIRMATION"
-    ],
-    "source_item_ids": [
-     "gossithedog:md-117343729453093307"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "gossithedog:md-117343729453093307",
-     "published_at": "2026-09-27T15:33:35Z",
-     "observed_at": "2026-09-27T20:31:28Z",
-     "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": [
-    "CVE-2026-88771",
-    "CVE-2026-88772",
-    "CVE-2026-88773"
-   ]
-  },
-  {
    "event_id": "evt-87e37f089e755a518556f1fc",
    "version": 1,
    "source_item_ids": [
@@ -22390,6 +22539,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-9896c46975da5293df2ceecc",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:d331b17bdb8f81d8a49e0ada8bdef94a0e12807f7d2070bb67a7302b9325bd67"
+   ],
+   "history": [],
+   "content_signature": "58d18b1ff0cd2f8a8140508ffc246b04d9c77f725d14301c81208bfe875c748c",
+   "title": "Confluent By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:d331b17bdb8f81d8a49e0ada8bdef94a0e12807f7d2070bb67a7302b9325bd67"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "21c211debb171fcf342e",
+     "name": "Confluent",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:d331b17bdb8f81d8a49e0ada8bdef94a0e12807f7d2070bb67a7302b9325bd67",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Confluent By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:d331b17bdb8f81d8a49e0ada8bdef94a0e12807f7d2070bb67a7302b9325bd67",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Confluent By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:d331b17bdb8f81d8a49e0ada8bdef94a0e12807f7d2070bb67a7302b9325bd67",
+     "published_at": "2026-10-11T00:12:56Z",
+     "observed_at": "2026-10-11T04:42:52Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-989c48c54cbb5c2b69c2015e",
    "version": 1,
    "source_item_ids": [
@@ -22978,6 +23200,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-9bedfc6bd768041582a93ef3",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:d26e92c3a0d06c0b3f0c233970d0b68e029973ab72d966982922f6106feec219"
+   ],
+   "history": [],
+   "content_signature": "7f3d9fef1bfd6c1954fc92469eaa2de66048bfa0be75c7c4937f201c1af2daa2",
+   "title": "KFC By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:d26e92c3a0d06c0b3f0c233970d0b68e029973ab72d966982922f6106feec219"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "eefa3980fdf345e9f673",
+     "name": "KFC",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:d26e92c3a0d06c0b3f0c233970d0b68e029973ab72d966982922f6106feec219",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "KFC By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:d26e92c3a0d06c0b3f0c233970d0b68e029973ab72d966982922f6106feec219",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "KFC By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:d26e92c3a0d06c0b3f0c233970d0b68e029973ab72d966982922f6106feec219",
+     "published_at": "2026-10-10T23:36:54Z",
+     "observed_at": "2026-10-11T04:42:52Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-9c44952e594b9796e5bccd21",
    "version": 1,
    "source_item_ids": [
@@ -23511,12 +23806,19 @@
   },
   {
    "event_id": "evt-a03512306a25a4aa9717b8e7",
-   "version": 1,
+   "version": 2,
    "source_item_ids": [
     "ransomlook:0ef1ea8b4941fef78100565592527a4d3a01d0f96b03ce07b2d0fbf7c2364f9a"
    ],
-   "history": [],
-   "content_signature": "12db85bdf1d7b8f23629ec19470cc880e244de7776908c55795b743f65f85edf",
+   "history": [
+    {
+     "action": "content_changed",
+     "at": "2026-10-11T04:42:55.747569+00:00",
+     "version": 2,
+     "reason_code": "REASSESSMENT_REQUIRED"
+    }
+   ],
+   "content_signature": "07d0406b5719e87b6e84e2b4de11a0699cd7083976c22f3866704a611faa506c",
    "title": "TEXMA International Co., Ltd By dragonforce",
    "assessment": {
     "assessment_version": "2026-09-20.2",
@@ -23573,7 +23875,7 @@
    "timeline": [
     {
      "source_item_id": "ransomlook:0ef1ea8b4941fef78100565592527a4d3a01d0f96b03ce07b2d0fbf7c2364f9a",
-     "published_at": "2026-10-10T20:33:39Z",
+     "published_at": "2026-10-10T22:26:30Z",
      "observed_at": "2026-10-10T20:34:13Z",
      "status": "unverified_claim"
     }
@@ -24163,6 +24465,79 @@
      "published_at": "2026-06-23T01:16:43Z",
      "observed_at": "2026-09-24T22:58:36Z",
      "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-a4c9ed6b47278597c7d37c42",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:3cd263a358dbe4f7814db88425c570dc617c7a14a98e756c8d988d4b47deed95"
+   ],
+   "history": [],
+   "content_signature": "e225ac425b9a7fda6f141848f742eeb8cd23c035afad9ec2d4807a95a2f93d03",
+   "title": "maltest By shiba",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:3cd263a358dbe4f7814db88425c570dc617c7a14a98e756c8d988d4b47deed95"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "be36e98f883e2dc33d25",
+     "name": "maltest",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:3cd263a358dbe4f7814db88425c570dc617c7a14a98e756c8d988d4b47deed95",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "maltest By shiba"
+    },
+    {
+     "entity_id": "39106116d8a2659047dd",
+     "name": "shiba",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:3cd263a358dbe4f7814db88425c570dc617c7a14a98e756c8d988d4b47deed95",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "maltest By shiba"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:3cd263a358dbe4f7814db88425c570dc617c7a14a98e756c8d988d4b47deed95",
+     "published_at": "2026-10-11T00:34:58Z",
+     "observed_at": "2026-10-11T04:42:52Z",
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -33000,6 +33375,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-d94cef53ece25d7f02b47bb5",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:d2cd4f3d28d6e8b155b0ba5b170bafd8229251178b5a881eecc0d2b6dc80a9f8"
+   ],
+   "history": [],
+   "content_signature": "6d5d916253985135a11f5934419aeff97be5e7e7cc272157b495c4230ad6cae1",
+   "title": "BigID By the gentlemen",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:d2cd4f3d28d6e8b155b0ba5b170bafd8229251178b5a881eecc0d2b6dc80a9f8"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "97d5862e776cc82edcbb",
+     "name": "BigID",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:d2cd4f3d28d6e8b155b0ba5b170bafd8229251178b5a881eecc0d2b6dc80a9f8",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "BigID By the gentlemen"
+    },
+    {
+     "entity_id": "b87733d01fa6ca342586",
+     "name": "the gentlemen",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:d2cd4f3d28d6e8b155b0ba5b170bafd8229251178b5a881eecc0d2b6dc80a9f8",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "BigID By the gentlemen"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:d2cd4f3d28d6e8b155b0ba5b170bafd8229251178b5a881eecc0d2b6dc80a9f8",
+     "published_at": "2026-10-11T00:25:57Z",
+     "observed_at": "2026-10-11T04:42:52Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-d9e466e77a3f46dd869a78c4",
    "version": 1,
    "source_item_ids": [
@@ -34506,6 +34954,61 @@
    "cves": []
   },
   {
+   "event_id": "evt-e4c5cfa80e5a57cc734f3260",
+   "version": 1,
+   "source_item_ids": [
+    "databreaches:https://databreaches.net/?p=129953"
+   ],
+   "history": [],
+   "content_signature": "97a7b9e686214c679bd9e842dfa25ab7f2c1ab01abd1ffd898b6cd8a563bc6d7",
+   "title": "`123456’ password used in massive Danish CPR data breach",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "needs_verification",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "databreaches:https://databreaches.net/?p=129953"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "databreaches:https://databreaches.net/?p=129953",
+     "published_at": "2026-10-10T20:42:22Z",
+     "observed_at": "2026-10-11T04:42:52Z",
+     "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-e53203c334eb65676acaa9e6",
    "version": 1,
    "source_item_ids": [
@@ -35440,6 +35943,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-eb51cda5c8b53c75b411fc26",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:58b7131f3b974e3c3129adc4562c8bc7ac0f74cc4a83526483f004049cd02e2d"
+   ],
+   "history": [],
+   "content_signature": "45255bf33074fe48588ef34d14f924b854459acbeb6d891c4693396e83cb343d",
+   "title": "solutend By panzer",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:58b7131f3b974e3c3129adc4562c8bc7ac0f74cc4a83526483f004049cd02e2d"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "942ba5512b5bd0dcdb43",
+     "name": "solutend",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:58b7131f3b974e3c3129adc4562c8bc7ac0f74cc4a83526483f004049cd02e2d",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "solutend By panzer"
+    },
+    {
+     "entity_id": "c22aecb641e3cc15f1ef",
+     "name": "panzer",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:58b7131f3b974e3c3129adc4562c8bc7ac0f74cc4a83526483f004049cd02e2d",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "solutend By panzer"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:58b7131f3b974e3c3129adc4562c8bc7ac0f74cc4a83526483f004049cd02e2d",
+     "published_at": "2026-10-11T04:22:45Z",
+     "observed_at": "2026-10-11T04:42:52Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-eb707b6dba9e23bd5c3fc7f2",
    "version": 1,
    "source_item_ids": [
@@ -35634,6 +36210,79 @@
      "published_at": "2026-09-29T19:23:10Z",
      "observed_at": "2026-09-29T20:36:41Z",
      "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-ecfb81f41348d4e6c9ebbcc7",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:afa028bc1d9814ab0974b89c0bd92ba161e30c2ad95a80bd7c626da5002766fc"
+   ],
+   "history": [],
+   "content_signature": "dc217701ffb945dc865d8211c95a9d5130db332db3101657ef96d9825e1bfb9b",
+   "title": "Confipetrol By qilin",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:afa028bc1d9814ab0974b89c0bd92ba161e30c2ad95a80bd7c626da5002766fc"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "24cc8a2171767dde4dcb",
+     "name": "Confipetrol",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:afa028bc1d9814ab0974b89c0bd92ba161e30c2ad95a80bd7c626da5002766fc",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Confipetrol By qilin"
+    },
+    {
+     "entity_id": "cc96d1165a10e943a435",
+     "name": "qilin",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:afa028bc1d9814ab0974b89c0bd92ba161e30c2ad95a80bd7c626da5002766fc",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Confipetrol By qilin"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:afa028bc1d9814ab0974b89c0bd92ba161e30c2ad95a80bd7c626da5002766fc",
+     "published_at": "2026-10-11T04:42:30Z",
+     "observed_at": "2026-10-11T04:42:52Z",
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -39072,36 +39721,6 @@
    "auto_merged": false
   },
   {
-   "pair_id": "d2e7c246cb1e16309b4940fe",
-   "source_item_ids": [
-    "gossithedog:md-117343729453093307",
-    "gossithedog:md-117349313638958333"
-   ],
-   "reasons": [
-    {
-     "code": "shared_cve",
-     "value": "CVE-2026-88772"
-    }
-   ],
-   "recommendation": "related_only",
-   "auto_merged": false
-  },
-  {
-   "pair_id": "fb5bce851b970f3d7ba54c5c",
-   "source_item_ids": [
-    "gossithedog:md-117343729453093307",
-    "gossithedog:md-117351107654208046"
-   ],
-   "reasons": [
-    {
-     "code": "shared_cve",
-     "value": "CVE-2026-88771"
-    }
-   ],
-   "recommendation": "related_only",
-   "auto_merged": false
-  },
-  {
    "pair_id": "c03480014f9bcf83da075c57",
    "source_item_ids": [
     "gossithedog:md-117382034460841816",
@@ -39117,7 +39736,7 @@
    "auto_merged": false
   }
  ],
- "candidate_total": 7,
+ "candidate_total": 5,
  "candidates_truncated": false,
  "applied_decisions": {},
  "evaluation": {
@@ -39126,5 +39745,5 @@
   "recall": null,
   "auto_merge_gate": "not_evaluated"
  },
- "feed_file_hash": "d1ac26b78a2861a740079e0d62113d0206512151cdd01d3cd0befef42546efc3"
+ "feed_file_hash": "3bc36787d339d4e219781c826254ebc9e55827f3b9462d4f84dcbe0add712a3d"
 }
