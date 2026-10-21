@@ -4,8 +4,8 @@
  "rules_version": "2026-09-25.0",
  "assessment_version": "2026-09-20.2",
  "signature_version": 2,
- "feed_hash": "90db2ab6fdfe3b2fecb7d82aaa25378119b5e61aa07e20ada61fccd8c58754ae",
- "generated_at": "2026-10-20T20:36:53.547554+00:00",
+ "feed_hash": "1cfd44c615dbda1eeba91768b2cf4708d9f2ede0f53e497d55479ce51733a319",
+ "generated_at": "2026-10-21T04:40:10.298796+00:00",
  "mode": "shadow_candidates_manual_merge_only",
  "automatic_merge_enabled": false,
  "events": [
@@ -2467,6 +2467,61 @@
    "cves": []
   },
   {
+   "event_id": "evt-10e767fe8479c40a09b47a17",
+   "version": 1,
+   "source_item_ids": [
+    "gossithedog:md-117475921964397804"
+   ],
+   "history": [],
+   "content_signature": "6f655e3ec82bb65489d2c4d5c6662a75a48b1fa3e33b4280c4a23ac3dbc1c9b4",
+   "title": "A really good mitigation for this btw - AppArmor or SELinux. Google something like apparmor restrict php from executing commands. Works against these CVEs. Sucks for cybersecurity vendors who shipped ",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "needs_verification",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "gossithedog:md-117475921964397804"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "gossithedog:md-117475921964397804",
+     "published_at": "2026-10-20T23:51:53Z",
+     "observed_at": "2026-10-21T04:40:09Z",
+     "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-11acc9c9cee8809f58d4691a",
    "version": 1,
    "source_item_ids": [
@@ -2816,62 +2871,6 @@
     "CVE-2026-113402",
     "CVE-2026-113403"
    ]
-  },
-  {
-   "event_id": "evt-15b17f5e8270adb01eeb5e84",
-   "version": 1,
-   "source_item_ids": [
-    "gossithedog:md-117412688335232554"
-   ],
-   "history": [],
-   "content_signature": "9bb254361a2c30e7b9fd539a3c482d008e9396f27543234ff17c80369d1e0811",
-   "title": "This thread is for those InfoSec leaders circulating the ‘OpenAI has solved maths’ posts. There’s a lot of them. Try asking experts in the field, rather than repeating corporate claims.",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "gossithedog:md-117412688335232554"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "gossithedog:md-117412688335232554",
-     "published_at": "2026-10-09T19:50:44Z",
-     "observed_at": "2026-10-09T20:36:23Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
   },
   {
    "event_id": "evt-160dfb9d289cf46c463bf49a",
@@ -6150,12 +6149,19 @@
   },
   {
    "event_id": "evt-2b9a6c7392d7d77e1940793a",
-   "version": 1,
+   "version": 2,
    "source_item_ids": [
     "ransomlook:79f99ec58b3e63f88dd23776f6a53461a34bf7deb8d4881081cb102dc3d5926f"
    ],
-   "history": [],
-   "content_signature": "8f5c27d967dc54daf18f93fe5d5130b6505bf70af555679f2ea3e03a193fd471",
+   "history": [
+    {
+     "action": "content_changed",
+     "at": "2026-10-21T04:40:10.228465+00:00",
+     "version": 2,
+     "reason_code": "REASSESSMENT_REQUIRED"
+    }
+   ],
+   "content_signature": "af295a5a9960d158add2ec428ff48e37e2526607ec77071cf1432b6954852621",
    "title": "Graves Fireplaces, Inc. By global secret group",
    "assessment": {
     "assessment_version": "2026-09-20.2",
@@ -6212,7 +6218,7 @@
    "timeline": [
     {
      "source_item_id": "ransomlook:79f99ec58b3e63f88dd23776f6a53461a34bf7deb8d4881081cb102dc3d5926f",
-     "published_at": "2026-10-20T20:34:31Z",
+     "published_at": "2026-10-20T21:26:21Z",
      "observed_at": "2026-10-20T20:35:52Z",
      "status": "unverified_claim"
     }
@@ -6760,12 +6766,19 @@
   },
   {
    "event_id": "evt-3023b235ef4f956b05224179",
-   "version": 1,
+   "version": 2,
    "source_item_ids": [
     "ransomlook:24c6040c949e8ecadba410ceef1c5ab03c8b990e582d9910559840c9a9388433"
    ],
-   "history": [],
-   "content_signature": "2c74b2c609ea48a83b7eaf54abfd687b10bba2d152c33bd78ccb9c72fc8aa449",
+   "history": [
+    {
+     "action": "content_changed",
+     "at": "2026-10-21T04:40:10.228579+00:00",
+     "version": 2,
+     "reason_code": "REASSESSMENT_REQUIRED"
+    }
+   ],
+   "content_signature": "fa34f46b4d5af0ce162804ee9994298f7e9acb130f06f417bdd18224baa81be0",
    "title": "M... M... By leakeddata",
    "assessment": {
     "assessment_version": "2026-09-20.2",
@@ -6822,7 +6835,7 @@
    "timeline": [
     {
      "source_item_id": "ransomlook:24c6040c949e8ecadba410ceef1c5ab03c8b990e582d9910559840c9a9388433",
-     "published_at": "2026-10-20T20:34:31Z",
+     "published_at": "2026-10-20T22:21:43Z",
      "observed_at": "2026-10-20T20:35:52Z",
      "status": "unverified_claim"
     }
@@ -8312,61 +8325,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-37206a6a1632b8a3b4abea83",
-   "version": 1,
-   "source_item_ids": [
-    "gossithedog:md-117412679473661552"
-   ],
-   "history": [],
-   "content_signature": "4164d8ea47f3e34da588e5a7c24f3647a860c765173d38a9bc21fe9417c565a7",
-   "title": "https://terrytao.wordpress.com/2026/09/11/a-severe-misalignment-of-ai-in-mathematics/",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "needs_verification",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "reference",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
-    ],
-    "source_item_ids": [
-     "gossithedog:md-117412679473661552"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "gossithedog:md-117412679473661552",
-     "published_at": "2026-10-09T19:48:29Z",
-     "observed_at": "2026-10-09T20:36:23Z",
-     "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-3720b660c488d56438d58e2a",
    "version": 1,
    "source_item_ids": [
@@ -9288,61 +9246,6 @@
      "published_at": "2026-10-16T16:57:22Z",
      "observed_at": "2026-10-16T20:34:11Z",
      "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-3d9a3a602d27dfa3b9359310",
-   "version": 1,
-   "source_item_ids": [
-    "databreaches:https://databreaches.net/?p=129794"
-   ],
-   "history": [],
-   "content_signature": "58920d83847f34c07aa66c09a4b19b890125d6c39264e38982e070d79e0a37c2",
-   "title": "City of Vicksburg, Mississippi, shuts down computers after cyberattack",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "needs_verification",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "reference",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
-    ],
-    "source_item_ids": [
-     "databreaches:https://databreaches.net/?p=129794"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "databreaches:https://databreaches.net/?p=129794",
-     "published_at": "2026-10-02T13:13:14Z",
-     "observed_at": "2026-10-02T20:33:59Z",
-     "status": "needs_verification"
     }
    ],
    "event_time": null,
@@ -10684,13 +10587,20 @@
   },
   {
    "event_id": "evt-48e196a7db8e329e6ce291e6",
-   "version": 1,
+   "version": 2,
    "source_item_ids": [
     "gossithedog:md-117475145161015254"
    ],
-   "history": [],
-   "content_signature": "682d4728750d82abd62c9f750e76046393162786bc68b9f4e36661fcd9d77ccc",
-   "title": "The private key is… 4 Get work guys.",
+   "history": [
+    {
+     "action": "content_changed",
+     "at": "2026-10-21T04:40:10.229253+00:00",
+     "version": 2,
+     "reason_code": "REASSESSMENT_REQUIRED"
+    }
+   ],
+   "content_signature": "6d381efa61b2e1c18c0d65427a723fac98f0dd0e1e1c0b757775a2c810155d4e",
+   "title": "The private key is… 4 Great work guys.",
    "assessment": {
     "assessment_version": "2026-09-20.2",
     "relevance": {
@@ -16306,61 +16216,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-70afd5ce2c742e2936e54682",
-   "version": 1,
-   "source_item_ids": [
-    "gossithedog:md-117417550014770484"
-   ],
-   "history": [],
-   "content_signature": "49cb0490f9597ac579a7ce281a6cfeebc4994825284b3811b71907a29b114a6c",
-   "title": "ARTEX AI has been pulled off GitHub. I still have it. It’s a bag of shite. It enumerates domains using subfinder, assets using nmap etc. It’s very basic, just a chain of open source projects. It has h",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "needs_verification",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "reference",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
-    ],
-    "source_item_ids": [
-     "gossithedog:md-117417550014770484"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "gossithedog:md-117417550014770484",
-     "published_at": "2026-10-10T16:27:07Z",
-     "observed_at": "2026-10-10T20:34:13Z",
-     "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-71148d5ed83875ec857f6948",
    "version": 1,
    "source_item_ids": [
@@ -17687,12 +17542,19 @@
   },
   {
    "event_id": "evt-77d34898b9d24741d088fef8",
-   "version": 1,
+   "version": 2,
    "source_item_ids": [
     "ransomlook:323f2253812c4db0087462e5706ba13532c4d9dd856e5d34e0df77d4550ca973"
    ],
-   "history": [],
-   "content_signature": "a2c384ab2efa348076c267da05f32b1aeba0176545f90075473918c7cb7266c1",
+   "history": [
+    {
+     "action": "content_changed",
+     "at": "2026-10-21T04:40:10.230446+00:00",
+     "version": 2,
+     "reason_code": "REASSESSMENT_REQUIRED"
+    }
+   ],
+   "content_signature": "a27cdfa343522d8e483dbd2a4597be142b391b3b749d7bb6f0635f448b6581d9",
    "title": "P... H... By leakeddata",
    "assessment": {
     "assessment_version": "2026-09-20.2",
@@ -17749,7 +17611,7 @@
    "timeline": [
     {
      "source_item_id": "ransomlook:323f2253812c4db0087462e5706ba13532c4d9dd856e5d34e0df77d4550ca973",
-     "published_at": "2026-10-20T20:34:31Z",
+     "published_at": "2026-10-20T21:26:25Z",
      "observed_at": "2026-10-20T20:35:52Z",
      "status": "unverified_claim"
     }
@@ -22952,6 +22814,61 @@
    "cves": []
   },
   {
+   "event_id": "evt-97b824ff770a79fc47b2b1f6",
+   "version": 1,
+   "source_item_ids": [
+    "campuscodi:6ad7c7c0488ebf0001afb8c2"
+   ],
+   "history": [],
+   "content_signature": "9006248d414b148e6118a972e259a4c11585f3b46bf669a39decb8ae0cd271d0",
+   "title": "Risky Bulletin: Hacker hijacks 10% of Tor exit nodes",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "needs_verification",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "campuscodi:6ad7c7c0488ebf0001afb8c2"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "campuscodi:6ad7c7c0488ebf0001afb8c2",
+     "published_at": "2026-10-21T04:25:33Z",
+     "observed_at": "2026-10-21T04:40:09Z",
+     "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-98044e81278d6990cf8447a6",
    "version": 1,
    "source_item_ids": [
@@ -24569,79 +24486,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-a00eeecfb8d43cac545731e7",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:c6951d9f7a82a067b6281e667191a7fdbe22084ac06db4b38ac8b899d1553df2"
-   ],
-   "history": [],
-   "content_signature": "2ac206e598ee2a4e9e4c62eb9833764176079e04c39599cfca4e2735980b1a4d",
-   "title": "AUDIT ENTITY: Sa***ge By audit team",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:c6951d9f7a82a067b6281e667191a7fdbe22084ac06db4b38ac8b899d1553df2"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "51b6bf8f3c76bf4b3aa2",
-     "name": "AUDIT ENTITY: Sa***ge",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:c6951d9f7a82a067b6281e667191a7fdbe22084ac06db4b38ac8b899d1553df2",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "AUDIT ENTITY: Sa***ge By audit team"
-    },
-    {
-     "entity_id": "312912f7ccc5c4605377",
-     "name": "audit team",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:c6951d9f7a82a067b6281e667191a7fdbe22084ac06db4b38ac8b899d1553df2",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "AUDIT ENTITY: Sa***ge By audit team"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:c6951d9f7a82a067b6281e667191a7fdbe22084ac06db4b38ac8b899d1553df2",
-     "published_at": "2026-10-13T17:16:43Z",
-     "observed_at": "2026-10-13T20:37:22Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-a04fa0a523af03b02b5bb433",
    "version": 1,
    "source_item_ids": [
@@ -24784,61 +24628,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-a29978da5c70d67dab2abb1d",
-   "version": 1,
-   "source_item_ids": [
-    "gossithedog:md-117417531990662672"
-   ],
-   "history": [],
-   "content_signature": "b25316878ab5b057347d37fb1958a6efea9d39925c8facb31f1fedb7588d68df",
-   "title": "RE: https://infosec.exchange/@BleepingComputer/117417043223385492 There’s so much missing in these reports, which vendors are missing out. Eg the main ‘attack’ was on a bank portal which had no form o",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "needs_verification",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "reference",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
-    ],
-    "source_item_ids": [
-     "gossithedog:md-117417531990662672"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "gossithedog:md-117417531990662672",
-     "published_at": "2026-10-10T16:22:32Z",
-     "observed_at": "2026-10-10T20:34:13Z",
-     "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-a2d9dc8fc1b370fe82e0928a",
    "version": 1,
    "source_item_ids": [
@@ -24941,61 +24730,6 @@
      "source_item_id": "therecord:https://therecord.media/irhythm-data-breach-reports",
      "published_at": "2026-10-09T16:06:00Z",
      "observed_at": "2026-10-09T20:36:23Z",
-     "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-a3cd8f8c0677081cc9275a8d",
-   "version": 1,
-   "source_item_ids": [
-    "groupib_ti:https://www.group-ib.com/blog/cybersecurity-priorities-ecommerce/"
-   ],
-   "history": [],
-   "content_signature": "a3116881ca4a318ea7ab281880a0fa467cfaaea8c44e00b4e82c5715c1a3fe4e",
-   "title": "10 Cybersecurity Priorities for E-Commerce Teams This Year",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "needs_verification",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "reference",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
-    ],
-    "source_item_ids": [
-     "groupib_ti:https://www.group-ib.com/blog/cybersecurity-priorities-ecommerce/"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "groupib_ti:https://www.group-ib.com/blog/cybersecurity-priorities-ecommerce/",
-     "published_at": "2026-06-23T01:16:43Z",
-     "observed_at": "2026-09-24T22:58:36Z",
      "status": "needs_verification"
     }
    ],
@@ -25611,61 +25345,6 @@
     "CVE-2026-109618",
     "CVE-2026-109619"
    ]
-  },
-  {
-   "event_id": "evt-a86a406575ecca45f829b388",
-   "version": 1,
-   "source_item_ids": [
-    "therecord:https://therecord.media/killsec-ransomware-raas-arrests-europe"
-   ],
-   "history": [],
-   "content_signature": "de51fd1bd559295d6d4d2c82816d7382b7f7d1a45204555ea4f2d18e81500b6a",
-   "title": "Police disrupt KillSec ransomware, arrest suspected teenage leader",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "needs_verification",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "reference",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
-    ],
-    "source_item_ids": [
-     "therecord:https://therecord.media/killsec-ransomware-raas-arrests-europe"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "therecord:https://therecord.media/killsec-ransomware-raas-arrests-europe",
-     "published_at": "2026-10-01T15:55:00Z",
-     "observed_at": "2026-10-01T20:36:35Z",
-     "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
   },
   {
    "event_id": "evt-a8b38a12d8c2d596c3f83184",
@@ -26499,79 +26178,6 @@
      "source_item_id": "ransomlook:2f80c5118d54f30f2e85dbd21ca8b7772286526d8e2a47081cb473a3fffea82e",
      "published_at": "2026-10-20T16:26:15Z",
      "observed_at": "2026-10-20T20:35:52Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-ace18eb8017f03e27d87fbf8",
-   "version": 1,
-   "source_item_ids": [
-    "ransomlook:9cfeb5fc1a0ff787e9bf31617ae68cb7c6b546d4e50ab789d172b6c32e4daf04"
-   ],
-   "history": [],
-   "content_signature": "89bac76fdcd04b6815175a8474e2b1245340c17821cc1898aa97f06a59748e11",
-   "title": "AUDIT ENTITY: Ze***ce By audit team",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "ransomlook:9cfeb5fc1a0ff787e9bf31617ae68cb7c6b546d4e50ab789d172b6c32e4daf04"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [
-    {
-     "entity_id": "9cfef67c01e674cfa862",
-     "name": "AUDIT ENTITY: Ze***ce",
-     "role": "claimed_victim",
-     "source_item_id": "ransomlook:9cfeb5fc1a0ff787e9bf31617ae68cb7c6b546d4e50ab789d172b6c32e4daf04",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "AUDIT ENTITY: Ze***ce By audit team"
-    },
-    {
-     "entity_id": "312912f7ccc5c4605377",
-     "name": "audit team",
-     "role": "reported_actor",
-     "source_item_id": "ransomlook:9cfeb5fc1a0ff787e9bf31617ae68cb7c6b546d4e50ab789d172b6c32e4daf04",
-     "basis": "publisher_listing_syntax",
-     "excerpt": "AUDIT ENTITY: Ze***ce By audit team"
-    }
-   ],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "ransomlook:9cfeb5fc1a0ff787e9bf31617ae68cb7c6b546d4e50ab789d172b6c32e4daf04",
-     "published_at": "2026-10-13T17:16:44Z",
-     "observed_at": "2026-10-13T20:37:22Z",
      "status": "unverified_claim"
     }
    ],
@@ -27743,6 +27349,61 @@
    ]
   },
   {
+   "event_id": "evt-b4d6acebf3ef179c332b2cf1",
+   "version": 1,
+   "source_item_ids": [
+    "gossithedog:md-117475151304741686"
+   ],
+   "history": [],
+   "content_signature": "bba4de8c2c3e77e2f06a4dfb294f1c49ae8f354e2651f8f87372010d2e4db034",
+   "title": "Also two of the keys are code signing keys. They still work, too.",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "needs_verification",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "gossithedog:md-117475151304741686"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "gossithedog:md-117475151304741686",
+     "published_at": "2026-10-20T20:35:53Z",
+     "observed_at": "2026-10-21T04:40:09Z",
+     "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-b51b8105deedc5e3ce40e931",
    "version": 1,
    "source_item_ids": [
@@ -27864,6 +27525,61 @@
      "published_at": "2026-10-13T17:17:04Z",
      "observed_at": "2026-10-13T20:37:22Z",
      "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-b643547dd9df5cf8c53bec75",
+   "version": 1,
+   "source_item_ids": [
+    "gossithedog:md-117475541469874779"
+   ],
+   "history": [],
+   "content_signature": "e1bf862f5e6ca53cf2d279c522b98574f11096844fe09659ab9492bc1273b15b",
+   "title": "RE: https://infosec.exchange/@wdormann/117475527442943924 Don’t worry, it’s not like Five Eyes operate a root CA or anything anyway.",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "needs_verification",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "gossithedog:md-117475541469874779"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "gossithedog:md-117475541469874779",
+     "published_at": "2026-10-20T22:15:07Z",
+     "observed_at": "2026-10-21T04:40:09Z",
+     "status": "needs_verification"
     }
    ],
    "event_time": null,
@@ -35439,68 +35155,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-e8a557b25171b0cfbe7a98a5",
-   "version": 1,
-   "source_item_ids": [
-    "campuscodi:md-117145544277454724"
-   ],
-   "history": [],
-   "content_signature": "59b0cd23a7afc0e347a3e35fd81b1753c5dd475c0775616b1b2487da73c5c716",
-   "title": "\"Iran shut down a British power plant for four days in an unprecedented cyber attack\" https://www.telegraph.co.uk/news/2026/08/22/iranian-hackers-shut-down-uk-power-plant/",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "needs_verification",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "reference",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
-    ],
-    "source_item_ids": [
-     "campuscodi:md-117145544277454724"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [
-    {
-     "country": "uk",
-     "role": "mention_only",
-     "source_item_id": "campuscodi:md-117145544277454724",
-     "basis": "legacy_country_match; subject_role_unknown"
-    }
-   ],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "campuscodi:md-117145544277454724",
-     "published_at": "2026-08-23T15:32:29Z",
-     "observed_at": null,
-     "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-e8f55e1ba49f51902886a649",
    "version": 1,
    "source_item_ids": [
@@ -40019,5 +39673,5 @@
   "recall": null,
   "auto_merge_gate": "not_evaluated"
  },
- "feed_file_hash": "a519119f47353261a3374c001a7983b3791dd4ac6a23ae4f000530a3b3a2b79a"
+ "feed_file_hash": "9c3a856578331d0e8e9d8d5cb75d715d045f1a002c53e6b71370b3715ff06693"
 }
