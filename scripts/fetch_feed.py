@@ -42,9 +42,9 @@ else:
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data" / "feed.json"
-# Posts a publisher or author asked us to remove. Private: not in the release
-# allowlist, so the reasons never ship. See takedown_errors() and README.
+# Public Git, excluded from Pages. Never commit requester identities or correspondence.
 TAKEDOWN_FILE = ROOT / "data" / "takedowns.json"
+TAKEDOWN_REASONS = ("privacy", "copyright", "author asked", "other")
 METRICS_FILE = ROOT / "data" / "metrics.jsonl"
 RSS_FILE = ROOT / "feed.xml"
 RULES_VERSION = "2026-12-19.0"
@@ -116,14 +116,21 @@ ACCOUNTS = [
      "profile": "https://databreaches.net/",
      "feeds": [("site", "https://databreaches.net/feed/")]},
     {"handle": "campuscodi", "category": "strong",
+     "data_license": "pending_review", "reviewed_at": "2026-12-19",
+     "license_url": "https://risky.biz/about/",
      "profile": "https://x.com/campuscodi",
      "alert": r"^\s*Risky Bulletin\b",
      "feeds": [("site", "https://news.risky.biz/rss/"),
                ("mastodon", "https://mastodon.social/@campuscodi.rss")]},
     {"handle": "GossiTheDog", "category": "strong",
+     "data_license": "pending_review", "reviewed_at": "2026-12-19",
+     "license_url": "https://cyberplace.social/terms-of-service",
      "profile": "https://cyberplace.social/@GossiTheDog",
      "feeds": [("mastodon", "https://cyberplace.social/@GossiTheDog.rss")]},
     {"handle": "GroupIB_TI", "category": "strong",
+     "data_license": "pending_review", "reviewed_at": "2026-12-19",
+     "license_url": "https://www.group-ib.com/terms-of-use/",
+     "attribution": "Group-IB",
      # Its pubDate carries no zone ("Tue, 06 Oct 2026 08:15:29"). Read as
      # UTC, which is what every stored GroupIB_TI post was parsed as on the
      # UTC runner before zone-less dates were rejected (2026-10-07).
@@ -157,6 +164,8 @@ ACCOUNTS = [
      "profile": "https://infosec.exchange/@Gi7w0rm",
      "feeds": [("mastodon", "https://infosec.exchange/@Gi7w0rm.rss")]},
     {"handle": "twcertcc", "category": "zhtw",
+     "data_license": "pending_review", "reviewed_at": "2026-12-19",
+     "license_url": "https://www.twcert.org.tw/tw/cp-39-470-19dcd-1.html",
      "profile": "https://www.twcert.org.tw/",
      "country": "taiwan",
      "feeds": [("site", "https://www.twcert.org.tw/tw/rss-132-1.xml")]},
@@ -2187,27 +2196,40 @@ def validate_takedowns(doc):
     """Errors for a takedown list; empty when it is well formed."""
     if not isinstance(doc, dict) or doc.get("schema_version") != 1 or not isinstance(doc.get("takedowns"), list):
         return ["takedowns must be {schema_version: 1, takedowns: [...]}"]
+    if set(doc) != {"schema_version", "takedowns"}:
+        return ["Unexpected fields in public takedown list"]
     errors = []
     for index, entry in enumerate(doc["takedowns"]):
         label = f"takedowns[{index}]"
         if not isinstance(entry, dict):
             errors.append(f"{label} must be an object")
             continue
-        if not (entry.get("post_key") or entry.get("url")):
+        if set(entry) - {"post_key", "url", "requested_at", "reason"}:
+            errors.append(f"{label} unexpected field, do not store personal information")
+        key, url = entry.get("post_key"), entry.get("url")
+        if not key and not url:
             errors.append(f"{label} needs a post_key or a url")
-        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(entry.get("requested_at", ""))):
-            errors.append(f"{label} requested_at must be YYYY-MM-DD")
-        if not str(entry.get("reason", "")).strip():
-            errors.append(f"{label} needs a reason")
+        if "post_key" in entry and (not isinstance(key, str) or not re.fullmatch(r"[\w.-]+:[\w.-]+", key)):
+            errors.append(f"{label} invalid post_key")
+        if "url" in entry and (not isinstance(url, str) or not re.fullmatch(r"https?://[^\s@?#]+", url)):
+            errors.append(f"{label} use a public URL without credentials, query or fragment, or use post_key")
+        try:
+            date = entry.get("requested_at")
+            if datetime.strptime(date, "%Y-%m-%d").date().isoformat() != date:
+                raise ValueError
+        except (TypeError, ValueError):
+            errors.append(f"{label} invalid requested_at date")
+        if entry.get("reason") not in TAKEDOWN_REASONS:
+            errors.append(f"{label} use a reason code, never a free-text explanation")
     return errors
 
 
 def load_takedowns(path=None):
-    """(post_keys, urls) to withhold. A missing file means none; a malformed
-    one raises, because silently publishing a post we promised to remove is
-    the one failure this list exists to prevent."""
+    """Require the production list even when empty. Allow optional fixture paths."""
     path = Path(path or TAKEDOWN_FILE)
     if not path.exists():
+        if path == TAKEDOWN_FILE:
+            raise ValueError("Missing public takedown list")
         return set(), set()
     doc = json.loads(path.read_text(encoding="utf-8"))
     errors = validate_takedowns(doc)
@@ -2220,7 +2242,7 @@ def load_takedowns(path=None):
 
 def taken_down(post, takedowns):
     keys, urls = takedowns
-    return post_key(post) in keys or (post.get("url") or "") in urls
+    return post_key(post).lower() in keys or (post.get("url") or "") in urls
 
 
 def takedown_errors(posts, takedowns):
@@ -2415,6 +2437,11 @@ def _site_url():
 
 
 def write_rss(feed):
+    write_atomic(RSS_FILE, rss_bytes(feed))
+
+
+def rss_bytes(feed):
+    pending = {a["handle"] for a in ACCOUNTS if a.get("data_license") == "pending_review"}
     rss = ET.Element("rss", {"version": "2.0"})
     channel = ET.SubElement(rss, "channel")
     ET.SubElement(channel, "generator").text = f"DARKWATCH schema={SCHEMA_VERSION} parser={PARSER_VERSION} rules={RULES_VERSION}"
@@ -2444,13 +2471,15 @@ def write_rss(feed):
         ET.SubElement(item, "description").text = (
             f"[{post.get('evidence_status', 'needs_verification')}] "
             + clean_text(post.get("text"))
+            + ("\nSource: Group-IB" if post.get("handle") == "GroupIB_TI" else "")
+            + ("\nReuse rights unconfirmed. Check with the publisher." if post.get("handle") in pending else "")
             + ("\nSource: RansomLook https://www.ransomlook.io/about — CC BY 4.0; classification added."
                if post.get("handle") == "ransomlook" else ""))
         created = parse_iso(post.get("created_at"))
         if created:
             ET.SubElement(item, "pubDate").text = format_datetime(created, usegmt=True)
     ET.indent(rss, space="  ")
-    write_atomic(RSS_FILE, ET.tostring(rss, encoding="utf-8", xml_declaration=True))
+    return ET.tostring(rss, encoding="utf-8", xml_declaration=True)
 
 
 def write_atomic(path, data):

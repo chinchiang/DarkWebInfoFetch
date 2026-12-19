@@ -34,19 +34,15 @@ presents them on an interactive bilingual (繁中/EN) website.
 來源面板顯示暫停原因;不列入 `accounts_total`,也不算失敗。各來源的再發布條款核對見
 `docs/review-2026-09-20/source-terms-precheck.zh-TW.md`。
 
-下架單則貼文 / Takedown requests(`data/takedowns.json`):權利人或作者要求移除某一則時,
-在清單加一筆 `{"post_key": "<handle 小寫>:<id>", "requested_at": "YYYY-MM-DD", "requested_by": "…",
-"reason": "…"}`(也可用 `"url"` 代替 `post_key`),然後照一般流程重建並提交:
+### 資料授權、隱私與下架
 
-```bash
-python3 scripts/fetch_feed.py --rebuild-only && python3 scripts/enrich_feed.py \
-  && python3 scripts/build_events.py && python3 scripts/validate_data.py
-```
+[公開說明](privacy.html) · [四個來源的查核紀錄與作業程序](docs/rights-2026-12-19.zh-TW.md) · [安全通報](SECURITY.md)
 
-`prepare_posts` 會丟掉該則(`dropped["takedown"]`),events、reader、RSS、CSV 都從 feed 產生所以
-一起消失;`validate_data.py` 在清單上的貼文仍存在時失敗,發布前會跑 validator,所以不會再上站。
-清單本身不在發布白名單內,原因不會公開。**Git 歷史仍保有舊資料**;若要求連歷史一起移除,
-需要改寫 repository 歷史,另行處理。整個來源要停,用 `publication_hold`。
+campuscodi、GossiTheDog、Group-IB、TWCERT/CC 暫時保留。`pending_review` 表示轉載權限待確認。
+使用[公開下架表單](https://github.com/chinchiang/DarkWebInfoFetch/issues/new?template=takedown.yml)時只提供公開貼文鍵及類別。請勿貼個資或漏洞細節。
+
+核實後由維護者執行 `python3 scripts/apply_takedown.py "$KEY" --reason privacy`，再檢查差異、驗證、提交並執行發布。
+阻擋清單排除於 Pages，但會出現在公開 Git。新匯出依最新 feed 產生，既有下載、Git 歷史與評估語料需另行處理。
 
 已停止收錄 / Retired(`RETIRED_ACCOUNTS`):不再抓取,已抓到的貼文也不再公開
 (2026-09-24 起;之前會顯示到 120 天自然過期),validate_data 與發布閘門都會拒絕
@@ -87,8 +83,8 @@ data/events.json, data/reader/  事件判定與分流頁資料
 data/metrics.jsonl              每次執行的成功率/分級/噪音/警示/覆蓋率趨勢
 data/publication.json           實際上線的發布紀錄(最多 30 筆)
 data/source-registry.json       來源登錄(授權、狀態)
-data/enrichment-cache.json      官方公告與 CVE 快取(不公開)
-data/takedowns.json             單則下架清單(不公開)
+data/enrichment-cache.json      官方公告與 CVE 快取（公開 Git，排除於 Pages）
+data/takedowns.json             單則下架清單（公開 Git，排除於 Pages）
 data/evaluation-sample.json     每月 30 則人工 ground-truth 樣本
 data/labelling-worksheet.json   盲標工作表(只有貼文,不含任何預測)
 data/evaluation-corpus.json     累積語料庫:歷次標註合併後的永久 ground truth

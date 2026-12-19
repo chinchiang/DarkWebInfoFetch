@@ -1,0 +1,28 @@
+name: 公開貼文下架申請 / Public post removal
+description: 僅提供公開貼文鍵。Public post key only. Never disclose private data.
+title: "[Removal] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **公開表單 / Public form** · GitHub 帳號與內容會公開。不要貼姓名、聯絡資料、證件、截圖、敏感網址或漏洞細節。
+        Your GitHub identity and submission are public. Do not include personal data, evidence, links or vulnerability details.
+        If even the key is sensitive, [request a private channel without details](https://github.com/chinchiang/DarkWebInfoFetch/issues/new?template=contact.yml).
+  - type: input
+    id: post
+    attributes:
+      label: 公開貼文鍵 / Public post key
+      placeholder: source:post_id
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 類別 / Category
+      options:
+        - 隱私 / Privacy
+        - 著作權 / Copyright
+        - 作者申請 / Author request
+        - 其他 / Other
+    validations:
+      required: true

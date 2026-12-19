@@ -2,13 +2,15 @@
 
 ## Reporting a vulnerability
 
-Report suspected vulnerabilities through GitHub's private reporting flow:
-**Security → Advisories → Report a vulnerability** on this repository. That
-keeps the report private until a fix ships. Do not open a public issue for
-anything that could be exploited before it is fixed.
+請勿公開漏洞或個資。若 GitHub 未提供私密通報功能，僅要求維護者提供私密管道，確認後再傳送細節。
 
-Expect an acknowledgement within 7 days. This is a small, unfunded project run
-on a best-effort basis; there is no bug bounty.
+Check [Security](https://github.com/chinchiang/DarkWebInfoFetch/security) for **Report a vulnerability**.
+Use that private form only if available. If it is unavailable, [request a private channel](https://github.com/chinchiang/DarkWebInfoFetch/issues/new?template=contact.yml)
+without details and wait for a verified maintainer response. This request and your account are **public**.
+Do not submit if your identity must stay confidential. Never put vulnerability details, personal data,
+secrets or attachments in an issue. For post removal see [Rights and privacy](privacy.html).
+
+We aim to acknowledge reports within seven days. There is no bug bounty.
 
 ## What this project is
 
@@ -59,9 +61,9 @@ pages — is chosen by a third party.
   A report that turns any of this into an actual read of something private in
   the Actions runner is in scope and welcome.
 - **Release and publication integrity.** The public artifact is an explicit
-  allowlist with a SHA-256 manifest; private files (evaluation samples, the
+  allowlist with a SHA-256 manifest; files excluded from Pages (evaluation samples, the
   corpus, the labelling worksheet, enrichment cache, `docs/`, `private_app/`,
-  any SQLite file) must never ship. `data/publication.json` records what
+  any SQLite file) must never ship. Tracked files are public in Git. `data/publication.json` records what
   actually went live. A way to get a private file into the artifact, or to make
   the site claim a publication that did not happen, is in scope.
 - **Publication holds.** Sources under `publication_hold` (the current list is

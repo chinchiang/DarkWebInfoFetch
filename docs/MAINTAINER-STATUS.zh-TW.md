@@ -1,12 +1,12 @@
 # 維護者狀態清單
 
-更新：2026-10-07（全面審查與修正後）。這一頁只列**還沒做完的事**與**怎麼做**；已完成的工作與理由在各份 `docs/review-*` 文件與 PR 裡。狀態一變就更新這一頁（勾選、刪除或加日期），它才有用。
+授權與通報更新 2026-12-19，其他章節沿用 2026-10-07（全面審查與修正後）。這一頁只列**還沒做完的事**與**怎麼做**；已完成的工作與理由在各份 `docs/review-*` 文件與 PR 裡。狀態一變就更新這一頁（勾選、刪除或加日期），它才有用。
 
 ## 1. 待你決定
 
-- [ ] **公開一個下架聯絡信箱。** 放在網站頁尾與 README，讓權利人或作者能要求移除貼文；若日後加入任何 Bluesky 來源，Bluesky 開發者準則也要求這一項。決定信箱後交給 Claude 或自行加上。
+- [ ] 指定受控私密信箱。目前已設公開下架表單和不含細節的管道請求，兩者都會公開 GitHub 帳號。
 - [x] **Moondancer 兩則標註（2026-09 樣本 #2、#22）。** 2026-09-25 裁定兩則都 pin；規則新增「勒索軟體招募 affiliate」的置頂條件，priority 全語料與 active 皆 1.0／1.0。
-- [ ] **確認 Private vulnerability reporting 已開啟**（repo Settings → Code security）。`SECURITY.md` 指向它；Claude 無權限查看這個設定。
+- [ ] 啟用 Private vulnerability reporting。2026-12-19 查得停用，整合服務寫入遭拒。見[核對步驟](rights-2026-12-19.zh-TW.md)。
 - [x] **標註 10 月樣本（#77），之後才看預檢 PR #78。** 2026-10-07 完成（#81、#78 已合併）；10 月樣本 visibility／priority／taiwan_alert 皆 1.0／1.0。 標題型來源的評分、新來源的 precision／recall、#78 列的規則候選（「mass exploitation」、`rumour`）都卡在這裡。
 - [x] **合併 Dependabot PR #79（Pages actions v5）後手動跑一次 `publish.yml`**（2026-10-07 完成，發布成功）（Actions → Publish validated public release → Run workflow）。PR 上的檢查不會跑到 deploy，綠勾不代表發布沒問題；審查時沒看到不相容的變更。
 - [ ] **要不要設跨故障域的監控？** `watchdog.yml` 也跑在 GitHub Actions 上，2026-10-05 runner 沒接到工作時，抓取失敗、`notify_health` 也沒跑。若要真正獨立，用外部服務（例如 UptimeRobot、Healthchecks.io）每小時探測 `data/feed.json` 的 `fetched_at`；要用哪一家、通知寄到哪裡需要你決定。
@@ -40,13 +40,13 @@
 - **官網標題型來源的評分**（The Record、DataBreaches.net、Infostealers）。只存標題，現行規則為貼文設計；例如「Rydox marketplace operator pleads guilty」被判為 noise。等 10 月標註出現這些來源後，依標註調規則並過回歸閘門，不先猜關鍵字。
 - **新來源的 precision／recall**：同上，要有標註才有數字。
 
-## 5. 來源現況（2026-09-25）
+## 5. 來源現況（2026-12-19）
 
 | 狀態 | 來源 | 授權紀錄（`data_license`） |
 |---|---|---|
 | 公開 | ransomlook | CC-BY-4.0 |
 | 公開 | databreaches、therecord、infostealers | headline_link_only（只存標題＋連結） |
-| 公開 | campuscodi、GossiTheDog、GroupIB_TI、twcertcc | **unknown**：預檢評低–中風險，尚未正式簽核（#1、#2 信寄出並回覆後可補上） |
+| 公開 | campuscodi、GossiTheDog、GroupIB_TI、twcertcc | **pending_review**。四者皆須確認，見[查核及下架程序](rights-2026-12-19.zh-TW.md) |
 | 暫停 | ransomwarelive（09-20）、DarkWebInformer（09-21）、Gi7w0rm（09-24） | permission_required：取得書面同意才解除 |
 | 已停用 | DailyDarkWeb、vxunderground、MonThreat、TeamT5_Official、ransomwatcher、CTI_Alerts | 貼文不再公開（09-24 起） |
 
@@ -54,7 +54,7 @@
 
 ## 6. 常用操作
 
-**下架單則貼文**：在 `data/takedowns.json` 加一筆（`post_key` 或 `url`、`requested_at`、`requested_by`、`reason`），然後重建、驗證、提交（下方指令）。清單不公開；Git 歷史仍保有舊資料。細節見 README「下架單則貼文」。
+**下架單則貼文**　核實後依[下架作業](rights-2026-12-19.zh-TW.md)執行 `scripts/apply_takedown.py`，驗證、提交並發布。Git 清單及歷史公開，切勿填入申請者身分。
 
 **暫停整個來源**：在 `scripts/fetch_feed.py` 的 `ACCOUNTS` 該筆加 `publication_hold: True` 與 `data_license`／`license_url`／`reviewed_at`，重建、驗證、提交。解除時反過來，並記錄同意書存檔位置。
 

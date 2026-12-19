@@ -1006,6 +1006,10 @@ function renderFeed() {
       ? `<span class="prio prio-critical">${escapeHtml(L.criticalBadge)}</span>`
       : (isPriority(p) ? `<span class="prio">${escapeHtml(L.priorityBadge)}</span>` : "");
     const saved = state.favorites.has(favKey);
+    const rights = state.data.source_registry?.sources?.find(s => s.source_id === p.handle);
+    const pending = ["pending_review", "unknown"].includes(rights?.data_license);
+    const removal = "https://github.com/chinchiang/DarkWebInfoFetch/issues/new?template=takedown.yml&post=" +
+      encodeURIComponent((p.handle || "").toLowerCase() + ":" + p.id);
     const actions = `<button class="card-action favorite" data-favorite="${escapeHtml(favKey)}" aria-pressed="${saved}" title="${escapeHtml(saved ? L.unfavorite : L.favorite)}">${saved ? "★" : "☆"}</button>` +
       `<a class="card-action report" href="${escapeHtml(reportUrl(p))}" target="_blank" rel="noopener noreferrer">${escapeHtml(L.reportError)}</a>`;
     return `<article class="card${watched ? " card-watch" : ""}" data-post-key="${escapeHtml(favKey)}" style="--tagc:${tagColor};--acc:${accColor}">` +
@@ -1017,6 +1021,8 @@ function renderFeed() {
         `<time datetime="${escapeHtml(p.created_at || "")}" title="${escapeHtml(fmtUtc(p.created_at))}">${escapeHtml(timeAgo(p.created_at))}</time>` +
       `</div>` +
       `<p class="evidence-note">${escapeHtml(evidenceLabel(p))}</p>` +
+      (pending ? `<p class="evidence-note"><a href="privacy.html#rights">${escapeHtml(rights.attribution || p.handle)} · ${state.lang === "zh" ? "轉載授權待確認" : "Reuse rights unconfirmed"}</a></p>` : "") +
+      `<p class="evidence-note"><a href="${escapeHtml(removal)}" target="_blank" rel="noopener noreferrer">${state.lang === "zh" ? "申請下架（公開表單）" : "Request removal (public form)"}</a> · <a href="privacy.html#remove">${state.lang === "zh" ? "隱私須知" : "Privacy notice"}</a></p>` +
       (p.handle === "ransomlook" ? `<p class="evidence-note"><a href="https://www.ransomlook.io/about" target="_blank" rel="noopener noreferrer">Source: RansomLook · CC BY 4.0</a> · ${state.lang === "zh" ? "已加分類；譯文為機器翻譯" : "Classification added; translations are machine-generated"}</p>` : "") +
       `<p class="card-text">${linkify(bodyText)}</p>` +
       iocButtons(p, L) +

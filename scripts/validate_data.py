@@ -17,7 +17,7 @@ from fetch_feed import (COUNTRY_RULES, MAX_PER_ACCOUNT,
                         is_critical, is_indicator_domain, junk_reason,
                         post_key, source_health, tier_for_score, derive_post, parse_iso)
 from fetch_feed import (ACCOUNTS, RETIRED_HANDLES, TAKEDOWN_FILE, load_takedowns,
-                        scraped_from_x, takedown_errors)
+                        scraped_from_x, takedown_errors, rss_bytes, source_registry, RETIRED_ACCOUNTS)
 from evidence import validate as validate_evidence
 from evaluate_sample import verify_sample
 from enrich_feed import validate_enrichment
@@ -43,6 +43,9 @@ def load_json(path):
 
 feed = load_json(ROOT / "data" / "feed.json")
 posts = feed.get("posts", [])
+registry = source_registry(ACCOUNTS, RETIRED_ACCOUNTS, RULES_VERSION)
+if feed.get("source_registry") != registry or load_json(ROOT / "data/source-registry.json") != registry:
+    fail("Source licensing registry is stale, run enrich_feed.py")
 try:
     event_data = load_json(ROOT / "data/events.json")
     validate_events(event_data, feed)
@@ -219,6 +222,8 @@ if metrics:
         fail("latest metrics tier counts differ from feed")
 
 try:
+    if (ROOT / "feed.xml").read_bytes() != rss_bytes(feed):
+        fail("feed.xml is stale or contains removed content")
     rss = ET.parse(ROOT / "feed.xml")
     rss_items = rss.findall("./channel/item")
     if rss.getroot().tag != "rss" or not rss_items:

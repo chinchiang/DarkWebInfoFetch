@@ -97,6 +97,8 @@ def validate(root, feed, events):
     directory = Path(root) / "data/reader"
     current = json.loads((directory / "index.json").read_text(encoding="utf-8"))
     expected, files = create(feed, events, current)
+    if any(path.name not in files for path in directory.glob("detail-*.json")):
+        raise ValueError("Orphan reader detail, run build_events.py")
     if current != expected:
         raise ValueError("Reader index is stale; run build_events.py")
     for name, blob in files.items():

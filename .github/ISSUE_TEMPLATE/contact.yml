@@ -1,0 +1,16 @@
+name: 請求私密管道 / Request a private channel
+description: 公開通知，不接收任何細節。Public notification only. No details.
+title: "[Contact] Please provide a private channel"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **這是公開通知，帳號會公開。請勿修改標題或加入任何細節。** 等維護者提供並確認私密管道後再傳送資料。
+        **This request and your username are public.** Leave the title unchanged. Wait for a verified private channel before sharing anything.
+  - type: checkboxes
+    id: request
+    attributes:
+      label: 聯絡請求 / Contact request
+      options:
+        - label: 請提供私密聯絡方式 / Please provide a private channel.
+          required: true

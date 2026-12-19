@@ -24,7 +24,7 @@ else:
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_ASSETS = {"app.js", "events.js", "events.css", "reader.js", "metrics.js", "style.css", "favicon.svg", "mascot.png", "mascot.webp"}
 PRIVATE_KEYS = {"password", "salt", "csrf", "owner", "notes", "private_notes", "watch_id", "reviewer", "recipient", "webhook_url", "session_token"}
-PUBLIC_FILES = ("events.html", "data/events.json", "index.html", "archive.html", "metrics.html", "feed.xml",
+PUBLIC_FILES = ("privacy.html", "events.html", "data/events.json", "index.html", "archive.html", "metrics.html", "feed.xml",
                 "data/feed.json", "data/metrics.jsonl", "data/evaluation-results.json", "data/source-registry.json")
 # Written back by the deploy job after the first successful publish, so a
 # checkout that has never deployed does not have it and must still build.
