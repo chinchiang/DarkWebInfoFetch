@@ -28,7 +28,9 @@ jobs:
           python-version: "3.12"
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: "22"
+          node-version-file: .node-version
+          check-latest: true
+          package-manager-cache: false
       - name: Verify code and browser contracts
         # build_release.py validates the data itself.
         run: scripts/ci_check.sh --no-data

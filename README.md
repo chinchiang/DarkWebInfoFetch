@@ -1283,6 +1283,13 @@ assets/style.css, app.js        主頁與歷史頁共用的樣式與程式;event
 
 ## 驗證 / Validation
 
+使用 Node.js 24 LTS。安全下限為 v24.24.0，升級時請選擇[官方最新 24.x LTS](https://nodejs.org/dist/latest-v24.x/)。
+抓取、發布與驗證都讀取 `.node-version`，透過 `check-latest` 每次解析最新修補版。
+`scripts/ci_check.sh` 會離線檢查主版本、LTS 狀態及安全下限。
+每週一臺北時間 10:17，驗證流程另比對官方版本索引。若版本落後或無法取得索引，該次驗證會失敗。
+可執行 `python3 scripts/check_node.py --latest` 手動比對。新安全公告發布後，請同步調高
+`scripts/check_node.py` 的 `MINIMUM`、對應測試及 Cloud 安裝設定的下限。
+
 ```bash
 scripts/ci_check.sh                 # 單元測試、資料驗證、所有 JS 語法與介面契約
 node tests/run_reader_e2e.mjs       # 真瀏覽器(headless Chrome)五條使用流程;CHROME=… 可指定路徑

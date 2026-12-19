@@ -12,6 +12,7 @@ cd "$(dirname "$0")/.."
 
 PYTHON="${PYTHON:-python3}"
 
+"$PYTHON" scripts/check_node.py
 "$PYTHON" -m unittest discover -s tests ${CI_VERBOSE:+-v}
 if [ "${1:-}" != "--no-data" ]; then
   "$PYTHON" scripts/validate_data.py
