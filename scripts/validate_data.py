@@ -19,6 +19,7 @@ from fetch_feed import (COUNTRY_RULES, MAX_PER_ACCOUNT,
 from fetch_feed import (ACCOUNTS, RETIRED_HANDLES, TAKEDOWN_FILE, load_takedowns,
                         scraped_from_x, takedown_errors)
 from evidence import validate as validate_evidence
+from evaluate_sample import verify_sample
 from enrich_feed import validate_enrichment
 from build_events import validate as validate_events
 from build_reader import validate as validate_reader
@@ -229,6 +230,12 @@ except (OSError, ET.ParseError) as exc:
 
 sample = load_json(ROOT / "data" / "evaluation-sample.json")
 result = load_json(ROOT / "data" / "evaluation-results.json")
+try:
+    verify_sample(sample, load_json(ROOT / "data" / "evaluation-corpus.json"))
+except ValueError as exc:
+    fail(str(exc))
+if result.get("period") != sample.get("period") or result.get("sample_id") != sample.get("sample_id"):
+    fail("evaluation results belong to a different sample")
 if sample.get("sample_size") != len(sample.get("items", [])):
     fail("evaluation sample_size differs from item count")
 if sample.get("sample_size", 0) > 30:

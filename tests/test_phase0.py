@@ -11,6 +11,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import fetch_feed as feed
 import evaluate_sample as evaluation
+from freshness_fixture import fresh_snapshot
 import notify_health as health
 
 
@@ -162,7 +163,8 @@ class PhaseZeroTests(unittest.TestCase):
             root = Path(folder)
             for name in ("FEED_FILE", "SAMPLE_FILE", "CORPUS_FILE", "RESULT_FILE"):
                 stack.enter_context(patch.object(evaluation, name, root / (name + ".json")))
-            evaluation.FEED_FILE.write_text(json.dumps({"posts": [{"id": "new", "handle": "test", "text": "new security report", "tier": "normal"}]}), encoding="utf-8")
+            stamp = datetime.now(timezone.utc).isoformat()
+            evaluation.FEED_FILE.write_text(json.dumps({**fresh_snapshot(stamp), "last_successful_fetch_at": stamp, "posts": [{"created_at": stamp, "id": "new", "handle": "test", "text": "new security report", "tier": "normal"}]}), encoding="utf-8")
             evaluation.SAMPLE_FILE.write_text(json.dumps({"period": "2026-08", "items": [{"post_key": "test:old", "text": "old text", "human": {"should_show": False, "should_pin": None, "notes": "human decision"}}]}), encoding="utf-8")
             evaluation.generate(period="2026-09", sample_size=1)
             corpus = json.loads(evaluation.CORPUS_FILE.read_text(encoding="utf-8"))

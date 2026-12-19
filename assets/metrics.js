@@ -62,7 +62,7 @@ const TEXT = {
     healthNote: "每個方塊是一次排程抓取,左舊右新。只畫有記錄各來源狀態的執行:" +
       "更早的快照沒有記,就不畫,不會補成正常。重建不算,它沒有連線,狀態是沿用上一次抓取的。",
     labeled: "已標註", coverage: "覆蓋率", pending: "待人工標註",
-    sampleScope: "本月樣本", corpusScope: "累積語料庫", activeScope: "累積語料庫(僅現役來源)",
+    sampleScope: "當期樣本", corpusScope: "累積語料庫", activeScope: "累積語料庫(僅現役來源)",
     corpusNote: n => `${n} 則已標註貼文;台灣警示為全站普查而非抽樣估計`,
     activeNote: (n, gone) => `${n} 則,已排除 ${gone} 則來自已停止收錄來源的貼文。` +
       `上一組是讀者今天實際看到的(退休來源的貼文仍顯示到 120 天過期),` +
@@ -114,7 +114,7 @@ const TEXT = {
       "left out rather than filled in as healthy. Rebuilds do not count — they reach no " +
       "network and carry the previous fetch's status.",
     labeled: "Labeled", coverage: "Coverage", pending: "Awaiting human labels",
-    sampleScope: "This month's sample", corpusScope: "Cumulative corpus",
+    sampleScope: "Selected sample", corpusScope: "Cumulative corpus",
     activeScope: "Cumulative corpus (active sources only)",
     corpusNote: n => `${n} labelled posts; the Taiwan alert is a census of the feed, not an estimate`,
     activeNote: (n, gone) => `${n} posts, excluding ${gone} from sources no longer ingested. ` +
@@ -263,6 +263,12 @@ function renderHuman() {
   const labeled = Number(result.labeled || 0), size = Number(result.sample_size || 0);
   let html = `<div class="human-summary"><strong>${esc(result.period || "—")}</strong>` +
     `<span>${esc(t().labeled)} ${labeled}/${size}</span><span>${esc(t().coverage)} ${pct(size ? labeled / size : 0)}</span></div>`;
+  if (result.feed_fetched_at) {
+    const description = state.lang === "zh"
+      ? `抽樣快照 ${result.feed_fetched_at} · 近 ${result.window_days} 天 · 候選 ${result.population_size} 筆 · 排除重複 ${result.excluded?.duplicate || 0} 筆`
+      : `Snapshot ${result.feed_fetched_at} · ${result.window_days} days · ${result.population_size} eligible · ${result.excluded?.duplicate || 0} duplicates excluded`;
+    html += `<p class="health-note">${esc(description)}</p>`;
+  }
   if (!labeled) html += `<p class="pending-note">${esc(t().pending)}</p>`;
   html += taskGrid(result.tasks, t().sampleScope);
   /* The 30-post sample cannot measure a rare class: a whole month of labels

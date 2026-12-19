@@ -576,7 +576,26 @@ assets/style.css, app.js        主頁與歷史頁共用的樣式與程式;event
    `data/feed.json` 裡的真實貼文,兩個方向都測 —— 該分類的必須分類、
    該留在「其他」的必須留下。
 2. **人工 ground truth**:每月 1 日 workflow 以固定 seed 分層抽 30 則到
-   `data/evaluation-sample.json`。人工填入 `should_show`、`should_pin`、
+   `data/evaluation-sample.json`。抽樣前會核對啟用來源、26 小時新鮮度及上次抽樣快照。
+   只取抓取時間往前 30 天內發布的文章，以來源加貼文 ID、正規化原文兩種方式去重。
+   歷次抽過但未作答的文章也會排除。共用一個群組網址的不同文章仍可入選。
+   若來源過期、沒有更新快照或未滿 30 筆，工作會失敗並保留既有樣本，不發新提醒。
+   待下一次成功抓取後，在 Actions 手動重跑 Prepare monthly human evaluation；
+   同月已有樣本時不會重抽。`--force` 仍須通過新鮮度和去重檢查。
+   既有樣本可單獨執行 `--score`，無須重抽。
+
+   在本機 `label.html` 核對批次時間，或用以下指令產生同一批次的盲標工作表。
+   已作答的工作表不會被覆寫。舊批次匯出檔不能套用至新樣本。
+   工作表和樣本都只供本機標註，公開儀表板顯示彙總資訊。
+
+   ```bash
+   mkdir -p .local
+   python scripts/evaluate_sample.py --worksheet --worksheet-file .local/monthly.json
+   # 填寫 labels，再執行下一行
+   python scripts/evaluate_sample.py --apply-labels --worksheet-file .local/monthly.json --score
+   ```
+
+   也可直接在本機當期樣本的 human 欄位人工填入 `should_show`、`should_pin`、
    `should_taiwan_alert` 後執行:
 
    ```bash
@@ -593,8 +612,8 @@ assets/style.css, app.js        主頁與歷史頁共用的樣式與程式;event
    但整個 feed 只有 430 則、共 176k 字元,所以台灣這一題**直接普查**,不估計:
 
    ```bash
-   python scripts/evaluate_sample.py --worksheet --all       # 產生盲標工作表
-   python scripts/evaluate_sample.py --apply-labels --labelled-by "..." --score
+   python scripts/evaluate_sample.py --worksheet --all --worksheet-file .local/census.json
+   python scripts/evaluate_sample.py --apply-labels --worksheet-file .local/census.json --labelled-by "..." --score
    ```
 
    **標註要盲**,因為到目前為止標註的人就是寫規則的人 —— 工作表刻意只放

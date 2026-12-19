@@ -95,7 +95,7 @@ function escapeHtml(s) {
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
-const storeKey = () => STORE_PREFIX + (state.sample?.period || "unknown");
+const storeKey = () => STORE_PREFIX + (state.sample?.sample_id || state.sample?.period || "unknown");
 
 function loadAnswers() {
   try {
@@ -123,7 +123,10 @@ function renderStatic() {
   document.documentElement.lang = state.lang === "zh" ? "zh-Hant" : "en";
   document.title = `DARK//WATCH — ${L.title}`;
   $("label-title").textContent = L.title;
-  $("label-intro").textContent = L.intro;
+  const sample = state.sample;
+  const snapshot = sample?.feed_fetched_at;
+  const caption = state.lang === "zh" ? "抽樣依據的抓取時間" : "Sample feed fetched";
+  $("label-intro").textContent = L.intro + (snapshot ? ` · ${sample.period} · ${caption} ${snapshot}` : "");
   $("back-link").textContent = L.back;
   $("download-json").textContent = L.download;
   $("copy-json").textContent = L.copy;

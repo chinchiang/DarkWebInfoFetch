@@ -16,6 +16,7 @@ from email.utils import format_datetime
 
 from scripts import fetch_feed as feed
 from scripts import notify_health as health
+from freshness_fixture import fresh_snapshot
 
 LIVE_FEED = pathlib.Path(__file__).resolve().parents[1] / "data" / "feed.json"
 
@@ -1731,10 +1732,13 @@ class LabellingLoopTests(unittest.TestCase):
         the census labels are pooled into one corpus metric."""
         with tempfile.TemporaryDirectory() as tmp:
             tmp = pathlib.Path(tmp)
-            (tmp / "feed.json").write_text(json.dumps({"posts": [self._post(1)]}), encoding="utf-8")
-            with unittest.mock.patch.object(self.evaluator, "FEED_FILE", tmp / "feed.json"), \
-                 unittest.mock.patch.object(self.evaluator, "SAMPLE_FILE", tmp / "sample.json"):
-                sample = self.evaluator.generate(period="2026-08", force=True)
+            stamp = datetime.now(timezone.utc).isoformat()
+            feed_data = {**fresh_snapshot(stamp), "last_successful_fetch_at": stamp,
+                         "posts": [self._post(1, created_at=stamp)]}
+            (tmp / "feed.json").write_text(json.dumps(feed_data), encoding="utf-8")
+            with unittest.mock.patch.multiple(self.evaluator, FEED_FILE=tmp / "feed.json",
+                                            CORPUS_FILE=tmp / "corpus.json", SAMPLE_FILE=tmp / "sample.json"):
+                sample = self.evaluator.generate(period="2026-08", force=True, sample_size=1)
         self.assertEqual(sample["label_instructions"], self.evaluator.LABEL_RUBRIC)
 
     def test_applying_labels_does_not_blank_the_unanswered_questions(self):

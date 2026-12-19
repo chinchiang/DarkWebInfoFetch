@@ -2,10 +2,25 @@
   "schema_version": 1,
   "parser_version": "2026-09-20.1",
   "period": "2026-12",
-  "generated_at": "2026-12-01T00:54:51Z",
+  "generated_at": "2026-12-19T06:41:00Z",
   "rules_version": "2026-09-25.0",
   "sample_method": "deterministic stratified sample (taiwan_alert/critical/country_alert/high/noise/normal)",
-  "population_size": 613,
+  "feed_fetched_at": "2026-12-19T06:05:20Z",
+  "window_days": 30,
+  "excluded": {
+    "outside_window": 259
+  },
+  "source_counts": {
+    "GossiTheDog": 6,
+    "GroupIB_TI": 1,
+    "campuscodi": 4,
+    "databreaches": 2,
+    "infostealers": 3,
+    "ransomlook": 3,
+    "therecord": 1,
+    "twcertcc": 10
+  },
+  "population_size": 135,
   "sample_size": 30,
   "label_instructions": {
     "should_show": "true if the post belongs in the analyst feed; false if it should be hidden as noise",
@@ -14,81 +29,18 @@
   },
   "items": [
     {
-      "post_key": "databreaches:https://databreaches.net/?p=130019",
-      "stratum": "noise",
-      "handle": "databreaches",
-      "created_at": "2026-10-17T16:19:59Z",
-      "text": "Hack exposes data on millions of California students",
-      "url": "https://databreaches.net/2026/10/17/hack-exposes-data-on-millions-of-california-students/",
-      "prediction": {
-        "show": false,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "noise",
-        "score": 0
-      },
-      "human": {
-        "should_show": null,
-        "should_pin": null,
-        "should_taiwan_alert": null,
-        "notes": ""
-      }
-    },
-    {
-      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11270-88d86-1.html",
-      "stratum": "taiwan_alert",
-      "handle": "twcertcc",
-      "created_at": "2026-10-14T02:09:00Z",
-      "text": "互動資通｜TeamPlus Messenger - 存在2個漏洞",
-      "url": "https://www.twcert.org.tw/tw/cp-132-11270-88d86-1.html",
-      "prediction": {
-        "show": true,
-        "pin": false,
-        "taiwan_alert": true,
-        "tier": "normal",
-        "score": 2
-      },
-      "human": {
-        "should_show": null,
-        "should_pin": null,
-        "should_taiwan_alert": null,
-        "notes": ""
-      }
-    },
-    {
-      "post_key": "ransomlook:4f0bb48caa8f9015053d43333147363de3b0b8de3f625c16fe5022977617ae9d",
-      "stratum": "high",
-      "handle": "ransomlook",
-      "created_at": "2026-10-16T19:12:24Z",
-      "text": "Gio Dental Med Spa  By the gentlemen",
-      "url": "https://www.ransomlook.io//group/the%20gentlemen",
-      "prediction": {
-        "show": true,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "high",
-        "score": 3
-      },
-      "human": {
-        "should_show": null,
-        "should_pin": null,
-        "should_taiwan_alert": null,
-        "notes": ""
-      }
-    },
-    {
-      "post_key": "therecord:https://therecord.media/russia-anywayanyday-travel-website-cyberattack",
+      "post_key": "infostealers:https://www.infostealers.com/report/infostealers-weekly-report-2026-11-30-2026-12-07/",
       "stratum": "normal",
-      "handle": "therecord",
-      "created_at": "2026-10-14T13:05:00Z",
-      "text": "Russian travel booking platform suspends reservations after cyberattack",
-      "url": "https://therecord.media/russia-anywayanyday-travel-website-cyberattack",
+      "handle": "infostealers",
+      "created_at": "2026-12-07T00:00:00Z",
+      "text": "Infostealers Weekly Report: 2026-11-30 – 2026-12-07",
+      "url": "https://www.infostealers.com/report/infostealers-weekly-report-2026-11-30-2026-12-07/",
       "prediction": {
         "show": true,
         "pin": false,
         "taiwan_alert": false,
         "tier": "normal",
-        "score": 1
+        "score": 2
       },
       "human": {
         "should_show": null,
@@ -98,12 +50,12 @@
       }
     },
     {
-      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11254-9c206-1.html",
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11576-86225-1.html",
       "stratum": "taiwan_alert",
       "handle": "twcertcc",
-      "created_at": "2026-10-08T05:42:00Z",
-      "text": "網擎資訊｜SecuShare Pro - OS Command Injection",
-      "url": "https://www.twcert.org.tw/tw/cp-132-11254-9c206-1.html",
+      "created_at": "2026-12-11T09:16:00Z",
+      "text": "臺南市政府教育局資訊中心｜XOOPS輕鬆架作業上傳展示模組 - Code Injection",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11576-86225-1.html",
       "prediction": {
         "show": true,
         "pin": false,
@@ -119,54 +71,12 @@
       }
     },
     {
-      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11240-0fa1b-1.html",
-      "stratum": "taiwan_alert",
-      "handle": "twcertcc",
-      "created_at": "2026-09-30T09:00:00Z",
-      "text": "鼎新數智｜EasyFlow .NET - Arbitrary File Upload",
-      "url": "https://www.twcert.org.tw/tw/cp-132-11240-0fa1b-1.html",
-      "prediction": {
-        "show": true,
-        "pin": false,
-        "taiwan_alert": true,
-        "tier": "normal",
-        "score": 2
-      },
-      "human": {
-        "should_show": null,
-        "should_pin": null,
-        "should_taiwan_alert": null,
-        "notes": ""
-      }
-    },
-    {
-      "post_key": "databreaches:https://databreaches.net/?p=130011",
-      "stratum": "critical",
-      "handle": "databreaches",
-      "created_at": "2026-10-15T16:21:40Z",
-      "text": "Vibetech Database Exposes 13.7M Records Including Assortment of Old Breaches",
-      "url": "https://databreaches.net/2026/10/15/vibetech-database-exposes-13-7m-records-including-assortment-of-old-breaches/",
-      "prediction": {
-        "show": true,
-        "pin": true,
-        "taiwan_alert": false,
-        "tier": "critical",
-        "score": 3
-      },
-      "human": {
-        "should_show": null,
-        "should_pin": null,
-        "should_taiwan_alert": null,
-        "notes": ""
-      }
-    },
-    {
-      "post_key": "ransomlook:718b0cd2f0d56e6a46c5c8c3973659a7a17228fbc59c83662ed1af6289a34b4b",
+      "post_key": "ransomlook:c3625bc09195244c272a61365e1091d04ff1d382359130b18c6a8156d0058d82",
       "stratum": "high",
       "handle": "ransomlook",
-      "created_at": "2026-10-15T17:21:17Z",
-      "text": "neweramachines.com By lockbit5",
-      "url": "https://www.ransomlook.io//group/lockbit5",
+      "created_at": "2026-12-18T22:18:31Z",
+      "text": "Interplast By bavacai",
+      "url": "https://www.ransomlook.io//group/bavacai",
       "prediction": {
         "show": true,
         "pin": false,
@@ -182,33 +92,12 @@
       }
     },
     {
-      "post_key": "therecord:https://therecord.media/beyond-trust-cyberattack-china",
-      "stratum": "country_alert",
-      "handle": "therecord",
-      "created_at": "2026-10-16T13:00:00Z",
-      "text": "Suspected Chinese espionage attackers abusing BeyondTrust IT support zero-day",
-      "url": "https://therecord.media/beyond-trust-cyberattack-china",
-      "prediction": {
-        "show": true,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "high",
-        "score": 4
-      },
-      "human": {
-        "should_show": null,
-        "should_pin": null,
-        "should_taiwan_alert": null,
-        "notes": ""
-      }
-    },
-    {
-      "post_key": "gossithedog:md-117451792581182897",
+      "post_key": "gossithedog:md-117797533966149025",
       "stratum": "noise",
       "handle": "GossiTheDog",
-      "created_at": "2026-10-16T17:35:28Z",
-      "text": "They passed the bong.",
-      "url": "https://cyberplace.social/@GossiTheDog/117451792581182897",
+      "created_at": "2026-12-16T19:02:02Z",
+      "text": "Avengers Doomsday is apparently shite. Can’t wait to see the internet melt downs. https://www.bbc.co.uk/news/articles/cvkg5k91lj10o",
+      "url": "https://cyberplace.social/@GossiTheDog/117797533966149025",
       "prediction": {
         "show": false,
         "pin": false,
@@ -224,102 +113,18 @@
       }
     },
     {
-      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11296-d3d95-1.html",
-      "stratum": "taiwan_alert",
-      "handle": "twcertcc",
-      "created_at": "2026-10-20T06:15:00Z",
-      "text": "凱發科技｜WebITR - Insecure Deserialization",
-      "url": "https://www.twcert.org.tw/tw/cp-132-11296-d3d95-1.html",
-      "prediction": {
-        "show": true,
-        "pin": false,
-        "taiwan_alert": true,
-        "tier": "normal",
-        "score": 2
-      },
-      "human": {
-        "should_show": null,
-        "should_pin": null,
-        "should_taiwan_alert": null,
-        "notes": ""
-      }
-    },
-    {
-      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11307-ae4b3-1.html",
-      "stratum": "taiwan_alert",
-      "handle": "twcertcc",
-      "created_at": "2026-10-22T03:59:00Z",
-      "text": "新人類資訊科技｜NT OneAPP企業雲端管理系統 - 存在5個漏洞",
-      "url": "https://www.twcert.org.tw/tw/cp-132-11307-ae4b3-1.html",
-      "prediction": {
-        "show": true,
-        "pin": false,
-        "taiwan_alert": true,
-        "tier": "normal",
-        "score": 2
-      },
-      "human": {
-        "should_show": null,
-        "should_pin": null,
-        "should_taiwan_alert": null,
-        "notes": ""
-      }
-    },
-    {
-      "post_key": "therecord:https://therecord.media/belarusian-cyber-partisans-claim-2023-russia-healthcare-hack",
-      "stratum": "critical",
-      "handle": "therecord",
-      "created_at": "2026-10-09T14:40:00Z",
-      "text": "Belarusian hacktivists admit to 2023 breach of Russian state healthcare network",
-      "url": "https://therecord.media/belarusian-cyber-partisans-claim-2023-russia-healthcare-hack",
-      "prediction": {
-        "show": true,
-        "pin": true,
-        "taiwan_alert": false,
-        "tier": "critical",
-        "score": 3
-      },
-      "human": {
-        "should_show": null,
-        "should_pin": null,
-        "should_taiwan_alert": null,
-        "notes": ""
-      }
-    },
-    {
-      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11118-dfee4-1.html",
-      "stratum": "taiwan_alert",
-      "handle": "twcertcc",
-      "created_at": "2026-08-24T01:59:00Z",
-      "text": "美麗島安全科技｜4MOSAn GCB Doctor - OS Command Injection",
-      "url": "https://www.twcert.org.tw/tw/cp-132-11118-dfee4-1.html",
-      "prediction": {
-        "show": true,
-        "pin": false,
-        "taiwan_alert": true,
-        "tier": "normal",
-        "score": 2
-      },
-      "human": {
-        "should_show": null,
-        "should_pin": null,
-        "should_taiwan_alert": null,
-        "notes": ""
-      }
-    },
-    {
-      "post_key": "databreaches:https://databreaches.net/?p=130001",
+      "post_key": "gossithedog:md-117809108863295254",
       "stratum": "country_alert",
-      "handle": "databreaches",
-      "created_at": "2026-10-14T15:09:36Z",
-      "text": "Japan on Cyberattack Alert as Ransomware Wave Hits Major Brands and Exposes Millions of Records",
-      "url": "https://databreaches.net/2026/10/14/japan-on-cyberattack-alert-as-ransomware-wave-hits-major-brands-and-exposes-millions-of-records/",
+      "handle": "GossiTheDog",
+      "created_at": "2026-12-18T20:05:41Z",
+      "text": "This ICO report on HMRC not patching a 2017 vulnerability, not patching it when told of it by an external party, then covering up the breach and opting not tell their customers (the whole of the UK public) saying it would “distress” them to know is.. shocking. The ICO needs to be given stronger teeth. I can’t afford for my address to get out due to threats from Kiwi Farms (they still have a topic on me) and the idea home addresses aren’t sensitive info is pretty nuts. https://therecord.media/british-tax-agency-hacked-and-never-told-victims",
+      "url": "https://cyberplace.social/@GossiTheDog/117809108863295254",
       "prediction": {
         "show": true,
         "pin": false,
         "taiwan_alert": false,
         "tier": "high",
-        "score": 4
+        "score": 6
       },
       "human": {
         "should_show": null,
@@ -329,18 +134,39 @@
       }
     },
     {
-      "post_key": "databreaches:https://databreaches.net/?p=129830",
+      "post_key": "campuscodi:6b21b380e71da000013a4d8d",
+      "stratum": "country_alert",
+      "handle": "campuscodi",
+      "created_at": "2026-12-16T05:27:24Z",
+      "text": "Risky Bulletin: EU and UK issue fresh cyber sanctions",
+      "url": "https://news.risky.biz/risky-bulletin-eu-and-uk-issue-fresh-cyber-sanctions/",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": false,
+        "tier": "normal",
+        "score": 1
+      },
+      "human": {
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "databreaches:https://databreaches.net/?p=131425",
       "stratum": "critical",
       "handle": "databreaches",
-      "created_at": "2026-10-05T12:30:06Z",
-      "text": "Daiwa Securities says info on 110,000 clients may have been leaked in vendor incident",
-      "url": "https://databreaches.net/2026/10/05/daiwa-securities-says-info-on-110000-clients-may-have-been-leaked-in-vendor-incident/",
+      "created_at": "2026-12-18T14:00:05Z",
+      "text": "AT&T pays $59M to settle lawsuits over data breaches after hackers took 39M Social Security numbers and call logs",
+      "url": "https://databreaches.net/2026/12/18/att-pays-59m-to-settle-lawsuits-over-data-breaches-after-hackers-took-39m-social-security-numbers-and-call-logs/",
       "prediction": {
         "show": true,
         "pin": true,
         "taiwan_alert": false,
         "tier": "critical",
-        "score": 3
+        "score": 6
       },
       "human": {
         "should_show": null,
@@ -350,54 +176,12 @@
       }
     },
     {
-      "post_key": "databreaches:https://databreaches.net/?p=130008",
-      "stratum": "high",
-      "handle": "databreaches",
-      "created_at": "2026-10-15T12:18:22Z",
-      "text": "Ransomware Attacks Intensify: Criminals Shift Focus to Target Employees and Their Families",
-      "url": "https://databreaches.net/2026/10/15/ransomware-attacks-intensify-criminals-shift-focus-to-target-employees-and-their-families/",
-      "prediction": {
-        "show": true,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "high",
-        "score": 4
-      },
-      "human": {
-        "should_show": null,
-        "should_pin": null,
-        "should_taiwan_alert": null,
-        "notes": ""
-      }
-    },
-    {
-      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11189-68e64-1.html",
-      "stratum": "taiwan_alert",
-      "handle": "twcertcc",
-      "created_at": "2026-09-09T06:23:00Z",
-      "text": "立即科技｜企業雲端資料庫 - Arbitrary File Read",
-      "url": "https://www.twcert.org.tw/tw/cp-132-11189-68e64-1.html",
-      "prediction": {
-        "show": true,
-        "pin": false,
-        "taiwan_alert": true,
-        "tier": "normal",
-        "score": 2
-      },
-      "human": {
-        "should_show": null,
-        "should_pin": null,
-        "should_taiwan_alert": null,
-        "notes": ""
-      }
-    },
-    {
-      "post_key": "therecord:https://therecord.media/cryptocurrency-sim-swap-london",
+      "post_key": "infostealers:https://www.infostealers.com/?post_type=article&p=7027",
       "stratum": "noise",
-      "handle": "therecord",
-      "created_at": "2026-10-08T15:45:00Z",
-      "text": "Crypto thief who splurged on gold grills sentenced in London",
-      "url": "https://therecord.media/cryptocurrency-sim-swap-london",
+      "handle": "infostealers",
+      "created_at": "2026-12-16T15:16:29Z",
+      "text": "NemesIIS intelligence. Now inside Cavalier.",
+      "url": "https://www.infostealers.com/article/nemesiis-intelligence-now-inside-cavalier/",
       "prediction": {
         "show": false,
         "pin": false,
@@ -413,12 +197,138 @@
       }
     },
     {
-      "post_key": "ransomlook:26f5c63de570adcb3223f77f1b5d894757349631c45bbe02fdcce9780aa35312",
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11589-aa3fd-1.html",
+      "stratum": "taiwan_alert",
+      "handle": "twcertcc",
+      "created_at": "2026-12-15T08:54:00Z",
+      "text": "鼎新數智｜EasyFlow GP - SQL Injection",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11589-aa3fd-1.html",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": true,
+        "tier": "normal",
+        "score": 2
+      },
+      "human": {
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "gossithedog:md-117809598930691253",
+      "stratum": "noise",
+      "handle": "GossiTheDog",
+      "created_at": "2026-12-18T22:10:19Z",
+      "text": "The other elephant for me is AMOS Pro. I was pretty good at making games back in the 90s, but I was too young to have anything to say and the internet hadn’t been invented to share anything (thank god). So I’m like, I could try to make the last Amiga game. For, like, nobody left to play as we all died off. Oooh, maybe a game about death.",
+      "url": "https://cyberplace.social/@GossiTheDog/117809598930691253",
+      "prediction": {
+        "show": false,
+        "pin": false,
+        "taiwan_alert": false,
+        "tier": "noise",
+        "score": 0
+      },
+      "human": {
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11442-02619-1.html",
+      "stratum": "taiwan_alert",
+      "handle": "twcertcc",
+      "created_at": "2026-11-27T02:01:00Z",
+      "text": "德瑞數位科技｜智能入口網 - 存在2個漏洞",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11442-02619-1.html",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": true,
+        "tier": "normal",
+        "score": 2
+      },
+      "human": {
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11505-56bd9-1.html",
+      "stratum": "taiwan_alert",
+      "handle": "twcertcc",
+      "created_at": "2026-11-30T06:09:00Z",
+      "text": "昌佳企業｜財產管理資訊系統 - 存在2個漏洞",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11505-56bd9-1.html",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": true,
+        "tier": "normal",
+        "score": 2
+      },
+      "human": {
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "campuscodi:6b05f054d532cf00011e1500",
       "stratum": "country_alert",
+      "handle": "campuscodi",
+      "created_at": "2026-11-25T01:40:10Z",
+      "text": "Risky Bulletin: Card stealer found on 80 major US news sites",
+      "url": "https://news.risky.biz/risky-bulletin-card-stealer-found-on-80-major-us-news-sites/",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": false,
+        "tier": "normal",
+        "score": 2
+      },
+      "human": {
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11587-4599d-1.html",
+      "stratum": "taiwan_alert",
+      "handle": "twcertcc",
+      "created_at": "2026-12-15T08:21:00Z",
+      "text": "鼎新數智｜EasyFlow .NET - 存在7個漏洞",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11587-4599d-1.html",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": true,
+        "tier": "normal",
+        "score": 2
+      },
+      "human": {
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "ransomlook:3306368aee13b617e86be8d203c32a1aafbf8e6f5ebe277f68d8d0cc803edb6a",
+      "stratum": "high",
       "handle": "ransomlook",
-      "created_at": "2026-10-21T18:19:27Z",
-      "text": "Cascade Flooring America By akira",
-      "url": "https://www.ransomlook.io//group/akira",
+      "created_at": "2026-12-18T22:19:06Z",
+      "text": "bahakai By bavacai",
+      "url": "https://www.ransomlook.io//group/bavacai",
       "prediction": {
         "show": true,
         "pin": false,
@@ -434,138 +344,12 @@
       }
     },
     {
-      "post_key": "gossithedog:md-117435988098784865",
-      "stratum": "noise",
-      "handle": "GossiTheDog",
-      "created_at": "2026-10-13T22:36:10Z",
-      "text": "If you use Bumble I'd recommend finding a different dating service and deleting your prior data if you don't use it now, as it sounds likely it is being purchased for AI training data. \"Dating app Bumble has been bought for $1.3bn (£980m) in what the new owners called \"a bet on the future of humanity\".\" https://www.bbc.co.uk/news/articles/cm9qzwjgnjxlo",
-      "url": "https://cyberplace.social/@GossiTheDog/117435988098784865",
-      "prediction": {
-        "show": false,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "noise",
-        "score": 0
-      },
-      "human": {
-        "should_show": null,
-        "should_pin": null,
-        "should_taiwan_alert": null,
-        "notes": ""
-      }
-    },
-    {
-      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11035-5c640-1.html",
-      "stratum": "taiwan_alert",
-      "handle": "twcertcc",
-      "created_at": "2026-07-15T07:11:00Z",
-      "text": "逐鹿數位｜HCM - SQL Injection",
-      "url": "https://www.twcert.org.tw/tw/cp-132-11035-5c640-1.html",
-      "prediction": {
-        "show": true,
-        "pin": false,
-        "taiwan_alert": true,
-        "tier": "normal",
-        "score": 2
-      },
-      "human": {
-        "should_show": null,
-        "should_pin": null,
-        "should_taiwan_alert": null,
-        "notes": ""
-      }
-    },
-    {
-      "post_key": "campuscodi:6ad0403595cdbb000198e7da",
-      "stratum": "noise",
-      "handle": "campuscodi",
-      "created_at": "2026-10-15T04:11:16Z",
-      "text": "Srsly Risky Biz: Russia's Digital Detox Boomerang",
-      "url": "https://news.risky.biz/srsly-risky-biz-russias-digital-detox-boomerang/",
-      "prediction": {
-        "show": false,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "noise",
-        "score": 0
-      },
-      "human": {
-        "should_show": null,
-        "should_pin": null,
-        "should_taiwan_alert": null,
-        "notes": ""
-      }
-    },
-    {
-      "post_key": "gossithedog:md-117486076004930033",
-      "stratum": "country_alert",
-      "handle": "GossiTheDog",
-      "created_at": "2026-10-22T18:54:11Z",
-      "text": "I’ve seen some interesting takes on the PHP thing out of the US. One is from an official saying the US must win the ‘AI race’ as China definitely wouldn’t have told the world about the vulnerability like the NSA did. The NSA were late to the party, literally days after me. They were also beat by.. Chinese government cyber authorities, who already had an advisory out.",
-      "url": "https://cyberplace.social/@GossiTheDog/117486076004930033",
-      "prediction": {
-        "show": true,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "normal",
-        "score": 1
-      },
-      "human": {
-        "should_show": null,
-        "should_pin": null,
-        "should_taiwan_alert": null,
-        "notes": ""
-      }
-    },
-    {
-      "post_key": "gossithedog:md-117486413288453701",
-      "stratum": "high",
-      "handle": "GossiTheDog",
-      "created_at": "2026-10-22T20:19:58Z",
-      "text": "There’s a long history of this - example. https://cyberscoop.com/fortinet-delayed-disclosure-exploited-vulnerability/",
-      "url": "https://cyberplace.social/@GossiTheDog/117486413288453701",
-      "prediction": {
-        "show": true,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "high",
-        "score": 3
-      },
-      "human": {
-        "should_show": null,
-        "should_pin": null,
-        "should_taiwan_alert": null,
-        "notes": ""
-      }
-    },
-    {
-      "post_key": "campuscodi:6a8f9b990651f70001e56cdc",
-      "stratum": "country_alert",
-      "handle": "campuscodi",
-      "created_at": "2026-08-27T05:05:37Z",
-      "text": "China's AI-Enabled APT Operations Are Getting Interesting",
-      "url": "https://news.risky.biz/chinas-ai-enabled-apt-operations-are-getting-interesting/",
-      "prediction": {
-        "show": true,
-        "pin": false,
-        "taiwan_alert": false,
-        "tier": "normal",
-        "score": 1
-      },
-      "human": {
-        "should_show": null,
-        "should_pin": null,
-        "should_taiwan_alert": null,
-        "notes": ""
-      }
-    },
-    {
-      "post_key": "therecord:https://therecord.media/proofpoint-varonis-cybersecurity-acquisition",
+      "post_key": "therecord:https://therecord.media/british-tax-agency-hacked-and-never-told-victims",
       "stratum": "critical",
       "handle": "therecord",
-      "created_at": "2026-10-16T14:45:00Z",
-      "text": "Proofpoint lines up $6.3 billion deal for Varonis’ data security",
-      "url": "https://therecord.media/proofpoint-varonis-cybersecurity-acquisition",
+      "created_at": "2026-12-18T15:22:00Z",
+      "text": "British tax agency was hacked and never told 8.5 million people their data was stolen",
+      "url": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims",
       "prediction": {
         "show": true,
         "pin": true,
@@ -581,12 +365,159 @@
       }
     },
     {
-      "post_key": "campuscodi:6aa072f30ee6b7000119e375",
+      "post_key": "ransomlook:e3831ce4f3f659ec5f8875cae7d155ec83d491181243cb3b27180623495c102f",
+      "stratum": "high",
+      "handle": "ransomlook",
+      "created_at": "2026-12-18T22:18:44Z",
+      "text": "Mairie de Thiverval-Grignon By bavacai",
+      "url": "https://www.ransomlook.io//group/bavacai",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": false,
+        "tier": "high",
+        "score": 3
+      },
+      "human": {
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11423-cb8d4-1.html",
+      "stratum": "taiwan_alert",
+      "handle": "twcertcc",
+      "created_at": "2026-11-20T02:36:00Z",
+      "text": "耀威光電｜智能路燈管理系統 - SQL Injection",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11423-cb8d4-1.html",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": true,
+        "tier": "normal",
+        "score": 2
+      },
+      "human": {
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11440-7d891-1.html",
+      "stratum": "taiwan_alert",
+      "handle": "twcertcc",
+      "created_at": "2026-11-27T01:59:00Z",
+      "text": "友訊科技｜D-Link DWM-222W - Use of Hard-coded Credentials",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11440-7d891-1.html",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": true,
+        "tier": "normal",
+        "score": 2
+      },
+      "human": {
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11434-7bc4b-1.html",
+      "stratum": "taiwan_alert",
+      "handle": "twcertcc",
+      "created_at": "2026-11-26T07:32:00Z",
+      "text": "網擎資訊｜Mail2000 - OS Command Injection",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11434-7bc4b-1.html",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": true,
+        "tier": "normal",
+        "score": 2
+      },
+      "human": {
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "gossithedog:md-117805985079229810",
+      "stratum": "noise",
+      "handle": "GossiTheDog",
+      "created_at": "2026-12-18T06:51:16Z",
+      "text": "Microsoft is struggling to sell Copilot to businesses, despite offering 30 times (!) discount rates.",
+      "url": "https://cyberplace.social/@GossiTheDog/117805985079229810",
+      "prediction": {
+        "show": false,
+        "pin": false,
+        "taiwan_alert": false,
+        "tier": "noise",
+        "score": 0
+      },
+      "human": {
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "groupib_ti:https://www.group-ib.com/blog/telegram-recruitment-campaigns/",
+      "stratum": "normal",
+      "handle": "GroupIB_TI",
+      "created_at": "2026-11-26T16:59:02Z",
+      "text": "Odd Jobs: Inside Telegram Recruitment Campaigns",
+      "url": "https://www.group-ib.com/blog/telegram-recruitment-campaigns/",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": false,
+        "tier": "normal",
+        "score": 1
+      },
+      "human": {
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "campuscodi:6b10c39e2564ed00011a2ef7",
+      "stratum": "noise",
+      "handle": "campuscodi",
+      "created_at": "2026-12-03T02:10:37Z",
+      "text": "Srsly Risky Biz: Musk's Good Business Is Bad Politics",
+      "url": "https://news.risky.biz/srsly-risky-biz-musks-good-business-is-bad-politics/",
+      "prediction": {
+        "show": false,
+        "pin": false,
+        "taiwan_alert": false,
+        "tier": "noise",
+        "score": 0
+      },
+      "human": {
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "campuscodi:6b0c677993b3990001d9790c",
       "stratum": "normal",
       "handle": "campuscodi",
-      "created_at": "2026-09-09T06:06:29Z",
-      "text": "Risky Bulletin: Ukraine's top prosecutor resigns amid scam call center scandal",
-      "url": "https://news.risky.biz/risky-bulletin-ukraines-top-prosecutor-resigns-amid-scam-call-center-scandal/",
+      "created_at": "2026-11-30T00:06:33Z",
+      "text": "Risky Bulletin: BGP attack hijacks Bitcoin mining",
+      "url": "https://news.risky.biz/risky-bulletin-bgp-attack-hijacks-bitcoin-mining/",
       "prediction": {
         "show": true,
         "pin": false,
@@ -602,12 +533,96 @@
       }
     },
     {
-      "post_key": "databreaches:https://databreaches.net/?p=129875",
+      "post_key": "gossithedog:md-117803326607819925",
+      "stratum": "noise",
+      "handle": "GossiTheDog",
+      "created_at": "2026-12-17T19:35:11Z",
+      "text": "RE: https://mastodon.social/@arstechnica/117803262256497025 You know when I’m shopping for a monitor I definitely want a chatbot on the screen from the monitor maker at all times, definitely a killer feature. 🤪",
+      "url": "https://cyberplace.social/@GossiTheDog/117803326607819925",
+      "prediction": {
+        "show": false,
+        "pin": false,
+        "taiwan_alert": false,
+        "tier": "noise",
+        "score": 0
+      },
+      "human": {
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11512-ab5a4-1.html",
+      "stratum": "taiwan_alert",
+      "handle": "twcertcc",
+      "created_at": "2026-12-04T05:56:00Z",
+      "text": "英特內｜S-HR人力資源管理系統 - 存在3個漏洞",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11512-ab5a4-1.html",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": true,
+        "tier": "normal",
+        "score": 2
+      },
+      "human": {
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "gossithedog:md-117809885246060040",
+      "stratum": "critical",
+      "handle": "GossiTheDog",
+      "created_at": "2026-12-18T23:23:08Z",
+      "text": "Mastodon has about 8k moderators, almost all unpaid, for about 670k monthly active users. Based on recent regulatory filings X has roughly 1 human moderator for every 370,000 to 407,000 monthly active users, while Meta (which pools moderation staff across Facebook, Instagram, and Threads) maintains a ratio of roughly 1 moderator for every 240,000 DAU. Mastodon has a ratio of roughly 1 moderator for every 84 users. A moderator-to-user density roughly 2,400 to 4,800 times higher than Meta and X.",
+      "url": "https://cyberplace.social/@GossiTheDog/117809885246060040",
+      "prediction": {
+        "show": true,
+        "pin": true,
+        "taiwan_alert": false,
+        "tier": "critical",
+        "score": 3
+      },
+      "human": {
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "infostealers:https://www.infostealers.com/report/infostealers-weekly-report-2026-12-07-2026-12-14/",
+      "stratum": "normal",
+      "handle": "infostealers",
+      "created_at": "2026-12-14T00:00:00Z",
+      "text": "Infostealers Weekly Report: 2026-12-07 – 2026-12-14",
+      "url": "https://www.infostealers.com/report/infostealers-weekly-report-2026-12-07-2026-12-14/",
+      "prediction": {
+        "show": true,
+        "pin": false,
+        "taiwan_alert": false,
+        "tier": "normal",
+        "score": 2
+      },
+      "human": {
+        "should_show": null,
+        "should_pin": null,
+        "should_taiwan_alert": null,
+        "notes": ""
+      }
+    },
+    {
+      "post_key": "databreaches:https://databreaches.net/?p=131397",
       "stratum": "high",
       "handle": "databreaches",
-      "created_at": "2026-10-07T21:57:33Z",
-      "text": "Can you really make more than $200M in six months without encrypting victims? It seems Silent Ransom Group can. (1)",
-      "url": "https://databreaches.net/2026/10/07/can-you-really-make-more-than-200m-in-six-months-without-encrypting-victims-it-seems-silent-ransom-group-can/",
+      "created_at": "2026-12-17T13:51:32Z",
+      "text": "KR: Wonju disability center hit by ransomware",
+      "url": "https://databreaches.net/2026/12/17/kr-wonju-disability-center-hit-by-ransomware/",
       "prediction": {
         "show": true,
         "pin": false,
@@ -623,18 +638,18 @@
       }
     },
     {
-      "post_key": "databreaches:https://databreaches.net/?p=129910",
-      "stratum": "critical",
-      "handle": "databreaches",
-      "created_at": "2026-10-08T12:25:51Z",
-      "text": "KR: Coupang files lawsuits against 620 billion won fine over data leak",
-      "url": "https://databreaches.net/2026/10/08/kr-coupang-files-lawsuits-against-620-billion-won-fine-over-data-leak/",
+      "post_key": "twcertcc:https://www.twcert.org.tw/tw/cp-132-11578-c88b7-1.html",
+      "stratum": "taiwan_alert",
+      "handle": "twcertcc",
+      "created_at": "2026-12-11T09:20:00Z",
+      "text": "臺南市政府教育局資訊中心｜XOOPS輕鬆架評鑑檔案管理 - OS Command Injection",
+      "url": "https://www.twcert.org.tw/tw/cp-132-11578-c88b7-1.html",
       "prediction": {
         "show": true,
-        "pin": true,
-        "taiwan_alert": false,
-        "tier": "critical",
-        "score": 5
+        "pin": false,
+        "taiwan_alert": true,
+        "tier": "normal",
+        "score": 2
       },
       "human": {
         "should_show": null,
@@ -643,5 +658,6 @@
         "notes": ""
       }
     }
-  ]
+  ],
+  "sample_id": "2bbf51bf23c6bf40a32b7502407c6b41a504e6e2997a747237366246f95b09f5"
 }

@@ -2,13 +2,16 @@
 """Create and score the monthly 30-post human ground-truth sample."""
 
 import argparse
+import unicodedata
+from collections import Counter
 import json
 import sys
 import random
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from check_freshness import check as check_freshness  # noqa: E402
 import fetch_feed as rules  # noqa: E402  -- scoring rules live in the fetcher
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -26,7 +29,7 @@ def now_iso():
 def load_json(path, default=None):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+    except FileNotFoundError:
         return default if default is not None else {}
 
 
@@ -111,19 +114,81 @@ def stratum_of(post):
     return "normal"
 
 
+WINDOW_DAYS = 30
+
+
+def fingerprints(item):
+    """Group pages can be shared by unrelated posts, so URL alone is not an ID."""
+    key = item.get("post_key") or rules.post_key(item)
+    text = " ".join(unicodedata.normalize("NFKC", item.get("text") or "").casefold().split())
+    return {rules.digest("key:" + key), rules.digest("text:" + text)}
+
+
+def sample_id(sample):
+    # A browser export may change answers and authorship, never the sampled evidence.
+    fields = ("post_key", "handle", "created_at", "text", "url", "stratum", "prediction")
+    rows = [[item.get(f) for f in fields] for item in sample["items"]]
+    identity = [sample["period"], sample["feed_fetched_at"], rows]
+    return rules.digest(json.dumps(identity, sort_keys=True, ensure_ascii=False))
+
+
+def verify_sample(sample, corpus):
+    if not sample.get("sample_id") and not corpus.get("current_sample_id"):
+        return  # Historical files from before snapshot IDs.
+    if not sample.get("sample_id") or sample["sample_id"] != corpus.get("current_sample_id"):
+        raise ValueError("Outdated evaluation sample: restore the current draw before importing labels")
+    if not isinstance(corpus.get("past_sample_fingerprints"), list):
+        raise ValueError("Missing monthly draw history")
+    if sample_id(sample) != sample["sample_id"]:
+        raise ValueError("Sample evidence changed: only human labels may be edited")
+
+
+def eligible_posts(feed, corpus, previous):
+    reference = rules.parse_iso(feed["fetched_at"])
+    history = set(corpus.get("past_sample_fingerprints", []))
+    for item in previous.get("items", []):
+        history.update(fingerprints(item))
+    seen = history.copy()
+    for item in corpus["items"]:
+        seen.update(fingerprints(item))
+    counts = Counter()
+    posts = []
+    for post in sorted(feed["posts"], key=rules.post_key):
+        created = rules.parse_iso(post.get("created_at"))
+        if post.get("sample") or not post.get("handle") or not post.get("id") or not (post.get("text") or "").strip():
+            counts["invalid"] += 1
+        elif not created or not reference - timedelta(days=WINDOW_DAYS) <= created <= reference:
+            counts["outside_window"] += 1
+        elif seen.intersection(fingerprints(post)):
+            counts["duplicate"] += 1
+        else:
+            posts.append(post)
+            seen.update(fingerprints(post))
+    return posts, sorted(history), dict(counts)
+
+
 def generate(period=None, force=False, sample_size=30):
     feed = load_json(FEED_FILE)
-    posts = [p for p in feed.get("posts", []) if not p.get("sample")]
-    if not posts:
-        raise SystemExit("data/feed.json contains no real posts")
     period = period or datetime.now(timezone.utc).strftime("%Y-%m")
     existing = load_json(SAMPLE_FILE)
+    corpus = load_json(CORPUS_FILE, {"schema_version": 1, "items": []})
+    verify_sample(existing, corpus)
     if existing.get("period") == period and not force:
         print(f"Sample {period} already exists; keeping human labels.")
         return existing
-    # Persist human decisions before replacing the monthly sampling frame.
-    if existing.get("items"):
-        merge_corpus(existing)
+    if existing.get("period", "") > period:
+        raise SystemExit("Cannot replace a newer sample with an earlier period")
+    errors = check_freshness(feed)
+    fetched = rules.parse_iso(feed.get("fetched_at"))
+    if not fetched or feed.get("last_successful_fetch_at") != feed.get("fetched_at"):
+        errors.append("Latest fetch has no confirmed success")
+    if errors:
+        raise SystemExit("Monthly draw stopped: " + "; ".join(errors))
+    if existing.get("feed_fetched_at") and fetched <= rules.parse_iso(existing["feed_fetched_at"]):
+        raise SystemExit("Monthly draw stopped: no newer feed snapshot")
+    posts, history, excluded = eligible_posts(feed, corpus, existing)
+    if not 1 <= sample_size <= 30 or len(posts) < sample_size:
+        raise SystemExit(f"Monthly draw stopped: {len(posts)} eligible posts for {sample_size} slots")
     rng = random.Random(f"darkwatch:{period}:{feed.get('rules_version', 'legacy')}")
     selected = stratified_sample(posts, sample_size, rng)
     sample = {
@@ -136,6 +201,10 @@ def generate(period=None, force=False, sample_size=30):
         # copy still listed five strata after taiwan_alert became the sixth.
         "sample_method": "deterministic stratified sample ("
                          + "/".join(name for name, _ in STRATA) + ")",
+        "feed_fetched_at": feed["fetched_at"],
+        "window_days": WINDOW_DAYS,
+        "excluded": excluded,
+        "source_counts": dict(sorted(Counter(p["handle"] for p in selected).items())),
         "population_size": len(posts),
         "sample_size": len(selected),
         "label_instructions": LABEL_RUBRIC,
@@ -163,6 +232,9 @@ def generate(period=None, force=False, sample_size=30):
                 "notes": "",
             },
         })
+    sample["sample_id"] = sample_id(sample)
+    # Keep unlabelled draws out of the labelled corpus but remember them across months.
+    merge_corpus(existing, next_draw=sample["sample_id"], history=history)
     SAMPLE_FILE.write_text(json.dumps(sample, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Generated {len(selected)}-post sample for {period}.")
     return sample
@@ -172,7 +244,7 @@ def post_key_of(post):
     return f"{post.get('handle', '').lower()}:{post.get('id', '')}"
 
 
-def worksheet(cover_all=False):
+def worksheet(cover_all=False, path=None):
     """Emit a labelling worksheet that deliberately withholds the predictions.
 
     Whoever labels this repo's samples is, so far, also the person who wrote
@@ -193,13 +265,15 @@ def worksheet(cover_all=False):
     the rules show that a reader would not want -- at no extra cost in
     blindness.
     """
-    feed = load_json(FEED_FILE)
-    posts = [p for p in feed.get("posts", []) if not p.get("sample")]
+    path = path or WORKSHEET_FILE
     if cover_all:
-        chosen, scope = posts, "all posts in data/feed.json"
+        feed = load_json(FEED_FILE)
+        chosen = [p for p in feed.get("posts", []) if not p.get("sample")]
+        scope = "all posts in data/feed.json"
     else:
-        wanted = {item["post_key"] for item in load_json(SAMPLE_FILE).get("items", [])}
-        chosen = [p for p in posts if post_key_of(p) in wanted]
+        sample = load_json(SAMPLE_FILE)
+        verify_sample(sample, load_json(CORPUS_FILE))
+        chosen = sample["items"]
         scope = "the current monthly sample"
     sheet = {
         "schema_version": 1,
@@ -211,14 +285,21 @@ def worksheet(cover_all=False):
             "Leave a field null to skip that question for that post.",
         ],
         "label_instructions": LABEL_RUBRIC,
-        "items": [{"post_key": post_key_of(p), "handle": p.get("handle"),
+        "items": [{"post_key": p.get("post_key") or post_key_of(p), "handle": p.get("handle"),
                    "created_at": p.get("created_at"), "text": p.get("text"),
                    "url": p.get("url"),
                    "labels": {"should_show": None, "should_pin": None,
                               "should_taiwan_alert": None, "notes": ""}}
                   for p in chosen],
     }
-    WORKSHEET_FILE.write_text(json.dumps(sheet, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if cover_all:
+        sheet["feed_fetched_at"] = feed.get("fetched_at")
+    else:
+        sheet["sample_id"] = sample["sample_id"]
+    if any(labelled_fields(row.get("labels", {})) or row.get("labels", {}).get("notes")
+           for row in load_json(path).get("items", [])):
+        raise SystemExit("Worksheet already contains answers. Choose a new --worksheet-file")
+    path.write_text(json.dumps(sheet, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote blind worksheet for {len(chosen)} posts ({scope}).")
     return sheet
 
@@ -228,7 +309,7 @@ def labelled_fields(labels):
             if isinstance(labels.get(f), bool)}
 
 
-def apply_labels(labelled_by="unspecified"):
+def apply_labels(labelled_by="unspecified", path=None):
     """Merge worksheet answers into the sample and the permanent corpus.
 
     Only fields that were actually answered are copied, so a worksheet that
@@ -245,13 +326,29 @@ def apply_labels(labelled_by="unspecified"):
     record of what the reader saw that month -- so a pass over zero of its posts
     has nothing to say about it.
     """
-    sheet = load_json(WORKSHEET_FILE)
+    sheet = load_json(path or WORKSHEET_FILE)
     items = [i for i in sheet.get("items", []) if labelled_fields(i.get("labels", {}))]
     if not items:
         raise SystemExit("worksheet has no answered labels")
     sample = load_json(SAMPLE_FILE)
     by_key = {i["post_key"]: i for i in sample.get("items", [])}
     corpus = load_json(CORPUS_FILE, {"schema_version": 1, "items": []})
+    verify_sample(sample, corpus)
+    if str(sheet.get("scope", "")).startswith("all posts") and not sheet.get("sample_id"):
+        if sample.get("sample_id") and not sheet.get("feed_fetched_at"):
+            raise SystemExit("Unversioned census worksheet: use a new worksheet")
+        targets = {post_key_of(p): p for p in load_json(FEED_FILE).get("posts", [])} if sample.get("sample_id") else None
+    else:
+        if not sheet.get("sample_id") or sheet["sample_id"] != sample.get("sample_id"):
+            raise SystemExit("Worksheet belongs to another draw")
+        targets = by_key
+    if targets is not None:
+        for item in items:
+            target = targets.get(item["post_key"])
+            if not target or any(target.get(f) != item.get(f) for f in ("handle", "created_at", "text", "url")):
+                raise SystemExit("Worksheet evidence differs from the sampled post")
+    if len({i["post_key"] for i in items}) != len(items):
+        raise SystemExit("Duplicate worksheet answer")
     corpus_by_key = {r["post_key"]: r for r in corpus.get("items", [])}
     in_sample = 0
     for item in items:
@@ -309,16 +406,19 @@ def task_metrics(items, human_field, prediction_field):
     }
 
 
-def merge_corpus(sample):
+def merge_corpus(sample, *, next_draw=None, history=None):
     """Labels are expensive, so they are never thrown away: each month's
     labelled items are folded into a permanent corpus that every future
     rule change is re-scored against."""
     corpus = load_json(CORPUS_FILE, {"schema_version": 1, "items": []})
+    verify_sample(sample, corpus)
+    if next_draw:
+        corpus["past_sample_fingerprints"] = history
+        corpus["current_sample_id"] = next_draw
     by_key = {item["post_key"]: item for item in corpus.get("items", [])}
     for item in sample.get("items", []):
         human = item.get("human", {})
-        if not any(isinstance(human.get(f), bool) for f in
-                   ("should_show", "should_pin", "should_taiwan_alert")):
+        if not labelled_fields(human) and not human.get("notes"):
             continue  # unlabelled, nothing to keep yet
         record = by_key.setdefault(item["post_key"], {
             "post_key": item["post_key"], "handle": item.get("handle"),
@@ -457,6 +557,12 @@ def score():
         "parser_version": rules.PARSER_VERSION,
         "period": sample.get("period"),
         "scored_at": now_iso(),
+        "sample_id": sample.get("sample_id"),
+        "feed_fetched_at": sample.get("feed_fetched_at"),
+        "window_days": sample.get("window_days"),
+        "population_size": sample.get("population_size"),
+        "excluded": sample.get("excluded"),
+        "source_counts": sample.get("source_counts"),
         # Two different versions, and conflating them mislabels every score on
         # the trend page: the sample was drawn under one set of rules, but
         # predict_now deliberately grades against the rules as they stand now.
@@ -485,17 +591,23 @@ def main():
     parser.add_argument("--apply-labels", action="store_true",
                         help="merge worksheet answers into the sample and corpus")
     parser.add_argument("--labelled-by", default="unspecified")
+    parser.add_argument("--worksheet-file", type=Path, help="separate blind worksheet input/output path")
     parser.add_argument("--period")
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args()
     if not (args.generate or args.score or args.worksheet or args.apply_labels):
         parser.error("select --generate, --worksheet, --apply-labels and/or --score")
+    if args.generate and args.period and args.period != datetime.now(timezone.utc).strftime("%Y-%m"):
+        parser.error("--period must match the current UTC month for a live draw")
     if args.generate:
-        generate(args.period, args.force)
+        previous_id = load_json(SAMPLE_FILE).get("sample_id")
+        drawn = generate(args.period, args.force)
+        if previous_id == drawn.get("sample_id") and not (args.worksheet or args.apply_labels):
+            return  # Repeated scheduled runs must not create another reminder.
     if args.worksheet:
-        worksheet(cover_all=args.all)
+        worksheet(cover_all=args.all, path=args.worksheet_file)
     if args.apply_labels:
-        apply_labels(args.labelled_by)
+        apply_labels(args.labelled_by, path=args.worksheet_file)
     if args.score:
         score()
 
