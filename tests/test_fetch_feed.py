@@ -693,6 +693,47 @@ class CriticalPinningTests(unittest.TestCase):
     post, and each one names the specific rule it exercises.
     """
 
+    def test_december_followups_and_audience_statistics_are_not_pins(self):
+        cases = [
+            ("AT&T pays $59M to settle lawsuits over data breaches after hackers took "
+             "39M Social Security numbers and call logs", "databreaches", "high"),
+            ("British tax agency was hacked and never told 8.5 million people their data was stolen",
+             "therecord", "normal"),
+            ("Mastodon has about 8k moderators, almost all unpaid, for about 670k monthly active users.",
+             "GossiTheDog", "noise"),
+        ]
+        for text, handle, tier in cases:
+            with self.subTest(text=text):
+                self.assertFalse(feed.is_critical_incident(text))
+                self.assertFalse(feed.is_critical(text, handle))
+                self.assertEqual(feed.tier_for_score(feed.score_post(text, handle)), tier)
+
+    def test_financial_amounts_are_not_exposure_counts(self):
+        for amount in ("$59M", "USD 12 million", "620 billion won", "€6.3 billion", "£120,000"):
+            with self.subTest(amount=amount):
+                text = f"Company pays {amount} fine over data breach"
+                self.assertFalse(feed.has_incident_phrase(text))
+                self.assertEqual(feed.stated_magnitudes(text), [])
+                self.assertFalse(feed.is_critical_incident(text + ". Only 2,589 records leaked."))
+        self.assertEqual(feed.stated_magnitudes("$59M for 120,000 users"), [120000])
+
+    def test_statistics_do_not_borrow_an_incident_from_a_different_sentence(self):
+        for text in ("Report published for 670k monthly active users.",
+                     "Data breach investigation completed. Platform has 200,000 users.",
+                     "The agency failed to notify 2 million customers about a breach."):
+            with self.subTest(text=text):
+                self.assertFalse(feed.is_critical_incident(text))
+
+    def test_a_separate_live_incident_still_pins(self):
+        for text in ("Company pays $59M fine. New breach affects 120,000 users.",
+                     "Company confirms theft of 8.5 million customer records",
+                     "Hackers stole 670k active users' files",
+                     "The firm never told 2 million users. A bug is exploited in the wild.",
+                     "Attackers stole 600 GB of company data"):
+            with self.subTest(text=text):
+                self.assertTrue(feed.is_critical(text))
+                self.assertGreaterEqual(feed.score_post(text), feed.HIGH_SCORE)
+
     def test_the_event_must_appear_in_the_lead_not_the_body(self):
         # A campuscodi bulletin is eleven unrelated headlines joined by dashes;
         # one of them said "exploited in the wild" at character 461 and the whole

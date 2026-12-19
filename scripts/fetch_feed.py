@@ -47,7 +47,7 @@ DATA_FILE = ROOT / "data" / "feed.json"
 TAKEDOWN_FILE = ROOT / "data" / "takedowns.json"
 METRICS_FILE = ROOT / "data" / "metrics.jsonl"
 RSS_FILE = ROOT / "feed.xml"
-RULES_VERSION = "2026-09-25.0"
+RULES_VERSION = "2026-12-19.0"
 SCHEMA_VERSION = 2
 
 # Dark-web-focused roster. category: core = 高度推薦(暗網專門),
@@ -625,6 +625,46 @@ COUNTED_NOUNS = (r"records?|users?|customers?|accounts?|rows|clients?|citizens?|
                  r"e-?mail(?:\s+address)?e?s?|phone\s+numbers?|individuals?|people|"
                  r"persons?|voters?|members?|students?|residents?")
 
+# Counts alone also describe audiences, acquisition prices and legal follow-ups.
+# Require a loss/disclosure cue in the same sentence for count-based pins only.
+SCALE_RULES = (
+    re.compile(r"\b\d{2,3}(\.\d+)?\s*(m|million|gb|tb)\b.{0,40}(records?|users?|customers?|rows|data)", re.I),
+    # 320K records / 250 terabytes dumped -- units the numeric rule missed
+    re.compile(r"\b\d{1,4}(\.\d+)?\s*(k|thousand|million|billion|gb|tb|gigabytes?|terabytes?)\b.{0,40}"
+               r"(records?|users?|customers?|rows|data|files?|databases?)", re.I),
+    # "142,653 Users" -- a plain grouped count, which every unit-based rule
+    # above misses. Scale is then judged by CRITICAL_COUNT_FLOOR, so this rule
+    # reaches the small leaks too and the floor is what sorts them out.
+    re.compile(r"\b\d{1,3}(?:,\d{3})+\s*\+?\s*(?:unique\s+)?(?:" + COUNTED_NOUNS + r")\b", re.I),
+)
+LOSS_CUE_RX = re.compile(
+    r"\b(?:breach(?:es|ed)?|leak(?:s|ed|ing)?|expos(?:e[ds]?|ing|ure)|"
+    r"stolen?|theft|hack(?:ed|ing)|compromis(?:e[ds]?|ing)|exfiltrat\w*|dump(?:s|ed|ing)?|"
+    r"for sale|offered for|advertised as|shared on a forum|sold)\b", re.I)
+SENTENCE_BREAK_RX = re.compile(r"[!?;\n]|\.(?!\d)")
+# Strip the amount, never the entire headline. A fine and a separate new
+# disclosure can coexist. Keep decimal and grouped amounts together.
+_AMOUNT = r"\d[\d,]*(?:\.\d+)?(?:\s*(?:million|billion|thousand|bn|mn|[mk]))?\b"
+_CURRENCY = r"(?:USD|EUR|GBP|KRW|TWD)"
+MONEY_RX = re.compile(
+    rf"(?:[$€£₩¥]|\b{_CURRENCY}\b)\s*{_AMOUNT}|"
+    rf"\b{_AMOUNT}\s+(?:{_CURRENCY}|dollars?|euros?|pounds?|won)\b", re.I)
+MISSED_NOTICE_RX = re.compile(
+    r"\b(?:(?:never|not)\s+(?:told|informed|notified|warned|tell|inform|notify|warn)|"
+    r"failed to (?:tell|inform|notify|warn))\s+(?:the\s+)?(?:over\s+)?$", re.I)
+
+
+def has_scale_incident(text):
+    for sentence in SENTENCE_BREAK_RX.split(MONEY_RX.sub(" ", text)):
+        if not LOSS_CUE_RX.search(sentence):
+            continue
+        for rule in SCALE_RULES:
+            for match in rule.finditer(sentence):
+                if not MISSED_NOTICE_RX.search(sentence[:match.start()]):
+                    return True
+    return False
+
+
 # Posts that read as a victim disclosure or a data sale are the highest
 # value intel; only these concrete phrases can enter CRITICAL.
 CRITICAL_RULES = [
@@ -640,14 +680,6 @@ CRITICAL_RULES = [
     # "Alleged Sale of 5TB Lucid Motors Engineering Data Archive" -- the object
     # comes after the verb here, so the rule above cannot reach it.
     re.compile(r"\b(sale|leak|dump)\s+of\b.{0,40}?\b(data|database|records?|archive)", re.I),
-    re.compile(r"\b\d{2,3}(\.\d+)?\s*(m|million|gb|tb)\b.{0,40}(records?|users?|customers?|rows|data)", re.I),
-    # 320K records / 250 terabytes dumped -- units the numeric rule missed
-    re.compile(r"\b\d{1,4}(\.\d+)?\s*(k|thousand|million|billion|gb|tb|gigabytes?|terabytes?)\b.{0,40}"
-               r"(records?|users?|customers?|rows|data|files?|databases?)", re.I),
-    # "142,653 Users" -- a plain grouped count, which every unit-based rule
-    # above misses. Scale is then judged by CRITICAL_COUNT_FLOOR, so this rule
-    # reaches the small leaks too and the floor is what sorts them out.
-    re.compile(r"\b\d{1,3}(?:,\d{3})+\s*\+?\s*(?:unique\s+)?(?:" + COUNTED_NOUNS + r")\b", re.I),
     re.compile(r"(dump(ed|ing)?|exfiltrat\w*)\s+(over\s+)?\d[\d,.]*\s*(gb|tb|gigabytes?|terabytes?)", re.I),
     # persistent/admin access to a named target being sold is a live compromise.
     # Bare "claims access to" is deliberately absent: an offer to sell access is a
@@ -790,9 +822,10 @@ BYTES_RX = re.compile(r"\b\d+(?:\.\d+)?\s*(?:gb|tb|pb|gigabytes?|terabytes?|peta
 
 def stated_magnitudes(text):
     """Every magnitude the text explicitly claims, normalised to a count."""
+    text = MONEY_RX.sub(" ", text or "")
     found = [float(m.group(1).replace(",", "")) * MULTIPLIER.get((m.group(2) or "").lower(), 1)
-             for m in MAGNITUDE_RX.finditer(text or "")]
-    found.extend(float(CRITICAL_COUNT_FLOOR) for _ in BYTES_RX.finditer(text or ""))
+             for m in MAGNITUDE_RX.finditer(text)]
+    found.extend(float(CRITICAL_COUNT_FLOOR) for _ in BYTES_RX.finditer(text))
     return found
 
 
@@ -805,7 +838,7 @@ def has_incident_phrase(text):
     event", and only it applies the lead window and the scale floor. Collapsing
     the two would either un-cap marketing or start pinning digests again.
     """
-    return any(rx.search(text or "") for rx in CRITICAL_RULES)
+    return any(rx.search(text or "") for rx in CRITICAL_RULES) or has_scale_incident(text or "")
 
 
 # The ways these sources say "someone says so". \balleged\b missed "allegedly",
