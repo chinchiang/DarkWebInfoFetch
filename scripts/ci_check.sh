@@ -11,6 +11,10 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 PYTHON="${PYTHON:-python3}"
+if [[ "${GITHUB_ACTIONS:-}" == true ]]; then
+  trap 'echo "::error::ci_check failed at line $LINENO (file ${test:-none})"' ERR
+  exec 2> >(tee /dev/stderr | grep -E '^(FAIL:|ERROR:|AssertionError|ValueError|TypeError|RuntimeError|Error:|  File .*line [0-9]+|  at |    at |- )' | tail -18 | cut -c1-200 | sed 's/%/%25/g;s/\r//g;s/^/::error::/')
+fi
 
 "$PYTHON" -m unittest discover -s tests ${CI_VERBOSE:+-v}
 if [ "${1:-}" != "--no-data" ]; then
