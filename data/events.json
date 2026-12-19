@@ -4,8 +4,8 @@
  "rules_version": "2026-12-19.0",
  "assessment_version": "2026-09-20.2",
  "signature_version": 2,
- "feed_hash": "da16cc166c66685c3f27e73ebf7caeab4d5f500817935048a813d4526e5d84ba",
- "generated_at": "2026-12-19T07:05:53.596632+00:00",
+ "feed_hash": "690eec59dcac9445a9df42a644b04682513732b9d96a1c6822e2ec6d488806ba",
+ "generated_at": "2026-12-19T07:25:27.264001+00:00",
  "mode": "shadow_candidates_manual_merge_only",
  "automatic_merge_enabled": false,
  "events": [
@@ -18568,6 +18568,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-c5d57d7a8c7590df9e104682",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:ea13a25216097ed4be174918392efbf7106b9b593e9414eeed19419828cb6049"
+   ],
+   "history": [],
+   "content_signature": "c7cc160d6886e09acbc2207e933eb72fc0721090bb28ae18dacb91f1b609241b",
+   "title": "Ottetürk Gıda Sanayi ve Ticaret Limited Şirketi By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:ea13a25216097ed4be174918392efbf7106b9b593e9414eeed19419828cb6049"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "d63bf6a1db39da0a4d92",
+     "name": "Ottetürk Gıda Sanayi ve Ticaret Limited Şirketi",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:ea13a25216097ed4be174918392efbf7106b9b593e9414eeed19419828cb6049",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Ottetürk Gıda Sanayi ve Ticaret Limited Şirketi By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:ea13a25216097ed4be174918392efbf7106b9b593e9414eeed19419828cb6049",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Ottetürk Gıda Sanayi ve Ticaret Limited Şirketi By bavacai"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:ea13a25216097ed4be174918392efbf7106b9b593e9414eeed19419828cb6049",
+     "published_at": "2026-12-19T07:24:31Z",
+     "observed_at": "2026-12-19T07:25:26Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-c6659a18acb26219307b9374",
    "version": 1,
    "source_item_ids": [
@@ -24753,5 +24826,5 @@
   "recall": null,
   "auto_merge_gate": "not_evaluated"
  },
- "feed_file_hash": "8df4a5616b420849662108d930a05f9f51d72e2dc1f9e9f4b50abc8cfa79f714"
+ "feed_file_hash": "7e72cdb120fa238d84e530056cc2d408596e20e6fe7ecc99e231d44b72c244bb"
 }
