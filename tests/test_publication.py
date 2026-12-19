@@ -9,6 +9,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from freshness_fixture import fresh_snapshot
 import build_release
 import check_freshness
 import fetch_feed as feed
@@ -114,8 +115,38 @@ class RebuildTests(unittest.TestCase):
 
 
 class WatchdogTests(unittest.TestCase):
-    def test_no_record_is_not_a_failure(self):
-        self.assertEqual(check_freshness.check_publication(None, now=NOW), [])
+    def test_watchdog_requires_publication_after_deployment(self):
+        self.assertTrue(check_freshness.check_publication(None, now=NOW))
+
+    def test_missing_registry_or_source_cannot_shrink_the_checks(self):
+        for field in ("source_registry", "source_freshness"):
+            snapshot = fresh_snapshot(NOW.isoformat())
+            snapshot.pop(field)
+            self.assertTrue(check_freshness.check(snapshot, NOW))
+        snapshot = fresh_snapshot(NOW.isoformat())
+        snapshot["source_registry"]["sources"].pop()
+        self.assertTrue(check_freshness.check(snapshot, NOW))
+        snapshot = fresh_snapshot(NOW.isoformat())
+        snapshot["source_freshness"].popitem()
+        self.assertTrue(check_freshness.check(snapshot, NOW))
+
+    def test_endpoint_times_at_and_outside_limits(self):
+        snapshot = fresh_snapshot(NOW.isoformat())
+        record = next(iter(snapshot["source_freshness"].values()))
+        for seconds, valid in ((-93600, True), (-93601, False), (300, True), (301, False)):
+            with self.subTest(seconds=seconds):
+                record["last_success_at"] = (NOW + timedelta(seconds=seconds)).isoformat()
+                self.assertEqual(not check_freshness.check(snapshot, NOW), valid)
+        for bad in ({}, None, {"last_success_at": "invalid"}, {"last_success_at": "2026-09-21"}):
+            snapshot["source_freshness"][next(iter(snapshot["source_freshness"]))] = bad
+            self.assertTrue(check_freshness.check(snapshot, NOW))
+
+    def test_rebuild_and_invalid_success_do_not_substitute_for_a_fetch(self):
+        snapshot = fresh_snapshot(NOW.isoformat())
+        snapshot.pop("fetched_at")
+        self.assertTrue(check_freshness.check(snapshot, NOW))
+        snapshot.update(fetched_at=NOW.isoformat(), last_successful_fetch_at=None)
+        self.assertTrue(check_freshness.check(snapshot, NOW))
 
     def test_a_recent_publication_passes_and_a_stale_one_fails(self):
         doc = {"schema_version": 1, "latest": entry(), "history": [entry()]}
@@ -125,7 +156,7 @@ class WatchdogTests(unittest.TestCase):
     def test_the_release_gate_does_not_read_the_publication_record(self):
         """check() must stay indifferent to the last publish, or a red publish
         could never be recovered from: the gate would refuse the fix."""
-        fresh = {"generated_at": NOW.isoformat(), "fetched_at": NOW.isoformat(), "source_health": "ok"}
+        fresh = fresh_snapshot(NOW.isoformat())
         self.assertEqual(check_freshness.check(fresh, now=NOW), [])
 
 
@@ -138,8 +169,7 @@ class ReleaseTests(unittest.TestCase):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text("test", encoding="utf-8")
             (root / "assets").mkdir()
-            fixture = {"parser_version": "p", "rules_version": "r", "generated_at": datetime.now(timezone.utc).isoformat(),
-                       "fetched_at": datetime.now(timezone.utc).isoformat(), "posts": [{"handle": "test"}]}
+            fixture = {"parser_version": "p", "rules_version": "r", **fresh_snapshot(datetime.now(timezone.utc).isoformat()), "posts": [{"handle": "test"}]}
             (root / "data/feed.json").write_text(json.dumps(fixture))
             without = build_release.build(root, validate=False)
             self.assertFalse((without / "data/publication.json").exists())
@@ -163,7 +193,7 @@ class ReleaseTests(unittest.TestCase):
                 (root / "assets").mkdir()
                 stamp = datetime.now(timezone.utc).isoformat()
                 (root / "data/feed.json").write_text(json.dumps({
-                    "parser_version": "p", "rules_version": "r", "generated_at": stamp, "fetched_at": stamp,
+                    "parser_version": "p", "rules_version": "r", **fresh_snapshot(stamp),
                     field: [handle], "posts": [{"handle": "test"}, {"handle": handle}]}))
                 with self.assertRaisesRegex(ValueError, message):
                     build_release.build(root, validate=False)
@@ -177,8 +207,7 @@ class ReleaseTests(unittest.TestCase):
                 path.write_text("test", encoding="utf-8")
             (root / "assets").mkdir()
             stamp = datetime.now(timezone.utc).isoformat()
-            (root / "data/feed.json").write_text(json.dumps({"parser_version": "p", "rules_version": "r", "generated_at": stamp,
-                                                             "fetched_at": stamp, "posts": [{"handle": "test"}]}))
+            (root / "data/feed.json").write_text(json.dumps({"parser_version": "p", "rules_version": "r", **fresh_snapshot(stamp), "posts": [{"handle": "test"}]}))
             output = root / "github_output"
             original = build_release.build
             with patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}), \

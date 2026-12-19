@@ -20,7 +20,7 @@ const posts = [
   { id: 'high', tier: 'high', score: 3, created_at: new Date(now - 1000).toISOString() },
   { id: 'critical', tier: 'critical', score: 3, created_at: new Date(now - 2000).toISOString(), text: 'original', text_zh: 'translation' },
 ];
-const state = { lang: 'en', sort: 'priority', data: { posts, generated_at: new Date(now - 72 * 3600000).toISOString(), rebuilt_at: new Date(now).toISOString() } };
+const state = { lang: 'en', sort: 'priority', data: { posts, fetched_at: new Date(now - 72 * 3600000).toISOString(), generated_at: new Date(now - 72 * 3600000).toISOString(), rebuilt_at: new Date(now).toISOString() } };
 const context = vm.createContext({ $, state, MODE: 'recent', Date, Number,
   visiblePosts: () => [...posts], sortScore: p => p.score,
   isCritical: p => p.tier === 'critical', isPriority: p => ['critical', 'high'].includes(p.tier),
@@ -38,7 +38,14 @@ assert.match($('stale-banner').textContent, /72/);
 state.lang = 'zh';
 vm.runInContext('renderTop5()', context);
 assert.ok($('top5-list').innerHTML.includes('translation'));
-state.data.generated_at = 'invalid';
+state.data.generated_at = new Date(now).toISOString();
+state.data.fetched_at = new Date(now - 26 * 3600000 - 1000).toISOString();
+vm.runInContext('renderMeta()', context);
+assert.equal($('stale-banner').hidden, false);
+state.data.fetched_at = new Date(now).toISOString();
+vm.runInContext('renderMeta()', context);
+assert.equal($('stale-banner').hidden, true);
+delete state.data.fetched_at;
 vm.runInContext('renderMeta()', context);
 assert.equal($('stale-banner').hidden, false);
 console.log('phase-0 browser contracts passed');

@@ -7,6 +7,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 
+from freshness_fixture import fresh_snapshot
 from scripts import evidence, enrich_feed as enrichment, build_release, check_freshness
 
 
@@ -161,7 +162,7 @@ class ReleaseTests(unittest.TestCase):
             (root / "assets").mkdir()
             (root / "data/evaluation-corpus.json").write_text("private text")
             feed_path = root / "data/feed.json"
-            fixture = {"parser_version": "p", "rules_version": "r", "generated_at": datetime.now(timezone.utc).isoformat(), "posts": [{"handle": "test"}]}
+            fixture = {"parser_version": "p", "rules_version": "r", **fresh_snapshot(datetime.now(timezone.utc).isoformat()), "posts": [{"handle": "test"}]}
             feed_path.write_text(json.dumps(fixture))
             first = build_release.build(root, validate=False)
             pointer = (root / "build/current.json").read_bytes()
@@ -173,7 +174,7 @@ class ReleaseTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 build_release.build(root, validate=False)
             self.assertEqual(pointer, (root / "build/current.json").read_bytes())
-            fixture["generated_at"] = (datetime.now(timezone.utc) - timedelta(days=3)).isoformat()
+            fixture["fetched_at"] = (datetime.now(timezone.utc) - timedelta(days=3)).isoformat()
             feed_path.write_text(json.dumps(fixture))
             with self.assertRaisesRegex(ValueError, "freshness gate"):
                 build_release.build(root, validate=False)

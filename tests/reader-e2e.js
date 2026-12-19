@@ -1,6 +1,6 @@
 'use strict';
 const frame=document.getElementById('subject'), output=document.getElementById('results');
-const wait=async predicate=>{const deadline=Date.now()+20000;while(Date.now()<deadline){if(predicate())return;await new Promise(r=>setTimeout(r,50));}throw new Error('Timed out waiting for application');};
+const wait=async predicate=>{const deadline=Date.now()+20000;while(Date.now()<deadline){if(predicate())return;await new Promise(r=>setTimeout(r,50));}throw new Error('Timed out on '+frame.contentWindow.location.pathname+' waiting for '+predicate+' (reader status: '+(el('event-status')?.textContent||'none')+')');};
 const assert=(condition,message)=>{if(!condition)throw new Error(message);};
 const el=id=>frame.contentDocument.getElementById(id);
 const input=(id,value)=>{el(id).value=value;el(id).dispatchEvent(new frame.contentWindow.Event('input',{bubbles:true}));};
@@ -21,15 +21,46 @@ async function pickFixture(){
   assert(pick,'No CVE in the data identifies exactly one event');
   return pick;
 }
+async function checkLayout() {
+  const widths = [320, 360, 390, 768, 1280];
+  for (const path of ['index.html', 'archive.html', 'metrics.html']) {
+    const metrics = path === 'metrics.html';
+    await page(path, () => metrics ? !!el('health-list')?.children.length : !!el('account-list')?.children.length);
+    for (const lang of ['zh', 'en']) {
+      const button = el((metrics ? 'metric-' : 'lang-') + lang);
+      button.click();
+      await wait(() => button.getAttribute('aria-pressed') === 'true');
+      for (const width of widths) {
+        frame.style.width = width + 'px';
+        const root = frame.contentDocument.documentElement;
+        await wait(() => frame.contentWindow.innerWidth === width);
+        const label = path + ' ' + lang + ' ' + width;
+        assert(root.scrollWidth <= root.clientWidth, label + ' overflow: ' + root.scrollWidth);
+        const languages = button.closest('.lang-switch');
+        assert(languages.scrollWidth <= languages.clientWidth, label + ' language buttons clipped');
+        if (width <= 390) {
+          const strip = metrics ? frame.contentDocument.querySelector('.metric-table-wrap') : el('account-list');
+          assert(strip.clientWidth > 0 && strip.clientWidth <= width, label + ' missing scroll region');
+          strip.scrollLeft = 40;
+          assert(strip.scrollWidth <= strip.clientWidth || strip.scrollLeft > 0, label + ' cannot scroll locally');
+          strip.scrollLeft = 0;
+        }
+      }
+    }
+  }
+  output.textContent += 'PASS Layout: 3 pages × 2 languages × 5 widths\n';
+}
+
 const finish=(ok)=>{document.title=ok?'E2E PASS':'E2E FAIL';document.body.dataset.result=ok?'pass':'fail';};
 document.getElementById('run').onclick=async()=>{
   if(!['localhost','127.0.0.1'].includes(location.hostname)){output.textContent='Localhost only';finish(false);return;}
   const backup=new Map(Object.keys(localStorage).filter(k=>k.startsWith('dw-')||k.startsWith('dw:')||k==='darkwatch-reader-v1').map(k=>[k,localStorage.getItem(k)]));
   document.getElementById('run').disabled=true;output.textContent='';
   try {
-    FIXTURE=await pickFixture();output.textContent+='Fixture '+FIXTURE+'\n';
     localStorage.removeItem('darkwatch-reader-v1');
     await page('events.html#scope=all',()=>!!frame.contentDocument.querySelector('[data-event]'));
+    // Let the application fetch its own index before the harness reads fixtures.
+    FIXTURE=await pickFixture();output.textContent+='Fixture '+FIXTURE+'\n';
     const initial=el('event-count').textContent;
     el('reader-lang').click();assert(el('event-count').textContent.match(/^\d+/)[0]===initial.match(/^\d+/)[0],'Language changed membership');
     input('filter-q',FIXTURE);await wait(()=>frame.contentDocument.querySelectorAll('[data-event]').length===1);
@@ -93,10 +124,12 @@ document.getElementById('run').onclick=async()=>{
     const restored=Array.from(frame.contentDocument.querySelectorAll('.label-btn')).find(b=>b.dataset.key===key&&b.dataset.field===field&&b.dataset.value===value);
     assert(restored.getAttribute('aria-pressed')===pressed,'Local annotation lost');
     pass('5. Home search/navigation and local annotation reload/focus');
+    await checkLayout();
     output.textContent+='ALL FIVE JOURNEYS PASSED (automated; not human acceptance)\n';
     finish(true);
   } catch(error) {output.textContent+='FAIL '+error.message+'\n';finish(false);}
   finally {
+    frame.style.width='';
     frame.src='about:blank';
     for(const k of Object.keys(localStorage))if(k.startsWith('dw-')||k.startsWith('dw:')||k==='darkwatch-reader-v1')localStorage.removeItem(k);
     for(const [k,v] of backup)localStorage.setItem(k,v);

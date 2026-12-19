@@ -40,7 +40,7 @@ const server = http.createServer((req, res) => {
   if (!file.startsWith(ROOT + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
     res.writeHead(404); res.end(); return;
   }
-  res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream" });
+  res.writeHead(200, { "Content-Length": fs.statSync(file).size, "Content-Type": TYPES[path.extname(file)] || "application/octet-stream" });
   fs.createReadStream(file).pipe(res);
 });
 await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
@@ -91,8 +91,12 @@ try {
   await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject; });
   let nextId = 0;
   const pending = new Map();
+  const failedRequests = [];
   socket.onmessage = event => {
     const message = JSON.parse(event.data);
+    if (message.method === "Network.loadingFailed" && message.params.type === "Fetch") {
+      failedRequests.push(message.params.errorText);
+    }
     if (pending.has(message.id)) { pending.get(message.id)(message); pending.delete(message.id); }
   };
   const send = (method, params = {}) => new Promise(resolve => {
@@ -103,6 +107,7 @@ try {
   const evaluate = async expression =>
     (await send("Runtime.evaluate", { expression, returnByValue: true })).result?.result?.value;
 
+  await send("Network.enable");
   await send("Page.navigate", { url: `http://127.0.0.1:${port}/tests/reader-e2e.html?autorun=1` });
   const deadline = Date.now() + TIMEOUT_MS;
   let result = "";
@@ -116,6 +121,7 @@ try {
     console.log("reader end-to-end journeys passed in headless Chrome");
     exitCode = 0;
   } else {
+    if (failedRequests.length) console.error("Fetch errors:", failedRequests.join(", "));
     console.error(result ? "reader end-to-end journeys failed" : `reader end-to-end journeys timed out after ${TIMEOUT_MS / 1000}s`);
   }
   socket.close();

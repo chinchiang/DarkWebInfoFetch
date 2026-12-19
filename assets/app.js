@@ -1044,12 +1044,13 @@ function renderMeta() {
   if (hasNew) $("new-count").textContent = d.new_count;
   // a pipeline outage is invisible from inside the data it stopped writing,
   // so surface it where the reader is instead of only in the run logs
-  const built = Date.parse(d.last_successful_fetch_at || d.fetched_at || d.generated_at);
-  const ageHours = isNaN(built) ? 0 : Math.floor((Date.now() - built) / 3600000);
+  const built = Date.parse(Object.hasOwn(d, "last_successful_fetch_at") ? d.last_successful_fetch_at : d.fetched_at);
+  const elapsed = Date.now() - built;
+  const ageHours = Math.floor(elapsed / 3600000);
   const staleBanner = $("stale-banner");
   if (staleBanner) {
-    staleBanner.hidden = Number.isFinite(built) && built <= Date.now() + 300000 && ageHours <= 26;
-    if (ageHours > 26) staleBanner.textContent = L.staleNotice(ageHours);
+    staleBanner.hidden = Number.isFinite(built) && elapsed >= -300000 && elapsed <= 26 * 3600000;
+    if (elapsed > 26 * 3600000) staleBanner.textContent = L.staleNotice(ageHours);
     else if (!staleBanner.hidden) staleBanner.textContent = state.lang === "zh" ? "⚠ 抓取時間缺失或無效，資料新鮮度未知。" : "⚠ Missing or invalid fetch timestamp; freshness unknown.";
   }
   renderSourceHealth(L, d);

@@ -7,30 +7,55 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 if __package__:
+    from .fetch_feed import polled_accounts
     from .evidence import timestamp
     from .record_publication import PUBLICATION_FILE, load as load_publication
 else:
+    from fetch_feed import polled_accounts
     from evidence import timestamp
     from record_publication import PUBLICATION_FILE, load as load_publication
 
 
 def check(feed, now=None, max_hours=26):
     now = now or datetime.now(timezone.utc)
-    stamp = timestamp(feed.get("last_successful_fetch_at") or feed.get("fetched_at") or feed.get("generated_at"))
-    if stamp is None or (stamp - now).total_seconds() > 300:
-        return ["Missing or invalid fetch timestamp"]
+    if not isinstance(feed, dict):
+        return ["Invalid feed"]
+    stamp = timestamp(feed.get("last_successful_fetch_at", feed.get("fetched_at")))
     failures = []
-    if (now - stamp).total_seconds() > max_hours * 3600:
+    if stamp is None or (stamp - now).total_seconds() > 300:
+        failures.append("Missing or invalid fetch timestamp")
+    elif (now - stamp).total_seconds() > max_hours * 3600:
         failures.append("Fetch pipeline is stale; a rebuild does not refresh it")
-    if feed.get("source_health") in {"down", "degraded"}:
-        failures.append("Source collection is " + feed["source_health"])
-    for source in feed.get("source_registry", {}).get("sources", []):
-        if source.get("status") != "active":
+    if feed.get("source_health") != "ok":
+        failures.append(f"Source collection is {feed.get('source_health', 'unknown')}")
+
+    # A truncated snapshot cannot define its own set of required checks.
+    expected = {account["handle"] for account in polled_accounts()}
+    registry = feed.get("source_registry")
+    sources = registry.get("sources") if isinstance(registry, dict) else None
+    if not isinstance(sources, list) or not all(
+        isinstance(s, dict) and isinstance(s.get("source_id"), str) for s in sources
+    ):
+        return failures + ["Missing or invalid source registry"]
+    active = {s["source_id"] for s in sources if s.get("status") == "active"}
+    if not expected or active != expected or len({s["source_id"] for s in sources}) != len(sources):
+        failures.append("Source registry does not match active roster")
+    records = feed.get("source_freshness")
+    if not isinstance(records, dict):
+        return failures + ["Missing or invalid source freshness records"]
+    for source in sources:
+        handle = source["source_id"]
+        if handle not in expected:
             continue
-        record = feed.get("source_freshness", {}).get(source["source_id"], {})
-        at = timestamp(record.get("last_success_at"))
-        if at and (now - at).total_seconds() > source.get("endpoint_stale_after_hours", max_hours) * 3600:
-            failures.append(source["source_id"] + ": endpoint stale")
+        record = records.get(handle)
+        at = timestamp(record.get("last_success_at")) if isinstance(record, dict) else None
+        limit = source.get("endpoint_stale_after_hours", max_hours)
+        if type(limit) not in (int, float) or not 0 < limit <= max_hours:
+            failures.append(handle + ": invalid freshness threshold")
+        elif at is None or (at - now).total_seconds() > 300:
+            failures.append(handle + ": missing or invalid last_success_at")
+        elif (now - at).total_seconds() > limit * 3600:
+            failures.append(handle + ": endpoint stale")
     return failures
 
 
@@ -44,10 +69,10 @@ def check_publication(record, now=None, max_hours=26):
     repo holds, did any of it actually go live recently?
     """
     if record is None:
-        return []
+        return ["Missing publication record"]
     now = now or datetime.now(timezone.utc)
     published = timestamp(record["latest"]["published_at"])
-    if published is None:
+    if published is None or (published - now).total_seconds() > 300:
         return ["Publication record carries an invalid timestamp"]
     if (now - published).total_seconds() > max_hours * 3600:
         return [f"No successful publication recorded in the last {max_hours} hours; "
@@ -60,7 +85,7 @@ def main():
     parser.add_argument("--url", help="Public HTTPS feed URL for an external monitor")
     parser.add_argument("--file", type=Path, default=Path(__file__).resolve().parents[1] / "data/feed.json")
     parser.add_argument("--publication", type=Path, default=PUBLICATION_FILE,
-                        help="Deploy write-back to check in file mode; skipped when absent")
+                        help="Deploy write-back to check in file mode; required in file mode")
     args = parser.parse_args()
     if args.url:
         if not args.url.startswith("https://"):

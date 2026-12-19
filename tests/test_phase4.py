@@ -8,6 +8,7 @@ import threading
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from freshness_fixture import fresh_snapshot
 from scripts.team_store import Store, TeamError, sha
 from scripts.team_server import make_server, private_path, ROOT
 from scripts.build_release import scan_public, build, PUBLIC_FILES
@@ -191,7 +192,7 @@ class TeamTests(unittest.TestCase):
         (root / "assets/private.js").write_text("PRIVATE_CANARY_NOTE")
         (root / "private_app").mkdir()
         (root / "private_app/team.json").write_text("PRIVATE_CANARY_SUPPLIER")
-        feed = {"parser_version": "p", "rules_version": "r", "generated_at": datetime.now(timezone.utc).isoformat(), "posts": [{"handle": "test"}]}
+        feed = {"parser_version": "p", "rules_version": "r", **fresh_snapshot(datetime.now(timezone.utc).isoformat()), "posts": [{"handle": "test"}]}
         (root / "data/feed.json").write_text(json.dumps(feed))
         release = build(root, validate=False)
         self.assertFalse((release / "assets/private.js").exists())
