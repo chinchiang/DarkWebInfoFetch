@@ -4,11 +4,66 @@
  "rules_version": "2026-12-19.0",
  "assessment_version": "2026-09-20.2",
  "signature_version": 2,
- "feed_hash": "effb692084af230492a12d77eae5d2131f46d406fa59e3315591c087025ace34",
- "generated_at": "2026-12-19T07:38:14.703758+00:00",
+ "feed_hash": "3ddd480a055de0208760b7174c5f788e9de72ffe0f388f6d43581dc1edc735c7",
+ "generated_at": "2026-12-19T20:29:14.482804+00:00",
  "mode": "shadow_candidates_manual_merge_only",
  "automatic_merge_enabled": false,
  "events": [
+  {
+   "event_id": "evt-00296e4eb7baca66fb7c4dc3",
+   "version": 1,
+   "source_item_ids": [
+    "databreaches:https://databreaches.net/?p=131438"
+   ],
+   "history": [],
+   "content_signature": "d9b62bd16773500866e4090da829946d02cce88430cee70fa68289612fdc5175",
+   "title": "Deloitte data breach exposed info of nearly 390,000 employees",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "needs_verification",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "databreaches:https://databreaches.net/?p=131438"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "databreaches:https://databreaches.net/?p=131438",
+     "published_at": "2026-12-19T13:11:13Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
   {
    "event_id": "evt-007abbb91c78aae885a7e0c9",
    "version": 1,
@@ -634,6 +689,79 @@
    ]
   },
   {
+   "event_id": "evt-06b9ecd29f01dbd0ddd0470a",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:98252708b3d0c032cdaac6307bdba1dcdc60161dd1a979052df1f08b47d53ec5"
+   ],
+   "history": [],
+   "content_signature": "30ccd6d866b95acc91a315997c183fed80415ccf0fefd2f8f66c016b4e60d645",
+   "title": "Rosado 13 - Comercial De Combustiveis Ltda By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:98252708b3d0c032cdaac6307bdba1dcdc60161dd1a979052df1f08b47d53ec5"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "1cce1ef77e5ba6aeea48",
+     "name": "Rosado 13 - Comercial De Combustiveis Ltda",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:98252708b3d0c032cdaac6307bdba1dcdc60161dd1a979052df1f08b47d53ec5",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Rosado 13 - Comercial De Combustiveis Ltda By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:98252708b3d0c032cdaac6307bdba1dcdc60161dd1a979052df1f08b47d53ec5",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Rosado 13 - Comercial De Combustiveis Ltda By bavacai"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:98252708b3d0c032cdaac6307bdba1dcdc60161dd1a979052df1f08b47d53ec5",
+     "published_at": "2026-12-19T10:19:16Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-06f70100002a643a54f89320",
    "version": 2,
    "source_item_ids": [
@@ -941,6 +1069,62 @@
    "cves": []
   },
   {
+   "event_id": "evt-0fb08baa9723990a291030df",
+   "version": 1,
+   "source_item_ids": [
+    "gossithedog:md-117812322239185808"
+   ],
+   "history": [],
+   "content_signature": "96c1080b9baeadd2b4cb7c3e3c78f6b95c111571155333f4ca442db766d0e939",
+   "title": "Hargreaves Lansdown was purchased by PE almost two years ago and let 9 of its cyber defense team go in a wave of redundancies post acquisition, as the PE firm stripped the company to maximise profits ",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "historical",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "HISTORICAL",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "gossithedog:md-117812322239185808"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "gossithedog:md-117812322239185808",
+     "published_at": "2026-12-19T09:42:54Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "historical"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-10b49db8d991589218fea995",
    "version": 1,
    "source_item_ids": [
@@ -1061,6 +1245,68 @@
      "source_item_id": "gossithedog:md-117475921964397804",
      "published_at": "2026-10-20T23:51:53Z",
      "observed_at": "2026-10-21T04:40:09Z",
+     "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-11ab9dc54799a4bf955498dd",
+   "version": 1,
+   "source_item_ids": [
+    "databreaches:https://databreaches.net/?p=131437"
+   ],
+   "history": [],
+   "content_signature": "fbe0565eeb80857dbfec8042fe04ed32e493174606c94e35f2fab7f23d117843",
+   "title": "Never-before-seen cyberweapon used in US water system attacks",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "needs_verification",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "databreaches:https://databreaches.net/?p=131437"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [
+    {
+     "country": "usa",
+     "role": "mention_only",
+     "source_item_id": "databreaches:https://databreaches.net/?p=131437",
+     "basis": "legacy_country_match; subject_role_unknown"
+    }
+   ],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "databreaches:https://databreaches.net/?p=131437",
+     "published_at": "2026-12-19T13:11:30Z",
+     "observed_at": "2026-12-19T20:29:13Z",
      "status": "needs_verification"
     }
    ],
@@ -1672,6 +1918,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-17d9b5e9ec164b393c3e0deb",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:0430aac6da78c833526ed14190b50adaf9da026a6c2eb339df2584207a68bb64"
+   ],
+   "history": [],
+   "content_signature": "78f0ed5cda10be274b94e9357d9ec645210ee1b6fdfd1de4fe9ffffd39537abd",
+   "title": "ExteNet Systems By qilin",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:0430aac6da78c833526ed14190b50adaf9da026a6c2eb339df2584207a68bb64"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "42e3fba5a973da3bf1d3",
+     "name": "ExteNet Systems",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:0430aac6da78c833526ed14190b50adaf9da026a6c2eb339df2584207a68bb64",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "ExteNet Systems By qilin"
+    },
+    {
+     "entity_id": "cc96d1165a10e943a435",
+     "name": "qilin",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:0430aac6da78c833526ed14190b50adaf9da026a6c2eb339df2584207a68bb64",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "ExteNet Systems By qilin"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:0430aac6da78c833526ed14190b50adaf9da026a6c2eb339df2584207a68bb64",
+     "published_at": "2026-12-19T16:20:28Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-18928bcf9c30e361e7a7ab12",
    "version": 1,
    "source_item_ids": [
@@ -1782,6 +2101,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-1a48e566ef2ae916db7635d1",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:81d96af92b355ce9963fe6fce8496661625ca4926969c54d497c03efb05c0bfa"
+   ],
+   "history": [],
+   "content_signature": "a4b70d150d08eb899ed7200afbaa30455110db461bf602b02aecfac60ebb52b0",
+   "title": "Hilcorp Energy Company By falcon",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:81d96af92b355ce9963fe6fce8496661625ca4926969c54d497c03efb05c0bfa"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "6e9f30ccffe3655b7785",
+     "name": "Hilcorp Energy Company",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:81d96af92b355ce9963fe6fce8496661625ca4926969c54d497c03efb05c0bfa",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Hilcorp Energy Company By falcon"
+    },
+    {
+     "entity_id": "a84571394b5e99fe70aa",
+     "name": "falcon",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:81d96af92b355ce9963fe6fce8496661625ca4926969c54d497c03efb05c0bfa",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Hilcorp Energy Company By falcon"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:81d96af92b355ce9963fe6fce8496661625ca4926969c54d497c03efb05c0bfa",
+     "published_at": "2026-12-19T10:19:28Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-1a6f2187af3a6838cec4015c",
    "version": 1,
    "source_item_ids": [
@@ -1837,6 +2229,79 @@
      "published_at": "2026-10-20T10:29:12Z",
      "observed_at": "2026-10-20T20:35:52Z",
      "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-1aadfeebbab1803dea8a4e28",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:7462a9d28fd1edbdc09c847127ff8644c787ddd01acb6a92bfa35668162576e6"
+   ],
+   "history": [],
+   "content_signature": "fa74bf1c9e94e0948d1168abf3209484a991e0f518eb9c57698cbce888c46fbc",
+   "title": "Hospital de Caridade Santa Rita By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:7462a9d28fd1edbdc09c847127ff8644c787ddd01acb6a92bfa35668162576e6"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "1934da66cdb4e1810cf6",
+     "name": "Hospital de Caridade Santa Rita",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:7462a9d28fd1edbdc09c847127ff8644c787ddd01acb6a92bfa35668162576e6",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Hospital de Caridade Santa Rita By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:7462a9d28fd1edbdc09c847127ff8644c787ddd01acb6a92bfa35668162576e6",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Hospital de Caridade Santa Rita By bavacai"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:7462a9d28fd1edbdc09c847127ff8644c787ddd01acb6a92bfa35668162576e6",
+     "published_at": "2026-12-19T10:19:10Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -3753,6 +4218,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-2b8c7b630ebb57bee56aa28e",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:0cd971e0c966c45412d8a8f362ede24895dfb1dd1b5d3557d2c741e826b08836"
+   ],
+   "history": [],
+   "content_signature": "0a96a3d53075f28822d855b9412004e980829d27fb138b1c8ddac2df6f07b926",
+   "title": "Welgen One of Kentucky,  LLC By metaencryptor",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:0cd971e0c966c45412d8a8f362ede24895dfb1dd1b5d3557d2c741e826b08836"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "ceff393d183f3a4e8102",
+     "name": "Welgen One of Kentucky,  LLC",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:0cd971e0c966c45412d8a8f362ede24895dfb1dd1b5d3557d2c741e826b08836",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Welgen One of Kentucky,  LLC By metaencryptor"
+    },
+    {
+     "entity_id": "ed52f828633bcb69585c",
+     "name": "metaencryptor",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:0cd971e0c966c45412d8a8f362ede24895dfb1dd1b5d3557d2c741e826b08836",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Welgen One of Kentucky,  LLC By metaencryptor"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:0cd971e0c966c45412d8a8f362ede24895dfb1dd1b5d3557d2c741e826b08836",
+     "published_at": "2026-12-19T13:19:10Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-2ce4afa3da5c4650e681e417",
    "version": 1,
    "source_item_ids": [
@@ -4210,6 +4748,79 @@
      "source_item_id": "ransomlook:77ccec0ab798410c6a0fd473bf727753e9c084aa7b5367421b85df50f790a65d",
      "published_at": "2026-10-22T17:20:07Z",
      "observed_at": "2026-10-22T20:34:24Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-2f8ad529110f2190957f5634",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:13f8f9a5f56d8cf4d33ce4a10eda6e6b4c0e61b6814a8b8e6511d2ef26373bbe"
+   ],
+   "history": [],
+   "content_signature": "9013912ce7d5fcaf6bd5b16c621737df68d6487c9567638d409781ab08313209",
+   "title": "Modern Beauty Supplies By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:13f8f9a5f56d8cf4d33ce4a10eda6e6b4c0e61b6814a8b8e6511d2ef26373bbe"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "39f899b43267cbfe5928",
+     "name": "Modern Beauty Supplies",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:13f8f9a5f56d8cf4d33ce4a10eda6e6b4c0e61b6814a8b8e6511d2ef26373bbe",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Modern Beauty Supplies By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:13f8f9a5f56d8cf4d33ce4a10eda6e6b4c0e61b6814a8b8e6511d2ef26373bbe",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Modern Beauty Supplies By bavacai"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:13f8f9a5f56d8cf4d33ce4a10eda6e6b4c0e61b6814a8b8e6511d2ef26373bbe",
+     "published_at": "2026-12-19T11:18:39Z",
+     "observed_at": "2026-12-19T20:29:13Z",
      "status": "unverified_claim"
     }
    ],
@@ -5261,6 +5872,61 @@
    "cves": []
   },
   {
+   "event_id": "evt-3b9d2ebd6406e396f938ddb2",
+   "version": 1,
+   "source_item_ids": [
+    "databreaches:https://databreaches.net/?p=131440"
+   ],
+   "history": [],
+   "content_signature": "01c53bc8e003ee96c4975aebd688c70dded06e196ba2b85c3f59e9a47a91bfab",
+   "title": "Clinic owner sentenced in multimillion-dollar fraud scheme involving non-existent psychotherapy services",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "needs_verification",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "databreaches:https://databreaches.net/?p=131440"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "databreaches:https://databreaches.net/?p=131440",
+     "published_at": "2026-12-19T13:11:04Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-3c50e06a5134c62131113dbb",
    "version": 1,
    "source_item_ids": [
@@ -5746,6 +6412,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-43217cdd1263998151a2724d",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:41bdd90b25d95ef6d0047fcd5c6735781c1bb7c7803c1c00b065ae062b5f0c49"
+   ],
+   "history": [],
+   "content_signature": "a205e72dff10478176d608f3d8fe2cd253e8b43fa73b25c89f4f0d9d2fbdb625",
+   "title": "Equity Chartered Accountants Ltd By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:41bdd90b25d95ef6d0047fcd5c6735781c1bb7c7803c1c00b065ae062b5f0c49"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "fcc582edee4ba8d53393",
+     "name": "Equity Chartered Accountants Ltd",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:41bdd90b25d95ef6d0047fcd5c6735781c1bb7c7803c1c00b065ae062b5f0c49",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Equity Chartered Accountants Ltd By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:41bdd90b25d95ef6d0047fcd5c6735781c1bb7c7803c1c00b065ae062b5f0c49",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Equity Chartered Accountants Ltd By bavacai"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:41bdd90b25d95ef6d0047fcd5c6735781c1bb7c7803c1c00b065ae062b5f0c49",
+     "published_at": "2026-12-19T11:18:38Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-4327f26e63f821448e5f2be1",
    "version": 1,
    "source_item_ids": [
@@ -5929,6 +6668,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-445c902375c4ada4ef01b3d7",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:c8b6a1b8c3aef980cdaba28906abc9791d1b620ae6f5110955a4aadc250afd0f"
+   ],
+   "history": [],
+   "content_signature": "0db65c345007f3e2f95e113e257f7f1a7a7bd97133d5690aa98ec8d06f5544cd",
+   "title": "Jai Industries By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:c8b6a1b8c3aef980cdaba28906abc9791d1b620ae6f5110955a4aadc250afd0f"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "88f36d713a201adee98d",
+     "name": "Jai Industries",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:c8b6a1b8c3aef980cdaba28906abc9791d1b620ae6f5110955a4aadc250afd0f",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Jai Industries By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:c8b6a1b8c3aef980cdaba28906abc9791d1b620ae6f5110955a4aadc250afd0f",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Jai Industries By bavacai"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:c8b6a1b8c3aef980cdaba28906abc9791d1b620ae6f5110955a4aadc250afd0f",
+     "published_at": "2026-12-19T10:19:18Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-44fcc7b2873cc8efc1bff584",
    "version": 1,
    "source_item_ids": [
@@ -6031,6 +6843,61 @@
      "source_item_id": "databreaches:https://databreaches.net/?p=130011",
      "published_at": "2026-10-15T16:21:40Z",
      "observed_at": "2026-10-15T20:33:48Z",
+     "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-46c89127fcce136a55747524",
+   "version": 1,
+   "source_item_ids": [
+    "databreaches:https://databreaches.net/?p=131446"
+   ],
+   "history": [],
+   "content_signature": "76cba07a1bdb29759f613f98378519e84f66ac067a5ca1c4114999f531e89588",
+   "title": "Oxnard Union confirms data breach two weeks after cyberattack",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "needs_verification",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "databreaches:https://databreaches.net/?p=131446"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "databreaches:https://databreaches.net/?p=131446",
+     "published_at": "2026-12-19T16:15:43Z",
+     "observed_at": "2026-12-19T20:29:13Z",
      "status": "needs_verification"
     }
    ],
@@ -6687,6 +7554,61 @@
    "cves": []
   },
   {
+   "event_id": "evt-4dff932039851c2ccd822e0f",
+   "version": 1,
+   "source_item_ids": [
+    "databreaches:https://databreaches.net/?p=131439"
+   ],
+   "history": [],
+   "content_signature": "7972bf0b527722f57d3add46f9e882b6ec0b6e71245b6d1a076e04f31dc32e30",
+   "title": "AI Attack Tools are Making Margin Calls on Tech Debt",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "needs_verification",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "databreaches:https://databreaches.net/?p=131439"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "databreaches:https://databreaches.net/?p=131439",
+     "published_at": "2026-12-19T13:10:54Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-4e3b05c78dcfd378968154e0",
    "version": 1,
    "source_item_ids": [
@@ -6735,6 +7657,79 @@
      "published_at": "2026-10-15T13:55:00Z",
      "observed_at": "2026-10-15T20:33:48Z",
      "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-4e4dbf071a0844c8d3d4ba98",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:2d22054d394669111d696af5d52726b114bbc63dfdf4b3af5e6453b258ee823a"
+   ],
+   "history": [],
+   "content_signature": "879d34ea5e9372df350844fb61da91b857ac07c3c61fb50fb7b20c980f3e448d",
+   "title": "Rumahduit By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:2d22054d394669111d696af5d52726b114bbc63dfdf4b3af5e6453b258ee823a"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "4380c2c3eaae2299f0de",
+     "name": "Rumahduit",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:2d22054d394669111d696af5d52726b114bbc63dfdf4b3af5e6453b258ee823a",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Rumahduit By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:2d22054d394669111d696af5d52726b114bbc63dfdf4b3af5e6453b258ee823a",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Rumahduit By bavacai"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:2d22054d394669111d696af5d52726b114bbc63dfdf4b3af5e6453b258ee823a",
+     "published_at": "2026-12-19T10:19:19Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -7220,6 +8215,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-52125ca74ad0f8c259b2aa55",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:a4823610cc811c09b6231d23e4c6658aa37a8c7f2543536198124bc72218adc3"
+   ],
+   "history": [],
+   "content_signature": "dbbd686b62939cb7d01b98ba72f2f530ccd8b063fe4c0906c4d74a32093e380b",
+   "title": "1 Point Interactive By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:a4823610cc811c09b6231d23e4c6658aa37a8c7f2543536198124bc72218adc3"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "3580b120df70336eaae8",
+     "name": "1 Point Interactive",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:a4823610cc811c09b6231d23e4c6658aa37a8c7f2543536198124bc72218adc3",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "1 Point Interactive By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:a4823610cc811c09b6231d23e4c6658aa37a8c7f2543536198124bc72218adc3",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "1 Point Interactive By bavacai"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:a4823610cc811c09b6231d23e4c6658aa37a8c7f2543536198124bc72218adc3",
+     "published_at": "2026-12-19T11:18:30Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-53dd069981a5b7dd7aba0374",
    "version": 1,
    "source_item_ids": [
@@ -7268,6 +8336,86 @@
      "published_at": "2026-12-10T08:48:11Z",
      "observed_at": "2026-12-19T06:05:20Z",
      "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-53fefb4341843af8ee8ac5c2",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:78235210e5175033ec01f4d93b818e8da8b2d719ffeae454e81a8f0c3b8caedf"
+   ],
+   "history": [],
+   "content_signature": "139cce8158c89feb403f4d67b3a896e2b0db356c4066012619bf591b2ffd59f1",
+   "title": "Save Direct (UK) Limited By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:78235210e5175033ec01f4d93b818e8da8b2d719ffeae454e81a8f0c3b8caedf"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "5dbb84df5782159ec90d",
+     "name": "Save Direct (UK) Limited",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:78235210e5175033ec01f4d93b818e8da8b2d719ffeae454e81a8f0c3b8caedf",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Save Direct (UK) Limited By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:78235210e5175033ec01f4d93b818e8da8b2d719ffeae454e81a8f0c3b8caedf",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Save Direct (UK) Limited By bavacai"
+    }
+   ],
+   "country_roles": [
+    {
+     "country": "uk",
+     "role": "mention_only",
+     "source_item_id": "ransomlook:78235210e5175033ec01f4d93b818e8da8b2d719ffeae454e81a8f0c3b8caedf",
+     "basis": "legacy_country_match; subject_role_unknown"
+    }
+   ],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:78235210e5175033ec01f4d93b818e8da8b2d719ffeae454e81a8f0c3b8caedf",
+     "published_at": "2026-12-19T11:18:37Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -7453,6 +8601,79 @@
      "published_at": "2026-10-06T12:00:42Z",
      "observed_at": "2026-10-06T20:36:46Z",
      "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-563fc5127c4d922e5a3e1fae",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:5c19e78984bf61643724a87110bf9b3301c742e354ba2e324c6219bce10b248e"
+   ],
+   "history": [],
+   "content_signature": "c50da4d5343189923491b97f34852772f46a778d09034c47c330ab1d2538ad80",
+   "title": "Transocean Ltd By falcon",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:5c19e78984bf61643724a87110bf9b3301c742e354ba2e324c6219bce10b248e"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "252385a850cd72ea3d33",
+     "name": "Transocean Ltd",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:5c19e78984bf61643724a87110bf9b3301c742e354ba2e324c6219bce10b248e",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Transocean Ltd By falcon"
+    },
+    {
+     "entity_id": "a84571394b5e99fe70aa",
+     "name": "falcon",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:5c19e78984bf61643724a87110bf9b3301c742e354ba2e324c6219bce10b248e",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Transocean Ltd By falcon"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:5c19e78984bf61643724a87110bf9b3301c742e354ba2e324c6219bce10b248e",
+     "published_at": "2026-12-19T12:18:13Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -9166,6 +10387,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-6502aaf53bdd6085230acfc5",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:55cdf7ef72b0aa5f85094573b25f2094e132152ae7f29ee038c8ab817ae120b5"
+   ],
+   "history": [],
+   "content_signature": "777ee16b7138e09af0208b657121f2f65723501266b742b6bfaaac804bd47c2c",
+   "title": "Fitas Elasticas Estrela Do Nordeste Ltda By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:55cdf7ef72b0aa5f85094573b25f2094e132152ae7f29ee038c8ab817ae120b5"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "db7691248a690e7ad8d0",
+     "name": "Fitas Elasticas Estrela Do Nordeste Ltda",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:55cdf7ef72b0aa5f85094573b25f2094e132152ae7f29ee038c8ab817ae120b5",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Fitas Elasticas Estrela Do Nordeste Ltda By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:55cdf7ef72b0aa5f85094573b25f2094e132152ae7f29ee038c8ab817ae120b5",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Fitas Elasticas Estrela Do Nordeste Ltda By bavacai"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:55cdf7ef72b0aa5f85094573b25f2094e132152ae7f29ee038c8ab817ae120b5",
+     "published_at": "2026-12-19T11:18:28Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-654df3dbaafff9fc86ef492c",
    "version": 1,
    "source_item_ids": [
@@ -10370,6 +11664,79 @@
      "published_at": "2026-10-21T07:45:11Z",
      "observed_at": "2026-10-21T20:36:21Z",
      "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-72438cab2c63be0ca47644af",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:dfdc504365287f6656714d6921cc1c4dbb72e40648b75873a65e8e9994005c7c"
+   ],
+   "history": [],
+   "content_signature": "300bec3e13d39a8bb866317f32fad9968370085cdcf4989487f4ad02f82597ae",
+   "title": "Woodlane Cabinet Company By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:dfdc504365287f6656714d6921cc1c4dbb72e40648b75873a65e8e9994005c7c"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "ccde70c53c1ba676f153",
+     "name": "Woodlane Cabinet Company",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:dfdc504365287f6656714d6921cc1c4dbb72e40648b75873a65e8e9994005c7c",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Woodlane Cabinet Company By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:dfdc504365287f6656714d6921cc1c4dbb72e40648b75873a65e8e9994005c7c",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Woodlane Cabinet Company By bavacai"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:dfdc504365287f6656714d6921cc1c4dbb72e40648b75873a65e8e9994005c7c",
+     "published_at": "2026-12-19T10:19:07Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -12095,6 +13462,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-7feb10f5f8af22052bd694d7",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:c92ad7f17fd1d1700a649490a1c6df07aee4a5e8b90e95afe3664e69311cfe9d"
+   ],
+   "history": [],
+   "content_signature": "6405c5e9dc0e19d81cccf2aa06b5b015c5ab855902675c8a39edc56804833ad8",
+   "title": "Alvarez Asesoría By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:c92ad7f17fd1d1700a649490a1c6df07aee4a5e8b90e95afe3664e69311cfe9d"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "575c59320aeec8cdc110",
+     "name": "Alvarez Asesoría",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:c92ad7f17fd1d1700a649490a1c6df07aee4a5e8b90e95afe3664e69311cfe9d",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Alvarez Asesoría By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:c92ad7f17fd1d1700a649490a1c6df07aee4a5e8b90e95afe3664e69311cfe9d",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Alvarez Asesoría By bavacai"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:c92ad7f17fd1d1700a649490a1c6df07aee4a5e8b90e95afe3664e69311cfe9d",
+     "published_at": "2026-12-19T11:18:35Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-8007ae29991e09f119a61ce6",
    "version": 1,
    "source_item_ids": [
@@ -12216,6 +13656,79 @@
      "published_at": "2026-10-22T13:30:00Z",
      "observed_at": "2026-10-22T20:34:24Z",
      "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-8240b0cc8d7f64a21d2e298f",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:d19cbc54b287c544781283338402b7d74ac564ee7696b164e0bce38abfebdfb6"
+   ],
+   "history": [],
+   "content_signature": "86afc237b2a2da3b9ca2fd37aa8ba7ce830ff460166bcd74bf12f733945a6189",
+   "title": "Robusta OOD By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:d19cbc54b287c544781283338402b7d74ac564ee7696b164e0bce38abfebdfb6"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "487fc21aa7bfe9f6a08f",
+     "name": "Robusta OOD",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:d19cbc54b287c544781283338402b7d74ac564ee7696b164e0bce38abfebdfb6",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Robusta OOD By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:d19cbc54b287c544781283338402b7d74ac564ee7696b164e0bce38abfebdfb6",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Robusta OOD By bavacai"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:d19cbc54b287c544781283338402b7d74ac564ee7696b164e0bce38abfebdfb6",
+     "published_at": "2026-12-19T11:18:27Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -12381,6 +13894,79 @@
      "published_at": "2026-09-30T04:06:58Z",
      "observed_at": "2026-09-30T04:41:39Z",
      "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-83666f8227c457e606a7aedd",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:bfb329e0e1f92a940df0a1ba67476988cf2709161c8952af28ed7aafe7047686"
+   ],
+   "history": [],
+   "content_signature": "41ba7f6cf653749383e71147192d4f3eb537643a0b310cee87de23c62471f7e9",
+   "title": "Savills PLC By metaencryptor",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:bfb329e0e1f92a940df0a1ba67476988cf2709161c8952af28ed7aafe7047686"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "cfa70d553bcfc9d1a9ec",
+     "name": "Savills PLC",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:bfb329e0e1f92a940df0a1ba67476988cf2709161c8952af28ed7aafe7047686",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Savills PLC By metaencryptor"
+    },
+    {
+     "entity_id": "ed52f828633bcb69585c",
+     "name": "metaencryptor",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:bfb329e0e1f92a940df0a1ba67476988cf2709161c8952af28ed7aafe7047686",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Savills PLC By metaencryptor"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:bfb329e0e1f92a940df0a1ba67476988cf2709161c8952af28ed7aafe7047686",
+     "published_at": "2026-12-19T13:19:08Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -12784,6 +14370,152 @@
      "source_item_id": "ransomlook:65024c1d70e746aa4a8605c92773a338f7b28d7d1ec4b9fb3b8dc8fb283a42e5",
      "published_at": "2026-12-18T22:18:52Z",
      "observed_at": "2026-12-19T06:05:20Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-8969b6e1ac31ad062ac883b7",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:09f45a37ab6a6ef98d599b515be91441d83694b1ae7c9a1e30eaaec3ceb89963"
+   ],
+   "history": [],
+   "content_signature": "44ebe12c264b1c551e423f3cddce82e3ba14777b13859e25dc54c503dfee9363",
+   "title": "Medva GIS Ltd By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:09f45a37ab6a6ef98d599b515be91441d83694b1ae7c9a1e30eaaec3ceb89963"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "4cc74b8e185a689cd5bb",
+     "name": "Medva GIS Ltd",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:09f45a37ab6a6ef98d599b515be91441d83694b1ae7c9a1e30eaaec3ceb89963",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Medva GIS Ltd By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:09f45a37ab6a6ef98d599b515be91441d83694b1ae7c9a1e30eaaec3ceb89963",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Medva GIS Ltd By bavacai"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:09f45a37ab6a6ef98d599b515be91441d83694b1ae7c9a1e30eaaec3ceb89963",
+     "published_at": "2026-12-19T10:19:12Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-89b3fac1c97ef1d2bbe8bdbb",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:fe9074bbe3cc601cc8a69cb00c2747204bc41e3577d8156a1f8fc200ed00f6c2"
+   ],
+   "history": [],
+   "content_signature": "6ab6ee85cad4fdfe40644bc95c42829898e101a69b6098bb3ed092ca450c550f",
+   "title": "Magnolia Silver Jewellery Group Ltd By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:fe9074bbe3cc601cc8a69cb00c2747204bc41e3577d8156a1f8fc200ed00f6c2"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "e6864bd912ce7ee9a047",
+     "name": "Magnolia Silver Jewellery Group Ltd",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:fe9074bbe3cc601cc8a69cb00c2747204bc41e3577d8156a1f8fc200ed00f6c2",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Magnolia Silver Jewellery Group Ltd By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:fe9074bbe3cc601cc8a69cb00c2747204bc41e3577d8156a1f8fc200ed00f6c2",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Magnolia Silver Jewellery Group Ltd By bavacai"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:fe9074bbe3cc601cc8a69cb00c2747204bc41e3577d8156a1f8fc200ed00f6c2",
+     "published_at": "2026-12-19T11:18:25Z",
+     "observed_at": "2026-12-19T20:29:13Z",
      "status": "unverified_claim"
     }
    ],
@@ -13312,6 +15044,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-91c42977c75d8a53be000298",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:dc5c778aed46829fe3b67cb59e6d1c9cc7594f76623bbb4b667923cb3c410081"
+   ],
+   "history": [],
+   "content_signature": "4b30fb322c1cfcac2adbf4e877828469471fe09a4b99078eac45e8ca604056b4",
+   "title": "TW-2 Architects By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:dc5c778aed46829fe3b67cb59e6d1c9cc7594f76623bbb4b667923cb3c410081"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "6cd7a91fc7214619365a",
+     "name": "TW-2 Architects",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:dc5c778aed46829fe3b67cb59e6d1c9cc7594f76623bbb4b667923cb3c410081",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "TW-2 Architects By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:dc5c778aed46829fe3b67cb59e6d1c9cc7594f76623bbb4b667923cb3c410081",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "TW-2 Architects By bavacai"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:dc5c778aed46829fe3b67cb59e6d1c9cc7594f76623bbb4b667923cb3c410081",
+     "published_at": "2026-12-19T10:19:05Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-91ffd415b1e582a4a1173ead",
    "version": 1,
    "source_item_ids": [
@@ -13647,6 +15452,79 @@
      "source_item_id": "ransomlook:0a56fe1b3e25634ff6e886f5305b7540819697da87d22539673852a41036eaba",
      "published_at": "2026-10-22T18:27:19Z",
      "observed_at": "2026-10-22T20:34:24Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-93cef29b730cce54c5dbf38d",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:3ab9ce8ca54363acbe226ea9f56a1625cf9633d56fa10d02ba7fb389a2cd9258"
+   ],
+   "history": [],
+   "content_signature": "f284a52310cc324a01e6875aa7bf691e6285bac098ecff41bab73d756a3c1725",
+   "title": "EuSiB gAG Europäische Stiftung für innovative Bildung By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:3ab9ce8ca54363acbe226ea9f56a1625cf9633d56fa10d02ba7fb389a2cd9258"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "95c9999c68d17061db0d",
+     "name": "EuSiB gAG Europäische Stiftung für innovative Bildung",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:3ab9ce8ca54363acbe226ea9f56a1625cf9633d56fa10d02ba7fb389a2cd9258",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "EuSiB gAG Europäische Stiftung für innovative Bildung By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:3ab9ce8ca54363acbe226ea9f56a1625cf9633d56fa10d02ba7fb389a2cd9258",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "EuSiB gAG Europäische Stiftung für innovative Bildung By bavacai"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:3ab9ce8ca54363acbe226ea9f56a1625cf9633d56fa10d02ba7fb389a2cd9258",
+     "published_at": "2026-12-19T11:18:32Z",
+     "observed_at": "2026-12-19T20:29:13Z",
      "status": "unverified_claim"
     }
    ],
@@ -15459,6 +17337,79 @@
    ]
   },
   {
+   "event_id": "evt-a1aa2b5d1216c251d68a7310",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:55ff9f5361eaece8beae02053161b1c3077e57e5831309229e03c87f9df4828b"
+   ],
+   "history": [],
+   "content_signature": "24f6b2b21778815b6bbbc1ee37f523feb24cdba954235c03eac80d1581604a87",
+   "title": "Domcor Health, Safety & Security Inc. By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:55ff9f5361eaece8beae02053161b1c3077e57e5831309229e03c87f9df4828b"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "2a36fd0ca2ce66202591",
+     "name": "Domcor Health, Safety & Security Inc.",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:55ff9f5361eaece8beae02053161b1c3077e57e5831309229e03c87f9df4828b",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Domcor Health, Safety & Security Inc. By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:55ff9f5361eaece8beae02053161b1c3077e57e5831309229e03c87f9df4828b",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Domcor Health, Safety & Security Inc. By bavacai"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:55ff9f5361eaece8beae02053161b1c3077e57e5831309229e03c87f9df4828b",
+     "published_at": "2026-12-19T11:18:34Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-a28bc1ef6686dc2235de51c6",
    "version": 1,
    "source_item_ids": [
@@ -15708,6 +17659,79 @@
      "published_at": "2026-12-07T01:22:46Z",
      "observed_at": "2026-12-19T06:05:20Z",
      "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-a35d2bad3ed7095339eaf219",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:1dd700be4fa99f749c8797c95fa54a59b4d47ad492cb89166b62080eeecc9dcb"
+   ],
+   "history": [],
+   "content_signature": "2860209e3266a1b1aee9b9dbbcecc8e94c8d9bc9103fb8cedab89500323182df",
+   "title": "Tanzania Immigration Services Department By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:1dd700be4fa99f749c8797c95fa54a59b4d47ad492cb89166b62080eeecc9dcb"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "76d0e6629e8479454783",
+     "name": "Tanzania Immigration Services Department",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:1dd700be4fa99f749c8797c95fa54a59b4d47ad492cb89166b62080eeecc9dcb",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Tanzania Immigration Services Department By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:1dd700be4fa99f749c8797c95fa54a59b4d47ad492cb89166b62080eeecc9dcb",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Tanzania Immigration Services Department By bavacai"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:1dd700be4fa99f749c8797c95fa54a59b4d47ad492cb89166b62080eeecc9dcb",
+     "published_at": "2026-12-19T11:18:26Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -16587,6 +18611,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-b01431785dfba96c84211a14",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:4ec03c0c727d0a913b06eca8d5b153b0e3ab15f35e13b4c5b9e3a82fa5cb926b"
+   ],
+   "history": [],
+   "content_signature": "08999f7f40800a841b7bf90a7e7819c4f846204c3f4a2ff0a06f04010f5a2d95",
+   "title": "J. & G. Twist (Retail) Limited By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:4ec03c0c727d0a913b06eca8d5b153b0e3ab15f35e13b4c5b9e3a82fa5cb926b"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "c93f2a26dbec3a72bc80",
+     "name": "J. & G. Twist (Retail) Limited",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:4ec03c0c727d0a913b06eca8d5b153b0e3ab15f35e13b4c5b9e3a82fa5cb926b",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "J. & G. Twist (Retail) Limited By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:4ec03c0c727d0a913b06eca8d5b153b0e3ab15f35e13b4c5b9e3a82fa5cb926b",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "J. & G. Twist (Retail) Limited By bavacai"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:4ec03c0c727d0a913b06eca8d5b153b0e3ab15f35e13b4c5b9e3a82fa5cb926b",
+     "published_at": "2026-12-19T10:19:22Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-b08350b32837360eaa3e2419",
    "version": 1,
    "source_item_ids": [
@@ -17348,6 +19445,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-b6b809efcab64251437b71b4",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:812c308a585b75ac2b0f7fa58d0bc61185524853f94be68c11eadb6f9c144862"
+   ],
+   "history": [],
+   "content_signature": "2b1eab63aa6c07619215cdf696d8f59c5aa2fee2edd5fc6df50f4c35fd5bc58d",
+   "title": "MSU Billings Foundation By metaencryptor",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:812c308a585b75ac2b0f7fa58d0bc61185524853f94be68c11eadb6f9c144862"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "2a0e026ca1f701006767",
+     "name": "MSU Billings Foundation",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:812c308a585b75ac2b0f7fa58d0bc61185524853f94be68c11eadb6f9c144862",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "MSU Billings Foundation By metaencryptor"
+    },
+    {
+     "entity_id": "ed52f828633bcb69585c",
+     "name": "metaencryptor",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:812c308a585b75ac2b0f7fa58d0bc61185524853f94be68c11eadb6f9c144862",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "MSU Billings Foundation By metaencryptor"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:812c308a585b75ac2b0f7fa58d0bc61185524853f94be68c11eadb6f9c144862",
+     "published_at": "2026-12-19T13:19:07Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-b8d75c637aae228545a2b338",
    "version": 1,
    "source_item_ids": [
@@ -17550,6 +19720,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-b999840b6aa377c708600188",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:de51993cd344b0646cfef435e6fc0a2e140afbc726bc3d00e8b245a0f1a45afe"
+   ],
+   "history": [],
+   "content_signature": "7beecf18bc3d5bef8e302c187f9655e4645dca241162982e08f4aa9597124b91",
+   "title": "One Budget Hotel By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:de51993cd344b0646cfef435e6fc0a2e140afbc726bc3d00e8b245a0f1a45afe"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "1299f1b7ce7f805dbf87",
+     "name": "One Budget Hotel",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:de51993cd344b0646cfef435e6fc0a2e140afbc726bc3d00e8b245a0f1a45afe",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "One Budget Hotel By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:de51993cd344b0646cfef435e6fc0a2e140afbc726bc3d00e8b245a0f1a45afe",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "One Budget Hotel By bavacai"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:de51993cd344b0646cfef435e6fc0a2e140afbc726bc3d00e8b245a0f1a45afe",
+     "published_at": "2026-12-19T10:19:14Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-b9ec4c7054ff3c1ee1dce281",
    "version": 1,
    "source_item_ids": [
@@ -17653,6 +19896,79 @@
      "published_at": "2026-09-14T00:00:00Z",
      "observed_at": "2026-09-24T22:58:36Z",
      "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-baa369aa2e242ed84062bb44",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:0ad3a03e90c39843203db1e4d5d3311b6828e0d22c88f5ae8b43656803561926"
+   ],
+   "history": [],
+   "content_signature": "9304927ae09c59a0fbd7a4f6f6be76a57d69e376b8e32340aa2541a1b2e56f29",
+   "title": "AROBS Transilvania Software By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:0ad3a03e90c39843203db1e4d5d3311b6828e0d22c88f5ae8b43656803561926"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "d5e91d3053a384a575f9",
+     "name": "AROBS Transilvania Software",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:0ad3a03e90c39843203db1e4d5d3311b6828e0d22c88f5ae8b43656803561926",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "AROBS Transilvania Software By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:0ad3a03e90c39843203db1e4d5d3311b6828e0d22c88f5ae8b43656803561926",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "AROBS Transilvania Software By bavacai"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:0ad3a03e90c39843203db1e4d5d3311b6828e0d22c88f5ae8b43656803561926",
+     "published_at": "2026-12-19T10:19:21Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -18433,6 +20749,152 @@
    "cves": []
   },
   {
+   "event_id": "evt-c34e806d8625b9de5b12ddb7",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:5e8d46a45c0fb1dbb1646a686935a27fb9ce3fc048bde20c607749eb0a96168d"
+   ],
+   "history": [],
+   "content_signature": "afcc1fda89c3a5124a5c8ede255e14948f0a695ad00113ae125fd60727a119f9",
+   "title": "Thermo Group, C.A. By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:5e8d46a45c0fb1dbb1646a686935a27fb9ce3fc048bde20c607749eb0a96168d"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "2178981188cbc01dabbb",
+     "name": "Thermo Group, C.A.",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:5e8d46a45c0fb1dbb1646a686935a27fb9ce3fc048bde20c607749eb0a96168d",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Thermo Group, C.A. By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:5e8d46a45c0fb1dbb1646a686935a27fb9ce3fc048bde20c607749eb0a96168d",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Thermo Group, C.A. By bavacai"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:5e8d46a45c0fb1dbb1646a686935a27fb9ce3fc048bde20c607749eb0a96168d",
+     "published_at": "2026-12-19T11:18:36Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-c4b737b46a784c62ddbd9eeb",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:21e05dbfb1f71548aa118a2119696f6ea574ab1fccef9e3f9da8f58178609409"
+   ],
+   "history": [],
+   "content_signature": "c548ac6700fdd45bf7aea509b7d07185bd1d12029c96fcf68c47b844a99c3314",
+   "title": "Volkswagen Konzernlogistik GmbH & Co. OHG By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:21e05dbfb1f71548aa118a2119696f6ea574ab1fccef9e3f9da8f58178609409"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "1e2f20a84c26d5048e5a",
+     "name": "Volkswagen Konzernlogistik GmbH & Co. OHG",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:21e05dbfb1f71548aa118a2119696f6ea574ab1fccef9e3f9da8f58178609409",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Volkswagen Konzernlogistik GmbH & Co. OHG By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:21e05dbfb1f71548aa118a2119696f6ea574ab1fccef9e3f9da8f58178609409",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Volkswagen Konzernlogistik GmbH & Co. OHG By bavacai"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:21e05dbfb1f71548aa118a2119696f6ea574ab1fccef9e3f9da8f58178609409",
+     "published_at": "2026-12-19T10:19:20Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-c4e2faa88e5f10c6f23b50bf",
    "version": 1,
    "source_item_ids": [
@@ -18569,12 +21031,19 @@
   },
   {
    "event_id": "evt-c5d57d7a8c7590df9e104682",
-   "version": 1,
+   "version": 2,
    "source_item_ids": [
     "ransomlook:ea13a25216097ed4be174918392efbf7106b9b593e9414eeed19419828cb6049"
    ],
-   "history": [],
-   "content_signature": "c7cc160d6886e09acbc2207e933eb72fc0721090bb28ae18dacb91f1b609241b",
+   "history": [
+    {
+     "action": "content_changed",
+     "at": "2026-12-19T20:29:14.427391+00:00",
+     "version": 2,
+     "reason_code": "REASSESSMENT_REQUIRED"
+    }
+   ],
+   "content_signature": "94774acdd9919838c4bb635f561e12876f77c5110c1ff493ea33513be113a82b",
    "title": "Ottetürk Gıda Sanayi ve Ticaret Limited Şirketi By bavacai",
    "assessment": {
     "assessment_version": "2026-09-20.2",
@@ -18631,7 +21100,7 @@
    "timeline": [
     {
      "source_item_id": "ransomlook:ea13a25216097ed4be174918392efbf7106b9b593e9414eeed19419828cb6049",
-     "published_at": "2026-12-19T07:24:31Z",
+     "published_at": "2026-12-19T08:18:39Z",
      "observed_at": "2026-12-19T07:25:26Z",
      "status": "unverified_claim"
     }
@@ -19150,6 +21619,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-c914dfd4892a8714219aa47a",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:d710ad23841dee2c5a6ccb3df69d0eaf9c720e3b0ca9c89e940b0727b8ee4eee"
+   ],
+   "history": [],
+   "content_signature": "c5066fd5b6a4b83ea5a7e4355175c7bd85a436e4e9b91f8337148a80e9bf6de1",
+   "title": "Industrial Louvers, Inc. By barracuda",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:d710ad23841dee2c5a6ccb3df69d0eaf9c720e3b0ca9c89e940b0727b8ee4eee"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "b25be90f0edafed7f59b",
+     "name": "Industrial Louvers, Inc.",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:d710ad23841dee2c5a6ccb3df69d0eaf9c720e3b0ca9c89e940b0727b8ee4eee",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Industrial Louvers, Inc. By barracuda"
+    },
+    {
+     "entity_id": "f2743cb33eb192ccb0db",
+     "name": "barracuda",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:d710ad23841dee2c5a6ccb3df69d0eaf9c720e3b0ca9c89e940b0727b8ee4eee",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Industrial Louvers, Inc. By barracuda"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:d710ad23841dee2c5a6ccb3df69d0eaf9c720e3b0ca9c89e940b0727b8ee4eee",
+     "published_at": "2026-12-19T14:18:52Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-cb21cb93c60e822ab3e6df87",
    "version": 1,
    "source_item_ids": [
@@ -19260,6 +21802,79 @@
      "published_at": "2026-11-25T01:40:10Z",
      "observed_at": "2026-12-19T06:05:20Z",
      "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-cbbd7ae25c872301c0d152fe",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:f1c797a24874572510ac37decc0b685d59812d04031ba5b6d7d2c0ba19bcd8ac"
+   ],
+   "history": [],
+   "content_signature": "5c579d793057ae058a45006d4e605ac604624c39595f2ab32bc0d1c7f0c9cfa8",
+   "title": "FAS Automotive By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:f1c797a24874572510ac37decc0b685d59812d04031ba5b6d7d2c0ba19bcd8ac"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "4868f0934b668d24caf2",
+     "name": "FAS Automotive",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:f1c797a24874572510ac37decc0b685d59812d04031ba5b6d7d2c0ba19bcd8ac",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "FAS Automotive By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:f1c797a24874572510ac37decc0b685d59812d04031ba5b6d7d2c0ba19bcd8ac",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "FAS Automotive By bavacai"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:f1c797a24874572510ac37decc0b685d59812d04031ba5b6d7d2c0ba19bcd8ac",
+     "published_at": "2026-12-19T11:18:29Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -19828,6 +22443,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-d1cb46acd705eba06b83fe31",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:f339dd7716c80925e9910129e921d2bd6e88c4f5de3a579bc97f0eaa7478981c"
+   ],
+   "history": [],
+   "content_signature": "19aff17a3869b4ac395aef851f969bb9ada73b5d5cfc694b1d9a3f6834843d93",
+   "title": "Casa de David Tabernáculo Espírita para Excepcionais By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:f339dd7716c80925e9910129e921d2bd6e88c4f5de3a579bc97f0eaa7478981c"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "5cfdbcb257e8544699ef",
+     "name": "Casa de David Tabernáculo Espírita para Excepcionais",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:f339dd7716c80925e9910129e921d2bd6e88c4f5de3a579bc97f0eaa7478981c",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Casa de David Tabernáculo Espírita para Excepcionais By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:f339dd7716c80925e9910129e921d2bd6e88c4f5de3a579bc97f0eaa7478981c",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Casa de David Tabernáculo Espírita para Excepcionais By bavacai"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:f339dd7716c80925e9910129e921d2bd6e88c4f5de3a579bc97f0eaa7478981c",
+     "published_at": "2026-12-19T10:19:11Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-d225a291bab923e9859e9ef7",
    "version": 1,
    "source_item_ids": [
@@ -20021,6 +22709,79 @@
      "source_item_id": "ransomlook:c8c183293ce756b4e29ad8a6504abda2e0bedd435ccd05f9e87ed5e36e9d2004",
      "published_at": "2026-12-18T22:18:36Z",
      "observed_at": "2026-12-19T06:05:20Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-d3314a9dd2ed4e9d8d5d2af3",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:fba8fdc46c25e571ffb6dc86c2333a9b3be414fd3c8eabdd837ab5dec777954f"
+   ],
+   "history": [],
+   "content_signature": "47030670829a281475310ae6695ebc239de120623493b56fae6c39b2f7a877c2",
+   "title": "Azienda Ospedaliero-Universitaria Pisana By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:fba8fdc46c25e571ffb6dc86c2333a9b3be414fd3c8eabdd837ab5dec777954f"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "fb0d1ea31f7f3b2e7a8d",
+     "name": "Azienda Ospedaliero-Universitaria Pisana",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:fba8fdc46c25e571ffb6dc86c2333a9b3be414fd3c8eabdd837ab5dec777954f",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Azienda Ospedaliero-Universitaria Pisana By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:fba8fdc46c25e571ffb6dc86c2333a9b3be414fd3c8eabdd837ab5dec777954f",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Azienda Ospedaliero-Universitaria Pisana By bavacai"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:fba8fdc46c25e571ffb6dc86c2333a9b3be414fd3c8eabdd837ab5dec777954f",
+     "published_at": "2026-12-19T10:19:15Z",
+     "observed_at": "2026-12-19T20:29:13Z",
      "status": "unverified_claim"
     }
    ],
@@ -20641,6 +23402,79 @@
      "source_item_id": "ransomlook:8eeb26b97615a12ce70386925e8bc15ed756790cf6e7ba55767ad7e9b5ef74c3",
      "published_at": "2026-10-22T05:23:52Z",
      "observed_at": "2026-10-22T04:40:26Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-da26aab9a0827dcfaaa3ee60",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:3031a3fb06bb4200777331f6d33fbcf39884336c7d315ae37f022f591655696b"
+   ],
+   "history": [],
+   "content_signature": "97b7da1eb8aa18c888695487f5280eac218164e2ae54eee62109acbc22c41857",
+   "title": "Emmbros Autocomp Ltd By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:3031a3fb06bb4200777331f6d33fbcf39884336c7d315ae37f022f591655696b"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "b22aeb95ab2a45b680bf",
+     "name": "Emmbros Autocomp Ltd",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:3031a3fb06bb4200777331f6d33fbcf39884336c7d315ae37f022f591655696b",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Emmbros Autocomp Ltd By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:3031a3fb06bb4200777331f6d33fbcf39884336c7d315ae37f022f591655696b",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Emmbros Autocomp Ltd By bavacai"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:3031a3fb06bb4200777331f6d33fbcf39884336c7d315ae37f022f591655696b",
+     "published_at": "2026-12-19T10:19:09Z",
+     "observed_at": "2026-12-19T20:29:13Z",
      "status": "unverified_claim"
     }
    ],
@@ -22661,6 +25495,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-eabb7e30ce98627a46c31f81",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:073e7696e7111ff51469c042bdee20bfc55f760d00912462b7c10eb39e8f28bb"
+   ],
+   "history": [],
+   "content_signature": "0c1bc8e63412cd45c9924d1fe9ae2ad2436e86b0ea2fbda11162335ef6648916",
+   "title": "Kailash Trader and Broker By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:073e7696e7111ff51469c042bdee20bfc55f760d00912462b7c10eb39e8f28bb"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "249fab39ac7699877873",
+     "name": "Kailash Trader and Broker",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:073e7696e7111ff51469c042bdee20bfc55f760d00912462b7c10eb39e8f28bb",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Kailash Trader and Broker By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:073e7696e7111ff51469c042bdee20bfc55f760d00912462b7c10eb39e8f28bb",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Kailash Trader and Broker By bavacai"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:073e7696e7111ff51469c042bdee20bfc55f760d00912462b7c10eb39e8f28bb",
+     "published_at": "2026-12-19T11:18:40Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-eabf18be15f372b642d905e9",
    "version": 1,
    "source_item_ids": [
@@ -22991,6 +25898,135 @@
    "cves": []
   },
   {
+   "event_id": "evt-edfb8ae89faa2870cbb05061",
+   "version": 1,
+   "source_item_ids": [
+    "gossithedog:md-117812381213722672"
+   ],
+   "history": [],
+   "content_signature": "d387c1c0b0a3e4ea2120eecbdee68fa902a568058e11070ac0af27af6cd4958f",
+   "title": "A source (Hargreaves Lansdown’s PR team I’m going to guess) told The Times headcount has grown 25% over the past year - but the redundancies/roles not replaced were over a year ago, so that’s a reduct",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "historical",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "HISTORICAL",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "gossithedog:md-117812381213722672"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "gossithedog:md-117812381213722672",
+     "published_at": "2026-12-19T09:57:53Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "historical"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-ee282ff81d8c8463b4a30fc5",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:b9dc0587856fc55d0a6f439db57d4344888a64d71032ab9a91430f5a1606e2c9"
+   ],
+   "history": [],
+   "content_signature": "13b22a4b53cf82c2abe84839482a0c63567d7ca43af6eae38e8a1e8420f8b8a4",
+   "title": "Hebei Zhongye Communication Technology Service Co., Ltd. By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:b9dc0587856fc55d0a6f439db57d4344888a64d71032ab9a91430f5a1606e2c9"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "6d376e6f1963d4d5388b",
+     "name": "Hebei Zhongye Communication Technology Service Co., Ltd.",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:b9dc0587856fc55d0a6f439db57d4344888a64d71032ab9a91430f5a1606e2c9",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Hebei Zhongye Communication Technology Service Co., Ltd. By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:b9dc0587856fc55d0a6f439db57d4344888a64d71032ab9a91430f5a1606e2c9",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Hebei Zhongye Communication Technology Service Co., Ltd. By bavacai"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:b9dc0587856fc55d0a6f439db57d4344888a64d71032ab9a91430f5a1606e2c9",
+     "published_at": "2026-12-19T10:19:17Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-ee8ef8c56bb8c876e304ae0d",
    "version": 1,
    "source_item_ids": [
@@ -23286,6 +26322,152 @@
    "cves": []
   },
   {
+   "event_id": "evt-f11e3f0145376ebc195c5d39",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:e830b776c6d424a72dc9cc55260a6b954447eed5381f82fc4d416bf7a496db21"
+   ],
+   "history": [],
+   "content_signature": "bd44a50e5efc0d28ff1b56226c4e94e3ef359da19607196416b4ea811e6f2a2e",
+   "title": "Apex Footwear Limited By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:e830b776c6d424a72dc9cc55260a6b954447eed5381f82fc4d416bf7a496db21"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "51eeada4f2c894a05a3c",
+     "name": "Apex Footwear Limited",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:e830b776c6d424a72dc9cc55260a6b954447eed5381f82fc4d416bf7a496db21",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Apex Footwear Limited By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:e830b776c6d424a72dc9cc55260a6b954447eed5381f82fc4d416bf7a496db21",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Apex Footwear Limited By bavacai"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:e830b776c6d424a72dc9cc55260a6b954447eed5381f82fc4d416bf7a496db21",
+     "published_at": "2026-12-19T10:19:08Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-f1f27ee9e935528be83dcfbb",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:3e99240cd5a97dbabfd7be27f8519733eb4369de854ae11c61c55fd16626894d"
+   ],
+   "history": [],
+   "content_signature": "c9f180531f58b9dd0056e012c5590340db5e9ead0a220c2db86af6e87308c054",
+   "title": "Studio Dentistico Salaris By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:3e99240cd5a97dbabfd7be27f8519733eb4369de854ae11c61c55fd16626894d"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "d75a8020a09e273274bf",
+     "name": "Studio Dentistico Salaris",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:3e99240cd5a97dbabfd7be27f8519733eb4369de854ae11c61c55fd16626894d",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Studio Dentistico Salaris By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:3e99240cd5a97dbabfd7be27f8519733eb4369de854ae11c61c55fd16626894d",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Studio Dentistico Salaris By bavacai"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:3e99240cd5a97dbabfd7be27f8519733eb4369de854ae11c61c55fd16626894d",
+     "published_at": "2026-12-19T10:19:06Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-f327e3b68be70f4c3bdd1b12",
    "version": 1,
    "source_item_ids": [
@@ -23389,6 +26571,152 @@
      "published_at": "2026-10-13T20:12:00Z",
      "observed_at": "2026-10-13T20:37:22Z",
      "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-f39276f4cbfcfc979e8883a6",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:9c0b29faba522289f95746696699a7e15a59d4d925cf84ced90878f799e5b512"
+   ],
+   "history": [],
+   "content_signature": "b39386c345be9e78ebbe2d2ab3a4dd4841c03514c052fc5440fd8b24268773d0",
+   "title": "Dika Account EOOD By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:9c0b29faba522289f95746696699a7e15a59d4d925cf84ced90878f799e5b512"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "52b6967a42fcef8d6cc5",
+     "name": "Dika Account EOOD",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:9c0b29faba522289f95746696699a7e15a59d4d925cf84ced90878f799e5b512",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Dika Account EOOD By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:9c0b29faba522289f95746696699a7e15a59d4d925cf84ced90878f799e5b512",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Dika Account EOOD By bavacai"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:9c0b29faba522289f95746696699a7e15a59d4d925cf84ced90878f799e5b512",
+     "published_at": "2026-12-19T11:18:33Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-f39cd3b2fe5b8a16b8e1b0bd",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:4f9a10ca86c83ea1f043f5ae6ece617a9e13f44b471f2c9fc06aa00ad80d68f9"
+   ],
+   "history": [],
+   "content_signature": "e53770689fd75abf90ac9d6d04ee8494adbcc33df6a2eb43cc2510698cbdfbb3",
+   "title": "SolidCAM By metaencryptor",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:4f9a10ca86c83ea1f043f5ae6ece617a9e13f44b471f2c9fc06aa00ad80d68f9"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "031542ee2e1aa6b04c97",
+     "name": "SolidCAM",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:4f9a10ca86c83ea1f043f5ae6ece617a9e13f44b471f2c9fc06aa00ad80d68f9",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "SolidCAM By metaencryptor"
+    },
+    {
+     "entity_id": "ed52f828633bcb69585c",
+     "name": "metaencryptor",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:4f9a10ca86c83ea1f043f5ae6ece617a9e13f44b471f2c9fc06aa00ad80d68f9",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "SolidCAM By metaencryptor"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:4f9a10ca86c83ea1f043f5ae6ece617a9e13f44b471f2c9fc06aa00ad80d68f9",
+     "published_at": "2026-12-19T13:19:09Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -23987,6 +27315,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-f9c519e6ba0abc4c01565f32",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:4395ca2c0633f6ec5ea28d6051649807a2071d3085f546853fd5a5c6ba230483"
+   ],
+   "history": [],
+   "content_signature": "3696248427ae7b05287858b8c564f0e8b7014c3e7de88fc9ed59e5cb509f8c9c",
+   "title": "Beetmann By metaencryptor",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:4395ca2c0633f6ec5ea28d6051649807a2071d3085f546853fd5a5c6ba230483"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "d241c6963976b55b03ea",
+     "name": "Beetmann",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:4395ca2c0633f6ec5ea28d6051649807a2071d3085f546853fd5a5c6ba230483",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Beetmann By metaencryptor"
+    },
+    {
+     "entity_id": "ed52f828633bcb69585c",
+     "name": "metaencryptor",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:4395ca2c0633f6ec5ea28d6051649807a2071d3085f546853fd5a5c6ba230483",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Beetmann By metaencryptor"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:4395ca2c0633f6ec5ea28d6051649807a2071d3085f546853fd5a5c6ba230483",
+     "published_at": "2026-12-19T13:19:06Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-f9f4d85614a6463dda599d19",
    "version": 1,
    "source_item_ids": [
@@ -24107,6 +27508,79 @@
      "source_item_id": "ransomlook:a2fcce325bee75d52f256f4748b70d7a37eb6d489bc51bec1da425e7b7cb061c",
      "published_at": "2026-12-18T22:18:34Z",
      "observed_at": "2026-12-19T06:05:20Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-fb58c7ff40576d75a325e811",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:ad1fcedc0ce5a3e960df3abccf4259fd8a3f71a4dbf3716c0ef70011a74e112a"
+   ],
+   "history": [],
+   "content_signature": "97a5a57dcfd02f5f8a7df9089351b9360452320d25c99f3e0ec6404ca8479dbf",
+   "title": "Prima Hak d.o.o. By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:ad1fcedc0ce5a3e960df3abccf4259fd8a3f71a4dbf3716c0ef70011a74e112a"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "45e121425790f289d2b2",
+     "name": "Prima Hak d.o.o.",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:ad1fcedc0ce5a3e960df3abccf4259fd8a3f71a4dbf3716c0ef70011a74e112a",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Prima Hak d.o.o. By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:ad1fcedc0ce5a3e960df3abccf4259fd8a3f71a4dbf3716c0ef70011a74e112a",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Prima Hak d.o.o. By bavacai"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:ad1fcedc0ce5a3e960df3abccf4259fd8a3f71a4dbf3716c0ef70011a74e112a",
+     "published_at": "2026-12-19T11:18:41Z",
+     "observed_at": "2026-12-19T20:29:13Z",
      "status": "unverified_claim"
     }
    ],
@@ -24353,6 +27827,152 @@
      "published_at": "2026-12-18T21:28:52Z",
      "observed_at": "2026-12-19T06:05:20Z",
      "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-fd9caf329eb4d81ae4beea97",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:023bb3c424d0b96fed8603509479498a2960da802b2f5d486d62fdbcc7865d3f"
+   ],
+   "history": [],
+   "content_signature": "4a6b4d7dc7489fa8ae62bd81154d0839b78a822510f45125fb0000ae925cb64b",
+   "title": "[DISCLOSED]Southwest Recovery Services By ransomhouse",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:023bb3c424d0b96fed8603509479498a2960da802b2f5d486d62fdbcc7865d3f"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "835312b6791280d9cbc1",
+     "name": "[DISCLOSED]Southwest Recovery Services",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:023bb3c424d0b96fed8603509479498a2960da802b2f5d486d62fdbcc7865d3f",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "[DISCLOSED]Southwest Recovery Services By ransomhouse"
+    },
+    {
+     "entity_id": "4d5c1d727294a736f8b1",
+     "name": "ransomhouse",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:023bb3c424d0b96fed8603509479498a2960da802b2f5d486d62fdbcc7865d3f",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "[DISCLOSED]Southwest Recovery Services By ransomhouse"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:023bb3c424d0b96fed8603509479498a2960da802b2f5d486d62fdbcc7865d3f",
+     "published_at": "2026-12-19T16:20:29Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-fde91281463cbf6e21407e98",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:db8749fa3f459dec9ec2eb49a356d3a37f8ac64e2915db83523a0bf9566bd464"
+   ],
+   "history": [],
+   "content_signature": "eee9d4b3cc362932d73d9476be8147acd9598071adcb6d25ff77bad1e935335a",
+   "title": "Revenue By black nevas",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:db8749fa3f459dec9ec2eb49a356d3a37f8ac64e2915db83523a0bf9566bd464"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "371f7e4223809d8bce3d",
+     "name": "Revenue",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:db8749fa3f459dec9ec2eb49a356d3a37f8ac64e2915db83523a0bf9566bd464",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Revenue By black nevas"
+    },
+    {
+     "entity_id": "0060938492e9ce00a6b5",
+     "name": "black nevas",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:db8749fa3f459dec9ec2eb49a356d3a37f8ac64e2915db83523a0bf9566bd464",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Revenue By black nevas"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:db8749fa3f459dec9ec2eb49a356d3a37f8ac64e2915db83523a0bf9566bd464",
+     "published_at": "2026-12-19T11:18:42Z",
+     "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -24826,5 +28446,5 @@
   "recall": null,
   "auto_merge_gate": "not_evaluated"
  },
- "feed_file_hash": "01d8cd938baae9b955a49e1ec85bf476010635e187720c0ba70c6309e321e430"
+ "feed_file_hash": "e82a7ef357b194e915b00595772d49862795369eaeea5832faa80de41b37546d"
 }
