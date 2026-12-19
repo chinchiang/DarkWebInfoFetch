@@ -22,12 +22,7 @@ function check(name, condition, detail = "") {
   console.error(`FAIL: ${name}${detail ? ` — ${detail}` : ""}`);
 }
 
-/* `extraMetrics` appends snapshots to the real history. The per-source health
-   strip has two states -- "no run recorded this yet" and "here is what the runs
-   recorded" -- and on the day it ships the live file only exercises the first,
-   so asserting against disk alone would leave the drawn strip untested until an
-   outage happened to prove it wrong. */
-function loadDashboard(lang, extraMetrics = [], theme = "light") {
+function loadDashboard(lang, { history = liveMetrics, feed = liveFeed, theme = "light" } = {}) {
   const els = new Map();
   const handlers = new Map();
   /* setAttribute used to be a no-op, which meant every aria-* the page sets
@@ -40,9 +35,7 @@ function loadDashboard(lang, extraMetrics = [], theme = "light") {
     getAttribute(name) { return this.attrs.get(name) ?? null; },
     addEventListener(type, fn) { handlers.set(`${id}:${type}`, fn); },
   });
-  const metrics = fs.readFileSync(path.join(ROOT, "data/metrics.jsonl"), "utf8")
-    + extraMetrics.map(m => JSON.stringify(m) + "\n").join("");
-  const feed = fs.readFileSync(path.join(ROOT, "data/feed.json"), "utf8");
+  const metrics = history.map(m => JSON.stringify(m)).join("\n") + "\n";
   const evaluation = fs.readFileSync(path.join(ROOT, "data/evaluation-results.json"), "utf8");
 
   global.document = {
@@ -59,10 +52,10 @@ function loadDashboard(lang, extraMetrics = [], theme = "light") {
   };
   global.fetch = async url => ({
     ok: true,
-    text: async () => (url.includes("metrics") ? metrics : feed),
+    text: async () => (url.includes("metrics") ? metrics : JSON.stringify(feed)),
     /* The stub used to answer {} for every JSON fetch, which meant the human
        ground-truth panel was never actually rendered by any test. */
-    json: async () => (url.includes("feed.json") ? JSON.parse(feed)
+    json: async () => (url.includes("feed.json") ? structuredClone(feed)
       : url.includes("evaluation-results") ? JSON.parse(evaluation) : {}),
   });
 
@@ -85,16 +78,9 @@ const liveMetrics = fs.readFileSync(path.join(ROOT, "data/metrics.jsonl"), "utf8
    copied from the assertion: only runs that recorded per-source status, and no
    rebuilds, because a rebuild carries the previous fetch's status. */
 const recordedRuns = liveMetrics.filter(m => m.failing && typeof m.failing === "object");
-/* renderHealth caps the strip at HEALTH_RUNS squares. The live page shows the
-   last 24 recorded fetches; the injected page below appends INJECTED_RUNS more
-   and is capped the same way, so its expected count is the smaller of the cap
-   and everything available. The old assertion added 2 to a full 24 and passed
-   only while the live file was short: once it grew past 22 recorded fetches
-   the strip truncated and the expectation did not. */
 const HEALTH_RUNS = 24;
-const INJECTED_RUNS = 2;
 const drawnRuns = recordedRuns.filter(m => m.kind !== "rule_rebuild").slice(-HEALTH_RUNS);
-const injectedDrawn = Math.min(HEALTH_RUNS, INJECTED_RUNS + drawnRuns.length);
+
 
 for (const lang of ["zh", "en"]) {
   const page = loadDashboard(lang);
@@ -243,7 +229,7 @@ for (const lang of ["zh", "en"]) {
    dark preference because "false" is also what a hardcoded attribute and a
    forgotten one both look like. */
 {
-  const page = loadDashboard("en", [], "dark");
+  const page = loadDashboard("en", { theme: "dark" });
   await new Promise(resolve => setTimeout(resolve, 250));
   check("[dark] the theme toggle reports pressed when the theme is dark",
     page.attr("metric-theme", "aria-pressed") === "true",
@@ -256,26 +242,28 @@ for (const lang of ["zh", "en"]) {
     String(page.attr("metric-theme", "aria-pressed")));
 }
 
-/* The drawn strip, against fabricated runs. The live file cannot exercise this
-   until a scheduled fetch has recorded per-source status, and the point of the
-   strip is to make the next outage legible -- so the outage is simulated rather
-   than waited for. Two of the three injected runs are fetches; the third is a
-   rebuild that names a broken source and must be ignored, because a rebuild
-   reaches no network and repeats whatever the last fetch saw. */
+/* A recovered source can still have failures in the live 24-fetch window.
+   Keep the simulation independent of that history and of today's statuses.
+   The oldest failure must fall out of the window, and a rebuild must not
+   displace a fetch or count as a second failure. */
 {
+  const broken = "broken", healthy = "healthy", held = "held";
+  const feed = {
+    ...liveFeed, categories: { broken: "core", healthy: "core", held: "core" },
+    account_status: { broken: "http_404", healthy: "ok", held: "policy_hold" },
+    account_failures: { broken: 1 }, accounts_total: 2, accounts_ok: 1,
+  };
   const base = liveMetrics.at(-1);
-  /* Chosen by status, not by position: the second key used to be taken as the
-     healthy source, and the day it became a publication-hold entry the
-     assertion started failing on the live file and blocked every publish. */
-  const [broken, healthy] = Object.entries(liveFeed.account_status)
-    .filter(([, status]) => String(status).startsWith("ok")).map(([handle]) => handle);
-  const held = Object.entries(liveFeed.account_status)
-    .find(([, status]) => status === "policy_hold")?.[0];
-  const page = loadDashboard("en", [
+  const history = [
+    ...Array.from({ length: HEALTH_RUNS - 1 }, (_, i) => ({
+      ...base, kind: "fetch", at: new Date(Date.UTC(2026, 7, i + 1)).toISOString(),
+      failing: i === 0 ? { [healthy]: "timeout" } : {},
+    })),
     { ...base, at: "2026-09-01T05:00:00Z", kind: "fetch", failing: {} },
     { ...base, at: "2026-09-01T06:00:00Z", kind: "rule_rebuild", failing: { [broken]: "error" } },
     { ...base, at: "2026-09-01T17:00:00Z", kind: "fetch", failing: { [broken]: "http_404" } },
-  ]);
+  ];
+  const page = loadDashboard("en", { history, feed });
   await new Promise(resolve => setTimeout(resolve, 250));
   const health = page.html("health-list");
   const rowFor = handle => health.split('class="health-row"')
@@ -286,21 +274,21 @@ for (const lang of ["zh", "en"]) {
   check(label(`a row is found for @${broken} and @${healthy}`),
     brokenRow && healthyRow, `${text(brokenRow)} / ${text(healthyRow)}`);
   check(label("the rebuild is not drawn as a run of its own"),
-    count(brokenRow, /<i class=/g) === injectedDrawn,
-    `${count(brokenRow, /<i class=/g)} squares, expected ${injectedDrawn}`);
+    count(brokenRow, /<i class=/g) === HEALTH_RUNS,
+    `${count(brokenRow, /<i class=/g)} squares, expected ${HEALTH_RUNS}`);
   check(label("the failing fetch is the only red square"),
     count(brokenRow, /class="bad"/g) === 1, text(brokenRow));
   check(label("the failure reason is on the square, not just a count"),
     /title="2026-09-01T17:00:00Z · http_404"/.test(brokenRow), brokenRow);
   check(label("the summary counts fetches, not rebuilds"),
-    brokenRow.includes(`failed 1 of the last ${injectedDrawn} fetches`), text(brokenRow));
-  check(label("a source the rebuild never blamed stays clean"),
+    brokenRow.includes(`failed 1 of the last ${HEALTH_RUNS} fetches`), text(brokenRow));
+  check(label("a recovered source has no failures inside the window"),
     count(healthyRow, /class="bad"/g) === 0
-    && healthyRow.includes(`healthy in the last ${injectedDrawn} fetches`),
+    && healthyRow.includes(`healthy in the last ${HEALTH_RUNS} fetches`),
     text(healthyRow));
   check(label("the injected page still has no undefined or NaN"),
     !/undefined|NaN/.test(health), text(health));
-  if (held) {
+  {
     const heldRow = rowFor(held);
     check(label(`@${held} on publication hold is paused, not failed`),
       heldRow.includes('class="health-dot off"') && !/class="bad"|Failed|失敗/.test(heldRow),
