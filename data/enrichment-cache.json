@@ -1813,6 +1813,96 @@
    "schema_version": 1,
    "revision": 1,
    "previous_hash": null
+  },
+  "https://www.twcert.org.tw/tw/cp-132-11606-17eab-1.html": {
+   "value": {
+    "tvn_id": "TVN-202612012",
+    "cves": [
+     "CVE-2026-155421"
+    ],
+    "affected_products": "AXWIO64.sys 1.0，包含此驅動程式之工具程式如下：\n- OSD Tool：GOT315B-ADL-WCD、GOT317B-ADL-TRD、GOT321B-ADL-WCD\n- DIO Tool：GOT710A、ICO300、AX92904、UST100-504-FL、UST500-517-FL、IMB530\n- WDT Tool：IPC920、DSP521\n- DIO/WDT Tool：CAPA325、eBOX671-521\n- HW Monitor Tool：CAPA558",
+    "affected_versions": null,
+    "remediation": "受影響軟體已停止更新與散布，建議使用者解除安裝或移除包含 AXWIO64.sys 驅動程式的受影響軟體。",
+    "cvss": "8.5 (High) CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N\n7.8 (High) CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "disclosed_at": "2026-12-21",
+    "source_url": "https://www.twcert.org.tw/tw/cp-132-11606-17eab-1.html",
+    "field_status": {
+     "affected_products": "known",
+     "remediation": "known",
+     "cvss": "known",
+     "cves": "known",
+     "affected_versions": "unknown"
+    },
+    "content_hash": "b445f049fbad3b6f5ae06542940bcf82064fffac58bc43d4098059498562b05b",
+    "page_hash": "8d292cfe29e836c59ce05a96c3eb827072196729e56070cb50d0ffca9ab60f7c"
+   },
+   "checked_at": "2026-12-21T20:30:04.345795Z",
+   "attempted_at": "2026-12-21T20:30:04.345795Z",
+   "status": "ok",
+   "parser_version": "2026-09-20.1",
+   "schema_version": 1,
+   "revision": 1,
+   "previous_hash": null
+  },
+  "https://www.twcert.org.tw/tw/cp-132-11582-ab171-1.html": {
+   "value": {
+    "tvn_id": "TVN-202612009",
+    "cves": [
+     "CVE-2026-151199"
+    ],
+    "affected_products": "[ v2.03.00(不含)以前版本]\n- MHG-700/710/900/910/1700/1700A/2800\n- NGFW-700/710/900/910/1700/1700A/2800\n[v8.12.00(不含)以前版本]\n- MHG-2600\n- NFW-650/850/1600\n- UTM-650/850/1600/2600/2700",
+    "affected_versions": "[ v2.03.00(不含)以前版本]\n- MHG-700/710/900/910/1700/1700A/2800\n- NGFW-700/710/900/910/1700/1700A/2800\n[v8.12.00(不含)以前版本]\n- MHG-2600\n- NFW-650/850/1600\n- UTM-650/850/1600/2600/2700",
+    "remediation": "[請更新至v2.03.00(含)以後版本]\n- MHG-700/710/900/910/1700/1700A/2800\n- NGFW-700/710/900/910/1700/1700A/2800\n若未使用「Wi-Fi計費」功能，亦可將服務埠號設為0以關閉該服務\n[請更新至v8.12.00(含)以後版本]\n- MHG-2600\n- NFW-650/850/1600\n- UTM-650/850/1600/2600/2700",
+    "cvss": "5.1 (Medium) CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N\n6.1 (Medium) CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+    "disclosed_at": "2026-12-14",
+    "source_url": "https://www.twcert.org.tw/tw/cp-132-11582-ab171-1.html",
+    "field_status": {
+     "affected_products": "known",
+     "remediation": "known",
+     "cvss": "known",
+     "cves": "known",
+     "affected_versions": "source_text"
+    },
+    "content_hash": "6754ae90dacae76b300bda7558765a04bef0f39a6cd70a2da2bdd11269d597c7",
+    "page_hash": "b5dc04b50aed8b70cf56a7c0ad0145d2a387f02eaf14f937555caa633e2fdca6"
+   },
+   "checked_at": "2026-12-21T20:30:04.345795Z",
+   "attempted_at": "2026-12-21T20:30:04.345795Z",
+   "status": "ok",
+   "parser_version": "2026-09-20.1",
+   "schema_version": 1,
+   "revision": 1,
+   "previous_hash": null
+  },
+  "https://www.twcert.org.tw/tw/cp-132-11580-ca665-1.html": {
+   "value": {
+    "tvn_id": "TVN-202612008",
+    "cves": [
+     "CVE-2026-151197"
+    ],
+    "affected_products": "電子公文檔案管理系統5.1.0.64(不含)以前版本\n電子公文檔案管理系統5.0.1.X版本",
+    "affected_versions": "電子公文檔案管理系統5.1.0.64(不含)以前版本\n電子公文檔案管理系統5.0.1.X版本",
+    "remediation": "廠商已發布安全性更新以修復此漏洞，請確認是否已更新至5.1.0.64(含)以後版本",
+    "cvss": "8.7 (High) CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N\n7.5 (High) CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+    "disclosed_at": "2026-12-14",
+    "source_url": "https://www.twcert.org.tw/tw/cp-132-11580-ca665-1.html",
+    "field_status": {
+     "affected_products": "known",
+     "remediation": "known",
+     "cvss": "known",
+     "cves": "known",
+     "affected_versions": "source_text"
+    },
+    "content_hash": "a944b45ffad0642c5fff976b0cfe5932f3e80eaf6864cfaaa8869e91df5430a2",
+    "page_hash": "640064cfb8ec3783a3220e36da1ce47f5a1a0c6231d678cdc6d8bbf3fa9c8d39"
+   },
+   "checked_at": "2026-12-21T20:30:04.345795Z",
+   "attempted_at": "2026-12-21T20:30:04.345795Z",
+   "status": "ok",
+   "parser_version": "2026-09-20.1",
+   "schema_version": 1,
+   "revision": 1,
+   "previous_hash": null
   }
  },
  "kev": {
@@ -14625,6 +14715,44 @@
    },
    "checked_at": "2026-12-20T20:30:21.139028Z",
    "attempted_at": "2026-12-20T20:30:21.139028Z",
+   "status": "ok",
+   "parser_version": "2026-09-20.1",
+   "schema_version": 1,
+   "revision": 1,
+   "previous_hash": null
+  },
+  "CVE-2026-151197": {
+   "value": {
+    "probability": 0.00783,
+    "percentile": 0.57868,
+    "date": "2026-12-21"
+   },
+   "checked_at": "2026-12-21T20:30:04.345795Z",
+   "attempted_at": "2026-12-21T20:30:04.345795Z",
+   "status": "ok",
+   "parser_version": "2026-09-20.1",
+   "schema_version": 1,
+   "revision": 1,
+   "previous_hash": null
+  },
+  "CVE-2026-151199": {
+   "value": {
+    "probability": 0.00388,
+    "percentile": 0.34805,
+    "date": "2026-12-21"
+   },
+   "checked_at": "2026-12-21T20:30:04.345795Z",
+   "attempted_at": "2026-12-21T20:30:04.345795Z",
+   "status": "ok",
+   "parser_version": "2026-09-20.1",
+   "schema_version": 1,
+   "revision": 1,
+   "previous_hash": null
+  },
+  "CVE-2026-155421": {
+   "value": null,
+   "checked_at": "2026-12-21T20:30:04.345795Z",
+   "attempted_at": "2026-12-21T20:30:04.345795Z",
    "status": "ok",
    "parser_version": "2026-09-20.1",
    "schema_version": 1,
