@@ -1937,6 +1937,41 @@
    "schema_version": 1,
    "revision": 1,
    "previous_hash": null
+  },
+  "https://www.twcert.org.tw/tw/cp-132-11615-a370f-1.html": {
+   "value": {
+    "tvn_id": "TVN-202612014",
+    "cves": [
+     "CVE-2026-157118",
+     "CVE-2026-157119",
+     "CVE-2026-157120",
+     "CVE-2026-157121",
+     "CVE-2026-157122",
+     "CVE-2026-157123"
+    ],
+    "affected_products": "【CVE-2026-157118, CVE-2026-157119】\nEFence電子柵欄 1.2.66 DB 55(含)以前版本，以及App電子柵欄(Android)3.3.2(不含)以前版本\n【CVE-2026-157120, CVE-2026-157121, CVE-2026-157122, CVE-2026-157123】\nEFence電子柵欄 1.2.66 DB 55(含)以前版本",
+    "affected_versions": "【CVE-2026-157118, CVE-2026-157119】\nEFence電子柵欄 1.2.66 DB 55(含)以前版本，以及App電子柵欄(Android)3.3.2(不含)以前版本\n【CVE-2026-157120, CVE-2026-157121, CVE-2026-157122, CVE-2026-157123】\nEFence電子柵欄 1.2.66 DB 55(含)以前版本",
+    "remediation": "【CVE-2026-157118, CVE-2026-157119】\n請更新至1.2.69 DB 58(含)以後版本，並更新App電子柵欄(Android)至3.3.2(含)以後版本\n【CVE-2026-157120, CVE-2026-157121, CVE-2026-157122, CVE-2026-157123】\n請更新至1.2.69 DB 58(含)以後版本",
+    "cvss": "【CVE-2026-157118】\n6.9 (Medium) CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N\n5.3 (Medium) CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N\n【CVE-2026-157119】\n6.9 (Medium) CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N\n5.3 (Medium) CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N\n【CVE-2026-157120】\n8.7 (High) CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N\n7.5 (High) CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N\n【CVE-2026-157121】\n9.3 (Critical) CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N\n9.8 (Critical) CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\n【CVE-2026-157122】\n9.3 (Critical) CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N\n9.8 (Critical) CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\n【CVE-2026-157123】\n6.9 (Medium) CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N\n5.3 (Medium) CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+    "disclosed_at": "2026-12-22",
+    "source_url": "https://www.twcert.org.tw/tw/cp-132-11615-a370f-1.html",
+    "field_status": {
+     "affected_products": "known",
+     "remediation": "known",
+     "cvss": "known",
+     "cves": "known",
+     "affected_versions": "source_text"
+    },
+    "content_hash": "ab4d6dd9b3110f3f92d3e493a09047d8c09cec014cee350b9aff21cc3e048bd3",
+    "page_hash": "e080a1ffcfc8466484421e31f4c68ff0978549c6f2b5b9bb63e9b102ff3c82d8"
+   },
+   "checked_at": "2026-12-22T20:29:55.132822Z",
+   "attempted_at": "2026-12-22T20:29:55.132822Z",
+   "status": "ok",
+   "parser_version": "2026-09-20.1",
+   "schema_version": 1,
+   "revision": 1,
+   "previous_hash": null
   }
  },
  "kev": {
@@ -14837,6 +14872,70 @@
    "value": null,
    "checked_at": "2026-12-22T04:37:22.589894Z",
    "attempted_at": "2026-12-22T04:37:22.589894Z",
+   "status": "ok",
+   "parser_version": "2026-09-20.1",
+   "schema_version": 1,
+   "revision": 1,
+   "previous_hash": null
+  },
+  "CVE-2026-157118": {
+   "value": {
+    "probability": 0.00459,
+    "percentile": 0.41338,
+    "date": "2026-12-22"
+   },
+   "checked_at": "2026-12-22T20:29:55.132822Z",
+   "attempted_at": "2026-12-22T20:29:55.132822Z",
+   "status": "ok",
+   "parser_version": "2026-09-20.1",
+   "schema_version": 1,
+   "revision": 1,
+   "previous_hash": null
+  },
+  "CVE-2026-157119": {
+   "value": null,
+   "checked_at": "2026-12-22T20:29:55.132822Z",
+   "attempted_at": "2026-12-22T20:29:55.132822Z",
+   "status": "ok",
+   "parser_version": "2026-09-20.1",
+   "schema_version": 1,
+   "revision": 1,
+   "previous_hash": null
+  },
+  "CVE-2026-157120": {
+   "value": null,
+   "checked_at": "2026-12-22T20:29:55.132822Z",
+   "attempted_at": "2026-12-22T20:29:55.132822Z",
+   "status": "ok",
+   "parser_version": "2026-09-20.1",
+   "schema_version": 1,
+   "revision": 1,
+   "previous_hash": null
+  },
+  "CVE-2026-157121": {
+   "value": null,
+   "checked_at": "2026-12-22T20:29:55.132822Z",
+   "attempted_at": "2026-12-22T20:29:55.132822Z",
+   "status": "ok",
+   "parser_version": "2026-09-20.1",
+   "schema_version": 1,
+   "revision": 1,
+   "previous_hash": null
+  },
+  "CVE-2026-157122": {
+   "value": null,
+   "checked_at": "2026-12-22T20:29:55.132822Z",
+   "attempted_at": "2026-12-22T20:29:55.132822Z",
+   "status": "ok",
+   "parser_version": "2026-09-20.1",
+   "schema_version": 1,
+   "revision": 1,
+   "previous_hash": null
+  },
+  "CVE-2026-157123": {
+   "value": null,
+   "checked_at": "2026-12-22T20:29:55.132822Z",
+   "attempted_at": "2026-12-22T20:29:55.132822Z",
    "status": "ok",
    "parser_version": "2026-09-20.1",
    "schema_version": 1,
