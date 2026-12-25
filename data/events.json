@@ -4,8 +4,8 @@
  "rules_version": "2026-12-19.0",
  "assessment_version": "2026-09-20.2",
  "signature_version": 2,
- "feed_hash": "8d37513e684c72a4f0dfaf8780da083580addc4953455aecefeebcc5039dc9fc",
- "generated_at": "2026-12-24T20:29:22.086897+00:00",
+ "feed_hash": "f11ccda90f0d797eb0856f763177ee3411a24c927543b17e4aa3f560eca9fcdb",
+ "generated_at": "2026-12-25T04:37:47.739843+00:00",
  "mode": "shadow_candidates_manual_merge_only",
  "automatic_merge_enabled": false,
  "events": [
@@ -4534,6 +4534,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-1c0b6e99c0676cfed61d16ba",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:24425d850d765573e0de8f76381b7ef5a48d54a2796adfe4d7bc01b090b61a1d"
+   ],
+   "history": [],
+   "content_signature": "74b8352099ff7a43de032d121ae16d8b113825cf22751bfe09b4b8fefb98e509",
+   "title": "AAR CORP By falcon",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:24425d850d765573e0de8f76381b7ef5a48d54a2796adfe4d7bc01b090b61a1d"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "b778afea4af7fc4c6a6d",
+     "name": "AAR CORP",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:24425d850d765573e0de8f76381b7ef5a48d54a2796adfe4d7bc01b090b61a1d",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "AAR CORP By falcon"
+    },
+    {
+     "entity_id": "a84571394b5e99fe70aa",
+     "name": "falcon",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:24425d850d765573e0de8f76381b7ef5a48d54a2796adfe4d7bc01b090b61a1d",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "AAR CORP By falcon"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:24425d850d765573e0de8f76381b7ef5a48d54a2796adfe4d7bc01b090b61a1d",
+     "published_at": "2026-12-25T00:19:48Z",
+     "observed_at": "2026-12-25T04:37:47Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-1cb9971609cffca8c9eca29c",
    "version": 1,
    "source_item_ids": [
@@ -5192,6 +5265,79 @@
      "source_item_id": "ransomlook:9508ea13260b21fe16483debb1d780921dc6a5b96c76639e7ff866aa65a4cfa7",
      "published_at": "2026-12-22T21:20:57Z",
      "observed_at": "2026-12-22T20:29:54Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-1ed667373cb3f9c209ad1fbd",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:46316934bdbb1e38509e72ac11565ac84f6db2913273e65b194a51a0b60255af"
+   ],
+   "history": [],
+   "content_signature": "003081bcf0c9d58046a47a4f3471e35a669e92ed7d1df779c1bf26311852ca70",
+   "title": "Protective Life By redwire",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:46316934bdbb1e38509e72ac11565ac84f6db2913273e65b194a51a0b60255af"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "b7ebd41b3cf3182c83de",
+     "name": "Protective Life",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:46316934bdbb1e38509e72ac11565ac84f6db2913273e65b194a51a0b60255af",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Protective Life By redwire"
+    },
+    {
+     "entity_id": "6c802c6c50268620ce8f",
+     "name": "redwire",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:46316934bdbb1e38509e72ac11565ac84f6db2913273e65b194a51a0b60255af",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Protective Life By redwire"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:46316934bdbb1e38509e72ac11565ac84f6db2913273e65b194a51a0b60255af",
+     "published_at": "2026-12-25T01:19:50Z",
+     "observed_at": "2026-12-25T04:37:47Z",
      "status": "unverified_claim"
     }
    ],
@@ -6381,68 +6527,6 @@
      "source_item_id": "databreaches:https://databreaches.net/?p=130023",
      "published_at": "2026-10-18T11:07:21Z",
      "observed_at": "2026-10-18T20:31:51Z",
-     "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-26a6013ba369852271dcb6f1",
-   "version": 1,
-   "source_item_ids": [
-    "campuscodi:md-117173003320864745"
-   ],
-   "history": [],
-   "content_signature": "684e0a31d9e26dbda7b10beb629d3818ca7aff4e2528c7bac8604d75eaf1465e",
-   "title": "-Breach at US water sector software provider -Meta settles for $17b -Egypt launches biometric verification system -Chrome 152 is out -Google adds SMS blaster protection to Android -Google rolls out EC",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "needs_verification",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "reference",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
-    ],
-    "source_item_ids": [
-     "campuscodi:md-117173003320864745"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [
-    {
-     "country": "usa",
-     "role": "mention_only",
-     "source_item_id": "campuscodi:md-117173003320864745",
-     "basis": "legacy_country_match; subject_role_unknown"
-    }
-   ],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "campuscodi:md-117173003320864745",
-     "published_at": "2026-08-28T11:55:41Z",
-     "observed_at": null,
      "status": "needs_verification"
     }
    ],
@@ -8767,6 +8851,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-31454b46942434eb0fe274d5",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:7d40429bee0bd178bd2f4618e80c140ee73b2c896aaac15cf772aff1b3e2a66d"
+   ],
+   "history": [],
+   "content_signature": "734cff0f98aad0c6ebee4ebd8b284b6aa35404f637b10181ed2dedf8106dc8f6",
+   "title": "Freedom Mortgage By redwire",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:7d40429bee0bd178bd2f4618e80c140ee73b2c896aaac15cf772aff1b3e2a66d"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "e0a0f653f84e9b1cab81",
+     "name": "Freedom Mortgage",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:7d40429bee0bd178bd2f4618e80c140ee73b2c896aaac15cf772aff1b3e2a66d",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Freedom Mortgage By redwire"
+    },
+    {
+     "entity_id": "6c802c6c50268620ce8f",
+     "name": "redwire",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:7d40429bee0bd178bd2f4618e80c140ee73b2c896aaac15cf772aff1b3e2a66d",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Freedom Mortgage By redwire"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:7d40429bee0bd178bd2f4618e80c140ee73b2c896aaac15cf772aff1b3e2a66d",
+     "published_at": "2026-12-25T01:19:53Z",
+     "observed_at": "2026-12-25T04:37:47Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-32201e54b37bce1b46f8ffd9",
    "version": 1,
    "source_item_ids": [
@@ -9555,68 +9712,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-36ac975418e0138388fdb541",
-   "version": 2,
-   "source_item_ids": [
-    "databreaches:https://databreaches.net/?p=129875"
-   ],
-   "history": [
-    {
-     "action": "content_changed",
-     "at": "2026-10-08T20:37:35.440568+00:00",
-     "version": 2,
-     "reason_code": "REASSESSMENT_REQUIRED"
-    }
-   ],
-   "content_signature": "7016b24a90cb26d12c5c0ebf201a5f1b36dda660a972f7439ffc4ee62b9daecd",
-   "title": "Can you really make more than $200M in six months without encrypting victims? It seems Silent Ransom Group can. (1)",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "needs_verification",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "reference",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
-    ],
-    "source_item_ids": [
-     "databreaches:https://databreaches.net/?p=129875"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "databreaches:https://databreaches.net/?p=129875",
-     "published_at": "2026-10-07T21:57:33Z",
-     "observed_at": "2026-10-08T04:43:23Z",
-     "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-36b003bb1fcad899ed71e8d6",
    "version": 1,
    "source_item_ids": [
@@ -10239,6 +10334,61 @@
      "source_item_id": "campuscodi:6abdac2c34b98000017dcc13",
      "published_at": "2026-10-01T02:59:49Z",
      "observed_at": "2026-10-01T04:41:34Z",
+     "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-3a529014c2c2e3d2f5ac8ae9",
+   "version": 1,
+   "source_item_ids": [
+    "gossithedog:md-117843821633523707"
+   ],
+   "history": [],
+   "content_signature": "0662fa3ed84e9e383ec71e033233a442bd365134d645cf37e683b70cfd735338",
+   "title": "Anacron was backdoored by happysquirrel369@gmail.com Clearly a Bob Ross fan",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "needs_verification",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "gossithedog:md-117843821633523707"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "gossithedog:md-117843821633523707",
+     "published_at": "2026-12-24T23:13:36Z",
+     "observed_at": "2026-12-25T04:37:47Z",
      "status": "needs_verification"
     }
    ],
@@ -11780,6 +11930,79 @@
      "published_at": "2026-12-22T20:05:26Z",
      "observed_at": "2026-12-22T20:29:54Z",
      "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-443f9121c85f5a6519c196c8",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:6aa2b879fec57362bae8c9b407b3fbfe70fea2b15cb0e553851ccb19f4552081"
+   ],
+   "history": [],
+   "content_signature": "ee98581b7617111b4623acac41f752d9b813849f533f83867dc1c4940d9c92dc",
+   "title": "Saia By redwire",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:6aa2b879fec57362bae8c9b407b3fbfe70fea2b15cb0e553851ccb19f4552081"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "b8d5b2f60a6ce0fce0cf",
+     "name": "Saia",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:6aa2b879fec57362bae8c9b407b3fbfe70fea2b15cb0e553851ccb19f4552081",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Saia By redwire"
+    },
+    {
+     "entity_id": "6c802c6c50268620ce8f",
+     "name": "redwire",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:6aa2b879fec57362bae8c9b407b3fbfe70fea2b15cb0e553851ccb19f4552081",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Saia By redwire"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:6aa2b879fec57362bae8c9b407b3fbfe70fea2b15cb0e553851ccb19f4552081",
+     "published_at": "2026-12-25T01:19:52Z",
+     "observed_at": "2026-12-25T04:37:47Z",
+     "status": "unverified_claim"
     }
    ],
    "event_time": null,
@@ -13735,6 +13958,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-4fdae3fd982dad9b9e873615",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:53490cd77d3862a26afb4c7e55378bd7ee9090650883af151a6b32568f4c158b"
+   ],
+   "history": [],
+   "content_signature": "1fcf25cc7330cb570b55cec625d144ed3c08e5ff399e2e8fa18c30e10c343d0d",
+   "title": "bawauag By bavacai",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:53490cd77d3862a26afb4c7e55378bd7ee9090650883af151a6b32568f4c158b"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "af855b5eb3a1b8b0a96a",
+     "name": "bawauag",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:53490cd77d3862a26afb4c7e55378bd7ee9090650883af151a6b32568f4c158b",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "bawauag By bavacai"
+    },
+    {
+     "entity_id": "7b708d7922722fb331d1",
+     "name": "bavacai",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:53490cd77d3862a26afb4c7e55378bd7ee9090650883af151a6b32568f4c158b",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "bawauag By bavacai"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:53490cd77d3862a26afb4c7e55378bd7ee9090650883af151a6b32568f4c158b",
+     "published_at": "2026-12-24T23:20:09Z",
+     "observed_at": "2026-12-25T04:37:47Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-5043e1bac59c223779c95869",
    "version": 1,
    "source_item_ids": [
@@ -14431,6 +14727,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-53a17eaf70d55a0b2cc60ba6",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:025226a89dc349f15e6563a4cf3c331ee142c41acb7558ac794bce04b7018076"
+   ],
+   "history": [],
+   "content_signature": "69527da7f9185affb64f5f000c77a370c76c0452d0bbf0aa4a24f60e6277afdc",
+   "title": "Aster DM Healthcare By redwire",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:025226a89dc349f15e6563a4cf3c331ee142c41acb7558ac794bce04b7018076"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "d0b5e4911d22134dd76b",
+     "name": "Aster DM Healthcare",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:025226a89dc349f15e6563a4cf3c331ee142c41acb7558ac794bce04b7018076",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Aster DM Healthcare By redwire"
+    },
+    {
+     "entity_id": "6c802c6c50268620ce8f",
+     "name": "redwire",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:025226a89dc349f15e6563a4cf3c331ee142c41acb7558ac794bce04b7018076",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Aster DM Healthcare By redwire"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:025226a89dc349f15e6563a4cf3c331ee142c41acb7558ac794bce04b7018076",
+     "published_at": "2026-12-25T01:19:54Z",
+     "observed_at": "2026-12-25T04:37:47Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-53dd069981a5b7dd7aba0374",
    "version": 1,
    "source_item_ids": [
@@ -15113,6 +15482,79 @@
      "source_item_id": "ransomlook:5c19e78984bf61643724a87110bf9b3301c742e354ba2e324c6219bce10b248e",
      "published_at": "2026-12-19T12:18:13Z",
      "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-570892187375b077d465d129",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:e4c4b37393d313b321570c2c6c0008cd6c728019a6be568988fcc83dcdd80cbe"
+   ],
+   "history": [],
+   "content_signature": "c3d5faa5876eb03f30658fc9ff2507fc21f71bdca17261d7c0ddd5abd524b02a",
+   "title": "Wellthy By redwire",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:e4c4b37393d313b321570c2c6c0008cd6c728019a6be568988fcc83dcdd80cbe"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "c250d7b9e89dca132dcd",
+     "name": "Wellthy",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:e4c4b37393d313b321570c2c6c0008cd6c728019a6be568988fcc83dcdd80cbe",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Wellthy By redwire"
+    },
+    {
+     "entity_id": "6c802c6c50268620ce8f",
+     "name": "redwire",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:e4c4b37393d313b321570c2c6c0008cd6c728019a6be568988fcc83dcdd80cbe",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Wellthy By redwire"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:e4c4b37393d313b321570c2c6c0008cd6c728019a6be568988fcc83dcdd80cbe",
+     "published_at": "2026-12-25T01:19:55Z",
+     "observed_at": "2026-12-25T04:37:47Z",
      "status": "unverified_claim"
     }
    ],
@@ -23279,6 +23721,61 @@
    "cves": []
   },
   {
+   "event_id": "evt-81823f8520a0f52679d331ad",
+   "version": 1,
+   "source_item_ids": [
+    "gossithedog:md-117843506285279894"
+   ],
+   "history": [],
+   "content_signature": "f1b93ef0fc1b3016d0ad99d36c50b8f46cd707470f76b5ef3b56c4c036439c8a",
+   "title": "Merry Christmas, celebrate with a backdoor in everything. https://www.openwall.com/lists/oss-security/2026/12/24/12",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "needs_verification",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "gossithedog:md-117843506285279894"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "gossithedog:md-117843506285279894",
+     "published_at": "2026-12-24T21:53:24Z",
+     "observed_at": "2026-12-25T04:37:47Z",
+     "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-8240b0cc8d7f64a21d2e298f",
    "version": 1,
    "source_item_ids": [
@@ -23948,62 +24445,6 @@
      "source_item_id": "ransomlook:96eff9a774499a8e777e7489ccf450ca40bf291f8f12887beff26d56e0a97ab6",
      "published_at": "2026-12-23T14:20:38Z",
      "observed_at": "2026-12-23T20:27:33Z",
-     "status": "unverified_claim"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
-   "event_id": "evt-864071c329402348f1596a3d",
-   "version": 1,
-   "source_item_ids": [
-    "databreaches:https://databreaches.net/?p=129869"
-   ],
-   "history": [],
-   "content_signature": "8dbd00e4f0e7a580ed9e8c7b38e4563d1b5a087ad58dc48ea795a5aed46425df",
-   "title": "Alleged ATM malware creator appears in Nebraska court after arrest",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "unverified_claim",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION",
-     "UNVERIFIED_CLAIM"
-    ],
-    "source_item_ids": [
-     "databreaches:https://databreaches.net/?p=129869"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "databreaches:https://databreaches.net/?p=129869",
-     "published_at": "2026-10-07T12:13:25Z",
-     "observed_at": "2026-10-07T20:35:54Z",
      "status": "unverified_claim"
     }
    ],
@@ -25281,6 +25722,79 @@
    ]
   },
   {
+   "event_id": "evt-8f085eba8612b0e133fa6098",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:e1e1128c8881577789a08ac8b7c4973a7c98bfa50cd62e1e3604ecd4fd8a63a4"
+   ],
+   "history": [],
+   "content_signature": "40852c7b56be2e7965e2c20941806f44d2131b67c9a011b3521c10e7b7b6a2cb",
+   "title": "Little Otter Health By redwire",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:e1e1128c8881577789a08ac8b7c4973a7c98bfa50cd62e1e3604ecd4fd8a63a4"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "0f15377f2c933166e6ca",
+     "name": "Little Otter Health",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:e1e1128c8881577789a08ac8b7c4973a7c98bfa50cd62e1e3604ecd4fd8a63a4",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Little Otter Health By redwire"
+    },
+    {
+     "entity_id": "6c802c6c50268620ce8f",
+     "name": "redwire",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:e1e1128c8881577789a08ac8b7c4973a7c98bfa50cd62e1e3604ecd4fd8a63a4",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Little Otter Health By redwire"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:e1e1128c8881577789a08ac8b7c4973a7c98bfa50cd62e1e3604ecd4fd8a63a4",
+     "published_at": "2026-12-25T01:19:56Z",
+     "observed_at": "2026-12-25T04:37:47Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-8f43ec2552db21ebdda428e0",
    "version": 1,
    "source_item_ids": [
@@ -26025,75 +26539,6 @@
    "event_time": null,
    "event_time_basis": "publication_time_is_not_incident_time",
    "cves": []
-  },
-  {
-   "event_id": "evt-92abc252492d678ebab1bf7d",
-   "version": 2,
-   "source_item_ids": [
-    "gossithedog:md-117474951442810591"
-   ],
-   "history": [
-    {
-     "action": "content_changed",
-     "at": "2026-12-19T06:06:10.068581+00:00",
-     "version": 2,
-     "reason_code": "REASSESSMENT_REQUIRED"
-    }
-   ],
-   "content_signature": "af22c8c4f4024bc564ad4d3f4c10f5b5cb98cc4cba26e0530f2f6cbf39ae6fe3",
-   "title": "PHP releasing patches tomorrow for CVE-2026-109618 and CVE-2026-109619 Fixed versions will be 8.5.12, 8.4.27, 8.3.36, 8.2.35 All others are end-of-life but are still vulnerable - the vulns date back t",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "needs_verification",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "asset_check",
-     "kev_cves": [
-      "CVE-2026-109618",
-      "CVE-2026-109619"
-     ],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "KEV_ASSET_CHECK_REQUIRED",
-     "NO_INDEPENDENT_CONFIRMATION"
-    ],
-    "source_item_ids": [
-     "gossithedog:md-117474951442810591"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "gossithedog:md-117474951442810591",
-     "published_at": "2026-10-20T19:45:04Z",
-     "observed_at": "2026-10-20T20:35:52Z",
-     "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": [
-    "CVE-2026-109618",
-    "CVE-2026-109619"
-   ]
   },
   {
    "event_id": "evt-92e262682bd048fed32fc7dd",
@@ -28951,6 +29396,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-9e3409e7d0a1a61828013528",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:e578fd9a02377914ff797ca7c93b7001484cfa5b6daf25895f8aa771c761a8d9"
+   ],
+   "history": [],
+   "content_signature": "305b6371ca274b6ebcfd3d3d4f02fa55fc43ad747b21e69ac1b2be277811ff15",
+   "title": "1-800Accountant By redwire",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:e578fd9a02377914ff797ca7c93b7001484cfa5b6daf25895f8aa771c761a8d9"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "f7fa939b8b9cb10eea80",
+     "name": "1-800Accountant",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:e578fd9a02377914ff797ca7c93b7001484cfa5b6daf25895f8aa771c761a8d9",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "1-800Accountant By redwire"
+    },
+    {
+     "entity_id": "6c802c6c50268620ce8f",
+     "name": "redwire",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:e578fd9a02377914ff797ca7c93b7001484cfa5b6daf25895f8aa771c761a8d9",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "1-800Accountant By redwire"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:e578fd9a02377914ff797ca7c93b7001484cfa5b6daf25895f8aa771c761a8d9",
+     "published_at": "2026-12-25T02:21:14Z",
+     "observed_at": "2026-12-25T04:37:47Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-9e450c2c16f16ab6b01ec7c6",
    "version": 1,
    "source_item_ids": [
@@ -30747,75 +31265,6 @@
    ]
   },
   {
-   "event_id": "evt-a8113619f3f4a047d834aabd",
-   "version": 2,
-   "source_item_ids": [
-    "gossithedog:md-117474220875882526"
-   ],
-   "history": [
-    {
-     "action": "content_changed",
-     "at": "2026-12-19T06:06:10.068741+00:00",
-     "version": 2,
-     "reason_code": "REASSESSMENT_REQUIRED"
-    }
-   ],
-   "content_signature": "5ed3304020688b9af6d8e51261bbda1806fa595f44b2a9c6870da1136e146804",
-   "title": "Somebody has leaked CVE-2026-109618 and CVE-2026-109619 in PHP before the patch is out.",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "needs_verification",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "asset_check",
-     "kev_cves": [
-      "CVE-2026-109618",
-      "CVE-2026-109619"
-     ],
-     "active_enterprise_incident": null
-    },
-    "priority": "today_verify",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "KEV_ASSET_CHECK_REQUIRED",
-     "NO_INDEPENDENT_CONFIRMATION"
-    ],
-    "source_item_ids": [
-     "gossithedog:md-117474220875882526"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "gossithedog:md-117474220875882526",
-     "published_at": "2026-10-20T16:39:16Z",
-     "observed_at": "2026-10-20T20:35:52Z",
-     "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": [
-    "CVE-2026-109618",
-    "CVE-2026-109619"
-   ]
-  },
-  {
    "event_id": "evt-a84ed7aae8949f4b89e38edf",
    "version": 1,
    "source_item_ids": [
@@ -32246,6 +32695,79 @@
    "cves": []
   },
   {
+   "event_id": "evt-b0afffa629b9bae03f2250b0",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:d008e5b6e74576616fcc0b0d9b8bdf3e16449e6a1f7257ce86639b40fa5b3a7d"
+   ],
+   "history": [],
+   "content_signature": "4ea6a932c625b6e0cdfbad995c6d0490290bf98acbf370a783d5b0a9a1cb38d8",
+   "title": "MeUndies By redwire",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:d008e5b6e74576616fcc0b0d9b8bdf3e16449e6a1f7257ce86639b40fa5b3a7d"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "3bbd6a35b5212196c947",
+     "name": "MeUndies",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:d008e5b6e74576616fcc0b0d9b8bdf3e16449e6a1f7257ce86639b40fa5b3a7d",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "MeUndies By redwire"
+    },
+    {
+     "entity_id": "6c802c6c50268620ce8f",
+     "name": "redwire",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:d008e5b6e74576616fcc0b0d9b8bdf3e16449e6a1f7257ce86639b40fa5b3a7d",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "MeUndies By redwire"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:d008e5b6e74576616fcc0b0d9b8bdf3e16449e6a1f7257ce86639b40fa5b3a7d",
+     "published_at": "2026-12-25T01:19:51Z",
+     "observed_at": "2026-12-25T04:37:47Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-b0fcd484b56643626f761440",
    "version": 1,
    "source_item_ids": [
@@ -33645,6 +34167,79 @@
      "source_item_id": "ransomlook:812c308a585b75ac2b0f7fa58d0bc61185524853f94be68c11eadb6f9c144862",
      "published_at": "2026-12-19T13:19:07Z",
      "observed_at": "2026-12-19T20:29:13Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-b75e8c6e1bc4ac0f4d1cf7d1",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:e5747cd9eb82830043d0af5a6813c7389c0b2337b59b082be1307540ec323ea2"
+   ],
+   "history": [],
+   "content_signature": "5612123a4edc26ead6226c339ef2c9a52340d1f368452804e3798cfea57ed816",
+   "title": "CSX Group By whitearmor",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:e5747cd9eb82830043d0af5a6813c7389c0b2337b59b082be1307540ec323ea2"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "202b8aa6f522c435269d",
+     "name": "CSX Group",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:e5747cd9eb82830043d0af5a6813c7389c0b2337b59b082be1307540ec323ea2",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "CSX Group By whitearmor"
+    },
+    {
+     "entity_id": "bdb4a71c8dc2ff68a2f7",
+     "name": "whitearmor",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:e5747cd9eb82830043d0af5a6813c7389c0b2337b59b082be1307540ec323ea2",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "CSX Group By whitearmor"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:e5747cd9eb82830043d0af5a6813c7389c0b2337b59b082be1307540ec323ea2",
+     "published_at": "2026-12-25T03:18:58Z",
+     "observed_at": "2026-12-25T04:37:47Z",
      "status": "unverified_claim"
     }
    ],
@@ -39104,61 +39699,6 @@
    "cves": []
   },
   {
-   "event_id": "evt-d2681e9fcd5c358737dd3755",
-   "version": 1,
-   "source_item_ids": [
-    "gossithedog:md-117472981016649245"
-   ],
-   "history": [],
-   "content_signature": "67dc81493ea4e98bc893b24b924841362ca02ce373c05234b0c007c9eaf8cf3e",
-   "title": "Ahold are still working to restore services. They say they are working with the police. https://www.bleepingcomputer.com/news/security/ahold-delhaize-cyberattack-affects-services-across-us-and-europe/",
-   "assessment": {
-    "assessment_version": "2026-09-20.2",
-    "relevance": {
-     "level": "unknown",
-     "enterprise_affected": null,
-     "basis": "no_private_asset_or_supplier_context"
-    },
-    "evidence_status": "needs_verification",
-    "impact": {
-     "level": "unknown",
-     "reported_signals": []
-    },
-    "urgency": {
-     "level": "unknown",
-     "kev_cves": [],
-     "active_enterprise_incident": null
-    },
-    "priority": "reference",
-    "reason_codes": [
-     "ENTERPRISE_APPLICABILITY_UNKNOWN",
-     "NO_INDEPENDENT_CONFIRMATION"
-    ],
-    "source_item_ids": [
-     "gossithedog:md-117472981016649245"
-    ],
-    "source_assessment": "not_assessed",
-    "human_override": false,
-    "independent_confirmation_count": 0
-   },
-   "entities": [],
-   "country_roles": [],
-   "source_count": 1,
-   "observation_count": 1,
-   "event_type": "reported_security_event",
-   "timeline": [
-    {
-     "source_item_id": "gossithedog:md-117472981016649245",
-     "published_at": "2026-10-20T11:23:57Z",
-     "observed_at": "2026-10-20T20:35:52Z",
-     "status": "needs_verification"
-    }
-   ],
-   "event_time": null,
-   "event_time_basis": "publication_time_is_not_incident_time",
-   "cves": []
-  },
-  {
    "event_id": "evt-d2d960a01b753501d3f364e3",
    "version": 1,
    "source_item_ids": [
@@ -42110,6 +42650,61 @@
    "cves": []
   },
   {
+   "event_id": "evt-e4061d04ab4aeab6475bca91",
+   "version": 1,
+   "source_item_ids": [
+    "gossithedog:md-117843866973140512"
+   ],
+   "history": [],
+   "content_signature": "005a3a257e19ea277c6529722d12fe3dd8188e8269d39d0b15a6c9a7a017b9b1",
+   "title": "I don’t think security or IT teams need to do anything with that as an emergency. It’s only triggerable with a payload if you sit on the network tap MITM w/ TLS interception middleware to stage someth",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "needs_verification",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "reference",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION"
+    ],
+    "source_item_ids": [
+     "gossithedog:md-117843866973140512"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "gossithedog:md-117843866973140512",
+     "published_at": "2026-12-24T23:25:08Z",
+     "observed_at": "2026-12-25T04:37:47Z",
+     "status": "needs_verification"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
    "event_id": "evt-e4429f5c97e7bf3a01e79403",
    "version": 1,
    "source_item_ids": [
@@ -42826,6 +43421,79 @@
      "source_item_id": "ransomlook:1f136fe07fe37a845ab76b40986145e30e09fae8cb6cfad0bdba49800b992d49",
      "published_at": "2026-12-18T22:18:24Z",
      "observed_at": "2026-12-19T06:05:20Z",
+     "status": "unverified_claim"
+    }
+   ],
+   "event_time": null,
+   "event_time_basis": "publication_time_is_not_incident_time",
+   "cves": []
+  },
+  {
+   "event_id": "evt-e61da94f1bef6de5b452533b",
+   "version": 1,
+   "source_item_ids": [
+    "ransomlook:015c7f7cf73c224fc44c9bfbadfa9b577cba98f6ac987a4bc2f4563977b1a132"
+   ],
+   "history": [],
+   "content_signature": "597c57f9211c9838aa7baf8bc5a5fac10daef93242be39eb2b38ad1d3bb99429",
+   "title": "Medcare By redwire",
+   "assessment": {
+    "assessment_version": "2026-09-20.2",
+    "relevance": {
+     "level": "unknown",
+     "enterprise_affected": null,
+     "basis": "no_private_asset_or_supplier_context"
+    },
+    "evidence_status": "unverified_claim",
+    "impact": {
+     "level": "unknown",
+     "reported_signals": []
+    },
+    "urgency": {
+     "level": "unknown",
+     "kev_cves": [],
+     "active_enterprise_incident": null
+    },
+    "priority": "today_verify",
+    "reason_codes": [
+     "ENTERPRISE_APPLICABILITY_UNKNOWN",
+     "NO_INDEPENDENT_CONFIRMATION",
+     "UNVERIFIED_CLAIM"
+    ],
+    "source_item_ids": [
+     "ransomlook:015c7f7cf73c224fc44c9bfbadfa9b577cba98f6ac987a4bc2f4563977b1a132"
+    ],
+    "source_assessment": "not_assessed",
+    "human_override": false,
+    "independent_confirmation_count": 0
+   },
+   "entities": [
+    {
+     "entity_id": "0193f13f29a6e1220268",
+     "name": "Medcare",
+     "role": "claimed_victim",
+     "source_item_id": "ransomlook:015c7f7cf73c224fc44c9bfbadfa9b577cba98f6ac987a4bc2f4563977b1a132",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Medcare By redwire"
+    },
+    {
+     "entity_id": "6c802c6c50268620ce8f",
+     "name": "redwire",
+     "role": "reported_actor",
+     "source_item_id": "ransomlook:015c7f7cf73c224fc44c9bfbadfa9b577cba98f6ac987a4bc2f4563977b1a132",
+     "basis": "publisher_listing_syntax",
+     "excerpt": "Medcare By redwire"
+    }
+   ],
+   "country_roles": [],
+   "source_count": 1,
+   "observation_count": 1,
+   "event_type": "reported_security_event",
+   "timeline": [
+    {
+     "source_item_id": "ransomlook:015c7f7cf73c224fc44c9bfbadfa9b577cba98f6ac987a4bc2f4563977b1a132",
+     "published_at": "2026-12-25T01:19:49Z",
+     "observed_at": "2026-12-25T04:37:47Z",
      "status": "unverified_claim"
     }
    ],
@@ -47964,25 +48632,6 @@
    "auto_merged": false
   },
   {
-   "pair_id": "94b76fc0cc5188204a86f015",
-   "source_item_ids": [
-    "gossithedog:md-117474220875882526",
-    "gossithedog:md-117474951442810591"
-   ],
-   "reasons": [
-    {
-     "code": "shared_cve",
-     "value": "CVE-2026-109618"
-    },
-    {
-     "code": "shared_cve",
-     "value": "CVE-2026-109619"
-    }
-   ],
-   "recommendation": "related_only",
-   "auto_merged": false
-  },
-  {
    "pair_id": "1072b05aaa0bfa4645a00ebc",
    "source_item_ids": [
     "gossithedog:md-117809108863295254",
@@ -47998,7 +48647,7 @@
    "auto_merged": false
   }
  ],
- "candidate_total": 3,
+ "candidate_total": 2,
  "candidates_truncated": false,
  "applied_decisions": {},
  "evaluation": {
@@ -48007,5 +48656,5 @@
   "recall": null,
   "auto_merge_gate": "not_evaluated"
  },
- "feed_file_hash": "8c4bfb8e9ce3f35ac40fb6d71c130841e83f9bfcafc950fb7a65898b630907ea"
+ "feed_file_hash": "4ca87b4aafa731e6bfab84f8fa1cfd46b6a192ff476c48db8082baa171c21d57"
 }
