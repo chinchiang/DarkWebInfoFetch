@@ -66,10 +66,10 @@ class EnrichmentTests(unittest.TestCase):
         self.assertTrue(enrichment.allowed(self.URL))
         for url in [self.URL.replace("www.twcert.org.tw", "www.twcert.org.tw.evil.test"), "https://127.0.0.1/tw/cp-132-11210-11cb0-1.html", "http://www.twcert.org.tw/tw/cp-132-11210-11cb0-1.html", "https://user@www.twcert.org.tw/tw/cp-132-11210-11cb0-1.html", "https://www.twcert.org.tw:444/tw/cp-132-11210-11cb0-1.html", "https://www.twcert.org.tw/admin"]:
             self.assertFalse(enrichment.allowed(url))
-        with patch.object(enrichment.urllib.request, "build_opener") as opener:
+        with patch.object(enrichment, "OPENER") as opener:
             with self.assertRaises(ValueError):
                 enrichment.get("https://evil.test")
-            opener.assert_not_called()
+            opener.open.assert_not_called()
 
     def test_missing_values_are_unknown_not_zero(self):
         parsed = enrichment.parse_advisory(self.HTML, self.URL)
@@ -99,11 +99,11 @@ class EnrichmentTests(unittest.TestCase):
 
     def test_redirect_to_unapproved_host_is_not_followed(self):
         error = enrichment.urllib.error.HTTPError(self.URL, 302, "redirect", {"Location": "https://127.0.0.1/private"}, None)
-        with patch.object(enrichment.urllib.request, "build_opener") as factory:
-            factory.return_value.open.side_effect = error
+        with patch.object(enrichment, "OPENER") as opener:
+            opener.open.side_effect = error
             with self.assertRaises(ValueError):
                 enrichment.get(self.URL)
-            self.assertEqual(factory.return_value.open.call_count, 1)
+            self.assertEqual(opener.open.call_count, 1)
 
     def test_missing_epss_row_preserves_previous_observation(self):
         now = datetime.now(timezone.utc)

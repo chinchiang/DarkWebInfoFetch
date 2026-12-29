@@ -334,5 +334,57 @@ class ConnectTimeDestinationTests(unittest.TestCase):
         self.assertNotIn("urlopen(", (Path(feed.__file__)).read_text(encoding="utf-8"))
 
 
+class EnrichmentDestinationTests(unittest.TestCase):
+    """The enrichment requests go to three fixed names. Which addresses those
+    names answer with is checked where the socket is opened, as for feeds."""
+
+    def setUp(self):
+        from scripts import enrich_feed
+        self.enrichment = enrich_feed
+
+    def resolving_to(self, address):
+        import socket
+
+        def fake(host, port, *args, **kwargs):
+            return [(socket.AF_INET, socket.SOCK_STREAM, 6, "", (address, port or 0))]
+        return fake
+
+    def test_the_opener_uses_the_checked_connections(self):
+        kinds = {type(handler) for handler in self.enrichment.OPENER.handlers}
+        self.assertIn(self.enrichment.rules.CheckedHTTPSHandler, kinds)
+        self.assertIn(self.enrichment.rules.CheckedHTTPHandler, kinds)
+        self.assertIn(self.enrichment.NoRedirect, kinds)
+        self.assertNotIn(urllib.request.HTTPSHandler, kinds)
+        self.assertNotIn(urllib.request.HTTPRedirectHandler, kinds)
+
+    def test_an_allowlisted_name_answering_with_a_private_address_is_refused(self):
+        import socket
+        for address in ("10.0.0.5", "127.0.0.1", "169.254.169.254"):
+            with self.subTest(address=address), \
+                 patch.object(self.enrichment, "OPENER", self.enrichment.build_opener(proxies={})), \
+                 patch.object(socket, "getaddrinfo", self.resolving_to(address)), \
+                 patch.object(socket.socket, "connect") as connect:
+                # The enrichment module's own copy of the class: the test imports
+                # the fetcher under a second name.
+                with self.assertRaises(self.enrichment.rules.BlockedDestination):
+                    self.enrichment.get(self.enrichment.KEV_URL)
+                connect.assert_not_called()
+
+    def test_a_refusal_leaves_the_cached_value_in_place(self):
+        """BlockedDestination is an OSError, which refresh_record already
+        turns into stale_cache instead of failing the run."""
+        import socket
+        from datetime import datetime, timezone
+        old = {"value": {"entries": {}}, "checked_at": "2026-12-01T00:00:00Z", "status": "ok"}
+        with patch.object(self.enrichment, "OPENER", self.enrichment.build_opener(proxies={})), \
+             patch.object(socket, "getaddrinfo", self.resolving_to("10.0.0.5")):
+            record = self.enrichment.refresh_record(
+                old, lambda: self.enrichment.parse_kev(self.enrichment.get(self.enrichment.KEV_URL)),
+                datetime(2026, 12, 29, tzinfo=timezone.utc))
+        self.assertEqual(record["status"], "stale_cache")
+        self.assertEqual(record["value"], old["value"])
+        self.assertIn("BlockedDestination", record["error"])
+
+
 if __name__ == "__main__":
     unittest.main()

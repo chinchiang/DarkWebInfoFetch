@@ -64,8 +64,10 @@ pages — is chosen by a third party.
   that resolves publicly when checked and privately a moment later (DNS
   rebinding) is refused too. Known limits: when an HTTP proxy is configured
   the proxy resolves names, so only the first check applies (GitHub-hosted
-  runners use none); and `enrich_feed.py` does not use this path, relying on
-  its fixed allowlist of official hosts instead.
+  runners use none); and `enrich_feed.py --transport curl`, which a
+  maintainer runs on Windows, lets curl resolve the name. Otherwise
+  `enrich_feed.py` opens its sockets through the same check, on top of its
+  fixed allowlist of official hosts.
   A report that turns any of this into an actual read of something private in
   the Actions runner is in scope and welcome.
 - **Release and publication integrity.** The public artifact is an explicit

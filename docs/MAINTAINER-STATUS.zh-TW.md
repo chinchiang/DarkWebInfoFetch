@@ -94,7 +94,7 @@ git checkout -- data/evaluation-results.json data/evaluation-corpus.json   # 若
 ## 7. 已知限制（不是待辦，是要知道的事）
 
 - **翻譯**用非官方的 Google 端點，偶爾失敗；每次抓取都會重試未翻譯的貼文，通常幾則空缺會在下一輪補上。
-- **SSRF 防護的連線期檢查只在直連時生效**：`connect_checked()` 會在開 socket 時再驗一次位址，擋住 DNS rebinding。設有 HTTP proxy 時由 proxy 解析名稱，只剩第一道檢查（GitHub runner 不設 proxy）；`enrich_feed.py` 不走這條路徑，靠固定的官方主機白名單。它依賴 `http.client` 的私有掛鉤 `_create_connection`，Python 升版若改掉，`ConnectTimeDestinationTests` 會先失敗。
+- **SSRF 防護的連線期檢查只在直連時生效**：`connect_checked()` 會在開 socket 時再驗一次位址，擋住 DNS rebinding。設有 HTTP proxy 時由 proxy 解析名稱，只剩第一道檢查（GitHub runner 不設 proxy）；`enrich_feed.py` 也走同一個檢查（主機白名單決定連哪些名稱，這裡決定連哪些位址），唯一例外是維護者在 Windows 本機用的 `--transport curl`。它依賴 `http.client` 的私有掛鉤 `_create_connection`，Python 升版若改掉，`ConnectTimeDestinationTests` 會先失敗。
 - **Hackread** 的 robots.txt 不讓一般機器人抓 feed；**Brian Krebs、Jonathan Greig** 的社群帳號因實例條款或帳號設定不收。原因見新來源預檢。
 - **會推送到 main 的 workflow 都分兩段**：跑 repo 程式的 job 唯讀，持有 `contents: write` 的 job 只從 artifact 複製指定檔名、不執行任何程式。新增會寫入的 workflow 時照這個形狀做，`WriterWorkflowBoundaryTests` 會檢查。
 - **zizmor 版本固定在 1.33.1**（`analysis.yml`）。Dependabot 只會升 action 本身，不會動這個版號；升級 action 時順手調整，並在本機先跑過。
