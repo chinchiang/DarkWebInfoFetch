@@ -3873,7 +3873,13 @@ class HealthIssueLifecycleTests(unittest.TestCase):
         workflow = (LIVE_FEED.parents[1] / ".github" / "workflows" / "fetch.yml").read_text(encoding="utf-8")
         step = workflow[workflow.index("- name: Notify source health"):]
         self.assertIn("if: always()", step)
-        self.assertIn("PIPELINE_STATUS: ${{ job.status }}", step)
+        # The notifier is its own job now, so it reads the results of the two
+        # jobs before it; a failed fetch skips the commit and must win.
+        self.assertIn("PIPELINE_STATUS: ${{ needs.fetch.result != 'success' "
+                      "&& needs.fetch.result || needs.commit.result }}", step)
+        job = workflow[workflow.index("\n  notify:"):]
+        self.assertIn("needs: [fetch, commit]", job)
+        self.assertIn("if: always()", job[:job.index("steps:")])
         self.assertIn("RUN_URL:", step)
 
     def test_retired_handles_carry_no_failure_counter(self):

@@ -210,8 +210,8 @@ def build_report(feed: dict, failed: str | None = None,
             " failing step in the log is the thing to fix -- a failing test there blocks"
             " every scheduled run until it is fixed, not only this one.",
             "",
-            "The account table below comes from the feed file this run left on disk,"
-            " which was never committed.",
+            "The account table below comes from the last feed that was committed,"
+            " not from this run.",
             "",
         ]
 

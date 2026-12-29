@@ -105,8 +105,10 @@ pages — is chosen by a third party.
 ## Threat model in one line
 
 Every RSS document, post, link and advisory page is attacker-chosen; the
-Actions runner holds a write token (only in the commit step: checkouts keep no
-credentials, so the steps that parse feeds never see it); the public artifact
+workflow holds a write token, but only in a separate commit job: the job that
+fetches and parses feeds has read-only permissions and hands its output over
+as an artifact, from which the commit job copies named data files and runs
+nothing; the public artifact
 must contain only what
 the allowlist says. Nothing else is trusted either, but those are the inputs
 an attacker controls and the assets they would want.

@@ -114,5 +114,55 @@ class PrivateStoreTests(unittest.TestCase):
             self.assertEqual(self.mode(path), 0o600)
 
 
+class FetchWorkflowBoundaryTests(unittest.TestCase):
+    """The job that parses untrusted feeds and the job that can push are
+    different jobs. Steps of one job share a workspace, so a token withheld
+    from a step's environment was still within reach of a planted git hook."""
+
+    TEXT = (Path(__file__).resolve().parents[1] / ".github/workflows/fetch.yml").read_text(encoding="utf-8")
+
+    def job(self, name):
+        import re
+        match = re.search(rf"^  {name}:\n(.*?)(?=^  \w[\w-]*:\n|\Z)", self.TEXT, re.M | re.S)
+        self.assertIsNotNone(match, f"no {name} job")
+        return "\n".join(line for line in match.group(1).splitlines()
+                         if not line.lstrip().startswith("#"))
+
+    def test_workflow_default_is_read_only(self):
+        head = self.TEXT[:self.TEXT.index("\njobs:")]
+        self.assertIn("permissions:\n  contents: read\n", head)
+        self.assertNotIn(": write", head)
+
+    def test_fetch_job_cannot_write_and_never_sees_the_token(self):
+        fetch = self.job("fetch")
+        self.assertIn("permissions:\n      contents: read\n", fetch)
+        self.assertNotIn("write", fetch)
+        self.assertNotIn("GITHUB_TOKEN", fetch)
+        self.assertIn("scripts/fetch_feed.py", fetch)
+        self.assertIn("actions/upload-artifact@", fetch)
+
+    def test_commit_job_runs_nothing_from_the_repository_or_the_artifact(self):
+        commit = self.job("commit")
+        self.assertIn("needs: fetch", commit)
+        self.assertIn("contents: write", commit)
+        self.assertNotIn("issues: write", commit)
+        self.assertIn("persist-credentials: false", commit)
+        import re
+        self.assertIsNone(re.search(r"\b(?:python3?|node|bash|sh|source)\s|scripts/|\./", commit))
+        self.assertNotIn("setup-", commit)
+
+    def test_notify_job_cannot_push(self):
+        notify = self.job("notify")
+        self.assertIn("issues: write", notify)
+        self.assertIn("contents: read", notify)
+        self.assertNotIn("contents: write", notify)
+
+    def test_the_uploaded_paths_are_the_committed_paths(self):
+        import re
+        uploaded = set(re.search(r"path: \|\n((?:\s+\S+\n)+)", self.job("fetch")).group(1).split())
+        added = set(re.search(r"git add (.+)", self.job("commit")).group(1).split())
+        self.assertEqual(uploaded, added)
+
+
 if __name__ == "__main__":
     unittest.main()
