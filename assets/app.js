@@ -1330,12 +1330,6 @@ function tickClock() {
    PNG as fallback for a browser without WebP. The original 1024x1536 PNG
    was 2.4 MB on every visit for a 264 CSS px panel; git history keeps it.
    The panel stays hidden until a file loads so no placeholder shows */
-/* CSP forbids inline event handlers, so the preloaded font stylesheet is
-   promoted here instead of from an onload attribute in the markup */
-document.querySelectorAll('link[rel="preload"][as="style"]').forEach(link => {
-  link.rel = "stylesheet";
-});
-
 const heroArt = $("hero-art");
 if (heroArt) {
   heroArt.hidden = true;

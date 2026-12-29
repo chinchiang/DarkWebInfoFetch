@@ -389,11 +389,6 @@ async function load() {
   render();
 }
 
-/* Same as app.js: the web fonts are preloaded so they do not block first
-   paint, and CSP forbids the inline onload that would usually promote them. */
-document.querySelectorAll('link[rel="preload"][as="style"]').forEach(link => {
-  link.rel = "stylesheet";
-});
 $("metric-zh").addEventListener("click", () => { state.lang = "zh"; save("dw-lang", "zh"); render(); });
 $("metric-en").addEventListener("click", () => { state.lang = "en"; save("dw-lang", "en"); render(); });
 /* delegated: the legend is rebuilt on every render */

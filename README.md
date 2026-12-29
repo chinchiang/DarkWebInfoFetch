@@ -372,20 +372,14 @@ assets/style.css, app.js        主頁與歷史頁共用的樣式與程式;event
   與貼文原文中。使用前請自行查證,勿直接匯入封鎖清單。
 - **安全呈現 / Safe rendering**:所有外部貼文先做 HTML escaping,外部連結僅允許
   HTTP(S),並以 Content Security Policy、`noopener` 與嚴格 referrer policy 限縮瀏覽器風險。
-  四頁共用同一份 CSP 字串,而其中 `font-src` 原本寫成
-  `font-src https://fonts.gstatic.com` —— 它覆蓋了 `default-src 'self'`,卻沒有把
-  `'self'` 帶上。今天看不出任何差別(專案沒有一個本地字型檔),但只要哪天為了
-  隱私把 Google Fonts 換成自家字型,四個檔案會同時擋掉它,而且沒有人會記得
-  是這裡擋的。現在是 `font-src 'self' https://fonts.gstatic.com`。
-  `ContentSecurityPolicyTests` 測的**不是**「`font-src` 裡有 `'self'`」——
-  那只是把這個 bug 的名字拼得更長,下一個犯同樣錯的 directive 照樣測不出來 ——
-  而是**任何縮限 `default-src` 的 fetch directive 都必須把 `'self'` 帶上**,
-  除了直接用 `'none'` 關掉的那些(`base-uri`、`form-action` 是 navigation
-  directive、本來就不 fallback 到 `default-src`,所以不算)。另外兩條:四頁的
-  policy 必須逐字相同(複製四份的東西會漂);頁面實際會去載入的每一個外部
-  來源都必須被對應的 directive 允許 —— `fonts.googleapis.com` 的 CSS 屬
-  `style-src`,它接著抓的 `fonts.gstatic.com` 字型檔屬 `font-src`,少掉任何
-  一邊單獨看都像無害的清理。
+  字型(Chakra Petch、IBM Plex Mono,SIL OFL 1.1)自 2026-12 起放在 `assets/`
+  由本站提供,不再向 Google Fonts 載入,訪客的 IP 因此不會送到 Google;中文字
+  使用訪客系統字型(完整的繁體中文網頁字型有數 MB)。CSP 因而收緊為
+  `style-src 'self' 'unsafe-inline'; font-src 'self'`,不再列任何外部主機。
+  `ContentSecurityPolicyTests` 檢查三件事:四頁的 policy 逐字相同(複製四份的
+  東西會漂);**任何縮限 `default-src` 的 fetch directive 都必須把 `'self'` 帶上**
+  (`font-src` 曾經漏掉它,而那時看不出任何差別);頁面、樣式與腳本不得再出現
+  外部字型主機,且樣式表列出的每個字型檔都必須在發布清單 `PUBLIC_ASSETS` 內。
 - **四頁共用的東西只放一份 / One copy of what every page shares**:網站圖示
   (`rel="icon"`)原本是一段 500 字元的 `data:` URI,直接貼在 `index.html` 與
   `archive.html` 裡,而 `metrics.html`、`label.html` 根本沒有這一行 —— 這兩頁

@@ -3217,22 +3217,46 @@ class ContentSecurityPolicyTests(unittest.TestCase):
         # empty loop is the assertion passing for the wrong reason.
         self.assertGreaterEqual(checked, 4, "found almost no fetch directives to check")
 
-    def test_the_font_host_is_allowed_because_a_remote_stylesheet_asks_for_it(self):
-        """The two halves of loading a Google font live in different
-        directives: the CSS comes from fonts.googleapis.com (style-src), the
-        font files it then requests come from fonts.gstatic.com (font-src).
-        Removing the <link> is a change to one file; removing the font host is
-        a change to another, and each looks harmless without the other."""
-        for name, source in self.sources.items():
+    def test_no_page_asks_a_third_party_for_a_font(self):
+        """The fonts came from Google Fonts until 2026-12, which told Google
+        the address of every visitor. They are files in assets/ now, so the
+        policy names no remote host for styles or fonts and no page, script or
+        stylesheet mentions one."""
+        for name in self.PAGES + ("events.html",):
+            source = (self.ROOT / name).read_text(encoding="utf-8")
+            directives = self.directives(self.CSP_RX.search(source).group(1))
             with self.subTest(page=name):
-                directives = self.directives(self.policies[name])
-                asks = "fonts.googleapis.com/css2" in source
-                self.assertEqual(
-                    asks, "https://fonts.googleapis.com" in directives.get("style-src", []),
-                    "the page and the policy disagree about the font stylesheet")
-                if asks:
-                    self.assertIn("https://fonts.gstatic.com", directives.get("font-src", []),
-                                  "the stylesheet is allowed but the fonts it fetches are not")
+                self.assertEqual(directives.get("font-src"), ["'self'"])
+                self.assertEqual(directives.get("style-src"), ["'self'", "'unsafe-inline'"])
+                self.assertNotRegex(source, r"fonts\.googleapis|gstatic|preconnect")
+        for asset in sorted((self.ROOT / "assets").glob("*.*s")):
+            with self.subTest(asset=asset.name):
+                self.assertNotRegex(asset.read_text(encoding="utf-8"),
+                                    r"fonts\.googleapis|gstatic|@import")
+
+    def test_every_font_the_stylesheet_names_is_a_file_the_release_ships(self):
+        import importlib
+        release = importlib.import_module("build_release")
+        css = (self.ROOT / "assets" / "style.css").read_text(encoding="utf-8")
+        faces = re.findall(r"@font-face\{[^}]*\}", css)
+        self.assertGreaterEqual(len(faces), 6, "the font-face rules are gone")
+        named = set()
+        for face in faces:
+            urls = re.findall(r"url\(([^)]+)\)", face)
+            self.assertEqual(len(urls), 1, face)
+            self.assertRegex(urls[0], r"^[a-z0-9-]+\.woff2$", "fonts must be same-directory files")
+            self.assertIn("font-display:swap", face)
+            named.add(urls[0])
+        shipped = {name for name in release.PUBLIC_ASSETS if name.endswith(".woff2")}
+        self.assertEqual(named, shipped, "the stylesheet and the release allowlist disagree")
+        for name in sorted(named):
+            data = (self.ROOT / "assets" / name).read_bytes()
+            self.assertEqual(data[:4], b"wOF2", f"{name} is not a WOFF2 file")
+        # The OFL requires its text to travel with the fonts.
+        for family in ("chakra-petch", "ibm-plex-mono"):
+            licence = f"OFL-{family}.txt"
+            self.assertIn(licence, release.PUBLIC_ASSETS)
+            self.assertIn("SIL Open Font License", (self.ROOT / "assets" / licence).read_text(encoding="utf-8"))
 
     def test_every_remote_subresource_the_pages_request_is_allowed(self):
         """preconnect and dns-prefetch are deliberately not checked: they are
@@ -3255,7 +3279,9 @@ class ContentSecurityPolicyTests(unittest.TestCase):
                 with self.subTest(page=name, origin=origin):
                     self.assertIn(origin, directives.get(directive, []),
                                   f"{origin} is fetched but {directive} does not allow it")
-        self.assertGreaterEqual(checked, 4, "found no remote subresources to check")
+        # Nothing remote is left since the fonts moved into assets/; the loop
+        # stays so that a remote script or stylesheet added later is checked.
+        self.assertEqual(checked, 0, "a page loads a remote script or stylesheet again")
 
 
 class PageResourceTests(unittest.TestCase):

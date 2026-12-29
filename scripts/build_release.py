@@ -23,6 +23,10 @@ else:
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_ASSETS = {"app.js", "events.js", "events.css", "reader.js", "metrics.js", "style.css", "favicon.svg", "mascot.png", "mascot.webp"}
+# Self-hosted web fonts and the licence texts the OFL requires to travel with them.
+PUBLIC_ASSETS |= {"OFL-chakra-petch.txt", "OFL-ibm-plex-mono.txt"}
+PUBLIC_ASSETS |= {f"chakra-petch-{subset}-{weight}.woff2" for subset in ("latin", "latin-ext") for weight in (500, 600, 700)}
+PUBLIC_ASSETS |= {f"ibm-plex-mono-{subset}-{weight}.woff2" for subset in ("latin", "latin-ext", "cyrillic") for weight in (400, 500, 600)}
 PRIVATE_KEYS = {"password", "salt", "csrf", "owner", "notes", "private_notes", "watch_id", "reviewer", "recipient", "webhook_url", "session_token"}
 PUBLIC_FILES = ("privacy.html", "events.html", "data/events.json", "index.html", "archive.html", "metrics.html", "feed.xml",
                 "data/feed.json", "data/metrics.jsonl", "data/evaluation-results.json", "data/source-registry.json")
