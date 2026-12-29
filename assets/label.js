@@ -5,10 +5,6 @@
    session can be interrupted, and exports the sample file with the
    `human` blocks filled in for committing back to the repository. */
 
-document.querySelectorAll('link[rel="preload"][as="style"]').forEach(link => {
-  link.rel = "stylesheet";
-});
-
 const $ = id => document.getElementById(id);
 const STORE_PREFIX = "dw-labels:";
 
