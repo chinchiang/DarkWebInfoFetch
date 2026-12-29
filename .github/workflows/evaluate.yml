@@ -11,18 +11,25 @@ on:
     - cron: "15 0 1 * *"
   workflow_dispatch:
 
+# No write token by default; each job below asks for exactly what it needs.
 permissions:
-  contents: write
-  issues: write
+  contents: read
 
 concurrency:
   group: darkwatch-data-writes
   cancel-in-progress: false
 
+# Same shape as fetch.yml, for the same reason: steps of one job share a
+# workspace, so a token given only to the last step is still within reach of
+# anything the earlier steps ran. `sample` scores and runs the whole test
+# suite with read-only permissions, `commit` copies three named files out of
+# an artifact and executes nothing, `remind` can only touch issues.
 jobs:
   sample:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -49,13 +56,57 @@ jobs:
             echo "::error::the rescored corpus fails the test suite that fetch.yml runs before every commit; nothing was committed. The usual cause is the regression gate in tests/test_fetch_feed.py: new labels disagree with the rules, and its floors need a documented move."
             exit 1
           fi
+      - name: Hand the scored files to the commit job
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: evaluation-output
+          if-no-files-found: error
+          retention-days: 1
+          path: |
+            data/evaluation-sample.json
+            data/evaluation-results.json
+            data/evaluation-corpus.json
+
+  commit:
+    needs: sample
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    outputs:
+      created: ${{ steps.commit.outputs.created }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: evaluation-output
+          path: ${{ runner.temp }}/evaluation-output
+      - name: Take only the three evaluation files from the artifact
+        env:
+          SRC: ${{ runner.temp }}/evaluation-output
+        run: |
+          set -euo pipefail
+          if [ -n "$(find "$SRC" ! -type f ! -type d -print -quit)" ]; then
+            echo "::error::the evaluation artifact holds something that is not a regular file"
+            exit 1
+          fi
+          # upload-artifact strips the common parent, so the three files sit
+          # at the top of the artifact rather than under data/.
+          for name in evaluation-sample.json evaluation-results.json evaluation-corpus.json; do
+            if [ ! -f "$SRC/$name" ]; then
+              echo "::error::the evaluation artifact is missing $name"
+              exit 1
+            fi
+            cp "$SRC/$name" "data/$name"
+          done
       - name: Commit new monthly sample
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # The checkout keeps no credentials (persist-credentials: false), so
-          # the scoring and test steps never hold a token that can push. Only
-          # this step gets one.
+          # The checkout keeps no credentials (persist-credentials: false);
+          # only this step gets a token that can push.
           git config --local http.https://github.com/.extraheader \
             "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           git config user.name "github-actions[bot]"
@@ -89,11 +140,21 @@ jobs:
           fi
         id: commit
 
-      # A sample nobody labels measures nothing, so ask for the labels.
+
+  # A sample nobody labels measures nothing, so ask for the labels.
+  remind:
+    needs: commit
+    if: needs.commit.outputs.created == 'true' && github.event_name == 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
       - name: Open labelling reminder
-        if: steps.commit.outputs.created == 'true' && github.event_name == 'schedule'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # No checkout in this job, so gh is told which repository it is in.
+          GH_REPO: ${{ github.repository }}
           PAGES_OWNER: ${{ github.repository_owner }}
           PAGES_REPO: ${{ github.event.repository.name }}
         run: |

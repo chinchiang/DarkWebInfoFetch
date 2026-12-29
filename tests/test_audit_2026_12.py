@@ -164,5 +164,60 @@ class FetchWorkflowBoundaryTests(unittest.TestCase):
         self.assertEqual(uploaded, added)
 
 
+class WriterWorkflowBoundaryTests(unittest.TestCase):
+    """Every workflow that pushes follows the fetch.yml shape: the jobs that
+    run repository code are read-only, and the one job holding contents: write
+    copies named files from an artifact and runs nothing."""
+
+    WORKFLOWS = Path(__file__).resolve().parents[1] / ".github" / "workflows"
+    # workflow -> (jobs that run code, the job that pushes)
+    LAYOUT = {"fetch.yml": (("fetch",), "commit"),
+              "evaluate.yml": (("sample",), "commit"),
+              "publish.yml": (("build", "record"), "record-commit")}
+
+    def jobs(self, name):
+        import re
+        text = (self.WORKFLOWS / name).read_text(encoding="utf-8")
+        body = text[text.index("\njobs:"):]
+        found = {}
+        for match in re.finditer(r"^  ([\w-]+):\n(.*?)(?=^  [\w-]+:\n|\Z)", body, re.M | re.S):
+            found[match.group(1)] = "\n".join(
+                line for line in match.group(2).splitlines() if not line.lstrip().startswith("#"))
+        return text, found
+
+    def test_only_the_commit_job_can_write_contents(self):
+        for name, (_, pusher) in self.LAYOUT.items():
+            text, jobs = self.jobs(name)
+            with self.subTest(workflow=name):
+                self.assertNotIn(": write", text[:text.index("\njobs:")])
+                writers = [job for job, body in jobs.items() if "contents: write" in body]
+                self.assertEqual(writers, [pusher])
+
+    def test_jobs_that_run_repository_code_hold_no_token(self):
+        for name, (runners, _) in self.LAYOUT.items():
+            _, jobs = self.jobs(name)
+            for job in runners:
+                with self.subTest(workflow=name, job=job):
+                    self.assertIn("scripts/", jobs[job])
+                    self.assertNotIn("GITHUB_TOKEN", jobs[job])
+                    self.assertNotIn("contents: write", jobs[job])
+                    self.assertNotIn("issues: write", jobs[job])
+
+    def test_the_commit_job_executes_nothing(self):
+        import re
+        for name, (_, pusher) in self.LAYOUT.items():
+            _, jobs = self.jobs(name)
+            body = jobs[pusher]
+            with self.subTest(workflow=name):
+                self.assertIn("persist-credentials: false", body)
+                self.assertIn("actions/download-artifact@", body)
+                self.assertIn("git push", body)
+                self.assertNotIn("setup-", body)
+                self.assertIsNone(re.search(r"\b(?:python3?|node|bash|sh|source)\s|scripts/|\./", body))
+                # Values from other jobs reach the script through env only.
+                for block in re.findall(r"run: \|\n((?:\s{10,}.*\n?)+)", body):
+                    self.assertNotIn("${{", block)
+
+
 if __name__ == "__main__":
     unittest.main()
