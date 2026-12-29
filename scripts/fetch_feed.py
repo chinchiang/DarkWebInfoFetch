@@ -14,6 +14,7 @@ Only uses the Python standard library.
 """
 
 import argparse
+import http.client
 import ipaddress
 import json
 import os
@@ -1584,9 +1585,10 @@ def public_address(host):
     has an address space of its own: loopback, the metadata service at
     169.254.169.254, whatever private ranges the runner sits in. Names are
     resolved here so `metadata.google.internal` is caught as well as its
-    address. What this cannot catch is a name that resolves publicly now
-    and privately at connect time (DNS rebinding); that needs the check
-    inside the socket layer and is not attempted.
+    address. This is the early, cheap refusal. It cannot by itself stop a
+    name that resolves publicly now and privately a moment later (DNS
+    rebinding): connect_checked below repeats the test on the addresses the
+    socket is actually opened to.
     """
     if not host:
         return False
@@ -1657,7 +1659,94 @@ class SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-OPENER = urllib.request.build_opener(SafeRedirectHandler)
+def connect_checked(address, timeout=socket._GLOBAL_DEFAULT_TIMEOUT, source_address=None):
+    """socket.create_connection, except that the name is resolved once and
+    the socket is opened only to addresses that passed _routable.
+
+    check_destination resolves a name to decide; http.client then resolves it
+    again to connect. A hostile DNS server answers the first query with a
+    public address and the second with 127.0.0.1 or 169.254.169.254, and the
+    check has approved a connection it never saw. Here there is one lookup:
+    its answers are vetted and the same answers are dialled. Same rule as
+    public_address: one non-public answer refuses the name.
+    """
+    host, port = address
+    try:
+        infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+    except UnicodeError as exc:
+        raise BlockedDestination(f"refusing unresolvable destination: {host!r}") from exc
+    if not infos or not all(_routable(ipaddress.ip_address(info[4][0].split("%")[0])) for info in infos):
+        raise BlockedDestination(f"refusing non-public destination at connect time: {host!r}")
+    failure = None
+    for family, kind, proto, _, sockaddr in infos:
+        sock = None
+        try:
+            sock = socket.socket(family, kind, proto)
+            if timeout is not socket._GLOBAL_DEFAULT_TIMEOUT:
+                sock.settimeout(timeout)
+            if source_address:
+                sock.bind(source_address)
+            sock.connect(sockaddr)
+            return sock
+        except OSError as exc:
+            failure = exc
+            if sock is not None:
+                sock.close()
+    raise failure
+
+
+class CheckedHTTPConnection(http.client.HTTPConnection):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._create_connection = connect_checked
+
+
+class CheckedHTTPSConnection(http.client.HTTPSConnection):
+    """TLS is unchanged: the certificate is still verified against the host
+    name, only the TCP connection underneath goes to a vetted address."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._create_connection = connect_checked
+
+
+def _open_checked(handler, connection, req, **kwargs):
+    # do_open wraps whatever the socket raised in a fresh URLError; unwrap
+    # ours so a refusal reads the same wherever it was made.
+    try:
+        return handler.do_open(connection, req, **kwargs)
+    except urllib.error.URLError as exc:
+        if isinstance(exc.reason, BlockedDestination):
+            raise exc.reason from None
+        raise
+
+
+class CheckedHTTPHandler(urllib.request.HTTPHandler):
+    def http_open(self, req):
+        # Through a proxy the socket goes to the proxy, which does the
+        # resolving; there is no destination address here to vet.
+        direct = req.type == "http" and not req.has_proxy()
+        return _open_checked(self, CheckedHTTPConnection if direct else http.client.HTTPConnection, req)
+
+
+class CheckedHTTPSHandler(urllib.request.HTTPSHandler):
+    def https_open(self, req):
+        tunnelled = getattr(req, "_tunnel_host", None)
+        return _open_checked(self, http.client.HTTPSConnection if tunnelled else CheckedHTTPSConnection,
+                             req, context=self._context)
+
+
+def build_opener(proxies=None):
+    """The opener every feed and translation request goes through. `proxies`
+    is for tests; None keeps urllib's default of reading the environment
+    (GitHub-hosted runners set none, so connections there are direct)."""
+    handlers = [SafeRedirectHandler, CheckedHTTPHandler, CheckedHTTPSHandler]
+    if proxies is not None:
+        handlers.append(urllib.request.ProxyHandler(proxies))
+    return urllib.request.build_opener(*handlers)
+
+
+OPENER = build_opener()
 
 
 def http_get(url, headers=None, timeout=25, deadline=60):

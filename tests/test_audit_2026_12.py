@@ -247,5 +247,92 @@ class StaticAnalysisTests(unittest.TestCase):
         self.assertEqual(text.count("security-events: write"), 1)
 
 
+class ConnectTimeDestinationTests(unittest.TestCase):
+    """DNS rebinding: a name that answers with a public address when it is
+    checked and a private one when it is connected to."""
+
+    PUBLIC = "93.184.216.34"
+
+    def setUp(self):
+        import http.server
+        import threading
+        hits = self.hits = []
+
+        class Handler(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                hits.append(self.headers.get("Host"))
+                self.send_response(200)
+                self.send_header("Content-Length", "2")
+                self.end_headers()
+                self.wfile.write(b"ok")
+
+            def log_message(self, *args):
+                pass
+
+        self.server = http.server.HTTPServer(("127.0.0.1", 0), Handler)
+        self.port = self.server.server_address[1]
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        self.addCleanup(self.server.server_close)
+        self.addCleanup(self.server.shutdown)
+        # No proxy: the socket must go straight to what the name resolved to.
+        self.opener = feed.build_opener(proxies={})
+
+    def answers(self, *addresses):
+        """getaddrinfo that gives one canned answer per call, in order."""
+        import socket
+        queue = list(addresses)
+
+        def fake(host, port, *args, **kwargs):
+            address = queue.pop(0) if len(queue) > 1 else queue[0]
+            return [(socket.AF_INET, socket.SOCK_STREAM, 6, "", (address, port or 0))]
+        return fake
+
+    def get(self):
+        with patch.object(feed, "OPENER", self.opener):
+            return feed.http_get(f"http://feed.example:{self.port}/rss")
+
+    def test_a_name_that_turns_private_after_the_check_is_not_connected_to(self):
+        import socket
+        with patch.object(socket, "getaddrinfo", self.answers(self.PUBLIC, "127.0.0.1")):
+            with self.assertRaises(feed.BlockedDestination) as caught:
+                self.get()
+        self.assertIn("connect time", str(caught.exception))
+        self.assertEqual(self.hits, [], "the local service was reached")
+
+    def test_one_private_answer_among_public_ones_refuses_the_name(self):
+        import socket
+
+        def mixed(host, port, *args, **kwargs):
+            return [(socket.AF_INET, socket.SOCK_STREAM, 6, "", (address, port or 0))
+                    for address in (self.PUBLIC, "169.254.169.254")]
+        with patch.object(socket, "getaddrinfo", mixed), self.assertRaises(feed.BlockedDestination):
+            feed.connect_checked(("feed.example", 80))
+
+    def test_the_socket_goes_to_the_address_that_was_vetted(self):
+        """The positive path, so the test above cannot pass merely because
+        nothing connects: with the loopback address declared routable for the
+        test, the request arrives at it carrying the feed's Host header."""
+        import socket
+        with patch.object(socket, "getaddrinfo", self.answers("127.0.0.1")), \
+             patch.object(feed, "_routable", return_value=True):
+            status, body = self.get()
+        self.assertEqual((status, body), (200, b"ok"))
+        self.assertEqual(self.hits, [f"feed.example:{self.port}"])
+
+    def test_every_request_the_fetcher_makes_uses_the_checked_connection(self):
+        import inspect
+        import http.client
+        names = {type(handler).__name__ for handler in feed.OPENER.handlers}
+        self.assertLessEqual({"CheckedHTTPHandler", "CheckedHTTPSHandler", "SafeRedirectHandler"}, names)
+        self.assertNotIn("HTTPHandler", names)
+        self.assertNotIn("HTTPSHandler", names)
+        for connection in (feed.CheckedHTTPConnection("feed.example"), feed.CheckedHTTPSConnection("feed.example")):
+            self.assertIs(connection._create_connection, feed.connect_checked)
+        # The hook this relies on is private to http.client; fail here, loudly,
+        # if a Python release stops calling it.
+        self.assertIn("self._create_connection(", inspect.getsource(http.client.HTTPConnection.connect))
+        self.assertNotIn("urlopen(", (Path(feed.__file__)).read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
     unittest.main()
