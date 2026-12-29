@@ -56,7 +56,9 @@ pages — is chosen by a third party.
   private, link-local (including the cloud metadata service), multicast,
   reserved or unresolvable host — names are resolved, not just literal
   addresses — and `SafeRedirectHandler` applies the same check to every
-  redirect hop (three at most). Known limit: a name that resolves publicly
+  redirect hop (three at most), and a redirect from `https` down to `http`
+  is refused. Carrier-grade NAT space and Azure's WireServer address are
+  treated as non-public as well. Known limit: a name that resolves publicly
   at check time and privately at connect time (DNS rebinding) is not caught.
   A report that turns any of this into an actual read of something private in
   the Actions runner is in scope and welcome.
@@ -103,8 +105,10 @@ pages — is chosen by a third party.
 ## Threat model in one line
 
 Every RSS document, post, link and advisory page is attacker-chosen; the
-Actions runner holds a write token (only in the commit step: checkouts keep no
-credentials, so the steps that parse feeds never see it); the public artifact
+workflow holds a write token, but only in a separate commit job: the job that
+fetches and parses feeds has read-only permissions and hands its output over
+as an artifact, from which the commit job copies named data files and runs
+nothing; the public artifact
 must contain only what
 the allowlist says. Nothing else is trusted either, but those are the inputs
 an attacker controls and the assets they would want.

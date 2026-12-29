@@ -2,6 +2,7 @@
 import hashlib
 import hmac
 import json
+import os
 import re
 import secrets
 import sqlite3
@@ -39,6 +40,23 @@ def text(value, maximum=200, minimum=0):
     return value.strip()
 
 
+def private_file(path):
+    """Create `path` readable by its owner only, or tighten it if it exists.
+
+    sqlite3.connect() creates a database with the process umask, normally
+    0644, and the directory came out 0755: password hashes, session rows and
+    private notes were readable by every account on the machine. SQLite gives
+    its -wal and -shm files the mode of the main file, so fixing this one
+    covers them. A directory that already exists is left alone -- it may be
+    one the operator shares on purpose. chmod is a no-op on Windows, where
+    the default location is already inside the user's profile.
+    """
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    os.close(os.open(path, os.O_RDWR | os.O_CREAT, 0o600))
+    os.chmod(path, 0o600)
+
+
 def password_hash(password, salt):
     return hashlib.pbkdf2_hmac("sha256", password.encode(), bytes.fromhex(salt), ITERATIONS).hex()
 
@@ -54,7 +72,7 @@ class Connection(sqlite3.Connection):
 class Store:
     def __init__(self, path):
         self.path = Path(path)
-        self.path.parent.mkdir(parents=True, exist_ok=True)
+        private_file(self.path)
         with self.connect() as db:
             if db.execute("PRAGMA user_version").fetchone()[0] not in {0, 1}:
                 raise TeamError(500, "Unsupported private database schema")
@@ -394,6 +412,6 @@ class Store:
         target = Path(target)
         if target.exists():
             raise TeamError(409, "Backup destination exists")
-        target.parent.mkdir(parents=True, exist_ok=True)
+        private_file(target)
         with self.connect() as source, sqlite3.connect(target, factory=Connection) as destination:
             source.backup(destination)

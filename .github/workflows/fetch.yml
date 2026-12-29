@@ -10,18 +10,30 @@ on:
     - cron: "30 4 * * *"
   workflow_dispatch:
 
+# Nothing here gets a write token by default; each job below asks for exactly
+# what it needs.
 permissions:
-  contents: write
-  issues: write
+  contents: read
 
 concurrency:
   group: darkwatch-data-writes
   cancel-in-progress: false
 
+# Three jobs, because a job is the only real boundary Actions offers. The
+# fetch and the commit used to be steps of one job, with the token handed to
+# the commit step alone. That kept the token out of the fetch step's
+# environment, but not out of its reach: both steps shared a workspace, so
+# code running in the fetch step could leave a git hook, or rewrite a script a
+# later step runs, and wait for the token to arrive. Now the job that reads
+# RSS and HTML chosen by third parties can only read the repository, and the
+# job that can push runs on a fresh machine, takes data files from an
+# artifact and executes nothing from it.
 jobs:
   fetch:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -57,13 +69,82 @@ jobs:
           CI_VERBOSE: "1"
         run: scripts/ci_check.sh
 
+      # Exactly the paths the commit job adds. An artifact is data: the commit
+      # job copies these files into a clean checkout and runs none of them.
+      - name: Hand the generated files to the commit job
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: feed-output
+          if-no-files-found: error
+          retention-days: 1
+          path: |
+            data/reader
+            data/events.json
+            data/feed.json
+            data/metrics.jsonl
+            data/enrichment-cache.json
+            data/source-registry.json
+            feed.xml
+
+  commit:
+    needs: fetch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: feed-output
+          path: ${{ runner.temp }}/feed-output
+
+      # The artifact was written by the job that parses untrusted input, so it
+      # is treated like that input: named files only, regular files only, and
+      # nothing outside the list is copied even if it is there.
+      - name: Take only the generated data files from the artifact
+        env:
+          SRC: ${{ runner.temp }}/feed-output
+        run: |
+          set -euo pipefail
+          if [ -n "$(find "$SRC" ! -type f ! -type d -print -quit)" ]; then
+            echo "::error::the fetch artifact holds something that is not a regular file"
+            exit 1
+          fi
+          for file in data/events.json data/feed.json data/metrics.jsonl \
+                      data/enrichment-cache.json data/source-registry.json feed.xml; do
+            if [ ! -f "$SRC/$file" ]; then
+              echo "::error::the fetch artifact is missing $file"
+              exit 1
+            fi
+            cp "$SRC/$file" "$file"
+          done
+          # Replaced whole, so a detail file the fetch dropped is deleted here
+          # too. Same name rule as scripts/build_release.py.
+          if [ ! -f "$SRC/data/reader/index.json" ]; then
+            echo "::error::the fetch artifact is missing data/reader/index.json"
+            exit 1
+          fi
+          rm -rf data/reader
+          mkdir -p data/reader
+          for path in "$SRC"/data/reader/*; do
+            name="$(basename "$path")"
+            if [[ ! "$name" =~ ^(index\.json|latest\.xml|detail-[a-f0-9]{24}\.json)$ ]]; then
+              echo "::error::unexpected reader artifact name: $name"
+              exit 1
+            fi
+            cp "$path" "data/reader/$name"
+          done
+
       - name: Commit updated feed
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # The checkout keeps no credentials (persist-credentials: false), so
-          # the fetch and enrich steps, which parse untrusted RSS and HTML, never
-          # hold a token that can push. Only this step gets one.
+          # The checkout keeps no credentials (persist-credentials: false);
+          # only this step gets a token that can push.
           git config --local http.https://github.com/.extraheader \
             "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           git config user.name "github-actions[bot]"
@@ -101,13 +182,35 @@ jobs:
             fi
           fi
 
+  # Its own job so that it still runs when either job above fails, and so the
+  # token that edits issues is not the one that pushes.
+  notify:
+    needs: [fetch, commit]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      # The branch tip, not the commit the run started from: after a
+      # successful run that is the feed just committed, and after a failed one
+      # it is the last feed that was.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
       - name: Notify source health
         if: always()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Without these the step judged a failed run by the feed file on disk,
           # which looks fresh either way, and closed the health issue: two runs
-          # on 2026-09-23 failed a test and reported "all healthy".
-          PIPELINE_STATUS: ${{ job.status }}
+          # on 2026-09-23 failed a test and reported "all healthy". A failed
+          # fetch skips the commit job, so the fetch result is reported first.
+          PIPELINE_STATUS: ${{ needs.fetch.result != 'success' && needs.fetch.result || needs.commit.result }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: python scripts/notify_health.py

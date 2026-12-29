@@ -1,0 +1,168 @@
+"""Regressions for the defects confirmed in the 2026-12-29 review."""
+import json
+import os
+import stat
+import sys
+import tempfile
+import unittest
+import urllib.request
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+
+import apply_takedown  # noqa: E402
+import fetch_feed as feed  # noqa: E402
+from team_store import Store  # noqa: E402
+
+FEED = json.loads((Path(__file__).resolve().parents[1] / "data" / "feed.json").read_text(encoding="utf-8"))
+
+
+class TakedownKeyTests(unittest.TestCase):
+    def test_every_published_post_can_be_named_in_a_takedown(self):
+        """232 of 770 keys were refused: every site-feed id is a URL."""
+        refused = [feed.post_key(p) for p in FEED["posts"]
+                   if not feed.POST_KEY_RX.fullmatch(feed.post_key(p).lower())]
+        self.assertEqual(refused, [])
+
+    def test_a_url_shaped_key_is_applied(self):
+        post = {"handle": "databreaches", "id": "https://databreaches.net/?p=131598", "text": "t"}
+        with tempfile.TemporaryDirectory() as tmp, patch.object(feed, "TAKEDOWN_FILE", Path(tmp) / "list.json"), \
+                patch.object(feed, "load_existing", return_value={"posts": [post]}):
+            feed.TAKEDOWN_FILE.write_text('{"schema_version":1,"takedowns":[]}')
+            apply_takedown.register(feed.post_key(post), "copyright")
+            self.assertTrue(feed.taken_down(post, feed.load_takedowns()))
+
+    def test_keys_still_cannot_carry_an_address_or_free_text(self):
+        entry = {"reason": "privacy", "requested_at": "2026-12-29"}
+        for key in ("campuscodi:person@example.org", "campuscodi:please remove this",
+                    "campuscodi:", "no-separator", "x:" + "a" * 401):
+            with self.subTest(key=key):
+                self.assertTrue(feed.validate_takedowns(
+                    {"schema_version": 1, "takedowns": [entry | {"post_key": key}]}))
+
+
+class DestinationTests(unittest.TestCase):
+    def test_routable_looking_internal_ranges_are_refused(self):
+        for host in ("100.64.0.1", "100.100.100.200", "168.63.129.16", "192.88.99.1",
+                     "::ffff:168.63.129.16", "::ffff:100.64.0.1"):
+            with self.subTest(host=host):
+                self.assertFalse(feed.public_address(host))
+
+    def test_ordinary_public_addresses_still_pass(self):
+        for host in ("93.184.216.34", "1.1.1.1", "2606:4700:4700::1111"):
+            with self.subTest(host=host):
+                self.assertTrue(feed.public_address(host))
+
+    def test_https_is_not_followed_down_to_http(self):
+        handler = feed.SafeRedirectHandler()
+        request = urllib.request.Request("https://feed.example/rss")
+        with patch.object(feed, "public_address", return_value=True):
+            with self.assertRaises(feed.BlockedDestination):
+                handler.redirect_request(request, None, 302, "Found", {}, "http://feed.example/rss")
+            self.assertIsNotNone(
+                handler.redirect_request(request, None, 302, "Found", {}, "https://www.feed.example/rss"))
+
+
+class ParserTests(unittest.TestCase):
+    ITEM = (b"<rss><channel><item><title>ransomware victim database leaked</title>"
+            b"<link>%s</link><pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate></item></channel></rss>")
+
+    def test_doctype_behind_padding_is_refused(self):
+        bomb = (b'<?xml version="1.0"?>' + b" " * 5000 + b'<!DOCTYPE r [<!ENTITY a "aaaa">]>'
+                b"<rss><channel><item><title>&a;</title><link>https://x.example/</link></item></channel></rss>")
+        with self.assertRaises(feed.UpstreamRejected):
+            feed.parse_xml(bomb)
+
+    def test_doctype_quoted_in_cdata_is_not_a_declaration(self):
+        body = (b"<rss><channel><item><title><![CDATA[" + b"x" * 10 + b" <!DOCTYPE html> leak]]></title>"
+                b"<link>https://x.example/1</link></item></channel></rss>")
+        self.assertIn("<!DOCTYPE html>", feed.parse_xml(body).findtext(".//title"))
+
+    def test_item_with_a_non_web_link_is_dropped_not_published(self):
+        for link in (b"httpx://evil.example/a", b"http:evil", b"javascript:alert(1)", b"https://"):
+            with self.subTest(link=link):
+                self.assertEqual(feed.parse_feed(self.ITEM % link, "therecord"), [])
+        self.assertEqual(len(feed.parse_feed(self.ITEM % b"https://therecord.media/a", "therecord")), 1)
+
+
+@unittest.skipIf(os.name == "nt", "POSIX file modes")
+class PrivateStoreTests(unittest.TestCase):
+    def mode(self, path):
+        return stat.S_IMODE(os.stat(path).st_mode)
+
+    def test_database_and_backup_are_owner_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            previous = os.umask(0o022)
+            try:
+                path = Path(tmp) / "new" / "team.sqlite3"
+                store = Store(path)
+                backup = Path(tmp) / "backups" / "copy.sqlite3"
+                store.backup(backup)
+            finally:
+                os.umask(previous)
+            self.assertEqual(self.mode(path), 0o600)
+            self.assertEqual(self.mode(path.parent), 0o700)
+            self.assertEqual(self.mode(backup), 0o600)
+
+    def test_an_existing_loose_database_is_tightened(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "team.sqlite3"
+            Store(path)
+            os.chmod(path, 0o644)
+            Store(path)
+            self.assertEqual(self.mode(path), 0o600)
+
+
+class FetchWorkflowBoundaryTests(unittest.TestCase):
+    """The job that parses untrusted feeds and the job that can push are
+    different jobs. Steps of one job share a workspace, so a token withheld
+    from a step's environment was still within reach of a planted git hook."""
+
+    TEXT = (Path(__file__).resolve().parents[1] / ".github/workflows/fetch.yml").read_text(encoding="utf-8")
+
+    def job(self, name):
+        import re
+        match = re.search(rf"^  {name}:\n(.*?)(?=^  \w[\w-]*:\n|\Z)", self.TEXT, re.M | re.S)
+        self.assertIsNotNone(match, f"no {name} job")
+        return "\n".join(line for line in match.group(1).splitlines()
+                         if not line.lstrip().startswith("#"))
+
+    def test_workflow_default_is_read_only(self):
+        head = self.TEXT[:self.TEXT.index("\njobs:")]
+        self.assertIn("permissions:\n  contents: read\n", head)
+        self.assertNotIn(": write", head)
+
+    def test_fetch_job_cannot_write_and_never_sees_the_token(self):
+        fetch = self.job("fetch")
+        self.assertIn("permissions:\n      contents: read\n", fetch)
+        self.assertNotIn("write", fetch)
+        self.assertNotIn("GITHUB_TOKEN", fetch)
+        self.assertIn("scripts/fetch_feed.py", fetch)
+        self.assertIn("actions/upload-artifact@", fetch)
+
+    def test_commit_job_runs_nothing_from_the_repository_or_the_artifact(self):
+        commit = self.job("commit")
+        self.assertIn("needs: fetch", commit)
+        self.assertIn("contents: write", commit)
+        self.assertNotIn("issues: write", commit)
+        self.assertIn("persist-credentials: false", commit)
+        import re
+        self.assertIsNone(re.search(r"\b(?:python3?|node|bash|sh|source)\s|scripts/|\./", commit))
+        self.assertNotIn("setup-", commit)
+
+    def test_notify_job_cannot_push(self):
+        notify = self.job("notify")
+        self.assertIn("issues: write", notify)
+        self.assertIn("contents: read", notify)
+        self.assertNotIn("contents: write", notify)
+
+    def test_the_uploaded_paths_are_the_committed_paths(self):
+        import re
+        uploaded = set(re.search(r"path: \|\n((?:\s+\S+\n)+)", self.job("fetch")).group(1).split())
+        added = set(re.search(r"git add (.+)", self.job("commit")).group(1).split())
+        self.assertEqual(uploaded, added)
+
+
+if __name__ == "__main__":
+    unittest.main()
