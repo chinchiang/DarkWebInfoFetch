@@ -100,7 +100,6 @@ git checkout -- data/evaluation-results.json data/evaluation-corpus.json   # 若
 - **會推送到 main 的 workflow 都分兩段**：跑 repo 程式的 job 唯讀，持有 `contents: write` 的 job 只從 artifact 複製指定檔名、不執行任何程式。新增會寫入的 workflow 時照這個形狀做，`WriterWorkflowBoundaryTests` 會檢查。
 - **zizmor 版本固定在 1.33.1**（`analysis.yml`）。Dependabot 只會升 action 本身，不會動這個版號；升級 action 時順手調整，並在本機先跑過。
 - **字型由本站提供**（Chakra Petch、IBM Plex Mono，`assets/*.woff2`），頁面不再連到 Google。中文字用訪客的系統字型，所以 Windows、macOS、Android 上的中文外觀不同；Windows 上的觀感還沒人實際看過。
-- **CSV 匯出**尚未防護以 Tab 或 CR 開頭的儲存格（試算表公式注入的少見變體）。
 - **Runner 映像固定在 `ubuntu-24.04`**（2026-10-19 起 `ubuntu-latest` 換成 Ubuntu 26）。要升級時開一個只改 `runs-on` 的 PR，讓 CI 先跑過。
 - **失敗計數算的是「執行次數」**：WARN 5 次、ALERT 10 次，約 2.5／5 天；手動重跑會讓計數多算。
 - **團隊工作台的登入鎖定**：同一帳號 5 分鐘內錯 5 次就鎖 5 分鐘（固定窗，不會因為繼續猜錯而延長）。伺服器只綁 127.0.0.1，同一台機器上的程式仍可能故意觸發鎖定。

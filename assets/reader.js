@@ -62,7 +62,8 @@ function readerSave(storage,value) {
   try {storage.setItem(READER_STORAGE,JSON.stringify(readerValidateLocal(value)));return true;} catch {return false;}
 }
 function readerCsv(rows,snapshot,metadata={}) {
-  const cell=v=>'"'+String(v??'').replace(/^[\s]*[=+@-]/,m=>"'"+m).replaceAll('"','""')+'"';
+  // Same rule as csvCell in app.js: = + - @, their full-width forms, a leading tab or CR, with or without white space first.
+  const cell=v=>typeof v==='number'&&Number.isFinite(v)?'"'+v+'"':'"'+String(v??'').replace(/^(?:[\s\uFEFF]*[=+\-@\uFF1D\uFF0B\uFF0D\uFF20]|[\t\r\n])/,m=>"'"+m).replaceAll('"','""')+'"';
   return '\uFEFF'+[['snapshot','event_id','version','title','priority','evidence_status','updated_at','source_item_ids','schema_version','reader_version','parser_version','rules_version','assessment_version'],...rows.map(r=>[snapshot,r.event_id,r.version,r.title,r.priority,r.evidence_status,r.updated_at,r.source_item_ids.join(' | '),metadata.schema_version||1,metadata.reader_version,metadata.parser_version,metadata.rules_version,metadata.assessment_version])].map(r=>r.map(cell).join(',')).join('\r\n');
 }
 function readerRss(rows,snapshot,base,metadata={}) {

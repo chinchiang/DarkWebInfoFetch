@@ -1246,9 +1246,16 @@ if ($("favorites-only")) $("favorites-only").addEventListener("click", () => {
   state.favoritesOnly = !state.favoritesOnly;
   resetLimit(); renderTools(); renderFeed();
 });
+/* A spreadsheet runs a cell as a formula when it starts with = + - or @,
+   and Excel also when it starts with a tab or carriage return, when white
+   space comes first, or (in CJK locales) with the full-width forms. Post
+   text comes from third parties, so any such cell gets a leading apostrophe.
+   Real numbers are left alone: a negative score is a number, not a formula. */
+const CSV_FORMULA_START = /^[\s\uFEFF]*[=+\-@\uFF1D\uFF0B\uFF0D\uFF20]|^[\t\r\n]/;
 function csvCell(value) {
+  if (typeof value === "number" && Number.isFinite(value)) return `"${value}"`;
   let text = String(value ?? "");
-  if (/^[=+\-@]/.test(text)) text = "'" + text;
+  if (CSV_FORMULA_START.test(text)) text = "'" + text;
   return `"${text.replace(/"/g, '""')}"`;
 }
 function exportCsv() {
