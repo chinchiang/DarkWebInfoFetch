@@ -2363,6 +2363,81 @@ def prepare_posts(existing_posts, new_posts, translate=True, now=None, takedowns
     return posts, dropped
 
 
+# ------------------------------------------------- posts removed upstream
+#
+# A feed is a window onto a publisher's newest items. A post we hold that is
+# newer than the oldest item in today's response, and is not in the response,
+# was taken out by its publisher: deleted, retracted or unpublished. Without
+# this it stayed on the site until the 120-day retention ran out.
+#
+# What it deliberately does not act on:
+#   - a source that failed, answered empty or stale this run (no evidence);
+#   - a post read through a different feed URL than the one answered now;
+#   - a post older than the window (it scrolled out, as every post does).
+# So an author who deletes a whole account is not caught: the feed then
+# answers empty or 404, which is indistinguishable from an outage.
+UPSTREAM_GONE_RUNS = 3          # consecutive successful reads without the post
+UPSTREAM_GONE_HOURS = 24        # ...spanning at least this long
+# More than half of a source's in-window posts vanishing together looks like
+# a publisher serving an old copy of its feed, not like deletion. Believe it
+# only after a week.
+UPSTREAM_MASS_SHARE = 0.5
+UPSTREAM_MASS_HOURS = 7 * 24
+
+
+def upstream_removals(existing_posts, fetched_posts, status, previous, now=None):
+    """Returns (watch, gone): the posts now missing upstream with how long
+    they have been, and the keys of those missing long enough to remove."""
+    now = now or datetime.now(timezone.utc)
+    windows = {}
+    for post in fetched_posts:
+        window = windows.setdefault((post.get("handle"), post.get("ingest_url")),
+                                    {"keys": set(), "oldest": None})
+        window["keys"].add(post_key(post))
+        created = parse_iso(post.get("created_at"))
+        if created and (window["oldest"] is None or created < window["oldest"]):
+            window["oldest"] = created
+
+    watch, inside, absent = {}, {}, {}
+    for post in existing_posts:
+        if post.get("sample"):
+            continue
+        key, handle = post_key(post), post.get("handle")
+        window = windows.get((handle, post.get("ingest_url")))
+        if not str(status.get(handle, "")).startswith("ok") or not window or not window["oldest"]:
+            # Not read this run: keep whatever was already noted, unchanged.
+            if key in previous:
+                watch[key] = previous[key]
+            continue
+        created = parse_iso(post.get("created_at"))
+        if not created or created <= window["oldest"]:
+            continue
+        inside[handle] = inside.get(handle, 0) + 1
+        if key in window["keys"]:
+            continue
+        earlier = previous.get(key) or {}
+        watch[key] = {"since": earlier.get("since") or iso(now),
+                      "runs": int(earlier.get("runs", 0)) + 1}
+        absent.setdefault(handle, []).append(key)
+
+    gone = set()
+    for handle, keys in absent.items():
+        mass = len(keys) > max(2, UPSTREAM_MASS_SHARE * inside[handle])
+        hours = UPSTREAM_MASS_HOURS if mass else UPSTREAM_GONE_HOURS
+        if mass:
+            log(f"[upstream] {handle}: {len(keys)} of {inside[handle]} in-window posts are "
+                f"missing from its feed; waiting {hours}h before believing it")
+        for key in keys:
+            since = parse_iso(watch[key]["since"])
+            if (watch[key]["runs"] >= UPSTREAM_GONE_RUNS and since
+                    and now - since >= timedelta(hours=hours)):
+                gone.add(key)
+    for key in gone:
+        log(f"[upstream] removed by its publisher, dropping: {key}")
+        del watch[key]
+    return watch, gone
+
+
 def rate(part, total):
     return round(part / total, 4) if total else 0
 
@@ -2568,7 +2643,15 @@ def run_fetch():
     for post in new_posts:
         post["_observed_this_run"] = True
     existing_ids = {post_key(p) for p in existing.get("posts", []) if not p.get("sample")}
-    posts, dropped = prepare_posts(existing.get("posts", []), new_posts)
+    upstream_missing, gone = upstream_removals(existing.get("posts", []), new_posts, status,
+                                               existing.get("upstream_missing") or {})
+    kept = [p for p in existing.get("posts", []) if post_key(p) not in gone]
+    posts, dropped = prepare_posts(kept, new_posts)
+    if gone:
+        dropped["upstream_removed"] = len(gone)
+    # Only posts still published can still be waited on.
+    published = {post_key(p) for p in posts}
+    upstream_missing = {key: value for key, value in upstream_missing.items() if key in published}
     # Count what the reader actually gained. Counting fetched-but-unseen
     # items instead reported "+539 new" on a page holding 432 posts in
     # total, because the publisher feeds re-serve a long archive every run
@@ -2625,6 +2708,8 @@ def run_fetch():
         "account_status": status,
         "account_failures": failures,
         "account_failing_since": failing_since,
+        # Posts currently absent from their publisher's feed, and since when.
+        "upstream_missing": upstream_missing,
         **roster_payload(),
         "posts": posts,
     }

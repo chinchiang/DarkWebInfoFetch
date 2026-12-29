@@ -12,7 +12,6 @@
 - [ ] **加上 LICENSE。** repo 沒有授權檔，程式碼依預設為保留所有權利；`assets/` 內的字型另依 SIL OFL 1.1（授權全文在 `assets/OFL-*.txt`）。
 - [ ] **標註 11、12 月樣本（#84、#86）。** 兩份都還沒標；12 月的規則調整因此沒有獨立驗證。
 - [ ] **來源集中要不要處理？** 2026-12-29 的 770 則中 ransomlook 佔 436 則（57%）；三個來源暫停、六個停用。解法在第 2 節的授權信，或另找來源。
-- [ ] **上游刪文要不要同步？** 作者刪除的貼文目前仍會公開到 120 天保留期滿。要做的話得先決定怎麼分辨「已刪除」與「暫時抓不到」。
 - [ ] 指定受控私密信箱。目前已設公開下架表單和不含細節的管道請求，兩者都會公開 GitHub 帳號。
 - [x] **Moondancer 兩則標註（2026-09 樣本 #2、#22）。** 2026-09-25 裁定兩則都 pin；規則新增「勒索軟體招募 affiliate」的置頂條件，priority 全語料與 active 皆 1.0／1.0。
 - [ ] 啟用 Private vulnerability reporting。2026-12-19 查得停用，整合服務寫入遭拒。見[核對步驟](rights-2026-12-19.zh-TW.md)。
@@ -100,6 +99,7 @@ git checkout -- data/evaluation-results.json data/evaluation-corpus.json   # 若
 - **會推送到 main 的 workflow 都分兩段**：跑 repo 程式的 job 唯讀，持有 `contents: write` 的 job 只從 artifact 複製指定檔名、不執行任何程式。新增會寫入的 workflow 時照這個形狀做，`WriterWorkflowBoundaryTests` 會檢查。
 - **zizmor 版本固定在 1.33.1**（`analysis.yml`）。Dependabot 只會升 action 本身，不會動這個版號；升級 action 時順手調整，並在本機先跑過。
 - **字型由本站提供**（Chakra Petch、IBM Plex Mono，`assets/*.woff2`），頁面不再連到 Google。中文字用訪客的系統字型，所以 Windows、macOS、Android 上的中文外觀不同；Windows 上的觀感還沒人實際看過。
+- **上游刪文同步只認得「feed 還在、貼文不見」**：貼文比來源本次回應中最舊的一則新、卻不在回應裡，連續 3 次成功抓取且滿 24 小時才移除（`upstream_removals`；進度記在 `feed.json` 的 `upstream_missing`，移除數在評鑑趨勢頁的清理清單）。同一來源超過一半同時消失時改等 7 天。作者刪除整個帳號、或來源整個下線時 feed 會回空或錯誤，與故障無法區分，這種情況**不會**移除，仍要靠下架清單或暫停來源。Git 歷史與評鑑語料裡的副本也不受影響。
 - **Runner 映像固定在 `ubuntu-24.04`**（2026-10-19 起 `ubuntu-latest` 換成 Ubuntu 26）。要升級時開一個只改 `runs-on` 的 PR，讓 CI 先跑過。
 - **失敗計數算的是「執行次數」**：WARN 5 次、ALERT 10 次，約 2.5／5 天；手動重跑會讓計數多算。
 - **團隊工作台的登入鎖定**：同一帳號 5 分鐘內錯 5 次就鎖 5 分鐘（固定窗，不會因為繼續猜錯而延長）。伺服器只綁 127.0.0.1，同一台機器上的程式仍可能故意觸發鎖定。
