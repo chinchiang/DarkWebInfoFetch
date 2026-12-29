@@ -1,7 +1,11 @@
 name: Publish validated public release
 on:
   workflow_dispatch:
-  workflow_run:
+  # workflow_run is dangerous when the triggered workflow checks out or trusts
+  # what the triggering run produced. This one does neither: it fires only for
+  # the fetch workflow on main, checks out `main` itself and downloads nothing
+  # from that run.
+  workflow_run: # zizmor: ignore[dangerous-triggers]
     workflows: [Fetch threat intel feed]
     types: [completed]
     branches: [main]
@@ -23,6 +27,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
+          persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
