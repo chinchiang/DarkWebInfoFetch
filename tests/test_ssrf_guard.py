@@ -5,6 +5,7 @@ GitHub Actions runner has loopback, private ranges and a cloud metadata
 service within reach. Every URL the fetcher opens, and every redirect hop,
 goes through check_destination(); this is where that contract is pinned.
 """
+import contextlib
 import http.server
 import socket
 import sys
@@ -100,9 +101,16 @@ class RedirectTests(unittest.TestCase):
 
     def allow_only(self, *hosts):
         """Pretend `hosts` are public and everything else is not, while the
-        socket still connects to the local test server."""
-        real = feed.public_address
-        return patch.object(feed, "public_address", lambda host: host in hosts)
+        socket still connects to the local test server.
+
+        Two patches, because there are two checks: the name-level one before
+        a request, and the address-level one when the socket is opened. The
+        second is what stops DNS rebinding, and it would rightly refuse the
+        loopback address these names are made to resolve to."""
+        stack = contextlib.ExitStack()
+        stack.enter_context(patch.object(feed, "public_address", lambda host: host in hosts))
+        stack.enter_context(patch.object(feed, "_routable", lambda address: True))
+        return stack
 
     def test_redirect_into_the_runner_is_refused_before_it_is_fetched(self):
         self.hits.clear()

@@ -58,8 +58,14 @@ pages — is chosen by a third party.
   addresses — and `SafeRedirectHandler` applies the same check to every
   redirect hop (three at most), and a redirect from `https` down to `http`
   is refused. Carrier-grade NAT space and Azure's WireServer address are
-  treated as non-public as well. Known limit: a name that resolves publicly
-  at check time and privately at connect time (DNS rebinding) is not caught.
+  treated as non-public as well. The check is repeated where the socket is
+  opened: `connect_checked()` resolves the name once, refuses it if any
+  answer is non-public, and connects only to the answers it vetted, so a name
+  that resolves publicly when checked and privately a moment later (DNS
+  rebinding) is refused too. Known limits: when an HTTP proxy is configured
+  the proxy resolves names, so only the first check applies (GitHub-hosted
+  runners use none); and `enrich_feed.py` does not use this path, relying on
+  its fixed allowlist of official hosts instead.
   A report that turns any of this into an actual read of something private in
   the Actions runner is in scope and welcome.
 - **Release and publication integrity.** The public artifact is an explicit
