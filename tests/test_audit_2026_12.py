@@ -219,5 +219,33 @@ class WriterWorkflowBoundaryTests(unittest.TestCase):
                     self.assertNotIn("${{", block)
 
 
+class StaticAnalysisTests(unittest.TestCase):
+    WORKFLOWS = Path(__file__).resolve().parents[1] / ".github" / "workflows"
+
+    def test_no_checkout_keeps_its_credentials(self):
+        """The first zizmor run found three checkouts that left the token in
+        .git/config. None needs it: the jobs that push set their own header."""
+        import re
+        seen = 0
+        for workflow in sorted(self.WORKFLOWS.glob("*.yml")):
+            steps = re.split(r"\n\s+- ", workflow.read_text(encoding="utf-8"))
+            for step in steps:
+                if step.startswith("uses: actions/checkout@"):
+                    seen += 1
+                    with self.subTest(workflow=workflow.name):
+                        self.assertIn("persist-credentials: false", step)
+        self.assertGreaterEqual(seen, 10)
+
+    def test_the_analysis_workflow_scans_code_and_workflows(self):
+        text = (self.WORKFLOWS / "analysis.yml").read_text(encoding="utf-8")
+        self.assertIn("language: [actions, javascript-typescript, python]", text)
+        self.assertIn("github/codeql-action/analyze@", text)
+        self.assertIn("zizmorcore/zizmor-action@", text)
+        # zizmor must fail the job, not only file a report.
+        self.assertIn("advanced-security: false", text)
+        self.assertIn("pull_request:", text)
+        self.assertEqual(text.count("security-events: write"), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

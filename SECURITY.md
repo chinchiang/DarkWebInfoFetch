@@ -84,7 +84,9 @@ pages — is chosen by a third party.
 - **CI and supply chain.** Anything that lets untrusted feed content influence
   a workflow: token exfiltration, script injection into a `run:` block, or a
   path from the fetch step to the write-scoped `GITHUB_TOKEN`. Actions are
-  pinned to commit SHAs and updated by Dependabot.
+  pinned to commit SHAs and updated by Dependabot. Every push and pull
+  request is scanned by CodeQL (Python, JavaScript and the workflows) and by
+  zizmor, which audits the workflows and fails the check on a finding.
 
 ## Out of scope
 

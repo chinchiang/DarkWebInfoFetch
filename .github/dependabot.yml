@@ -20,6 +20,11 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    # Wait a week before proposing a release. A compromised tag is usually
+    # noticed and pulled within days; a pin that moves the day a release
+    # appears gives that up.
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 3
     commit-message:
       # The repository's own commits are Conventional Commits ("chore: ...",
