@@ -1623,8 +1623,28 @@ def public_address(host):
         addresses = [ipaddress.ip_address(info[4][0]) for info in infos]
     if not addresses:
         return False
-    return all(not (a.is_private or a.is_loopback or a.is_link_local or a.is_multicast
-                    or a.is_reserved or a.is_unspecified) for a in addresses)
+    return all(_routable(a) for a in addresses)
+
+
+# Globally routable on paper and still not somewhere a feed lives. is_global
+# already refuses 100.64.0.0/10 (carrier-grade NAT, where several clouds keep
+# a metadata service); these it does not:
+#   168.63.129.16  Azure's WireServer. GitHub-hosted runners are Azure VMs.
+#   192.88.99.0/24 the deprecated 6to4 relay anycast range.
+NON_PUBLIC_NETWORKS = (ipaddress.ip_network("168.63.129.16/32"),
+                       ipaddress.ip_network("192.88.99.0/24"))
+
+
+def _routable(address):
+    mapped = getattr(address, "ipv4_mapped", None)
+    if mapped is not None:
+        address = mapped
+    if (address.is_private or address.is_loopback or address.is_link_local
+            or address.is_multicast or address.is_reserved or address.is_unspecified
+            or not address.is_global):
+        return False
+    return not any(address.version == net.version and address in net
+                   for net in NON_PUBLIC_NETWORKS)
 
 
 def check_destination(url):
@@ -1648,6 +1668,12 @@ class SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         check_destination(newurl)
+        # Every configured feed is https. Following one to plain http hands
+        # the body to anyone on the path, who can then publish under the
+        # source's name.
+        if (urllib.parse.urlsplit(req.full_url).scheme == "https"
+                and urllib.parse.urlsplit(newurl).scheme != "https"):
+            raise BlockedDestination(f"refusing redirect from https to plain http: {newurl!r}")
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
@@ -1683,7 +1709,6 @@ def http_get(url, headers=None, timeout=25, deadline=60):
 
 # xml.etree expands internal entities, so a mirror could serve a "billion
 # laughs" document. No legitimate RSS feed needs a DOCTYPE declaration.
-DOCTYPE_RX = re.compile(rb"<!DOCTYPE", re.I)
 
 
 def parse_xml(xml_bytes):
@@ -1695,9 +1720,19 @@ def parse_xml(xml_bytes):
     # An HTML error page from a mirror starts with <!DOCTYPE html>, and a
     # hostile feed could use a DOCTYPE for entity expansion. Both are
     # simply "not a usable feed", so they are skipped alike.
-    if DOCTYPE_RX.search(xml_bytes[:4096]):
+    #
+    # The parser reports the declaration itself. This used to be a search of
+    # the first 4096 bytes, which padding in front of the declaration got
+    # past, and which also refused a feed that merely quoted "<!DOCTYPE" in
+    # an item's CDATA near the top.
+    parser = ET.XMLParser(target=_NoDoctypeBuilder())
+    parser.feed(xml_bytes)
+    return parser.close()
+
+
+class _NoDoctypeBuilder(ET.TreeBuilder):
+    def doctype(self, name, pubid, system):
         raise UpstreamRejected("refusing XML with a DOCTYPE declaration")
-    return ET.fromstring(xml_bytes)
 
 
 def classify(text, handle=""):
@@ -1868,12 +1903,28 @@ def first_text(item, *paths):
     return ""
 
 
+def web_link(value):
+    """`value` when it is an http(s) URL with a host, else "".
+
+    The test used to be startswith("http"), which let "httpx://..." into the
+    feed; validate_data.py then failed the whole run on that one post, so a
+    single malformed item from one publisher stopped every source. An item
+    without a usable link is dropped here instead.
+    """
+    value = (value or "").strip()
+    try:
+        parts = urllib.parse.urlsplit(value)
+    except ValueError:
+        return ""
+    return value if parts.scheme in ("http", "https") and parts.hostname else ""
+
+
 def item_link(item):
-    link = first_text(item, "link", ATOM + "id").strip()
-    if link.startswith("http"):
+    link = web_link(first_text(item, "link", ATOM + "id"))
+    if link:
         return link
     element = item.find(ATOM + "link")
-    return (element.get("href") or "").strip() if element is not None else ""
+    return web_link(element.get("href")) if element is not None else ""
 
 
 def parse_feed(xml_bytes, handle, kind="site", naive_zone=None):
@@ -2192,6 +2243,16 @@ def scraped_from_x(post):
     return post.get("ingest_source") != "x_api" and host in X_HOSTS
 
 
+# handle:id. A site feed's id is its RSS guid, which is normally the article
+# URL ("therecord:https://therecord.media/..."), so the id half has to admit
+# URL characters: the first pattern here was [\w.-]+ and could not name 232 of
+# 770 published posts -- every post from the five site-feed sources, two of
+# them pending_review. Whitespace stays out because a key is one token, and
+# "@" stays out so an e-mail address or URL credentials can never be stored
+# in this public file by way of the key.
+POST_KEY_RX = re.compile(r"[\w.-]+:[^\s@]{1,400}")
+
+
 def validate_takedowns(doc):
     """Errors for a takedown list; empty when it is well formed."""
     if not isinstance(doc, dict) or doc.get("schema_version") != 1 or not isinstance(doc.get("takedowns"), list):
@@ -2209,7 +2270,7 @@ def validate_takedowns(doc):
         key, url = entry.get("post_key"), entry.get("url")
         if not key and not url:
             errors.append(f"{label} needs a post_key or a url")
-        if "post_key" in entry and (not isinstance(key, str) or not re.fullmatch(r"[\w.-]+:[\w.-]+", key)):
+        if "post_key" in entry and (not isinstance(key, str) or not POST_KEY_RX.fullmatch(key)):
             errors.append(f"{label} invalid post_key")
         if "url" in entry and (not isinstance(url, str) or not re.fullmatch(r"https?://[^\s@?#]+", url)):
             errors.append(f"{label} use a public URL without credentials, query or fragment, or use post_key")

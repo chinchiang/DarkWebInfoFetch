@@ -66,6 +66,13 @@ else:
 ISSUE_TITLE = "DARK//WATCH — Source health status"
 API_BASE = f"https://api.github.com/repos/{OWNER}/{REPO}"
 
+# The title alone used to identify the issue. Anyone can open an issue with
+# that title on a public repository, and this script would then overwrite and
+# close theirs while the real alert went wherever they chose. Only an issue
+# this workflow's own identity opened is the health issue. Set
+# HEALTH_ISSUE_AUTHOR when running with a personal token.
+ISSUE_AUTHOR = os.environ.get("HEALTH_ISSUE_AUTHOR", "").strip() or "github-actions[bot]"
+
 USER_AGENT = "DarkWebInfoFetch-health/1.0 (github.com/chinchiang/DarkWebInfoFetch)"
 
 
@@ -143,7 +150,9 @@ def find_open_health_issue(token: str) -> dict | None:
     if not isinstance(result, list):
         return None
     for issue in result:
-        if issue.get("title") == ISSUE_TITLE and "pull_request" not in issue:
+        author = (issue.get("user") or {}).get("login")
+        if (issue.get("title") == ISSUE_TITLE and "pull_request" not in issue
+                and author == ISSUE_AUTHOR):
             return issue
     return None
 

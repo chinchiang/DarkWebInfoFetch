@@ -3791,7 +3791,14 @@ class HealthIssueLifecycleTests(unittest.TestCase):
         return calls
 
     def open_issue(self):
-        return {"number": 32, "title": health.ISSUE_TITLE, "body": "19 failures"}
+        return {"number": 32, "title": health.ISSUE_TITLE, "body": "19 failures",
+                "user": {"login": "github-actions[bot]"}}
+
+    def test_a_lookalike_issue_from_someone_else_is_left_alone(self):
+        """The title is public knowledge; only the workflow's own issue counts."""
+        imposter = {**self.open_issue(), "number": 99, "user": {"login": "someone-else"}}
+        calls = self.run_main(self.feed_now(), imposter)
+        self.assertEqual([c["method"] for c in calls], ["GET"])
 
     def test_recovery_closes_the_open_issue(self):
         calls = self.run_main(self.feed_now(), self.open_issue())
