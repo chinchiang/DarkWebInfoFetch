@@ -122,17 +122,6 @@ class ResilienceTests(unittest.TestCase):
             with patch.object(feed.OPENER, "open", side_effect=exc):
                 self.assertIsNone(feed.translate_zh("hello"))
 
-    def test_x_api_skips_held_sources_and_survives_rejection(self):
-        with patch.object(feed, "http_get", side_effect=feed.UpstreamRejected("too big")) as request:
-            posts, status = feed.fetch_via_x_api("token")
-        self.assertEqual(posts, [])
-        held = [a["handle"] for a in feed.x_accounts() if a.get("publication_hold")]
-        for handle in held:
-            self.assertEqual(status[handle], "policy_hold")
-        for call in request.call_args_list:
-            for handle in held:
-                self.assertNotIn(handle, call.args[0])
-
     def test_http_get_enforces_a_wall_clock_deadline(self):
         class Drip(io.BytesIO):
             status = 200

@@ -51,8 +51,6 @@ jobs:
         run: python scripts/check_node.py
 
       - name: Fetch latest posts
-        env:
-          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
         run: python scripts/fetch_feed.py
 
       - name: Enrich official advisories and CVEs with daily caches

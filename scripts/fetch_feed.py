@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Fetch latest posts from curated dark-web threat-intel accounts on X (Twitter).
+"""Fetch latest posts from a curated list of dark-web threat-intel publishers.
 
-Data sources, in order of preference:
-  1. X API v2  -- used when the X_BEARER_TOKEN environment variable is set.
-  2. Each source's own site or Mastodon feed (ACCOUNTS[...]["feeds"]).
-Nitter mirrors are no longer read, and posts once collected through them are
-not published (see scraped_from_x).
+Every source is read from its own site or Mastodon feed
+(ACCOUNTS[...]["feeds"]). Nothing is read from X: Nitter mirrors went first,
+and the X API path was removed in 2026-12 after every run had been answered
+with HTTP 402 since August. Posts once collected from X are not published
+(see scraped_from_x).
 
 Output: data/feed.json, merged with previously fetched posts so a partial
 fetch never loses history. Designed to run from GitHub Actions on a schedule
@@ -238,26 +238,6 @@ def roster_payload():
         "publication_holds": [a["handle"] for a in ACCOUNTS if a.get("publication_hold")],
     }
 
-
-def x_accounts():
-    """The subset the X API can actually answer for.
-
-    Only two of the eight sources still are: six are not X accounts -- two
-    leak-site trackers, two Mastodon authors, a vendor blog and a CERT -- so
-    asking the API for them returns not_found no matter what the token is.
-    Splitting the roster here is what lets both paths run in the same fetch
-    instead of the feed-only sources going dark the day a token is configured.
-
-    The count keeps shrinking in one direction, which is the thing worth
-    reading here: @DailyDarkWeb was the third X account until its own site
-    feed was found to have stopped in April 2026, and with Nitter gone an X
-    handle without a first-party feed has no fetch path at all.
-    """
-    return [a for a in ACCOUNTS if a["profile"].startswith("https://x.com/")]
-
-
-def feed_only_accounts():
-    return [a for a in ACCOUNTS if not a["profile"].startswith("https://x.com/")]
 
 
 def polled_accounts():
@@ -1794,72 +1774,6 @@ def iso(dt):
     return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-# ---------------------------------------------------------------- X API v2
-
-def fetch_via_x_api(token):
-    """Returns (posts, status_by_handle)."""
-    headers = {"Authorization": f"Bearer {token}"}
-    posts, status = [], {}
-
-    # Same policy as fetch_via_feeds: a held source is not requested at all,
-    # on either path, rather than fetched and thrown away in prepare_posts.
-    status.update({a["handle"]: "policy_hold" for a in x_accounts() if a.get("publication_hold")})
-    roster = [a for a in x_accounts() if not a.get("publication_hold")]
-    if not roster:
-        return [], status
-    usernames = ",".join(a["handle"] for a in roster)
-    url = ("https://api.x.com/2/users/by?usernames="
-           f"{urllib.parse.quote(usernames)}&user.fields=name")
-    try:
-        _, body = http_get(url, headers)
-        users = {u["username"].lower(): u for u in json.loads(body).get("data", [])}
-    except Exception as exc:  # any failure here means "use the feeds", never abort
-        log(f"[x-api] user lookup failed: {type(exc).__name__}: {exc}")
-        return [], {**status, **{a["handle"]: "error" for a in roster}}
-
-    for account in roster:
-        handle = account["handle"]
-        user = users.get(handle.lower())
-        if not user:
-            status[handle] = "not_found"
-            continue
-        tweets_url = (
-            f"https://api.x.com/2/users/{user['id']}/tweets"
-            "?max_results=25&exclude=retweets,replies"
-            "&tweet.fields=created_at,public_metrics"
-        )
-        try:
-            _, body = http_get(tweets_url, headers)
-            data = json.loads(body).get("data", [])
-        except urllib.error.HTTPError as exc:
-            status[handle] = "rate_limited" if exc.code == 429 else f"http_{exc.code}"
-            if exc.code == 429:
-                log("[x-api] rate limited, stopping early")
-                break
-            continue
-        except Exception as exc:  # UpstreamRejected, IncompleteRead, bad JSON shape...
-            log(f"[x-api] {handle}: {type(exc).__name__}: {exc}")
-            status[handle] = "error"
-            continue
-
-        for tweet in data:
-            text = tweet.get("text", "").strip()
-            posts.append({
-                "id": tweet["id"],
-                "handle": handle,
-                "name": user.get("name", handle),
-                "text": clean_text(text),
-                "url": f"https://x.com/{handle}/status/{tweet['id']}",
-                "created_at": tweet.get("created_at", ""),
-                "tags": classify(text, handle),
-                "ingest_source": "x_api",
-            })
-        status[handle] = "ok"
-        time.sleep(1.5)  # stay friendly with per-endpoint rate limits
-
-    return posts, status
-
-
 # --------------------------------------------------------- publisher feeds
 
 HTML_TAG = re.compile(r"<[^>]+>")
@@ -2229,18 +2143,18 @@ X_HOSTS = {"x.com", "www.x.com", "mobile.x.com",
 
 
 def scraped_from_x(post):
-    """True for a post taken from X by any route other than the official API.
+    """True for a post taken from X.
 
     Until 2026-08-29 several sources were read through Nitter mirrors, which
     scrape X; X's terms forbid that collection. Those posts carry
     ingest_source "nitter", or no ingest_source at all when they predate the
-    field, in which case the x.com link is what gives them away. A post from
-    fetch_via_x_api carries "x_api" and is not caught here.
+    field, in which case the x.com link is what gives them away. No fetch
+    path reads X any more, so nothing that links there is legitimately ours.
     """
     if post.get("ingest_source") == "nitter":
         return True
     host = (urllib.parse.urlsplit(post.get("url") or "").hostname or "").lower()
-    return post.get("ingest_source") != "x_api" and host in X_HOSTS
+    return host in X_HOSTS
 
 
 # handle:id. A site feed's id is its RSS guid, which is normally the article
@@ -2558,29 +2472,8 @@ def write_feed(feed):
 
 
 def run_fetch():
-    token = os.environ.get("X_BEARER_TOKEN", "").strip()
-    if token:
-        log("[fetch] using X API v2")
-        new_posts, status = fetch_via_x_api(token)
-        source = "x_api"
-        if not new_posts:
-            log("[fetch] X API returned nothing, falling back to publisher feeds")
-            new_posts, status = fetch_via_feeds()
-            source = "feeds"
-        else:
-            # The API cannot answer for the sources that are not X accounts,
-            # so they are read from their feeds in the same run. Without this
-            # they would sit at not_found for ever the day a token is added.
-            fallback = [a for a in x_accounts()
-                        if not status.get(a["handle"], "").startswith("ok")]
-            feed_posts, feed_status = fetch_via_feeds(feed_only_accounts() + fallback)
-            new_posts += feed_posts
-            status.update(feed_status)
-            source = "x_api+feeds"
-    else:
-        log("[fetch] X_BEARER_TOKEN not set, using publisher feeds")
-        new_posts, status = fetch_via_feeds()
-        source = "feeds"
+    new_posts, status = fetch_via_feeds()
+    source = "feeds"
 
     existing = load_existing()
     for post in new_posts:

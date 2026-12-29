@@ -71,7 +71,7 @@ retired 來源的貼文。不列入 `accounts_total`,以免永久失效的來源
 .github/workflows/validate.yml  push / PR 檢查(scripts/ci_check.sh + 真瀏覽器 E2E)
 .github/workflows/watchdog.yml  每 8 小時獨立檢查資料與發布紀錄是否超過 26 小時
 .github/workflows/evaluate.yml  每月 1 日抽 30 則人工評鑑樣本;標註 commit 後重算
-scripts/fetch_feed.py           抓取貼文 → data/feed.json(X API v2 或來源自家 RSS)
+scripts/fetch_feed.py           抓取貼文 → data/feed.json(來源自家 RSS/Atom)
 scripts/enrich_feed.py          TWCERT 正文、CISA KEV、FIRST EPSS 快取 → enrichment-cache.json
 scripts/build_events.py         保守的事件判定 → data/events.json
 scripts/build_reader.py         事件分流頁的索引與明細 → data/reader/
@@ -97,8 +97,9 @@ label.html                      人工標註工作台(只在本機使用;發布�
 assets/style.css, app.js        主頁與歷史頁共用的樣式與程式;events/reader/metrics/label.js 各頁專用
 ```
 
-- **抓取來源 / Data source**:設定了 `X_BEARER_TOKEN` secret 時使用官方
-  X API v2(需 Basic 方案以上);否則抓取**來源自家的 RSS/Atom**。
+- **抓取來源 / Data source**:只抓取**來源自家的 RSS/Atom**,不從 X 讀取任何內容。
+  (X API v2 路徑已於 2026-12 移除:設定的 token 自 2026-08 起每次都收到
+  `HTTP 402 Payment Required`,等於每次抓取都把憑證送給一個什麼都不回的主機。)
   每個來源可以列多個 feed,依序嘗試,第一個有貼文的就採用;
   全部失敗時保留既有資料。
   原本的做法是透過公開 Nitter 鏡像抓 X 帳號,但**Nitter 生態已經死亡** ——
@@ -1295,14 +1296,9 @@ Push 與 Pull Request 會由 `Validate DARKWATCH` workflow 自動執行同一組
 
 ## 設定 / Setup
 
-1. **(建議 / Recommended)** 在 repo 的 *Settings → Secrets and variables →
-   Actions* 新增 `X_BEARER_TOKEN`(X API v2 Bearer Token),可直接抓 X 帳號。
-   沒有 token 時抓取各來源自家的 RSS/Atom(見上方「抓取來源」)。
-   注意:**免費方案的 token 沒有用** —— 本 repo 目前設定的 token 每次執行都在
-   使用者查詢階段收到 `HTTP 402 Payment Required`,然後退回自家 feed
-   (2026-08-28 實測)。要走 X API 需要 Basic 方案以上。來源中只有兩個
-   還是 X 帳號(`@DarkWebInformer`、`@campuscodi`;第三個 `@DailyDarkWeb` 已退休),
-   而 `@DarkWebInformer` 目前暫停發布、不會被請求,所以這條路徑能補的內容也有限。
+1. **不需要任何 secret**。抓取只讀各來源自家的 RSS/Atom(見上方「抓取來源」)。
+   若 repo 仍留有舊的 `X_BEARER_TOKEN` secret,它已不被任何 workflow 使用,
+   請在 *Settings → Secrets and variables → Actions* 刪除,並到 X 開發者後台撤銷。
 2. **啟用排程 / Enable the schedule**:GitHub 的排程 workflow 只在
    **預設分支(main)** 上執行 —— 將本分支合併到 `main` 後,
    `fetch.yml` 會於每日約 05:00 與 13:00(UTC+8)自動執行
@@ -1328,7 +1324,7 @@ Push 與 Pull Request 會由 `Validate DARKWATCH` workflow 自動執行同一組
 ## 本地執行 / Run locally
 
 ```bash
-python scripts/fetch_feed.py          # 抓取一次(可選:export X_BEARER_TOKEN=...)
+python scripts/fetch_feed.py          # 抓取一次
 python scripts/enrich_feed.py --refresh   # TWCERT 正文、KEV、EPSS 補充
 python scripts/build_events.py        # 事件、五維判定與閱讀索引(data/reader)
 python scripts/validate_data.py
