@@ -57,7 +57,8 @@ class PhaseZeroTests(unittest.TestCase):
         cases = {
             "nitter": (dict(base, id="n", ingest_source="nitter", url="https://x.com/campuscodi/status/1"), True),
             "legacy, no tag": (dict(base, id="l", url="https://twitter.com/campuscodi/status/2"), True),
-            "official api": (dict(base, id="a", ingest_source="x_api", url="https://x.com/campuscodi/status/3"), False),
+            # No fetch path reads X any more, so an "x_api" label earns nothing.
+            "claims the api": (dict(base, id="a", ingest_source="x_api", url="https://x.com/campuscodi/status/3"), True),
             "mastodon": (dict(base, id="m", ingest_source="mastodon", url="https://mastodon.social/@campuscodi/4"), False),
             "site": (dict(base, id="s", handle="GroupIB_TI", ingest_source="site", url="https://www.group-ib.com/blog/x"), False),
         }
@@ -65,8 +66,8 @@ class PhaseZeroTests(unittest.TestCase):
             with self.subTest(case=name):
                 self.assertEqual(feed.scraped_from_x(post), scraped)
         posts, dropped = feed.prepare_posts([post for post, _ in cases.values()], [], translate=False)
-        self.assertEqual(sorted(p["id"] for p in posts), ["a", "m", "s"])
-        self.assertEqual(dropped["scraped_x"], 2)
+        self.assertEqual(sorted(p["id"] for p in posts), ["m", "s"])
+        self.assertEqual(dropped["scraped_x"], 3)
 
     def test_the_committed_feed_carries_no_post_scraped_from_x(self):
         live = json.loads((Path(__file__).resolve().parents[1] / "data" / "feed.json").read_text(encoding="utf-8"))
@@ -177,20 +178,6 @@ class PhaseZeroTests(unittest.TestCase):
             self.assertEqual(result["labeled"], 1)
             self.assertEqual(result["corpus_size"], 2)
             self.assertEqual(json.loads(evaluation.RESULT_FILE.read_text(encoding="utf-8"))["labeled"], 1)
-
-    def test_partial_x_failure_falls_back_only_for_failed_accounts(self):
-        successful, failed = [a["handle"] for a in feed.x_accounts()]
-        with patch.object(feed, "fetch_via_x_api", return_value=([{"id": "one"}], {successful: "ok", failed: "http_429"})), \
-             patch.object(feed, "fetch_via_feeds", return_value=([], {failed: "ok"})) as fallback, \
-             patch.object(feed, "load_existing", return_value={}), \
-             patch.object(feed, "prepare_posts", return_value=([], {})), \
-             patch.object(feed, "write_feed"), patch.object(feed, "append_metrics"), \
-             patch.dict(feed.os.environ, {"X_BEARER_TOKEN": "fake"}):
-            feed.run_fetch()
-        handles = {a["handle"] for a in fallback.call_args.args[0]}
-        self.assertIn(failed, handles)
-        self.assertNotIn(successful, handles)
-        self.assertTrue({a["handle"] for a in feed.feed_only_accounts()} <= handles)
 
     def test_rebuild_does_not_refresh_three_day_old_feed(self):
         old = feed.iso(datetime.now(timezone.utc) - timedelta(days=3))

@@ -1278,18 +1278,20 @@ class RosterTests(unittest.TestCase):
                                  account["category"])
         self.assertEqual(feed.ACCOUNT_CATEGORY.get("TeamT5_Official"), "zhtw")
 
-    def test_every_source_is_covered_by_exactly_one_fetch_path(self):
-        """A source that is not an X account cannot be fetched from the X API,
-        and the day a token is configured it would sit at not_found for ever
-        unless the feed path still runs for it."""
-        by_path = [a["handle"] for a in feed.x_accounts()] + \
-                  [a["handle"] for a in feed.feed_only_accounts()]
-        self.assertCountEqual(by_path, [a["handle"] for a in feed.ACCOUNTS])
-        # Only two sources are still X accounts -- @DailyDarkWeb was the third
-        # until its feed was found to have stopped in April 2026 -- which is the
-        # whole reason the split exists; changing this list is a deliberate act.
-        self.assertCountEqual([a["handle"] for a in feed.x_accounts()],
-                              ["DarkWebInformer", "campuscodi"])
+    def test_nothing_reads_x(self):
+        """The X API path was removed in 2026-12: the configured token had
+        been answered with HTTP 402 on every run since August, so each fetch
+        sent a credential to a host that gave nothing back."""
+        source = (LIVE_FEED.parents[1] / "scripts" / "fetch_feed.py").read_text(encoding="utf-8")
+        for needle in ("X_BEARER_TOKEN", "api.x.com", "api.twitter.com", "Bearer "):
+            self.assertNotIn(needle, source)
+        workflow = (LIVE_FEED.parents[1] / ".github" / "workflows" / "fetch.yml").read_text(encoding="utf-8")
+        self.assertNotIn("X_BEARER_TOKEN", workflow)
+        fetch_job = workflow[workflow.index("\n  fetch:"):workflow.index("\n  commit:")]
+        self.assertNotIn("secrets.", fetch_job, "the job that reads the internet holds a secret again")
+        for account in feed.ACCOUNTS:
+            with self.subTest(handle=account["handle"]):
+                self.assertTrue(account.get("feeds"), "a source with no feed has no fetch path")
 
     def test_our_own_feed_hosts_are_not_published_as_observables(self):
         """The extractor would otherwise offer the site's own plumbing as
