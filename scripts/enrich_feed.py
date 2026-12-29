@@ -58,8 +58,26 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
+def build_opener(proxies=None):
+    """No redirects are followed here (get() walks them itself, checking each
+    against the allowlist), and the socket is opened by the fetcher's checked
+    connections: the name is resolved once, and refused unless every answer
+    is a public address. The allowlist decides which names; this decides
+    which addresses. `proxies` is for tests."""
+    handlers = [NoRedirect(), rules.CheckedHTTPHandler, rules.CheckedHTTPSHandler]
+    if proxies is not None:
+        handlers.append(urllib.request.ProxyHandler(proxies))
+    return urllib.request.build_opener(*handlers)
+
+
+OPENER = build_opener()
+
+
 def get(url, transport="urllib"):
-    """Every hop is checked before connecting. TLS verification remains enabled."""
+    """Every hop is checked before connecting. TLS verification remains enabled.
+
+    The curl transport is the exception to the address check: it exists for a
+    maintainer's Windows machine, where curl resolves the name itself."""
     for _ in range(4):
         if not allowed(url):
             raise ValueError("URL outside official enrichment allowlist")
@@ -71,7 +89,7 @@ def get(url, transport="urllib"):
                 raise ValueError("Unexpected response or size")
             return body
         try:
-            with urllib.request.build_opener(NoRedirect()).open(urllib.request.Request(url, headers={"User-Agent": "DarkWatch/1.0 official advisory enrichment"}), timeout=25) as response:
+            with OPENER.open(urllib.request.Request(url, headers={"User-Agent": "DarkWatch/1.0 official advisory enrichment"}), timeout=25) as response:
                 body = response.read(LIMIT + 1)
                 if len(body) > LIMIT:
                     raise ValueError("Response exceeds limit")
