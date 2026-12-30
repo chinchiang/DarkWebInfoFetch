@@ -504,7 +504,7 @@ def score_corpus():
     same way, so the gain is 83 easy true positives in the denominator and no new
     information at all. A bigger denominator of easy posts is a better score
     without being a better measurement, which is why the floors in
-    LabelledSampleRegressions did not move for it. The number to watch across a
+    LabellingLoopTests did not move for it. The number to watch across a
     corpus that grows is the false positive and false negative count, and the
     ratio only once the corpus is held still.
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# The one list of checks every workflow and the README run before data or a
-# release leaves the repository. It used to be copied by hand into fetch.yml,
+# The one list of checks fetch.yml, publish.yml, validate.yml and the README
+# run before data or a release leaves the repository. It used to be copied by hand into fetch.yml,
 # publish.yml, validate.yml and the README, and the copies drifted: publish.yml
 # had lost the `node --check` calls for three scripts.
 #

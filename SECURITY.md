@@ -17,7 +17,7 @@ We aim to acknowledge reports within seven days. There is no bug bounty.
 DARK//WATCH has two parts with very different exposure:
 
 - **The public site** (`index.html`, `archive.html`, `events.html`,
-  `metrics.html`) is static, served by GitHub Pages from an allowlisted release
+  `metrics.html`, `privacy.html`) is static, served by GitHub Pages from an allowlisted release
   built by `scripts/build_release.py`. It has no backend and stores nothing
   about visitors: language, theme, favourites, watch keywords, reader states and
   saved searches live in the visitor's own `localStorage` and are never
@@ -29,7 +29,8 @@ DARK//WATCH has two parts with very different exposure:
   repository. It is a loopback trial, not an internet-facing deployment.
 
 The data pipeline (`scripts/fetch_feed.py`, `enrich_feed.py`,
-`build_events.py`) runs in GitHub Actions on a schedule and commits its output.
+`build_events.py`) runs in GitHub Actions on a schedule, in a job with
+read-only permissions; a separate job commits its output.
 Every byte it reads — RSS documents, post text, links, official advisory
 pages — is chosen by a third party.
 

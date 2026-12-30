@@ -155,7 +155,7 @@ jobs:
             # A single push fails outright if anything landed on the branch
             # between checkout and here -- in practice a human commit touching
             # files this job never writes. The run's data would then be thrown
-            # away and wait for the next schedule: twelve hours here, a month
+            # away and wait for the next schedule: 8 or 16 hours here, a month
             # in evaluate.yml. So rebase onto whatever arrived and try again.
             # The concurrency group above only serialises this repository's own
             # workflows against each other; it cannot see a push from a laptop.
