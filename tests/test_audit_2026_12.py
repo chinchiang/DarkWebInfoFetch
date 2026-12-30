@@ -386,5 +386,20 @@ class EnrichmentDestinationTests(unittest.TestCase):
         self.assertIn("BlockedDestination", record["error"])
 
 
+class EveryPageDeclaresTheIconTests(unittest.TestCase):
+    """PageResourceTests covers the four pages that existed when it was
+    written. events.html was added later without the line, and asked for
+    /favicon.ico on every first load -- the omission that test was for."""
+
+    def test_all_public_pages_point_at_the_same_icon_file(self):
+        root = Path(__file__).resolve().parents[1]
+        pages = sorted(path.name for path in root.glob("*.html"))
+        self.assertGreaterEqual(len(pages), 6)
+        for page in pages:
+            with self.subTest(page=page):
+                self.assertIn('<link rel="icon" href="assets/favicon.svg">',
+                              (root / page).read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
     unittest.main()

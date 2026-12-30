@@ -64,20 +64,65 @@ retired 來源的貼文。不列入 `accounts_total`,以免永久失效的來源
 
 ## 架構 / How it works
 
+資料流(2026-12 起,會推送到 `main` 的 workflow 都分成「跑程式的唯讀 job」與「只複製檔案的寫入 job」):
+
+```
+排程(每日兩次)或手動
+        │
+        ▼
+fetch.yml
+  fetch   唯讀,不持有任何 secret
+          fetch_feed.py → enrich_feed.py → build_events.py(含 build_reader)→ ci_check.sh
+          │  artifact:feed.json、feed.xml、events.json、reader/、metrics.jsonl、
+          │            source-registry.json、enrichment-cache.json
+          ▼
+  commit  contents: write;只從 artifact 複製上列檔名,不執行任何程式 → push main
+  notify  issues: write;notify_health.py 開/更新/關閉 health issue
+        │
+        ▼ workflow_run(抓取成功)
+publish.yml
+  build          ci_check.sh --no-data → build_release.py(白名單 + SHA-256 manifest)
+  deploy         GitHub Pages
+  record         唯讀;record_publication.py 產生發布紀錄
+  record-commit  contents: write;只複製 publication.json → push main
+
+獨立於上述流程:
+  watchdog.yml   每 8 小時檢查資料與發布紀錄是否超過 26 小時
+  validate.yml   每次 push / PR 的完整檢查
+  analysis.yml   CodeQL 與 zizmor 靜態分析
+  evaluate.yml   每月人工評鑑樣本(sample → commit → remind,同樣的兩段式)
+```
+
+檔案一覽:
+
 ```
 .github/workflows/fetch.yml     GitHub Actions cron(每日 04:23 / 12:30 UTC+8 觸發,
-                                預留 GitHub 排程延遲,約 05:00 / 13:00 完成更新)
-.github/workflows/publish.yml   抓取成功後建置白名單發布包並部署 Pages,回寫 publication.json
-.github/workflows/validate.yml  push / PR 檢查(scripts/ci_check.sh + 真瀏覽器 E2E)
+                                預留 GitHub 排程延遲,約 05:00 / 13:00 完成更新);
+                                三個 job:fetch / commit / notify
+.github/workflows/publish.yml   抓取成功後建置白名單發布包並部署 Pages,回寫 publication.json;
+                                四個 job:build / deploy / record / record-commit
+.github/workflows/validate.yml  push / PR 檢查(scripts/ci_check.sh + 真瀏覽器 E2E);每週一另核對 Node.js 版本
 .github/workflows/watchdog.yml  每 8 小時獨立檢查資料與發布紀錄是否超過 26 小時
-.github/workflows/evaluate.yml  每月 1 日抽 30 則人工評鑑樣本;標註 commit 後重算
-scripts/fetch_feed.py           抓取貼文 → data/feed.json(來源自家 RSS/Atom)
+.github/workflows/evaluate.yml  每月 1 日抽 30 則人工評鑑樣本;標註 commit 後重算;
+                                三個 job:sample / commit / remind
+.github/workflows/analysis.yml  CodeQL(Python、JavaScript、workflow)與 zizmor;push、PR 與每週二
+.github/dependabot.yml          每月檢查 GitHub Actions 更新(新版發布滿 7 天才提 PR)
+scripts/fetch_feed.py           抓取貼文 → data/feed.json(來源自家 RSS/Atom);評分、分類、保留規則都在這裡
 scripts/enrich_feed.py          TWCERT 正文、CISA KEV、FIRST EPSS 快取 → enrichment-cache.json
-scripts/build_events.py         保守的事件判定 → data/events.json
+scripts/evidence.py             來源項目的版本、雜湊與首次/最後觀測時間(source_item)
+scripts/build_events.py         保守的事件判定 → data/events.json;結尾呼叫 build_reader
 scripts/build_reader.py         事件分流頁的索引與明細 → data/reader/
 scripts/build_release.py        驗證後建立白名單發布包(build/,不進 Git)
-scripts/validate_data.py        資料契約驗證;scripts/ci_check.sh 是所有 workflow 共用的檢查清單
-scripts/team_server.py          私有團隊工作台(只綁 127.0.0.1;private_app/ 為其前端)
+scripts/record_publication.py   部署成功後產生 data/publication.json 的紀錄
+scripts/validate_data.py        資料契約驗證
+scripts/ci_check.sh             fetch / publish / validate 三個 workflow 共用的檢查清單
+scripts/check_node.py           Node.js 主版本、LTS 與安全下限檢查
+scripts/check_freshness.py      watchdog 用:資料與發布紀錄的新鮮度
+scripts/notify_health.py        依來源連續失敗次數維護 health issue
+scripts/evaluate_sample.py      每月抽樣、產生盲標工作表、依人工標註計分
+scripts/apply_takedown.py       把單則貼文加入下架清單(維護者手動執行)
+scripts/team_server.py          私有團隊工作台(只綁 127.0.0.1;private_app/ 為其前端;
+                                team_store.py 是它的 SQLite 儲存層)
 data/feed.json                  情資資料(自動 commit 更新)
 data/events.json, data/reader/  事件判定與分流頁資料
 data/metrics.jsonl              每次執行的成功率/分級/噪音/警示/覆蓋率趨勢
@@ -88,13 +133,16 @@ data/takedowns.json             單則下架清單（公開 Git，排除於 Page
 data/evaluation-sample.json     每月 30 則人工 ground-truth 樣本
 data/labelling-worksheet.json   盲標工作表(只有貼文,不含任何預測)
 data/evaluation-corpus.json     累積語料庫:歷次標註合併後的永久 ground truth
+data/evaluation-results.json    依語料庫計算的 precision / recall(評鑑趨勢頁讀取)
 feed.xml                        CRITICAL/HIGH RSS 2.0 輸出
 index.html                      主頁:最近 7 天的新貼文 + 國別警示列
 archive.html                    歷史頁:7 天以前的貼文
 events.html                     事件分流(篩選、收藏、匯出 CSV/RSS)
 metrics.html                    評鑑趨勢、資料品質、清理原因、來源健康與人工抽樣進度
+privacy.html                    資料授權、隱私與下架說明
 label.html                      人工標註工作台(只在本機使用;發布包內為說明頁)
 assets/style.css, app.js        主頁與歷史頁共用的樣式與程式;events/reader/metrics/label.js 各頁專用
+assets/*.woff2, OFL-*.txt       自架字型(Chakra Petch、IBM Plex Mono)與其 SIL OFL 授權全文
 ```
 
 - **抓取來源 / Data source**:只抓取**來源自家的 RSS/Atom**,不從 X 讀取任何內容。
@@ -119,6 +167,12 @@ assets/style.css, app.js        主頁與歷史頁共用的樣式與程式;event
   所以 7 天窗是保證,平坦上限只管封存深度。全站總量上限 1200 則。
   自家討論串最多 8 則,避免吃滿帳號額度;超過 120 天、外部討論串回覆、
   空殼短文及 60 天以上置頂貼文會在套用額度前移除。
+- **上游刪文 / Removed upstream**(2026-12-29):來源自己刪除或撤回的貼文也會從本站移除。
+  判定只用來源自己的 feed:一則貼文比本次回應中最舊的一則新、卻不在回應裡,
+  先記在 `feed.json` 的 `upstream_missing`,連續 3 次成功抓取都缺席且滿 24 小時才移除
+  (`upstream_removals`,清理原因 `upstream_removed`)。來源抓取失敗、回空或過期時不做任何推論;
+  同一來源超過一半同時消失時改等 7 天。整個帳號或網站消失時 feed 會回空或錯誤,
+  與故障無法區分,這種情況不會移除。
 - **時間 / Timestamps**(2026-10-07):沒有時區的 RSS `pubDate` 一律拒收(`invalid_timestamp`),
   除非該來源在 `ACCOUNTS` 以 `pubdate_zone` 宣告它的 feed 用哪個時區 —— 目前只有
   `GroupIB_TI`(宣告為 UTC,與先前在 UTC runner 上的解讀相同)。否則同一則貼文在台北
@@ -283,7 +337,7 @@ assets/style.css, app.js        主頁與歷史頁共用的樣式與程式;event
   「資料 ∪ 本地」的聯集。中英文名稱與說明留在 `app.js`:那是呈現,
   Python 對它沒有意見。本地那份是離線後備(第一次抓取解析完成前 `index.html`
   就得先畫得出來),所以兩份都必須是真的 —— `DashboardLabelTests` 逐欄位鎖住
-  14 個 handle 的 `category`/`profile`/`retired` 與雙語說明,另外斷言
+  每一個 handle(當時 14 個,現為 17 個)的 `category`/`profile`/`retired` 與雙語說明,另外斷言
   `ACCOUNT_META[` 在整個檔案裡**只能出現一次**。這條 gate 第一次跑就抓到上面那個
   `@DailyDarkWeb`。12 條斷言全部做過故意改壞的檢查,其中一次抓到我自己寫弱了的
   測試:原本只檢查 `data.categories` 這個字串有沒有出現在 resolver 裡,而
@@ -381,6 +435,9 @@ assets/style.css, app.js        主頁與歷史頁共用的樣式與程式;event
   東西會漂);**任何縮限 `default-src` 的 fetch directive 都必須把 `'self'` 帶上**
   (`font-src` 曾經漏掉它,而那時看不出任何差別);頁面、樣式與腳本不得再出現
   外部字型主機,且樣式表列出的每個字型檔都必須在發布清單 `PUBLIC_ASSETS` 內。
+  「四頁」指測試涵蓋的 `index.html`、`archive.html`、`metrics.html`、`label.html`;
+  後來新增的 `events.html` 用同一份 policy 但不在這條測試內,`privacy.html` 沒有
+  腳本,另用一份更嚴格的 policy(`default-src 'none'`)。
 - **四頁共用的東西只放一份 / One copy of what every page shares**:網站圖示
   (`rel="icon"`)原本是一段 500 字元的 `data:` URI,直接貼在 `index.html` 與
   `archive.html` 裡,而 `metrics.html`、`label.html` 根本沒有這一行 —— 這兩頁
@@ -392,9 +449,11 @@ assets/style.css, app.js        主頁與歷史頁共用的樣式與程式;event
   (四份一模一樣的 payload 仍然是四份,正是它會漏掉兩頁的原因);以及頁面引用的
   每一個本地檔案都必須真的存在 —— payload 換成路徑之後,路徑打錯就是同一個 404
   換一條路回來,而且一樣在任何瀏覽器裡都看不出來。
-- **第三方程式碼 / Third-party code**:抓取端只用 Python 標準函式庫、前端是三個
-  手寫的 `.js`,所以這個 repo 的第三方程式碼就是 `.github/workflows/` 裡的兩個
-  action。它們都釘在 commit SHA 上、後面用註解寫版本
+  (2026-12-30:`events.html` 與 `privacy.html` 是後來新增的頁面,`events.html`
+  正好又漏了這一行,這次補上;六頁現在都指向同一個檔案。)
+- **第三方程式碼 / Third-party code**:抓取端只用 Python 標準函式庫、前端是五個
+  手寫的 `.js`,所以這個 repo 的第三方程式碼就是 `.github/workflows/` 裡用到的
+  action(目前九個)。它們都釘在 commit SHA 上、後面用註解寫版本
   (`actions/checkout@3d3c42e5... # v7.0.1`)—— 供應鏈上這是對的做法,但單獨
   這一半就是**永遠不會動的 pin**:SHA 不會收到安全修補。
   `.github/dependabot.yml` 是另外一半,它會把 SHA 與那行註解一起改掉
@@ -404,15 +463,16 @@ assets/style.css, app.js        主頁與歷史頁共用的樣式與程式;event
   `requirements.txt` 或 `package.json`,沒有人會記得那也要來這個檔案宣告一次。
   反向也測:宣告了一個 repo 裡沒有對應 manifest 的 ecosystem,是一段永遠不會
   執行的設定。
-- **回寫資料 / Writing data back**:只有兩個 workflow 會把產生出來的資料寫回分支
-  (`fetch.yml`、`evaluate.yml`),而兩邊原本都是一句 `git push`。這句只要在
+- **回寫資料 / Writing data back**:有三個 workflow 會把產生出來的資料寫回分支
+  (`fetch.yml`、`evaluate.yml`,以及 `publish.yml` 的 `record-commit` 回寫
+  `data/publication.json`),而前兩個原本都是一句 `git push`。這句只要在
   checkout 之後有任何 commit 落到分支上就會被拒絕,而被拒絕的代價是**整次執行的
-  資料就丟了**:情資流要等下一次排程(12 小時),月抽樣要等下個月 1 號。
+  資料就丟了**:情資流要等下一次排程(每日兩次,間隔約 8 或 16 小時),月抽樣要等下個月 1 號。
   `concurrency: darkwatch-data-writes` 常被當成這件事的解法,它不是 —— 它只讓這個
   repo 自己的 workflow 互相排隊,看不到有人從筆電上 push。實測過去 100 次執行
   **一次都沒發生過**,所以這不是 bug 報告,而是「哪天發生時損失一天資料還是重試一次」
   的差別。現在的做法是 rebase 之後重試,最多三次:`git pull --rebase --autostash`
-  (`--autostash` 是為了將來 —— 今天這兩個 job 在 push 前沒有未 staged 的變更,但
+  (`--autostash` 是為了將來 —— 今天這三個 job 在 push 前沒有未 staged 的變更,但
   有一天會有),任何地方都不用 `--force`(重試的前提就是別人的 commit 已經在那裡,
   `--force` 會把它變成有人的工作消失),rebase 衝突就用 `::error::` 大聲失敗,因為
   那代表對方改的是同一個產生檔、需要人看。這段 shell 不是只讀過就算:
@@ -458,7 +518,8 @@ assets/style.css, app.js        主頁與歷史頁共用的樣式與程式;event
   這個語言、切換深色後 `aria-pressed` 有沒有跟著翻面),Python 測的是**檔案結構**。
   這條界線是踩到才畫的:node 那個 harness 不解析 HTML、每個 `getElementById` 都當場
   捏一個元素出來,所以去斷言一個「頁面作者寫在 HTML 裡」的屬性,會變成 null 跟 null
-  比對然後通過。目前的缺口:`assets/app.js` 沒有對應的 DOM harness,所以情資流那句
+  比對然後通過。目前的缺口:`assets/app.js` 只有抽出個別函式的小型 harness
+  (`tests/test_phase0_browser.mjs` 等),沒有整頁的 DOM harness,所以情資流那句
   計數與「載入更多」之後的焦點移動只有結構層的斷言(呼叫點存在),沒有行為層的。
 - **來源健康監控 / Source health**:每次抓取後會檢查各帳號連續失敗次數。達到
   WARN(≥5)或 ALERT(≥10)門檻時,自動建立或更新一張固定標題的 GitHub Issue
@@ -532,7 +593,7 @@ assets/style.css, app.js        主頁與歷史頁共用的樣式與程式;event
    標題,以及 RansomLook 的受害者公告。**「其他標籤率」只是症狀,真正的病是
    真情資被藏起來。**修正後(規則版本 `2026-08-29.1`):
 
-   | 指標 | 修正前 | 修正後(當時) | 現在 `2026-08-31.2` |
+   | 指標 | 修正前 | 修正後(當時) | `2026-08-31.2` 時 |
    |---|---|---|---|
    | 其他標籤率 | 45.4% | 19.3% | **25.1%** |
    | 噪音率(預設隱藏) | 37.4% | 21.9% | **24.0%** |
@@ -874,7 +935,9 @@ assets/style.css, app.js        主頁與歷史頁共用的樣式與程式;event
 
    修在 score 那一側,因為 `is_critical()` 是兩者中較嚴的一條 —— 它要求開頭
    240 字裡有具體事件片語、直接拒絕行銷文案、並否決規模低於門檻的貼文 ——
-   所以兩者不一致時,是詞彙少了一個字,不是置頂判斷錯了。做成 floor
+   所以兩者不一致時,是詞彙少了一個字,不是置頂判斷錯了。
+   (現行程式中這三個條件在 `is_critical_incident()`,floor 用的也是它;
+   `is_critical()` 另外否決 `unverified_claim`。)做成 floor
    (與 `SOURCE_FLOOR`/`SOURCE_ALERT` 並列)而不是去改 `SIGNAL_RULES`:
    讓這種矛盾**無法被表示**,而不是去補今天剛好露出來的那 3 則。
 
@@ -1132,7 +1195,7 @@ assets/style.css, app.js        主頁與歷史頁共用的樣式與程式;event
    的規則讀到的都是被切開的那一半:
 
    - `https:// infosec.exchange/@BleepingComp uter/117121...` —— `://` 後面
-     有一個空白,所以 `STRIP_URL_RX = https?://\S+` **一次都配不到**,發文者的
+     有一個空白,所以當時的 `STRIP_URL_RX = https?://\S+`(現為 `CITATION_RX`)**一次都配不到**,發文者的
      網域與一段從第 30 個字元切下來的 slug 全部被當成散文計分。上面那 20 則
      「tag 只存在於連結裡」就是這樣來的,ReliaQuest 那則的 `breach` 標籤來自
      它的引用是 `databreaches.net`。
@@ -1243,7 +1306,7 @@ assets/style.css, app.js        主頁與歷史頁共用的樣式與程式;event
 
    這正是 `score_corpus()` 早就寫下的那句話反過來讀 —— 那裡記的是
    「退休 DailyDarkWeb 讓現役 recall 從 0.9730 掉到 0.9667:**更小的分母是更弱的
-   量測,不是更好的分數**」。`LabelledSampleRegressions` 的 floor 因此**刻意
+   量測,不是更好的分數**」。`LabellingLoopTests` 的 floor 因此**刻意
    不跟著調上去**:設在這種數字上的 floor,只要多標一些簡單題就過得了,而那是
    唯一一種「讓測試變綠卻什麼都沒改善」的作法。語料庫在長大的期間,該看的是
    **fp/fn 的絕對值**,比率要等語料庫停下來才有可比性。
@@ -1287,9 +1350,9 @@ node tests/run_reader_e2e.mjs       # 真瀏覽器(headless Chrome)五條使用�
 python scripts/build_release.py
 ```
 
-`scripts/ci_check.sh` 是唯一的檢查清單,所有 workflow 都呼叫它,不再各自抄一份。
+`scripts/ci_check.sh` 是唯一的檢查清單,`fetch.yml`、`publish.yml` 與 `validate.yml` 都呼叫它,不再各自抄一份。
 Push 與 Pull Request 會由 `Validate DARKWATCH` workflow 自動執行同一組檢查(含真瀏覽器 E2E);
-`fetch.yml` 在提交前、`publish.yml` 在部署前也會再跑一次。注意 GitHub 不會為
+`fetch.yml` 的 `fetch` job 在交出 artifact 前、`publish.yml` 在部署前也會再跑一次。注意 GitHub 不會為
 `github-actions[bot]` 的 push 觸發 `validate.yml`,所以排程抓取的結果只由後兩者把關。
 `validate.yml` 以 `--skip-freshness` 建置,只檢查程式與資料格式;資料是否新鮮由
 `publish.yml` 與 `watchdog.yml` 把關,避免 fetch 尚未完成時讓無關的 PR 轉紅。

@@ -1,17 +1,18 @@
 # 維護者狀態清單
 
-2026-12-29 更新（安全審查與 PR #87–#93 之後）；授權與通報章節沿用 2026-12-19。這一頁只列**還沒做完的事**與**怎麼做**；已完成的工作與理由在各份 `docs/review-*` 文件與 PR 裡。狀態一變就更新這一頁（勾選、刪除或加日期），它才有用。
+2026-12-30 更新（安全審查與 PR #87–#98 之後）；授權與通報章節沿用 2026-12-19。這一頁只列**還沒做完的事**與**怎麼做**；已完成的工作與理由在各份 `docs/review-*` 文件與 PR 裡。狀態一變就更新這一頁（勾選、刪除或加日期），它才有用。
 
 ## 1. 待你決定
 
-- [ ] **確認新版 workflow 第一次實跑。** 抓取（#87）與發布紀錄（#89）都拆成「唯讀 job 上傳 artifact → 提交 job 只複製指定檔案後推送」，PR 檢查跑不到這些路徑。`evaluate.yml` 已於 2026-12-29 實跑成功；`fetch.yml` 與 `publish.yml` 尚未。手動執行 Fetch threat intel feed，確認三個 job 成功、main 出現 `chore: update threat intel feed`，接著 Publish 成功且出現 `chore: record publication`。同一次發布也會讓自架字型（#90）與 `upload-pages-artifact` v5.0.1（#92）第一次上線。
+- [x] **確認新版 workflow 第一次實跑。** 2026-12-29 20:27 UTC 的排程抓取完成：`fetch.yml` 三個 job 與 `publish.yml` 四個 job 全部成功，8 個輪詢來源都抓到，main 出現 `chore: update threat intel feed` 與 `chore: record publication`。2026-12-30 20:30 UTC 那次是 #98 之後第一次，KEV／EPSS／TWCERT 補充資料也都成功。`evaluate.yml` 於 2026-12-29 實跑成功。
+- [ ] **開一次網站看字型。** 自架字型（#90）已隨 2026-12-29 的發布上線，但整合服務連不到 Pages 網域，線上的實際樣子沒有人確認過；順便看 Windows 上的中文外觀。
 - [ ] **刪除並撤銷 `X_BEARER_TOKEN`。** X API 路徑已移除（#93），這個 secret 不再被任何 workflow 讀取。Settings → Secrets and variables → Actions 刪除，並到 X 開發者後台撤銷。
 - [ ] **開啟 Secret scanning 與 Push protection**（Settings → Code security）。2026-12-29 查得兩者皆停用；公開 repo 免費。
 - [ ] **分支保護加上必要檢查**：`validate` 與 `Workflow audit (zizmor)`。目前 main 沒有必要檢查。`github-actions[bot]` 直接推 main（抓取、評鑑、發布紀錄），設定時要保留它的推送路徑，否則資料會停止更新。
 - [ ] **查看 CodeQL 結果**（Security → Code scanning）。`analysis.yml` 自 #91 起掃描 Python、JavaScript 與 workflow；警示不會讓檢查變紅，整合服務也讀不到，要人看。
 - [ ] **加上 LICENSE。** repo 沒有授權檔，程式碼依預設為保留所有權利；`assets/` 內的字型另依 SIL OFL 1.1（授權全文在 `assets/OFL-*.txt`）。
 - [ ] **標註 11、12 月樣本（#84、#86）。** 兩份都還沒標；12 月的規則調整因此沒有獨立驗證。
-- [ ] **來源集中要不要處理？** 2026-12-29 的 770 則中 ransomlook 佔 436 則（57%）；三個來源暫停、六個停用。解法在第 2 節的授權信，或另找來源。
+- [ ] **來源集中要不要處理？** 2026-12-30 的 723 則中 ransomlook 佔 387 則（54%）；三個來源暫停、六個停用。解法在第 2 節的授權信，或另找來源。
 - [ ] 指定受控私密信箱。目前已設公開下架表單和不含細節的管道請求，兩者都會公開 GitHub 帳號。
 - [x] **Moondancer 兩則標註（2026-09 樣本 #2、#22）。** 2026-09-25 裁定兩則都 pin；規則新增「勒索軟體招募 affiliate」的置頂條件，priority 全語料與 active 皆 1.0／1.0。
 - [ ] 啟用 Private vulnerability reporting。2026-12-19 查得停用，整合服務寫入遭拒。見[核對步驟](rights-2026-12-19.zh-TW.md)。
@@ -40,7 +41,7 @@
 
 | 什麼 | 何時（UTC） | 出狀況時 |
 |---|---|---|
-| 抓取 `fetch.yml` | 每日 04:30、20:23 | 三個 job：`fetch`（唯讀，不持有任何 secret）→ `commit`（只從 artifact 複製指定檔案後推送）→ `notify`。失敗會自動開／更新 health issue（附 run 連結，帶 priority 標籤） |
+| 抓取 `fetch.yml` | 每日 04:30、20:23（實際常晚 5–10 分鐘） | 三個 job：`fetch`（唯讀，不持有任何 secret）→ `commit`（只從 artifact 複製指定檔案後推送）→ `notify`。失敗會自動開／更新 health issue（附 run 連結，帶 priority 標籤） |
 | 發布 `publish.yml` | 每次抓取成功後 | 四個 job：`build`／`deploy`／`record`（唯讀）／`record-commit`（推送）；紀錄寫進 `data/publication.json` |
 | 看門狗 `watchdog.yml` | 每日 01:47、09:47、17:47 | 資料超過 26 小時或 26 小時沒有發布紀錄就失敗 |
 | 月度評鑑樣本 `evaluate.yml` | 每月 1 日 00:15；評分相關檔案推到 main 時 | 三個 job：`sample`（唯讀，先跑完整測試）→ `commit` → `remind`（只在排程時開標註提醒 issue） |
@@ -50,7 +51,7 @@
 
 ## 4. 等資料再做
 
-- **官網標題型來源的評分**（The Record、DataBreaches.net、Infostealers）。只存標題，現行規則為貼文設計；例如「Rydox marketplace operator pleads guilty」被判為 noise。等 10 月標註出現這些來源後，依標註調規則並過回歸閘門，不先猜關鍵字。
+- **官網標題型來源的評分**（The Record、DataBreaches.net、Infostealers）。只存標題，現行規則為貼文設計；例如「Rydox marketplace operator pleads guilty」被判為 noise。10 月樣本已標註（2026-10-07），但語料庫裡這三個來源合計只有 7 則；11、12 月樣本（#84、#86）標完後，依標註調規則並過回歸閘門，不先猜關鍵字。
 - **新來源的 precision／recall**：同上，要有標註才有數字。
 
 ## 5. 來源現況（2026-12-19；2026-12-29 複核無變動）
@@ -84,7 +85,7 @@ python3 scripts/fetch_feed.py --rebuild-only && python3 scripts/enrich_feed.py \
 
 ```bash
 python3 scripts/evaluate_sample.py --score   # 先照合併後的方式重算評鑑（CI 也會做）
-scripts/ci_check.sh                          # 單元測試、資料驗證、JS 契約（所有 workflow 共用）
+scripts/ci_check.sh                          # 單元測試、資料驗證、JS 契約（fetch／publish／validate 共用）
 node tests/run_reader_e2e.mjs                # 真瀏覽器 E2E；需要 Chrome/Chromium（CHROME=… 指定）
 pipx run zizmor==1.33.1 .                    # 只在改了 .github/ 時需要；CI 的 Workflow audit 跑同一版
 python3 scripts/build_release.py && rm -rf build
