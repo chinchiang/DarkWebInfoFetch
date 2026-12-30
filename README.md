@@ -88,8 +88,8 @@ publish.yml
 
 獨立於上述流程:
   watchdog.yml   每 8 小時檢查資料與發布紀錄是否超過 26 小時
-  validate.yml   每次 push / PR 的完整檢查
-  analysis.yml   CodeQL 與 zizmor 靜態分析
+  validate.yml   push 到 main 與每個 PR 的完整檢查
+  analysis.yml   CodeQL 與 zizmor 靜態分析(push 到 main、每個 PR、每週二)
   evaluate.yml   每月人工評鑑樣本(sample → commit → remind,同樣的兩段式)
 ```
 
@@ -101,11 +101,11 @@ publish.yml
                                 三個 job:fetch / commit / notify
 .github/workflows/publish.yml   抓取成功後建置白名單發布包並部署 Pages,回寫 publication.json;
                                 四個 job:build / deploy / record / record-commit
-.github/workflows/validate.yml  push / PR 檢查(scripts/ci_check.sh + 真瀏覽器 E2E);每週一另核對 Node.js 版本
+.github/workflows/validate.yml  push 到 main 與 PR 的檢查(scripts/ci_check.sh + 真瀏覽器 E2E);每週一另核對 Node.js 版本
 .github/workflows/watchdog.yml  每 8 小時獨立檢查資料與發布紀錄是否超過 26 小時
 .github/workflows/evaluate.yml  每月 1 日抽 30 則人工評鑑樣本;標註 commit 後重算;
                                 三個 job:sample / commit / remind
-.github/workflows/analysis.yml  CodeQL(Python、JavaScript、workflow)與 zizmor;push、PR 與每週二
+.github/workflows/analysis.yml  CodeQL(Python、JavaScript、workflow)與 zizmor;push 到 main、PR 與每週二
 .github/dependabot.yml          每月檢查 GitHub Actions 更新(新版發布滿 7 天才提 PR)
 scripts/fetch_feed.py           抓取貼文 → data/feed.json(來源自家 RSS/Atom);評分、分類、保留規則都在這裡
 scripts/enrich_feed.py          TWCERT 正文、CISA KEV、FIRST EPSS 快取 → enrichment-cache.json
@@ -171,7 +171,7 @@ assets/*.woff2, OFL-*.txt       自架字型(Chakra Petch、IBM Plex Mono)與其
   判定只用來源自己的 feed:一則貼文比本次回應中最舊的一則新、卻不在回應裡,
   先記在 `feed.json` 的 `upstream_missing`,連續 3 次成功抓取都缺席且滿 24 小時才移除
   (`upstream_removals`,清理原因 `upstream_removed`)。來源抓取失敗、回空或過期時不做任何推論;
-  同一來源超過一半同時消失時改等 7 天。整個帳號或網站消失時 feed 會回空或錯誤,
+  同一來源視窗內超過一半(且至少 3 則)同時消失時改等 7 天。整個帳號或網站消失時 feed 會回空或錯誤,
   與故障無法區分,這種情況不會移除。
 - **時間 / Timestamps**(2026-10-07):沒有時區的 RSS `pubDate` 一律拒收(`invalid_timestamp`),
   除非該來源在 `ACCOUNTS` 以 `pubdate_zone` 宣告它的 feed 用哪個時區 —— 目前只有
@@ -436,8 +436,9 @@ assets/*.woff2, OFL-*.txt       自架字型(Chakra Petch、IBM Plex Mono)與其
   (`font-src` 曾經漏掉它,而那時看不出任何差別);頁面、樣式與腳本不得再出現
   外部字型主機,且樣式表列出的每個字型檔都必須在發布清單 `PUBLIC_ASSETS` 內。
   「四頁」指測試涵蓋的 `index.html`、`archive.html`、`metrics.html`、`label.html`;
-  後來新增的 `events.html` 用同一份 policy 但不在這條測試內,`privacy.html` 沒有
-  腳本,另用一份更嚴格的 policy(`default-src 'none'`)。
+  後來新增的 `events.html` 用同一份 policy,三項檢查中只有「不得出現外部字型主機」
+  那一項涵蓋它,另外兩項仍只看這四頁;`privacy.html` 沒有腳本,另用一份更嚴格的
+  policy(`default-src 'none'`)。
 - **四頁共用的東西只放一份 / One copy of what every page shares**:網站圖示
   (`rel="icon"`)原本是一段 500 字元的 `data:` URI,直接貼在 `index.html` 與
   `archive.html` 裡,而 `metrics.html`、`label.html` 根本沒有這一行 —— 這兩頁

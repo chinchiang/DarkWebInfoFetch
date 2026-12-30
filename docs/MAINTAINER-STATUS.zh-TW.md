@@ -4,7 +4,7 @@
 
 ## 1. 待你決定
 
-- [x] **確認新版 workflow 第一次實跑。** 2026-12-29 20:27 UTC 的排程抓取完成：`fetch.yml` 三個 job 與 `publish.yml` 四個 job 全部成功，8 個輪詢來源都抓到，main 出現 `chore: update threat intel feed` 與 `chore: record publication`。2026-12-30 20:30 UTC 那次是 #98 之後第一次，KEV／EPSS／TWCERT 補充資料也都成功。`evaluate.yml` 於 2026-12-29 實跑成功。
+- [x] **確認新版 workflow 第一次實跑。** 2026-12-29 20:27 UTC 的排程抓取完成：`fetch.yml` 三個 job 與 `publish.yml` 四個 job 全部成功，8 個輪詢來源都抓到，main 出現 `chore: update threat intel feed` 與 `chore: record publication`。#98 之後的第一次抓取是 2026-12-30 04:37 UTC（當時 KEV／EPSS 快取未滿一天，只新抓 2 則 TWCERT 公告）；20:30 UTC 那次才第一次用新連線路徑重新整理 KEV／EPSS／TWCERT，全部成功。`evaluate.yml` 於 2026-12-29 實跑成功。
 - [ ] **開一次網站看字型。** 自架字型（#90）已隨 2026-12-29 的發布上線，但整合服務連不到 Pages 網域，線上的實際樣子沒有人確認過；順便看 Windows 上的中文外觀。
 - [ ] **刪除並撤銷 `X_BEARER_TOKEN`。** X API 路徑已移除（#93），這個 secret 不再被任何 workflow 讀取。Settings → Secrets and variables → Actions 刪除，並到 X 開發者後台撤銷。
 - [ ] **開啟 Secret scanning 與 Push protection**（Settings → Code security）。2026-12-29 查得兩者皆停用；公開 repo 免費。
@@ -45,8 +45,8 @@
 | 發布 `publish.yml` | 每次抓取成功後 | 四個 job：`build`／`deploy`／`record`（唯讀）／`record-commit`（推送）；紀錄寫進 `data/publication.json` |
 | 看門狗 `watchdog.yml` | 每日 01:47、09:47、17:47 | 資料超過 26 小時或 26 小時沒有發布紀錄就失敗 |
 | 月度評鑑樣本 `evaluate.yml` | 每月 1 日 00:15；評分相關檔案推到 main 時 | 三個 job：`sample`（唯讀，先跑完整測試）→ `commit` → `remind`（只在排程時開標註提醒 issue） |
-| 靜態分析 `analysis.yml` | 每週二 03:41；每次 push 與 PR | CodeQL 的結果在 Security → Code scanning；zizmor 有發現就讓檢查失敗，diff 上會標註 |
-| 驗證 `validate.yml` | 每週一 02:17；每次 push 與 PR | 排程那次另外核對 Node.js LTS 版本 |
+| 靜態分析 `analysis.yml` | 每週二 03:41；push 到 main 與每個 PR | CodeQL 的結果在 Security → Code scanning；zizmor 有發現就讓檢查失敗，diff 上會標註 |
+| 驗證 `validate.yml` | 每週一 02:17；push 到 main 與每個 PR | 排程那次另外核對 Node.js LTS 版本 |
 | Dependabot | 每月 | 只管 GitHub Actions；新版本發布滿 7 天才提 PR。動到 `publish.yml` 的升級合併後要手動發布一次，PR 檢查跑不到 deploy |
 
 ## 4. 等資料再做
@@ -100,7 +100,7 @@ git checkout -- data/evaluation-results.json data/evaluation-corpus.json   # 若
 - **會推送到 main 的 workflow 都分兩段**：跑 repo 程式的 job 唯讀，持有 `contents: write` 的 job 只從 artifact 複製指定檔名、不執行任何程式。新增會寫入的 workflow 時照這個形狀做，`WriterWorkflowBoundaryTests` 會檢查。
 - **zizmor 版本固定在 1.33.1**（`analysis.yml`）。Dependabot 只會升 action 本身，不會動這個版號；升級 action 時順手調整，並在本機先跑過。
 - **字型由本站提供**（Chakra Petch、IBM Plex Mono，`assets/*.woff2`），頁面不再連到 Google。中文字用訪客的系統字型，所以 Windows、macOS、Android 上的中文外觀不同；Windows 上的觀感還沒人實際看過。
-- **上游刪文同步只認得「feed 還在、貼文不見」**：貼文比來源本次回應中最舊的一則新、卻不在回應裡，連續 3 次成功抓取且滿 24 小時才移除（`upstream_removals`；進度記在 `feed.json` 的 `upstream_missing`，移除數在評鑑趨勢頁的清理清單）。同一來源超過一半同時消失時改等 7 天。作者刪除整個帳號、或來源整個下線時 feed 會回空或錯誤，與故障無法區分，這種情況**不會**移除，仍要靠下架清單或暫停來源。Git 歷史與評鑑語料裡的副本也不受影響。
+- **上游刪文同步只認得「feed 還在、貼文不見」**：貼文比來源本次回應中最舊的一則新、卻不在回應裡，連續 3 次成功抓取且滿 24 小時才移除（`upstream_removals`；進度記在 `feed.json` 的 `upstream_missing`，移除數在評鑑趨勢頁的清理清單）。同一來源視窗內超過一半（且至少 3 則）同時消失時改等 7 天。作者刪除整個帳號、或來源整個下線時 feed 會回空或錯誤，與故障無法區分，這種情況**不會**移除，仍要靠下架清單或暫停來源。Git 歷史與評鑑語料裡的副本也不受影響。
 - **Runner 映像固定在 `ubuntu-24.04`**（2026-10-19 起 `ubuntu-latest` 換成 Ubuntu 26）。要升級時開一個只改 `runs-on` 的 PR，讓 CI 先跑過。
 - **失敗計數算的是「執行次數」**：WARN 5 次、ALERT 10 次，約 2.5／5 天；手動重跑會讓計數多算。
 - **團隊工作台的登入鎖定**：同一帳號 5 分鐘內錯 5 次就鎖 5 分鐘（固定窗，不會因為繼續猜錯而延長）。伺服器只綁 127.0.0.1，同一台機器上的程式仍可能故意觸發鎖定。
